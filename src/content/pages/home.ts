@@ -170,7 +170,7 @@ export const page: Page = {
     },
     lines: {
       talk: 'Every lead and reply answered in a minute, then followed up until they book',
-      portals: 'Invoices, documents and portal updates chased until they’re done',
+      portals: 'Invoices filed, loads tracked and approvals checked in every portal, every day',
       watch: 'Prospects and competitors watched, and what changed each morning',
       test: 'Your own leads, sign-ups and emails tested the way customers meet them',
       build: 'An inbox, a number and an assistant for every user of your product',
