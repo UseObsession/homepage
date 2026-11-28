@@ -8,7 +8,8 @@ import type { DeskPage } from './types'
    department's open roles for the decider, one hiring team's for the rest). /for/recruiting?k=inhouse forwards here.
    The head of talent acquisition decides (the founder or CEO at a smaller firm, never at a large one), the head of
    recruiting or talent operations champions it, the recruiting coordinator owns it after. Peer proof: an HR team's own
-   post, which is an in-house team. Corvana is invented, at a .example address. */
+   post, which is an in-house team. Corvana is invented, at a .example address. 
+   Proof source (kept here, never linked on the page, Seun 29 Nov 2026): https://www.reddit.com/r/n8n/comments/1pkhi0a/ */
 
 const path = '/for/talent-acquisition'
 const m = deskPrice.usd(deskPrice.monthly)
@@ -180,7 +181,6 @@ export const desk: DeskPage = {
     heading: 'An HR team published what same-day answers are worth.',
     stat: { from: '61%', to: '84%', label: 'offer acceptance' },
     who: 'One HR team posted that once they started answering applicants the same day instead of in 2 to 3 weeks, offer acceptance rose from 61% to 84%.',
-    source: { label: 'The team’s own post', url: 'https://www.reddit.com/r/n8n/comments/1pkhi0a/' },
     holds: [
       { title: 'It keeps every thread for weeks', line: 'Each hiring manager is followed in the thread they already have, however long they take.' },
       { title: 'It never chases twice', line: 'It stops the moment someone answers, and a restart never repeats a message.' },

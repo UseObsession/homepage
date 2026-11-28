@@ -7,7 +7,8 @@ import type { DeskPage } from './types'
    (plan_20k/brief.json P4; COUNCIL/plan_20k/sterling_penny.md). The emails it matches: emails/P4_*.txt (email 4: two
    weeks on the next 50 customer accounts at no cost). These readers are developers, so Start free stays as a quiet
    second link here. Peer proof: Flow AI's own published result, never ours. Texts come with V2 (prices.ts deskPlan.v2).
-   Quillhouse is invented, at a .example address. */
+   Quillhouse is invented, at a .example address. 
+   Proof source (kept here, never linked on the page, Seun 29 Nov 2026): https://n8n.io/case-studies/flow-ai/ */
 
 const path = '/for/product-teams'
 const m = deskPrice.usd(deskPrice.monthly)
@@ -178,7 +179,6 @@ export const desk: DeskPage = {
     heading: 'A real estate software startup published what tenancy is worth.',
     stat: { from: 'a week', to: 'about a minute', label: '500 emails and 500 texts sent' },
     who: 'Flow AI moved to a separate project for every customer, so no customer’s messages can cross into another’s. It now sends 500 emails and 500 texts in about a minute instead of a week.',
-    source: { label: 'Flow AI’s published case study', url: 'https://n8n.io/case-studies/flow-ai/' },
     holds: [
       { title: 'Each customer keeps its own agent', line: 'Its inbox, its threads and its state stay with it for as long as the customer does.' },
       { title: 'It never sends twice', line: 'Each send is saved before it runs and logged once, against that customer.' },

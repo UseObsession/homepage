@@ -351,10 +351,12 @@ function DeskProof({ desk }: { desk: DeskPage }) {
             </p>
             <p className="d-proof__label">{p.stat.label}</p>
             <p className="d-proof__who">{p.who}</p>
-            <a className="d-proof__src" href={p.source.url} rel="nofollow noopener" target="_blank">
-              {p.source.label}
-              <Arrow />
-            </a>
+            {p.source && (
+              <a className="d-proof__src" href={p.source.url} rel="nofollow noopener" target="_blank">
+                {p.source.label}
+                <Arrow />
+              </a>
+            )}
           </div>
           <ul className="d-proof__holds">
             {p.holds.map((h, i) => (

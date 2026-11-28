@@ -7,7 +7,8 @@ import type { DeskPage } from './types'
    champions it, talent operations or the applicant tracking system admin owns it after (plan_20k/brief.json P2;
    COUNCIL/plan_20k/sterling_penny.md). The emails it matches: emails/P2_*.txt (email 4: two weeks on one desk's
    candidates at no cost). The hiring-manager chase leads: candidates answer texts, which come with V2. Peer proof: an HR
-   team's own post. Tallis Staffing is invented, at a .example address. */
+   team's own post. Tallis Staffing is invented, at a .example address. 
+   Proof source (kept here, never linked on the page, Seun 29 Nov 2026): https://www.reddit.com/r/n8n/comments/1pkhi0a/ */
 
 const path = '/for/recruiting'
 const m = deskPrice.usd(deskPrice.monthly)
@@ -180,7 +181,6 @@ export const desk: DeskPage = {
     heading: 'An HR team published what fast answers are worth.',
     stat: { from: '61%', to: '84%', label: 'offer acceptance' },
     who: 'One HR team posted that once they started answering applicants the same day instead of in 2 to 3 weeks, offer acceptance rose from 61% to 84%.',
-    source: { label: 'The team’s own post', url: 'https://www.reddit.com/r/n8n/comments/1pkhi0a/' },
     holds: [
       { title: 'It keeps every thread for weeks', line: 'Each candidate and hiring manager is followed in the thread they started, however long they take.' },
       { title: 'It never chases twice', line: 'It stops the moment someone answers, and a restart never repeats a message.' },

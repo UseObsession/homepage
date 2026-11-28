@@ -7,7 +7,8 @@ import type { DeskPage } from './types'
    or CX champions, the support or CX operations lead owns it after (plan_20k/brief.json P1; COUNCIL/plan_20k/
    sterling_penny.md). The emails it matches: _research/founder-emails-29nov/emails/P1_*.txt (subject "Blocked payment
    tickets and headcount" or "Back-office tickets missing SLA"; email 4 offers two weeks on one ticket type at no cost).
-   Peer proof: Koralplay's own published result, never ours. Larkpay is invented, at a .example address. */
+   Peer proof: Koralplay's own published result, never ours. Larkpay is invented, at a .example address. 
+   Proof source (kept here, never linked on the page, Seun 29 Nov 2026): https://n8n.io/case-studies/koralplay/ */
 
 const path = '/for/support-operations'
 const m = deskPrice.usd(deskPrice.monthly)
@@ -179,7 +180,6 @@ export const desk: DeskPage = {
     heading: 'A payments firm published what this job is worth.',
     stat: { from: 'up to 15 min', to: 'about 70 s', label: 'per blocked-payment ticket' },
     who: 'Koralplay, a payments firm of about 85 people, took those steps off its agents and published the result. Each ticket went from up to a quarter of an hour to about 70 seconds.',
-    source: { label: 'Koralplay’s published case study', url: 'https://n8n.io/case-studies/koralplay/' },
     holds: [
       { title: 'It keeps its place for weeks', line: 'Its own inbox, its back-office login and every open thread stay with it between tickets.' },
       { title: 'It never acts twice', line: 'Each step is saved before it runs and checked after any restart, so a refund or a reply can’t repeat.' },

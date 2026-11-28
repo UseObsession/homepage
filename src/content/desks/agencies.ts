@@ -7,7 +7,8 @@ import type { DeskPage } from './types'
    plan_20k/sterling_penny.md). The emails it matches: emails/P3_*.txt (the gap in email 1: a follow-up that keeps
    sending after a client's mailbox login lapses; email 4: two weeks on one client's leads at no cost). Peer proof: a
    builder's own post (r/n8n, 25 Apr 2026), never ours. Fernway Digital and Northgate Roofing are invented, at
-   .example addresses. The account size (10 or 20 client desks) is Seun's and James's to choose; prices.ts holds it. */
+   .example addresses. The account size (10 or 20 client desks) is Seun's and James's to choose; prices.ts holds it. 
+   Proof source (kept here, never linked on the page, Seun 29 Nov 2026): https://www.reddit.com/r/n8n/comments/1svbbph/ */
 
 const path = '/for/agencies'
 const m = deskPrice.usd(deskPrice.monthly)
@@ -158,7 +159,6 @@ export const desk: DeskPage = {
     heading: 'A builder published what a fast first reply is worth.',
     stat: { from: '12%', to: '34%', label: 'lead conversion' },
     who: 'A builder posted that answering hot leads in 90 seconds instead of 9 hours took a 220-person software firm’s lead conversion from 12% to 34%.',
-    source: { label: 'The builder’s own post', url: 'https://www.reddit.com/r/n8n/comments/1svbbph/' },
     holds: [
       { title: 'It holds every lead for weeks', line: 'Each lead is followed in the thread they started, however long they take to answer.' },
       { title: 'It never sends twice', line: 'It stops the moment a lead replies, and a restart never repeats a message.' },

@@ -6,7 +6,8 @@ import type { DeskPage } from './types'
    founder-CEO at smaller firms) decides, the Head of RevOps or GTM champions it, the RevOps or GTM engineer owns it
    after (plan_20k/brief.json P5; COUNCIL/plan_20k/sterling_penny.md). The emails it matches: emails/P5_*.txt (email 4:
    two weeks on one team's inbound at no cost). Peer proof: a builder's own post (r/n8n, 25 Apr 2026), never ours. Tessaly
-   and Ridgeline Freight are invented, at .example addresses. */
+   and Ridgeline Freight are invented, at .example addresses. 
+   Proof source (kept here, never linked on the page, Seun 29 Nov 2026): https://www.reddit.com/r/n8n/comments/1svbbph/ */
 
 const path = '/for/revenue-teams'
 const m = deskPrice.usd(deskPrice.monthly)
@@ -177,7 +178,6 @@ export const desk: DeskPage = {
     heading: 'A builder published what a fast first reply is worth.',
     stat: { from: '9 hours', to: '90 seconds', label: 'median reply to hot leads' },
     who: 'A builder posted that cutting the median reply to hot leads from 9 hours to 90 seconds took a 220-person software firm’s SQL conversion from 12% to 34%.',
-    source: { label: 'The builder’s own post', url: 'https://www.reddit.com/r/n8n/comments/1svbbph/' },
     holds: [
       { title: 'It holds every lead for weeks', line: 'Each lead is followed in the thread they started, however long they take to answer.' },
       { title: 'It never sends twice', line: 'It stops the moment a lead replies, and a restart never repeats a message.' },

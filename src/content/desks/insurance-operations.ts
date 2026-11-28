@@ -9,7 +9,8 @@ import type { DeskPage } from './types'
    it matches: emails/P6_*.txt (email 4: two weeks on one case type at no cost). Broker document desks lead, because
    providers often answer through portals and fax (the plan's note), and health cases need a business associate
    agreement first. Peer proof: Seguros Bolívar's own published result, never ours. Harbourline Mutual and Whitlow &
-   Pine are invented, at .example addresses. */
+   Pine are invented, at .example addresses. 
+   Proof source (kept here, never linked on the page, Seun 29 Nov 2026): https://n8n.io/case-studies/seguros-bolivar/ */
 
 const path = '/for/insurance-operations'
 const m = deskPrice.usd(deskPrice.monthly)
@@ -180,7 +181,6 @@ export const desk: DeskPage = {
     heading: 'A 3,000-person insurer published what faster cases are worth.',
     stat: { from: '3 to 4 weeks', to: 'near real time', label: 'prior authorization turnaround' },
     who: 'Seguros Bolívar cut prior authorizations from 3 to 4 weeks to near real time without touching its 20-year-old core system, and published the result.',
-    source: { label: 'Seguros Bolívar’s published case study', url: 'https://n8n.io/case-studies/seguros-bolivar/' },
     holds: [
       { title: 'It keeps every case for weeks', line: 'Each request stays in its own thread, however long the broker or provider takes.' },
       { title: 'It never chases twice', line: 'It stops the moment the document arrives, and a restart never repeats a message.' },

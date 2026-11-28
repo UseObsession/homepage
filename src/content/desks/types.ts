@@ -100,7 +100,9 @@ export type DeskPage = {
     heading: string
     stat: { from: string; to: string; label: string }
     who: string
-    source: { label: string; url: string }
+    /* No link out (Seun, 29 Nov 2026: "remove the links ... keep the case study, just don't link any"); the source
+       stays in each file's header comment. */
+    source?: { label: string; url: string }
     holds: { title: string; line: string }[]
   }
   /* Section 6: the price, beside the person it replaces. */
