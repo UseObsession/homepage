@@ -41,7 +41,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Sky, the front desk agent at Brightwater Dental',
     note: 'Rebooked by text, no phone tag',
-    fleet: '40 practices · one number each',
+    fleet: '40 practices · 14,000 patient texts a month',
     rows: [
       { at: 'Mon 09:00', kind: 'email.sent', text: 'Reminder: cleaning and exam, Tue 9:00 · also sent by text' },
       { at: 'Mon 12:41', kind: 'sms.received', text: '“Can I move it to Thursday? Work came up.”' },
@@ -49,6 +49,30 @@ export const useCase: TeamPage = {
       { at: 'Mon 12:42', kind: 'webhook', text: 'Your scheduling system updated · the Tuesday slot is free again' },
     ],
     caption: 'A patient rebooked by text in a minute, and the Tuesday slot freed for someone else. Brightwater Dental is an invented example.',
+    desk: {
+      clock: 'Mon 12:42',
+      value: { n: '1 min', label: 'median time to rebook' },
+      tool: {
+        kind: 'chat',
+        brand: 'messages',
+        app: 'Messages · Brightwater Dental',
+        channel: 'Hannah Moore',
+        style: 'bubbles',
+        messages: [
+          { from: 'Brightwater Dental', text: 'Reminder: your cleaning and exam is tomorrow, Tue 9:00. Reply C to confirm or tell us what suits you better.', when: 'Mon 09:00', agent: true },
+          { from: 'Hannah Moore', text: 'Can I move it to Thursday? Work came up.', when: 'Mon 12:41' },
+          { from: 'Sky', text: 'Of course, Hannah. I am Brightwater’s AI assistant. Thursday at 11:30 is free, so you are booked. We will remind you the day before.', when: 'Mon 12:42', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Sky',
+        title: 'Move Hannah to Thursday 11:30?',
+        body: 'She asked by text. Moving it frees the Tuesday 9:00 slot for someone else.',
+        no: 'Not now',
+        ok: 'Rebook her',
+        done: 'Moved at 12:42',
+      },
+    },
   },
 
   uses: {

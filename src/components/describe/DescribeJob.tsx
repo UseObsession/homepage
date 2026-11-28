@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react'
 import type { DescribeExample } from '../../content/describe'
 import { describe } from '../../content/describe'
+import { AppIcon, appByName } from '../stage/AppIcon'
 import './DescribeJob.css'
 
 /* Describe your own job, as a picture (23 Nov 2026; words in content/describe.ts). A plain sentence types itself into the
@@ -189,7 +190,10 @@ export function DescribeJob({ examples = describe.examples, chrome = true, class
             <span>{describe.ready}</span>
           </p>
           <p className="dj__result">
-            <span className="dj__where">{ex.result.where}</span>
+            <span className="dj__where">
+              {appByName(ex.result.where.split(' · ')[0]) && <AppIcon app={appByName(ex.result.where.split(' · ')[0])!} size={14} />}
+              {ex.result.where}
+            </span>
             <span className="dj__at">{ex.result.at}</span>
             <span className="dj__text">{ex.result.text}</span>
           </p>

@@ -31,6 +31,7 @@ export const kitUi = {
   delivered: 'delivered',
   miss: 'a miss found',
   replay: 'Replay',
+  built: 'Built for millions of agents',
   example: 'Example',
   real: 'Real run',
   prices: 'What it costs',

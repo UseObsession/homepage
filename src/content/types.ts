@@ -1,3 +1,4 @@
+import type { KitId } from './kitPaths'
 /* The content contract. Every page's words live in src/content as data of these types; components never hold copy.
    Copy rules: docs/REBUILD.md, "Copy". Screens are names of src/screens/NAME.tsx (see components/AppScreen). */
 
@@ -1292,8 +1293,25 @@ export type HomeProblem = {
     event: { label: string; none: string; at: string; name: string; text: string; borrowed?: { at: string; name: string; text: string } }
   }
   blueprints: { title: string; line: string; slugs: string[]; runs: string; out: string; link: Cta }
+  /* 29 Nov 2026 (Seun: "realism like the with and without employee login ... premium amazing"): the card drawn as the
+     company's own desktop, a Gmail inbox, the phone's Messages and the booking system's activity log, first on a person's
+     borrowed login and then equipped by Obsession (components/stage/IdentityDesk). Each pair is { borrowed, equipped }. */
+  desk?: IdentityDesk
   caption: string
   link: Cta
+}
+type Pair = { borrowed: string; equipped: string }
+export type IdentityDesk = {
+  clock: string
+  /* Who the desktop is signed in as. */
+  user: Pair
+  mail: { app: string; who: Pair; rows: { from: string; subject: string; when: string; tag?: Pair; hot?: boolean }[] }
+  phone: { who: Pair; them: { from: string; text: string; when: string }; reply: { text: string; when: string }; none: string }
+  log: { app: string; title: string; cols: string[]; hot: { when: string; change: string; by: Pair; pill: Pair }; rows: string[][] }
+  /* The hairline note for each state, 8 words or fewer. */
+  notes: Pair
+  /* The pieces strip under the desk: its label and the pointer's cue. */
+  own: string
 }
 export type PieceIdLite = 'email' | 'phone' | 'messaging' | 'browser' | 'sandbox' | 'personas'
 
@@ -1304,33 +1322,63 @@ export type PieceIdLite = 'email' | 'phone' | 'messaging' | 'browser' | 'sandbox
    moves; then what every blueprint comes with. The blueprint's name and line come from its own file, by slug. */
 export type HomeTeamsTone = 'ok' | 'warn' | 'fail' | 'info'
 export type HomeTeams = {
-  /* The last entry in the team list (23 Nov 2026): the reader's own job, described in their words; its window plays
-     components/describe/DescribeJob. */
-  own?: { name: string; sub: string; crumb: string }
   heading: string
   line: string
   teamsLabel: string
-  steps: { pick: string; fill: string; get: string }
+  /* The four steps of every team's window (29 Nov 2026): pick the blueprint, set it up in plain words, watch it work one
+     person's thread for days, and see the week land where the team works. */
+  steps: { pick: string; fill: string; run: string; close: string; get: string }
   open: string
   /* The same results in the team's own tools: the format never matters (Seun, 23 Nov 2026). */
   formats: { label: string; items: string[] }
   kpisLabel: string
   exampleTag: string
-  teams: {
-    id: string
-    name: string
-    reader: 'sales' | 'agencies' | 'developers' | 'founders' | 'marketing'
-    slug: string
-    /* The job in one sentence: plain words, and the blanks the team fills in ({ v }). */
-    sentence: (string | { v: string })[]
-    note?: string
-    result: { where: string; app: string; at: string; title: string; lines: { tone: HomeTeamsTone; text: string }[] }
-    kpis: string[]
-  }[]
+  /* The setup window's button the pointer presses, the identity row's label, and the dock's scale line. */
+  run: string
+  runsFrom: string
+  built: string
+  /* The blueprint window's title, and the line under its threads. */
+  runs: string
+  sleep: string
+  /* The setup window's row of the events the blueprint wakes on (James's design: email, call, text, new row, timer). */
+  wakes: string
+  teams: HomeTeam[]
+  /* The last tab (29 Nov 2026, Seun: "the type your own should be a use case that Obsession only can do but complex
+     powerful and scale"): a job typed in the reader's words, which we set up as a blueprint, then the same window. */
+  own?: HomeTeam & { sub: string; crumb: string; typed: string; make: string; describe: string; made: string; fields: { label: string; value: string }[] }
   includes: { heading: string; items: { icon: PersonaIcon; name: string; line: string }[] }
   primary: Cta
   secondary: Cta
   free: string
+}
+/* One team's job. Every company, person and figure is an example. */
+export type HomeTeam = {
+  id: string
+  name: string
+  reader: 'sales' | 'agencies' | 'developers' | 'founders' | 'marketing'
+  slug: string
+  /* The job in one sentence: plain words, and the blanks the team fills in ({ v }). */
+  sentence: (string | { v: string })[]
+  note?: string
+  /* The agent that runs it, under its own identity: its name and its own numbers and inboxes. */
+  agent: { name: string; ids: string }
+  /* One person's thread over days, in the channel it happens in: `them` writes, the `agent` answers, a `note` is what the
+     event log records between messages. `stop` is how the thread ended. */
+  thread: { app: string; with: string; items: { at: string; who: 'them' | 'agent' | 'note'; text: string }[]; stop: string }
+  /* The blueprint at work (James's design, "Obsession vs n8n", 27 Nov 2026): every email, call, new row and timer enters
+     one queue, the main agent routes each to the thread it's for, and each thread is a long-lived agent for one person,
+     asleep until a reply or a timer wakes it. `queue` is the latest events; `threads` a sample of the open threads, the
+     first being the one the window follows; `open` how many are open. */
+  queue: { kind: string; who: string }[]
+  threads: { name: string; state: 'asleep' | 'working' | 'done' }[]
+  open: string
+  /* The week, where the team works: three figures and the latest records. */
+  result: { app: string; where: string; at: string; title: string; stats: { n: string; label: string }[]; rows: { a: string; b: string; tone: HomeTeamsTone }[] }
+  /* The same job across the fleet ("60 agents · 2,400 leads a week"): the last part counts up. */
+  scale: string
+  /* The hairline note when the story lands: its point in 8 words or fewer. */
+  point: string
+  kpis: string[]
 }
 export type HomeBlueprints = {
   heading: string
@@ -1338,4 +1386,10 @@ export type HomeBlueprints = {
   unit: { one: string; many: string }
   more: string
   all: { label: string; to: string }
+  /* Home's own order of the types and the blueprints each card leads with, from the clean n8n read (29 Nov 2026): what
+     builders build most and what buyers pay for first. Each type's card line in the buyer's words. Blueprints left out
+     of `lead` follow in their type's own order. */
+  order: KitId[]
+  lead: Partial<Record<KitId, string[]>>
+  lines: Partial<Record<KitId, string>>
 }

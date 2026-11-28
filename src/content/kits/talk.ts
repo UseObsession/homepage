@@ -44,6 +44,36 @@ export const talk: KitPage = {
       { at: '21:58', kind: 'webhook', text: 'Lead, transcript and reply sent to your CRM' },
     ],
     caption: 'A form at 21:14, a call back 41 seconds later, then the email and the text in one thread. Corvid Home Loans is an invented example.',
+    desk: {
+      clock: 'Tue 21:21',
+      value: { n: '44 s', label: 'median call-back' },
+      tool: {
+        kind: 'table',
+        brand: 'hubspot',
+        app: 'Leads · Corvid Home Loans',
+        title: 'New leads · tonight',
+        cols: ['Lead', 'Asked for', 'Status', 'Source', 'First reply'],
+        status: 2,
+        rows: [
+          ['Priya Raman', 'Refinance, $420,000', '', 'Website form', 'Waiting'],
+          ['Marcus Bell', 'Purchase, $310,000', '+Called back', 'Zillow', '38 s'],
+          ['Elena Soto', 'Refinance, $265,000', '+Booked Thu', 'Website form', '52 s'],
+          ['Dev Patel', 'Home equity, $90,000', '+Docs in', 'Referral', '44 s'],
+          ['Grace Kim', 'Purchase, $540,000', '+Called back', 'Website form', '1 min 2 s'],
+          ['Tomás Reyes', 'Refinance, $388,000', '+Booked Fri', 'Google Ads', '47 s'],
+        ],
+        shift: { before: 'New lead', after: 'Called · email sent', tone: 'ok' },
+        change: [{ col: 4, to: '41 s' }],
+      },
+      toast: {
+        from: 'Rowan',
+        title: 'Send Priya her rate options?',
+        body: 'Rowan called her back in 41 seconds. The email lists three rates and the documents to upload.',
+        no: 'Edit first',
+        ok: 'Send the email',
+        done: 'Sent at 21:21',
+      },
+    },
   },
 
   pieces: {

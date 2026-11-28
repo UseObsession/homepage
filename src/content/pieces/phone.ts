@@ -67,7 +67,7 @@ export const phone: PiecePage = {
     ],
     who: 'Sam, the bookings agent at harrowgate.example',
     note: 'One number for calls, texts and codes',
-    fleet: '200 numbers · US and UK',
+    fleet: '200 numbers · 9,800 calls and texts a week',
     rows: [
       { at: '09:12', kind: 'call.received', text: '+44 20 7946 0321 · 3 min 40 s · voice agent answered · transcript kept' },
       { at: '09:16', kind: 'call.ended', text: 'Table for 6 on Friday at 19:30 · deposit link texted' },
@@ -76,6 +76,30 @@ export const phone: PiecePage = {
       { at: '11:03', kind: 'webhook', text: 'Booking changed to 8 · sent to your reservations sheet' },
     ],
     caption: 'The caller texts back the same number, and the booking system’s code lands there too. Harrowgate is an invented example.',
+    desk: {
+      clock: 'Wed 11:03',
+      value: { n: '1 min', label: 'from the text to the changed booking' },
+      tool: {
+        kind: 'chat',
+        brand: 'messages',
+        app: 'Messages',
+        channel: '+44 20 7946 0321',
+        style: 'bubbles',
+        messages: [
+          { from: 'Caller', text: 'Got the deposit link, thank you.', when: '09:18' },
+          { from: 'Caller', text: 'Can we make it 8 people?', when: '11:02' },
+          { from: 'Sam', text: 'Yes, I’ve changed Friday at 19:30 to 8 people. I’m an AI assistant for Harrowgate. The team will text you if the table needs to move.', when: '11:03', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Sam',
+        title: 'Change Friday’s booking to 8 people?',
+        body: 'The same caller texted the number that called at 09:12. Update the booking and reply?',
+        no: 'Edit first',
+        ok: 'Change to 8',
+        done: 'Changed at 11:03',
+      },
+    },
   },
   can: {
     heading: 'Your agent texts, calls and gets its codes on its own number.',

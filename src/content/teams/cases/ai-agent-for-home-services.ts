@@ -54,6 +54,35 @@ export const useCase: TeamPage = {
       { at: 'Sat 06:52', kind: 'webhook', text: 'Your job board has the job, address and photos' },
     ],
     caption: 'An emergency call booked before the office opened. Ashby Heating and Plumbing is an invented example.',
+    desk: {
+      clock: 'Sat 06:52',
+      value: { n: '4 min', label: 'call to booked van' },
+      tool: {
+        kind: 'table',
+        brand: 'airtable',
+        app: 'Job board · Ashby Heating and Plumbing',
+        title: 'Today’s jobs',
+        cols: ['Job', 'Address', 'Status', 'Time', 'Tech'],
+        status: 2,
+        rows: [
+          ['Burst pipe', 'Hillcrest Road', '', 'Sat 06:48', 'Unassigned'],
+          ['No heating', 'Alder Close', '+On site', 'Sat 06:10', 'Ravi'],
+          ['Boiler service', 'Marsh Lane', '+Booked', 'Sat 09:00', 'Priya'],
+          ['Leaking tap', 'Quay Street', '!Quote sent', 'Fri 16:30', 'Sam'],
+          ['Radiator swap', 'Orchard Way', '+Booked', 'Mon 11:20', 'Sam'],
+        ],
+        shift: { before: 'New call', after: 'Booked 07:30', tone: 'ok' },
+        change: [{ col: 4, to: 'Dan' }],
+      },
+      toast: {
+        from: 'Sol',
+        title: 'Book Dan for the burst pipe?',
+        body: 'Dan can reach Hillcrest Road by 07:30. The arrival text and the job photos go with the booking.',
+        no: 'Not now',
+        ok: 'Book Dan at 07:30',
+        done: 'Booked at 06:52',
+      },
+    },
   },
 
   uses: {

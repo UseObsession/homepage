@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { KitPage } from '../../content/kits/types'
 import { useInView } from '../../hooks/useReveal'
 import { PersonaGlyph } from '../persona/icons'
+import { StageScene } from '../stage/StageScene'
 import './KitScene.css'
 
 /* The signature picture of every type of blueprint, team and use case page (pages/Kit.tsx SceneHero), drawn as a window of
@@ -19,7 +20,7 @@ import './KitScene.css'
    lights beside it and the rows before it step back; then the strongest lean-in holds on the finding with its note,
    pulls back, and the story plays again from the start, for as long as the window is on screen. */
 
-type Ui = { log: string; example: string; real: string; company: string; search: string; events: string; delivered: string; miss: string; replay: string }
+type Ui = { log: string; example: string; real: string; company: string; search: string; events: string; delivered: string; miss: string; replay: string; built: string }
 
 const REDUCE = '(prefers-reduced-motion: reduce)'
 /* The timeline: the first row lands after START, one every STEP; the finding holds for HOLD, then the story plays again. */
@@ -35,7 +36,13 @@ function useMotion() {
   return ok
 }
 
+/* A scene with a desk is drawn as the reader's own day (components/stage/StageScene, 29 Nov 2026); the rest keep the window. */
 export function KitScene({ scene, ui, kit }: { scene: KitPage['scene']; ui: Ui; kit: string }) {
+  if (scene.desk) return <StageScene scene={{ ...scene, desk: scene.desk }} ui={ui} place={kit} />
+  return <KitWindow scene={scene} ui={ui} kit={kit} />
+}
+
+function KitWindow({ scene, ui, kit }: { scene: KitPage['scene']; ui: Ui; kit: string }) {
   const motion = useMotion()
   const { ref, inView } = useInView<HTMLElement>(0.25)
   const [seen, setSeen] = useState(false)

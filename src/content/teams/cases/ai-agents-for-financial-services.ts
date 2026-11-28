@@ -54,6 +54,35 @@ export const useCase: TeamPage = {
       { at: 'Tue 10:20', kind: 'blueprint.result', text: 'File complete · passed to a loan officer', tone: 'ok' },
     ],
     caption: 'An enquiry called back in under a minute, with its documents in by lunch. Harbour Mutual Credit Union is an invented example.',
+    desk: {
+      clock: 'Tue 10:20',
+      value: { n: '48 s', label: 'median call-back' },
+      tool: {
+        kind: 'table',
+        brand: 'salesforce',
+        app: 'Lending · Harbour Mutual',
+        title: 'Loan enquiries · today',
+        cols: ['Member', 'Stage', 'Amount', 'Owner'],
+        status: 1,
+        rows: [
+          ['Rhea Kapoor', '', '£12,000', 'Unassigned'],
+          ['Tom Allard', '+File complete', '£8,500', 'Imran S.'],
+          ['Grace Mbeki', '!Documents due', '£20,000', 'Imran S.'],
+          ['Luca Ferri', '+Called back', '£5,000', 'Ada V.'],
+          ['Sofia Nunez', '+File complete', '£15,000', 'Ada V.'],
+        ],
+        shift: { before: 'New enquiry', after: 'File complete', tone: 'ok' },
+        change: [{ col: 3, to: 'Imran S.' }],
+      },
+      toast: {
+        from: 'Ada',
+        title: 'Pass Rhea’s file to a loan officer?',
+        body: 'Called back in 48 seconds. Two payslips and a bank statement are in, so the file is complete.',
+        no: 'Not yet',
+        ok: 'Pass to Imran',
+        done: 'Passed at 10:20',
+      },
+    },
   },
 
   uses: {

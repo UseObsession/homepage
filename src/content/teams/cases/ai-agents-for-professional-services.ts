@@ -47,7 +47,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Theo, the intake agent at Harlow & Pike',
     note: 'Called back at 6:12pm, booked for Tuesday',
-    fleet: '6 offices · 18 agents · one event log',
+    fleet: '6 offices · 18 agents · 4,800 enquiries a month',
     rows: [
       { at: 'Thu 18:04', kind: 'email.received', text: 'Website enquiry: “Our landlord has ended the lease early.”' },
       { at: 'Thu 18:06', kind: 'call.ended', text: 'Called back in 2 minutes · first meeting booked, Tue 10:00' },
@@ -55,6 +55,42 @@ export const useCase: TeamPage = {
       { at: 'Thu 18:07', kind: 'blueprint.result', text: 'Enquiry logged in your case system · owner: Priya, property team', tone: 'ok' },
     ],
     caption: 'An enquiry answered in two minutes, after hours, with the papers requested. Harlow & Pike is an invented example.',
+    desk: {
+      clock: 'Thu 18:07',
+      value: { n: '2 min', label: 'median after-hours call-back' },
+      tool: {
+        kind: 'mail',
+        brand: 'outlook',
+        app: 'Outlook · Harlow & Pike',
+        folder: 'Enquiries',
+        list: [
+          { from: 'Elias Brandt', subject: 'Landlord ended our lease early', when: '18:04' },
+          { from: 'Mei Tanaka', subject: 'Question about a will', when: '16:40' },
+          { from: 'Court listings', subject: 'Hearing dates, next week', when: '15:12' },
+          { from: 'Partner meeting', subject: 'Agenda for Friday', when: '13:05' },
+        ],
+        open: {
+          from: 'Elias Brandt',
+          to: 'Harlow & Pike',
+          subject: 'Landlord ended our lease early',
+          body: 'Our landlord has ended the lease early and we have until the end of the month to leave. Can someone advise us? We run a print shop.',
+          when: '18:04',
+        },
+        reply: {
+          from: 'Theo, for Harlow & Pike',
+          body: 'Thank you, Mr Brandt. I am the firm’s AI assistant and I have called you back. Your first meeting is Tuesday at 10:00 with Priya in the property team. Please bring the lease and the landlord’s letter.',
+          when: '18:07',
+        },
+      },
+      toast: {
+        from: 'Theo',
+        title: 'Confirm Elias’s first meeting?',
+        body: 'Called back in 2 minutes. Tuesday 10:00 with Priya, and the papers to bring are listed.',
+        no: 'Edit first',
+        ok: 'Send and book',
+        done: 'Booked Tue 10:00',
+      },
+    },
   },
 
   uses: {

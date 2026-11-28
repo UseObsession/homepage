@@ -49,6 +49,36 @@ export const useCase: TeamPage = {
       { at: 'Mon 22:14', kind: 'email.sent', text: 'Interview booked for Thursday 10:00, 4 min after applying', tone: 'ok' },
     ],
     caption: 'An application sent at 22:10 was screened and booked by 22:14, with the desk closed. Brightshift Staffing is an invented example.',
+    desk: {
+      clock: 'Mon 22:14',
+      value: { n: '4 min', label: 'apply to interview booked' },
+      tool: {
+        kind: 'table',
+        brand: 'sheets',
+        app: 'Applicants · Brightshift Staffing',
+        title: 'Warehouse nights · Columbus',
+        cols: ['Applicant', 'Role', 'Status', 'Applied', 'Interview'],
+        status: 2,
+        rows: [
+          ['Luis Ortega', 'Warehouse nights', '', 'Mon 22:10', 'Waiting'],
+          ['Aisha Bello', 'Warehouse days', '+Interview set', 'Mon 19:42', 'Wed 09:00'],
+          ['Kenji Aoki', 'Warehouse nights', '+Screened', 'Mon 17:05', 'Wed 10:30'],
+          ['Mirela Popescu', 'Forklift driver', '!Call back', 'Mon 15:58', 'Not set'],
+          ['Tavita Moala', 'Warehouse nights', '+Interview set', 'Mon 12:31', 'Tue 14:00'],
+          ['Gareth Price', 'Warehouse days', 'x No answer', 'Sun 20:14', 'Not set'],
+        ],
+        shift: { before: 'New applicant', after: 'Screened · booked', tone: 'ok' },
+        change: [{ col: 4, to: 'Thu 10:00' }],
+      },
+      toast: {
+        from: 'Jordan',
+        title: 'Book Luis for Thursday at 10:00?',
+        body: 'Jordan screened him by phone in 4 minutes. He has a forklift licence and can start Monday.',
+        no: 'Edit first',
+        ok: 'Book interview',
+        done: 'Booked at 22:14',
+      },
+    },
   },
 
   uses: {

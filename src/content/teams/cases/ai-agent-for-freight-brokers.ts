@@ -47,7 +47,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Coverage agent 6 at ridgeline.example',
     note: 'Load covered 18 minutes after the call',
-    fleet: '20 agents · 900 loads a week',
+    fleet: '20 agents · 3,900 loads a month',
     rows: [
       { at: 'Tue · 14:02', kind: 'call.ended', text: 'Dallas to Atlanta, dry van · $2.45 a mile agreed · transcript kept' },
       { at: 'Tue · 14:04', kind: 'email.sent', text: 'Rate confirmation, load 58213 · $2.45 a mile' },
@@ -56,6 +56,34 @@ export const useCase: TeamPage = {
       { at: 'Tue · 14:20', kind: 'webhook', text: 'Load 58213 marked covered', tone: 'ok' },
     ],
     caption: 'A load covered in 18 minutes: the call, the rate confirmation and the signed copy in one log. Ridgeline is an invented brokerage.',
+    desk: {
+      clock: 'Tue 14:19',
+      value: { n: '18 min', label: 'median call to covered' },
+      tool: {
+        kind: 'table',
+        brand: 'airtable',
+        app: 'Airtable · Ridgeline Freight',
+        title: 'Open loads · Tue',
+        cols: ['Load', 'Status', 'Lane', 'Rate'],
+        status: 1,
+        rows: [
+          ['58213', '', 'Dallas to Atlanta', '$2.45 a mile'],
+          ['58207', '+Covered', 'Houston to Memphis', '$2.20 a mile'],
+          ['58219', '!Needs carrier', 'Denver to Omaha', '$2.60 a mile'],
+          ['58224', '+Covered', 'Chicago to Detroit', '$2.85 a mile'],
+          ['58230', '!Needs carrier', 'Phoenix to Reno', '$2.70 a mile'],
+        ],
+        shift: { before: 'Needs carrier', after: 'Covered', tone: 'ok' },
+      },
+      toast: {
+        from: 'Coverage agent 6',
+        title: 'Mark load 58213 covered?',
+        body: 'The signed rate confirmation matches: $2.45 a mile, pickup Thursday 08:00.',
+        no: 'Check first',
+        ok: 'Mark covered',
+        done: 'Covered at 14:19',
+      },
+    },
   },
 
   uses: {

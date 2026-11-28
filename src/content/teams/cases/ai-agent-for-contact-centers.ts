@@ -52,6 +52,30 @@ export const useCase: TeamPage = {
       { at: '08:01', kind: 'blueprint.result', text: 'Callback and email promised, one missing · sent to #contact-ops', tone: 'fail' },
     ],
     caption: 'A voice agent promised a confirmation email that never came, found overnight. Brookline Energy is an invented example.',
+    desk: {
+      clock: 'Tue 08:01',
+      value: { n: '10,000', label: 'agent sessions a day, tested' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · Brookline Energy',
+        channel: '# contact-ops',
+        style: 'channel',
+        messages: [
+          { from: 'Dana Okafor', text: 'Our voice agent says it emails a cancellation confirmation. Can someone check that it really arrives?', when: 'Mon 17:30' },
+          { from: 'Tomasz Wrona', text: 'It texted me one when I tried it last week, but I never saw an email.', when: 'Mon 17:38' },
+          { from: 'Obsession', text: 'Quill called the line at 02:00 and asked to cancel. The agent said it was an AI and a text arrived at 02:06. The promised email had not come by 08:00.', when: '08:01', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Quill',
+        title: 'Promised email never arrived',
+        body: 'Overnight cancel call: text sent in a minute, email missing after 6 hours. Post it to #contact-ops?',
+        no: 'Not now',
+        ok: 'Post finding',
+        done: 'Posted to #contact-ops',
+      },
+    },
   },
 
   uses: {

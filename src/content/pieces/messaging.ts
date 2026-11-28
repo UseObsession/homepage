@@ -59,7 +59,7 @@ export const messaging: PiecePage = {
     ],
     who: 'Noor, the concierge agent at saltmarsh.example',
     note: 'WhatsApp, iMessage and Slack, one agent',
-    fleet: '80 agents · 4 apps each',
+    fleet: '80 agents · 52,000 messages a week',
     rows: [
       { at: '08:02', kind: 'message.received', text: 'WhatsApp: “Is late checkout still free on Sunday?”' },
       { at: '08:02', kind: 'message.received', text: 'iMessage: “Can you book us a taxi for 6am?”' },
@@ -68,6 +68,30 @@ export const messaging: PiecePage = {
       { at: '08:05', kind: 'blueprint.result', text: 'All three answered in 3 min, each in its own app', tone: 'ok' },
     ],
     caption: 'A guest on WhatsApp, another on iMessage and the team in Slack, answered by one agent. Saltmarsh is an invented example.',
+    desk: {
+      clock: 'Sat 08:05',
+      value: { n: '3 min', label: 'to answer all three guests and staff' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · Saltmarsh Hotel',
+        channel: '# front-desk',
+        style: 'channel',
+        messages: [
+          { from: 'Hana Okoye', text: 'Morning. Anything came in overnight I should know about?', when: '08:01' },
+          { from: 'Hana Okoye', text: 'Who asked for the 6am taxi?', when: '08:05' },
+          { from: 'Noor', text: 'A guest asked on iMessage at 08:02. The taxi is booked for 06:00. The WhatsApp question about Sunday’s late checkout is answered too.', when: '08:05', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Noor',
+        title: 'Post the taxi answer in #front-desk?',
+        body: 'Booked for 06:00 for the guest who asked on iMessage. Reply to Hana in the channel?',
+        no: 'Not now',
+        ok: 'Post reply',
+        done: 'Posted at 08:05',
+      },
+    },
   },
   can: {
     heading: 'Your agent answers on the apps people open first.',

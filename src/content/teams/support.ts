@@ -35,7 +35,7 @@ export const team: TeamPage = {
     ],
     who: 'A test shopper at haldenhome.example',
     note: 'The bot counts 30 days from the order',
-    fleet: 'Checked daily on chat, email and phone',
+    fleet: '6 agents · 4,200 answers checked a week',
     rows: [
       { at: '09:18', kind: 'page.visited', text: 'Returns policy: 30 days from delivery · screenshot saved' },
       { at: '09:20', kind: 'page.visited', text: 'Help chat: “Returns close 30 days after your order date.”' },
@@ -44,6 +44,32 @@ export const team: TeamPage = {
       { at: '10:03', kind: 'webhook', text: 'Sent to #support with both answers' },
     ],
     caption: 'A chat agent that closes returns early, caught before a customer is turned away. Halden Home is an invented example.',
+    desk: {
+      clock: 'Tue 10:03',
+      value: { n: '9 days', label: 'earlier than a customer complaint' },
+      tool: {
+        kind: 'mail',
+        brand: 'zendesk',
+        app: 'Zendesk · Halden Home support',
+        folder: 'Test conversations',
+        list: [
+          { from: 'Test shopper', subject: 'Return window question', when: '09:20' },
+          { from: 'Test shopper', subject: 'Delivery to a new address', when: '09:12' },
+          { from: 'Test shopper', subject: 'Cancel an order', when: '09:08' },
+          { from: 'Test shopper', subject: 'Gift receipt', when: '09:02' },
+        ],
+        open: { from: 'Help chat · test shopper', to: 'Halden Home support', subject: 'Return window question', body: 'Customer: How long do I have to return a sofa cushion? Chat: “Returns close 30 days after your order date.”', when: '09:20' },
+        reply: { from: 'Journey 7', body: 'The policy page and the phone line both count 30 days from delivery. Chat counts from the order date, so it would turn some customers away early. Both answers and the call transcript are attached. I am an AI agent.', when: '10:03' },
+      },
+      toast: {
+        from: 'Journey 7',
+        title: 'Chat gave the wrong return window',
+        body: 'Chat counts from the order. The policy and the phone count from delivery. Send both answers to #support?',
+        no: 'Edit first',
+        ok: 'Send to #support',
+        done: 'Sent at 10:03',
+      },
+    },
   },
 
   uses: {

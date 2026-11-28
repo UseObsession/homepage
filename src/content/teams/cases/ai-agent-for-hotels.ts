@@ -51,6 +51,31 @@ export const useCase: TeamPage = {
       { at: 'Tue 07:02', kind: 'blueprint.result', text: 'Early check-in noted · rate gap sent to #revenue', tone: 'ok' },
     ],
     caption: 'A booking taken at 2am and the weekend rates checked by seven. Halcyon Hotels is an invented example.',
+    desk: {
+      clock: 'Tue 07:02',
+      value: { n: '07:02', label: 'rate gap in #revenue' },
+      tool: {
+        kind: 'page',
+        brand: 'browser',
+        url: 'rates.halcyon-hotels.example/weekend',
+        title: 'Weekend rates · Fri to Sun',
+        lines: [
+          { label: 'Halcyon Riverside', value: '£139 a night' },
+          { label: 'Larkin Inn', value: '£129 a night' },
+          { label: 'Mill House', value: '£145 a night' },
+          { label: 'Parkside East', value: '£124 for members' },
+        ],
+        shift: { before: 'Checking rates', after: 'Rate gap found', tone: 'ok' },
+      },
+      toast: {
+        from: 'Mara',
+        title: 'Send the rate gap to #revenue?',
+        body: 'One competitor’s member price is £15 below yours for Fri to Sun. The early check-in request is noted.',
+        no: 'Not now',
+        ok: 'Send to #revenue',
+        done: 'Sent at 07:02',
+      },
+    },
   },
 
   uses: {

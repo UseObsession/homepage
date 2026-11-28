@@ -51,6 +51,42 @@ export const useCase: TeamPage = {
       { at: 'Mon 08:17', kind: 'webhook', text: 'Ticket closed in your help desk, with the call, the photo and the email' },
     ],
     caption: 'One agent answers by phone, WhatsApp and email in one thread, and the replacement leaves 3 minutes after the call. Fernhill Home is an invented example.',
+    desk: {
+      clock: 'Mon 08:17',
+      value: { n: '3 min', label: 'call to replacement sent' },
+      tool: {
+        kind: 'mail',
+        brand: 'zendesk',
+        app: 'Help desk · Fernhill Home support',
+        folder: 'Open tickets',
+        list: [
+          { from: 'Camila Duarte', subject: 'Thermostat offline after update', when: '08:14' },
+          { from: 'Ewan Gallagher', subject: 'Where is order 55087?', when: '07:52' },
+          { from: 'Lindiwe Dube', subject: 'Change my delivery address', when: '07:30' },
+          { from: 'Haruto Mori', subject: 'Invoice for my last order', when: 'Sun' },
+        ],
+        open: {
+          from: 'Camila Duarte',
+          to: 'support@fernhill.example',
+          subject: 'Thermostat offline after update',
+          body: 'I called this morning and sent a photo of the wiring on WhatsApp. The thermostat is still offline. Order 55120.',
+          when: '08:14',
+        },
+        reply: {
+          from: 'Mia',
+          body: 'Hi Camila, I’m Mia, an AI support agent at Fernhill Home. A replacement for order 55120 is on its way, and the return label for the old one is attached.',
+          when: '08:17',
+        },
+      },
+      toast: {
+        from: 'Mia',
+        title: 'Send Camila her replacement?',
+        body: 'The call, the photo and the order match. Mia will email the return label and close the ticket.',
+        no: 'Edit first',
+        ok: 'Send replacement',
+        done: 'Sent at 08:17',
+      },
+    },
   },
 
   uses: {

@@ -53,6 +53,36 @@ export const team: TeamPage = {
       { at: '48 hours', kind: 'blueprint.result', text: 'No basket or checkout reminder arrived', tone: 'fail' },
     ],
     caption: 'A real run, September 2026: 4 sign-ups and baskets at Brand G, and no basket or checkout reminder in 48 hours.',
+    /* The real run's own facts only (content/sample.ts): 4 personas, 1 inbox each, watched 48 hours from Tuesday 22
+       September 2026; 2 messages to the sign-up, 3 to the browse, none to the basket (£40) or the checkout (£21). */
+    desk: {
+      clock: 'Thu 03:11',
+      value: { n: '£61', label: 'left with no reminder' },
+      tool: {
+        kind: 'table',
+        brand: 'sheets',
+        app: 'Store checks · Brand G',
+        title: 'September 2026 · 48 hours each',
+        cols: ['Persona', 'Verdict', 'Left behind', 'Messages in 48 h'],
+        status: 1,
+        rows: [
+          ['Basket', '', 'Gift set, £40', 'Watching'],
+          ['Checkout', 'x No reminder', 'Deodorant, £21', '0'],
+          ['Sign-up', '+Welcome came', 'Nothing', '2'],
+          ['Browse', '+Browse emails came', 'Nothing', '3'],
+        ],
+        shift: { before: 'Watching 48 h', after: 'No reminder', tone: 'fail' },
+        change: [{ col: 3, to: '0' }],
+      },
+      toast: {
+        from: 'Store check',
+        title: 'Brand G sent no basket reminder',
+        body: 'A £40 basket and a £21 checkout, each watched for 48 hours. Share the report with your team?',
+        no: 'Not now',
+        ok: 'Share the report',
+        done: 'Report shared',
+      },
+    },
     real: true,
   },
 

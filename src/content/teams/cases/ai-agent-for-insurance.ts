@@ -51,6 +51,30 @@ export const useCase: TeamPage = {
       { at: '11:02', kind: 'webhook', text: 'Lead, transcript and reply sent to your CRM for a licensed agent', tone: 'ok' },
     ],
     caption: 'A quote call, the text and the email on one identity, handed to a licensed agent with every word. Larkspur Insurance is an invented example.',
+    desk: {
+      clock: 'Mon 11:02',
+      value: { n: '3,000', label: 'quote calls handled a month' },
+      tool: {
+        kind: 'chat',
+        brand: 'messages',
+        app: 'Messages · Larkspur Insurance',
+        channel: 'Daniel Foster',
+        style: 'bubbles',
+        messages: [
+          { from: 'Larkspur Insurance', text: 'Your car quote is $118 a month. The policy documents are in your email.', when: '10:21', agent: true },
+          { from: 'Daniel Foster', text: 'Can you add my daughter as a driver?', when: '11:02' },
+          { from: 'Quinn', text: 'I am Larkspur’s AI assistant. Changing drivers needs a licensed agent, so I have passed your request on. They will call you today.', when: '11:02', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Quinn',
+        title: 'Hand Daniel to a licensed agent?',
+        body: 'He wants to add a driver. The lead, transcript and reply are ready for your CRM.',
+        no: 'Not now',
+        ok: 'Send to agent',
+        done: 'Handed over 11:02',
+      },
+    },
   },
 
   uses: {

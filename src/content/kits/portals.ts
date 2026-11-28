@@ -58,6 +58,31 @@ export const portals: KitPage = {
       { at: '07:32', kind: 'webhook', text: 'Claim status sent to your billing system', tone: 'ok' },
     ],
     caption: 'Sign-in, code and claim in two minutes, every page kept. The billing company and portal are invented examples.',
+    desk: {
+      clock: 'Wed 07:32',
+      value: { n: '2 min', label: 'from sign-in to claim status' },
+      tool: {
+        kind: 'page',
+        brand: 'browser',
+        url: 'portal.payer.example/claims/88213',
+        title: 'Claim 88213',
+        lines: [
+          { label: 'Claim', value: '88213' },
+          { label: 'Billed', value: '£412.00' },
+          { label: 'Reason on file', value: 'Records requested' },
+          { label: 'Status', value: 'Pending' },
+        ],
+        shift: { before: 'Pending', after: 'Appeal drafted', tone: 'ok' },
+      },
+      toast: {
+        from: 'Claims agent 3',
+        title: 'File the appeal for claim 88213?',
+        body: 'The letter answers the payer’s reason and is ready to send from the portal.',
+        no: 'Edit first',
+        ok: 'File appeal',
+        done: 'Filed at 07:32',
+      },
+    },
   },
 
   pieces: {

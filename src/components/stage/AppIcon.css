@@ -1,0 +1,15 @@
+/* An app's icon on its tile (AppIcon.tsx). */
+.app-ic {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--app-size, 18px);
+  height: var(--app-size, 18px);
+  border-radius: calc(var(--app-size, 18px) * 0.28);
+  background: var(--app) center / 72% no-repeat, var(--ob-paper);
+  box-shadow: 0 0 0 var(--ob-border-hair) var(--ob-line) inset;
+  vertical-align: middle;
+}
+.app-ic--full { background-size: cover; box-shadow: none; }
+.app-ic--drawn { background: var(--ob-text); color: var(--ob-bg); }
+.app-ic--drawn svg { width: 66%; height: 66%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

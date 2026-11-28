@@ -44,7 +44,7 @@ export const team: TeamPage = {
     ],
     who: 'Four agents at Halden, one founder',
     note: 'Four jobs done before the founder looked',
-    fleet: '4 agents · one founder · one bill',
+    fleet: '4 agents · 1,600 jobs a month',
     rows: [
       { at: '07:00', kind: 'browser.page', text: 'Competitors’ pricing pages read · 1 new plan since Friday' },
       { at: '09:12', kind: 'call.ended', text: 'Demo request called back in 38 s · call booked Thursday' },
@@ -52,6 +52,32 @@ export const team: TeamPage = {
       { at: '18:06', kind: 'blueprint.result', text: 'Welcome email link opens a 404 · sent to #launch', tone: 'fail' },
     ],
     caption: 'One founder’s Tuesday: four agents, each on its own job. Halden is an invented example.',
+    desk: {
+      clock: 'Tue 09:12',
+      value: { n: '38 s', label: 'median demo call-back' },
+      tool: {
+        kind: 'mail',
+        brand: 'gmail',
+        app: 'Gmail · Halden',
+        folder: 'Inbox',
+        list: [
+          { from: 'Amara Okafor', subject: 'Demo request: Brightway', when: '09:11' },
+          { from: 'Vendor billing', subject: 'Invoice 4471 ready', when: '08:40' },
+          { from: 'Stripe', subject: 'Your weekly summary', when: '07:15' },
+          { from: 'Kofi Mensah', subject: 'Intro call next week?', when: 'Mon' },
+        ],
+        open: { from: 'Amara Okafor <amara@brightway.example>', to: 'Halden', subject: 'Demo request: Brightway', body: 'Hi, we run a 30-person team and want to see Halden this week. Is there time Thursday? My mobile is 020 7946 0958.', when: '09:11' },
+        reply: { from: 'Front desk', body: 'Hi Amara, this is Front desk, an AI assistant at Halden. I called you just now and left a message. Thursday at 14:00 is free for a demo. Shall I book it?', when: '09:12' },
+      },
+      toast: {
+        from: 'Front desk',
+        title: 'Book Amara’s demo for Thursday?',
+        body: 'Front desk called her back in 38 seconds. Thursday at 14:00 is free on your calendar.',
+        no: 'Edit first',
+        ok: 'Book and reply',
+        done: 'Booked at 09:12',
+      },
+    },
   },
 
   kinds: {

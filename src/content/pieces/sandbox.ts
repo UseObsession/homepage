@@ -63,6 +63,31 @@ export const sandbox: PiecePage = {
       { at: '06:01', kind: 'webhook', text: 'Mismatch list sent to your accounting system' },
     ],
     caption: 'A report in, code run on it, and the rows that don’t match out, before anyone starts work. Fenwick is an invented example.',
+    desk: {
+      clock: 'Tue 06:01',
+      value: { n: '1.8 s', label: 'to check 1,204 rows' },
+      tool: {
+        kind: 'term',
+        brand: 'terminal',
+        app: 'Terminal · sandbox',
+        lines: [
+          { text: '$ pip install pandas', tone: 'cmd' },
+          { text: '$ python report.py', tone: 'cmd' },
+          { text: 'reading settlements.csv', tone: 'dim' },
+          { text: '1,204 rows checked in 1.8 s', tone: 'ok' },
+          { text: '3 rows don’t match the bank', tone: 'fail' },
+          { text: 'result written to the log', tone: 'dim' },
+        ],
+      },
+      toast: {
+        from: 'Ledger agent 7',
+        title: 'Send 3 mismatches to finance?',
+        body: 'The rows that don’t match the bank, listed one by one, to finance@fenwick.example.',
+        no: 'Edit first',
+        ok: 'Send to finance',
+        done: 'Sent at 06:01',
+      },
+    },
   },
   can: {
     heading: 'Your agent runs its own code, away from your systems.',

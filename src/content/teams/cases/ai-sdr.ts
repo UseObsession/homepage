@@ -45,7 +45,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Rep 214, an AI SDR at pipewell.example',
     note: 'A reply from the account, a meeting booked',
-    fleet: '500 reps · each with its own inbox',
+    fleet: '500 reps · 60,000 emails a month',
     rows: [
       { at: '09:00', kind: 'page.visited', text: 'harbourline.example/pricing · new Enterprise plan · screenshot saved' },
       { at: '09:02', kind: 'email.sent', text: 'First email to the head of RevOps at Harbourline' },
@@ -53,6 +53,35 @@ export const useCase: TeamPage = {
       { at: '11:48', kind: 'email.sent', text: 'Thursday 15:00 booked, invite sent' },
     ],
     caption: 'One rep read an account’s pricing, wrote from its own inbox and booked a meeting from the reply. Pipewell and Harbourline are invented examples.',
+    desk: {
+      clock: 'Thu 11:48',
+      value: { n: '1 min', label: 'from their reply to the invite' },
+      tool: {
+        kind: 'table',
+        brand: 'hubspot',
+        app: 'Deals · Pipewell',
+        title: 'Accounts · this week',
+        cols: ['Account', 'Status', 'Contact', 'Last touch'],
+        status: 1,
+        rows: [
+          ['Harbourline', '', 'Head of RevOps', '09:02'],
+          ['Tessmore', '+Meeting Fri', 'VP Sales', 'Tue'],
+          ['Bramwell Labs', '!Waiting', 'Sales ops', 'Mon'],
+          ['Kinfold', '+Meeting Wed', 'CRO', 'Mon'],
+          ['Ostrava Cloud', 'Opened', 'RevOps lead', 'Tue'],
+        ],
+        shift: { before: 'Email sent', after: 'Meeting Thu 15:00', tone: 'ok' },
+        change: [{ col: 3, to: '11:48' }],
+      },
+      toast: {
+        from: 'Rep 214',
+        title: 'Book Harbourline for Thursday?',
+        body: 'The head of revenue operations replied “Worth a look. Is Thursday free?” An invite for 15:00 is ready.',
+        no: 'Edit first',
+        ok: 'Send invite',
+        done: 'Invite sent 11:48',
+      },
+    },
   },
 
   uses: {

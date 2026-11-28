@@ -46,7 +46,7 @@ export const team: TeamPage = {
     ],
     who: 'A member persona at fernhill.example, a gym membership app',
     note: 'An email 9 days after unsubscribing',
-    fleet: '120 checks a week',
+    fleet: '120 personas · 5,600 messages checked a week',
     rows: [
       { at: '1 Nov · 09:10', kind: 'page.visited', text: 'Cancel flow · 4 steps · save offer on step 2' },
       { at: '1 Nov · 09:14', kind: 'page.visited', text: 'Unsubscribe link · confirmed' },
@@ -55,6 +55,32 @@ export const team: TeamPage = {
       { at: '10 Nov · 08:03', kind: 'webhook', text: 'Sent to the compliance team' },
     ],
     caption: 'An email 9 days after an unsubscribe, signed by the company that sent it. Fernhill is an invented example.',
+    desk: {
+      clock: 'Tue 08:03',
+      value: { n: '12 min', label: 'from the email to the evidence' },
+      tool: {
+        kind: 'mail',
+        brand: 'gmail',
+        app: 'Gmail · member persona',
+        folder: 'Promotions',
+        list: [
+          { from: 'Fernhill', subject: 'Last chance: 30% off annual', when: '08:02' },
+          { from: 'Fernhill', subject: 'Your membership has ended', when: '1 Nov' },
+          { from: 'Fernhill', subject: 'You’re unsubscribed', when: '1 Nov' },
+          { from: 'Fernhill', subject: 'Welcome to Fernhill', when: '18 Oct' },
+        ],
+        open: { from: 'Fernhill <offers@fernhill.example>', to: 'Member persona', subject: 'Last chance: 30% off annual', body: 'Come back to Fernhill. Take 30% off an annual membership before Friday. Sent by Fernhill Fitness Ltd. Unsubscribe.', when: '10 Nov, 08:02' },
+        reply: { from: 'Journey 5', body: 'To the compliance team: this persona unsubscribed on 1 Nov at 09:14 and texted STOP at 09:20. This email arrived 9 days later, signed by Fernhill. The original, the dated log and both confirmations are attached. I am an AI agent.', when: '08:03' },
+      },
+      toast: {
+        from: 'Journey 5',
+        title: 'An email arrived 9 days after unsubscribing',
+        body: 'The member unsubscribed on 1 Nov and sent STOP. Send the dated proof to the compliance team?',
+        no: 'Not now',
+        ok: 'Send the proof',
+        done: 'Sent to compliance',
+      },
+    },
   },
 
   uses: {

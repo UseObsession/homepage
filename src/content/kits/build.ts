@@ -60,6 +60,32 @@ export const build: KitPage = {
       { at: '09:31', kind: 'sms.received', text: '“Can you chase the Harbour invoice?”' },
     ],
     caption: 'One call gives each new user’s agent its own inbox, number and browser, and every event after it lands in one log. Tallyroom is an invented example.',
+    desk: {
+      clock: 'Tue 09:05',
+      value: { n: '1.2 s', label: 'to give each user an agent' },
+      tool: {
+        kind: 'term',
+        brand: 'terminal',
+        app: 'Terminal · tallyroom-api',
+        lines: [
+          { text: '$ node agent.ts', tone: 'cmd' },
+          { text: 'personas.create  user 8,412', tone: 'dim' },
+          { text: 'ready in 1.2 s · inbox, number and browser', tone: 'ok' },
+          { text: 'events.subscribe  email.received sms.received', tone: 'dim' },
+          { text: '09:04  email.received  receipt.pdf from user 8,412', tone: 'dim' },
+          { text: '09:04  sandbox.finished  £84.20 · VAT £14.03', tone: 'ok' },
+          { text: '09:05  email.sent  Filed under March expenses', tone: 'ok' },
+        ],
+      },
+      toast: {
+        from: 'Tallyroom agent',
+        title: 'Reply to user 8,412 about their receipt',
+        body: 'Receipt read as £84.20 with £14.03 VAT. Send the filing note from the agent’s own inbox?',
+        no: 'Edit first',
+        ok: 'Send reply',
+        done: 'Sent at 09:05',
+      },
+    },
   },
 
   pieces: {
