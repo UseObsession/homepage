@@ -82,6 +82,7 @@ export const desk: DeskPage = {
           q: 'What if an AI embarrasses a client in front of their leads?',
           a: 'It writes only to people who raised a hand, in the thread they started, from the client’s own domain, and says it’s an AI. Drafts first, for any client who wants to see every reply before it goes.',
         },
+        ask: 'Which client would you want it running for first?',
       },
       {
         id: 'owns',
@@ -97,6 +98,7 @@ export const desk: DeskPage = {
           to: 'the founder',
           line: 'One account runs a lead desk for every client, each kept apart with its own log. We bill each client monthly for it, and it costs less than the builder we’d otherwise hire.',
         },
+        ask: 'Which client build would you hand it first?',
       },
     ],
   },

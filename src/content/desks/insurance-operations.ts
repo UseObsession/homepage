@@ -3,7 +3,8 @@ import { deskPrice } from './ui'
 import type { DeskPage } from './types'
 
 /* P6. Insurance and health operations, 100 to 5,000 staff (/for/insurance-operations, 29 Nov 2026). The VP of
-   Technology with the COO decides (the CEO at smaller firms), the clinical or claims lead champions it, the claims or
+   function that owns the work decides (VP or head of claims, operations or technology; never the CEO at a large firm,
+   Seun 29 Nov; the founder or CEO at a smaller firm), the clinical or claims lead champions it, the claims or
    authorization operations lead owns it after (plan_20k/brief.json P6; COUNCIL/plan_20k/sterling_penny.md). The emails
    it matches: emails/P6_*.txt (email 4: two weeks on one case type at no cost). Broker document desks lead, because
    providers often answer through portals and fax (the plan's note), and health cases need a business associate
@@ -71,12 +72,12 @@ export const desk: DeskPage = {
 
   seats: {
     heading: 'Three people decide, and each sees a different number move.',
-    line: 'Technology and operations, the claims or clinical lead, and whoever runs the desk day to day.',
+    line: 'The head of the function that owns the work, the director who brings it in, and whoever runs the desk day to day.',
     items: [
       {
         id: 'decides',
-        tab: 'I run technology or operations',
-        role: 'VP of Technology with the COO',
+        tab: 'I run claims or operations',
+        role: 'VP or head of claims, operations or technology (the founder or CEO at a smaller firm)',
         outcome: 'Days waiting and backlog age fall against last quarter, without touching your core system, for less than the staff hours it replaces.',
         watch: ['Days open for waiting cases', 'Cases waiting more than a week', 'Staff hours on chasing', 'Backlog age'],
         fear: {
@@ -87,11 +88,12 @@ export const desk: DeskPage = {
           to: 'your COO',
           line: `The cases that wait on brokers get chased by email from our own domain and handed back complete, every step logged. It costs ${m} a month, less than the staff hours it replaces.`,
         },
+        ask: 'Which case type would you want it on first?',
       },
       {
         id: 'champions',
         tab: 'I lead claims or clinical review',
-        role: 'Clinical or claims lead',
+        role: 'Director of claims or clinical review',
         outcome: 'Files reach your reviewers complete, and days to decision fall.',
         watch: ['Files complete on arrival', 'Days to decision', 'Reviewer hours on follow-ups'],
         fear: {
@@ -99,9 +101,10 @@ export const desk: DeskPage = {
           a: 'No. It asks for documents, checks they are the ones the case needs, and hands the case to your reviewer. Every decision stays with your team.',
         },
         forward: {
-          to: 'your VP of Technology',
+          to: 'your VP',
           line: 'Our reviewers get complete files instead of chasing brokers, every request and reply on record for audit, without touching our core system.',
         },
+        ask: 'Which documents would you want it chasing first?',
       },
       {
         id: 'owns',
@@ -117,6 +120,7 @@ export const desk: DeskPage = {
           to: 'your claims lead',
           line: 'It chases every missing document in one thread until it arrives and hands the case back complete, so the desk spends its day on decisions, not follow-ups.',
         },
+        ask: 'Which queue would you want it on first?',
       },
     ],
   },

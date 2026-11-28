@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { KitScene } from '../components/kit/KitScene'
 import { PersonaGlyph } from '../components/persona/icons'
 import { Faq } from '../components/sections/Faq'
@@ -46,7 +46,7 @@ export function DeskAt({ path }: { path: string }) {
 }
 
 /* ---- The hero: the outcome in the email's words, the offer in one line, one button, the promises, the console. ---- */
-function DeskHero({ desk }: { desk: DeskPage }) {
+function DeskHero({ desk, sub }: { desk: DeskPage; sub: string }) {
   const id = useId()
   const cut = desk.hero.headline.indexOf(': ')
   const key = cut > 0 ? desk.hero.headline.slice(0, cut + 1) : desk.hero.headline
@@ -63,7 +63,7 @@ function DeskHero({ desk }: { desk: DeskPage }) {
             <span className="s-pk-hero__key">{key}</span>
             {claim && <span className="s-pk-hero__claim"> {claim}</span>}
           </h1>
-          <p className="s-pk-hero__sub">{desk.hero.sub}</p>
+          <p className="s-pk-hero__sub">{sub}</p>
           <div className="s-pk-hero__act">
             <a className="ob-btn ob-btn--lg" href="#start" data-desk-start="">
               <span className="ob-btn-label">{desk.unit.button}</span>
@@ -559,6 +559,8 @@ function DeskOffer({ desk }: { desk: DeskPage }) {
    named (First job), their seat (Role), the campaign tag (Source) and this page, as one finished row. ---- */
 type Problem = { field: 'unit' | 'email' | 'form'; text: string } | null
 function DeskForm({ desk, seat }: { desk: DeskPage; seat: SeatId }) {
+  const question = desk.seats.items.find((s) => s.id === seat)?.ask ?? desk.unit.question
+  const tag = desk.tag ?? `20k-${desk.play.toLowerCase()}`
   const hid = useId()
   const [unit, setUnit] = useState('')
   const [name, setName] = useState('')
@@ -591,11 +593,11 @@ function DeskForm({ desk, seat }: { desk: DeskPage; seat: SeatId }) {
     setSending(true)
     const res = await submitSignup({
       email: email.trim(),
-      source: `20k-${desk.play.toLowerCase()}`,
+      source: tag,
       page: desk.meta.path,
       name: name.trim(),
       company: email.split('@')[1] ?? '',
-      first_job: `${desk.unit.one}: ${unit.trim()}`.slice(0, 400),
+      first_job: `${question} ${unit.trim()}`.slice(0, 400),
       role: seat,
       interest: 'two-week desk',
       arrived_from: arrivedFrom(),
@@ -606,7 +608,7 @@ function DeskForm({ desk, seat }: { desk: DeskPage; seat: SeatId }) {
     setSending(false)
     if (res.ok) {
       setDone(true)
-      if (!res.preview) track('generate_lead', { form: `desk-${desk.play.toLowerCase()}`, role: seat })
+      if (!res.preview) track('generate_lead', { form: tag, role: seat })
     } else if (res.error === 'work_email') setProblem({ field: 'email', text: ui.form.errorWork })
     else if (res.error === 'bad_email') setProblem({ field: 'email', text: ui.form.errorEmail })
     else setProblem({ field: 'form', text: ui.form.errorSend })
@@ -624,7 +626,7 @@ function DeskForm({ desk, seat }: { desk: DeskPage; seat: SeatId }) {
         <form className="d-form__form" method="post" action={WAITLIST_URL} onSubmit={submit} noValidate>
           <div className={'ob-field' + (problem?.field === 'unit' ? ' is-error' : '')}>
             <label className="ob-label" htmlFor={`${hid}-unit`}>
-              {desk.unit.question}
+              {question}
             </label>
             <input
               ref={unitRef}
@@ -666,7 +668,7 @@ function DeskForm({ desk, seat }: { desk: DeskPage; seat: SeatId }) {
             </div>
           </div>
           <input className="d-form__trap" name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} aria-hidden="true" />
-          <input type="hidden" name="source" value={`20k-${desk.play.toLowerCase()}`} />
+          <input type="hidden" name="source" value={tag} />
           <input type="hidden" name="page" value={desk.meta.path} />
           <button type="submit" className="ob-btn ob-btn--lg d-form__btn" disabled={sending}>
             <span className="ob-btn-label">{sending ? ui.form.sending : ui.form.button}</span>
@@ -738,16 +740,31 @@ const SEATS: SeatId[] = ['decides', 'champions', 'owns']
 export function Desk({ desk }: { desk: DeskPage }) {
   const ids = desk.seats.items.map((s) => s.id)
   const [seat, setSeat] = useState<SeatId>(ids[0])
-  /* The seat the email's link names (?r=), once the page is in the browser; a seat this page doesn't have opens the
-     decider's. */
+  const [linked, setLinked] = useState(false)
+  const navigate = useNavigate()
+  /* The seat the email's link names (?r=), once the page is in the browser: the hero then opens on that seat's outcome
+     (the reader has just read email 2's point), and the seats and the form follow it. A seat this page doesn't have
+     opens the decider's. A variant the link names (?k=inhouse on /for/recruiting) forwards to its own page, keeping the
+     rest of the link. */
   useEffect(() => {
-    const r = new URLSearchParams(window.location.search).get('r') as SeatId | null
-    if (r && SEATS.includes(r) && ids.includes(r)) setSeat(r)
+    const q = new URLSearchParams(window.location.search)
+    const to = desk.variants?.[q.get('k') ?? '']
+    if (to) {
+      q.delete('k')
+      navigate(`${to}${q.size ? `?${q}` : ''}`, { replace: true })
+      return
+    }
+    const r = q.get('r') as SeatId | null
+    if (r && SEATS.includes(r) && ids.includes(r)) {
+      setSeat(r)
+      setLinked(true)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [desk.id])
+  const sub = linked ? (desk.seats.items.find((s) => s.id === seat)?.outcome ?? desk.hero.sub) : desk.hero.sub
   return (
     <>
-      <DeskHero desk={desk} />
+      <DeskHero desk={desk} sub={sub} />
       <DeskWaits desk={desk} />
       <DeskSeats desk={desk} seat={seat} setSeat={setSeat} />
       <DeskWeeks desk={desk} />

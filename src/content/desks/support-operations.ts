@@ -87,6 +87,7 @@ export const desk: DeskPage = {
           to: 'your CFO',
           line: `One AI agent clears our blocked-payment tickets end to end for ${m} a month, less than one agent’s pay, with every dollar back if they miss our start date.`,
         },
+        ask: 'Which ticket type would you want it on first?',
       },
       {
         id: 'champions',
@@ -102,6 +103,7 @@ export const desk: DeskPage = {
           to: 'your COO',
           line: 'It closes our blocked-payment tickets in the customer’s own thread, logs every step, costs less than one agent, and we pay nothing if our own numbers haven’t moved by day 14.',
         },
+        ask: 'Which ticket type misses SLA most often?',
       },
       {
         id: 'owns',
@@ -117,6 +119,7 @@ export const desk: DeskPage = {
           to: 'your head of support',
           line: 'It keeps the back-office login alive between tickets and logs every page it touches, so we stop rebuilding the flow every week.',
         },
+        ask: 'Which back-office step breaks most often today?',
       },
     ],
   },
@@ -174,8 +177,8 @@ export const desk: DeskPage = {
 
   proof: {
     heading: 'A payments firm published what this job is worth.',
-    stat: { from: '10 to 15 min', to: 'about 70 s', label: 'per blocked-payment ticket' },
-    who: 'Koralplay, a payments firm of about 85 people, automated 70% of its payment tickets in one market and published the result.',
+    stat: { from: 'up to 15 min', to: 'about 70 s', label: 'per blocked-payment ticket' },
+    who: 'Koralplay, a payments firm of about 85 people, took those steps off its agents and published the result. Each ticket went from up to a quarter of an hour to about 70 seconds.',
     source: { label: 'Koralplay’s published case study', url: 'https://n8n.io/case-studies/koralplay/' },
     holds: [
       { title: 'It keeps its place for weeks', line: 'Its own inbox, its back-office login and every open thread stay with it between tickets.' },

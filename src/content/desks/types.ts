@@ -11,7 +11,7 @@ import type { Faq, Meta } from '../types'
    published number and the three things that make it safe) > beside what it costs today (a payback on their own
    number) > the room's questions > one desk first, then the form. The plan: _research/seo/landing-20k-29nov/PLAN.md. */
 
-export type DeskId = 'support-operations' | 'recruiting' | 'agencies' | 'product-teams' | 'revenue-teams' | 'insurance-operations'
+export type DeskId = 'support-operations' | 'recruiting' | 'talent-acquisition' | 'agencies' | 'product-teams' | 'revenue-teams' | 'insurance-operations'
 
 /* The three people in the deal (the Clean Room's buying rooms): who signs, who brings it in, who runs it after. */
 export type SeatId = 'decides' | 'champions' | 'owns'
@@ -29,6 +29,8 @@ export type DeskSeat = {
   fear: { q: string; a: string }
   /* The line they'd forward to the person they report to, when there is one. */
   forward?: { to: string; line: string }
+  /* Their email 4 question (emails.json give_q), the form's first field when they arrive in this seat. */
+  ask?: string
 }
 
 /* The payback on their own number (section 6): 2 sliders, a model, and where five times the price lands. */
@@ -55,6 +57,10 @@ export type DeskPage = {
   id: DeskId
   /* The buyer type, as the plan and the emails name it (P1 to P6), and the campaign tag in each email's link. */
   play: 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6'
+  /* The sign-up sheet's Source when it isn't 20k-pN (the in-house variant of P2: 20k-p2-inhouse). */
+  tag?: string
+  /* Another page for a variant the email's link names with ?k= (recruiting: inhouse forwards to /for/talent-acquisition). */
+  variants?: Record<string, string>
   /* The desk, as the reader names it ("Support operations"). */
   name: string
   meta: Meta

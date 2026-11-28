@@ -85,6 +85,7 @@ export const desk: DeskPage = {
           to: 'your CFO',
           line: `Every inbound lead and campaign reply gets an answer in a minute and a follow-up until it books. It costs ${m} a month, about a sixth of the engineer we were about to hire.`,
         },
+        ask: 'Which team’s inbound would you want it on first?',
       },
       {
         id: 'champions',
@@ -100,6 +101,7 @@ export const desk: DeskPage = {
           to: 'your head of sales',
           line: 'Every inbound lead and campaign reply gets an answer in a minute and a follow-up in the same thread until it books, each handed to a named rep with the history.',
         },
+        ask: 'Which lead source would you want it on first?',
       },
       {
         id: 'owns',
@@ -115,6 +117,7 @@ export const desk: DeskPage = {
           to: 'your head of RevOps',
           line: 'Every lead’s path from first reply to booking sits in one log beside the CRM, so I stop patching hand-offs.',
         },
+        ask: 'Which replies would you want it picking up first?',
       },
     ],
   },

@@ -86,6 +86,7 @@ export const desk: DeskPage = {
           to: 'your board or co-founder',
           line: `Every customer gets its own inbox and agent in one call, kept apart and logged. That saves a quarter of engineering on tenancy, for ${m} a month.`,
         },
+        ask: 'How many customers would you want on it first?',
       },
       {
         id: 'champions',
@@ -101,6 +102,7 @@ export const desk: DeskPage = {
           to: 'your CEO',
           line: 'Every customer gets its own agent and inbox in one call, with a log per customer we can show any security review, for less than the engineering it would take to build.',
         },
+        ask: 'Which customer review would you want this for first?',
       },
       {
         id: 'owns',
@@ -116,6 +118,7 @@ export const desk: DeskPage = {
           to: 'your CTO',
           line: 'One call creates an agent and inbox per customer and one webhook carries every event, so onboarding stops waiting on us.',
         },
+        ask: 'Which part of customer setup would you hand over first?',
       },
     ],
   },

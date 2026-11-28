@@ -18,6 +18,7 @@ const sub =
 export const desk: DeskPage = {
   id: 'recruiting',
   play: 'P2',
+  variants: { inhouse: '/for/talent-acquisition' },
   name: 'Recruiting desks',
   meta: {
     path,
@@ -87,6 +88,7 @@ export const desk: DeskPage = {
           to: 'your finance lead',
           line: `It chases every candidate and hiring manager until they answer, for ${m} a month. That is about a quarter of one recruiter, with every dollar back if our start date is missed.`,
         },
+        ask: 'Which desk loses the most candidates to slow feedback?',
       },
       {
         id: 'champions',
@@ -102,6 +104,7 @@ export const desk: DeskPage = {
           to: 'whoever signs',
           line: 'Every candidate and hiring manager gets chased in the same email thread until they answer, our recruiters get ready cases instead of chasing, and it costs about a quarter of one recruiter.',
         },
+        ask: 'Which stage would you want it running first?',
       },
       {
         id: 'owns',
@@ -117,6 +120,7 @@ export const desk: DeskPage = {
           to: 'your head of recruiting',
           line: 'It sends every “still waiting on you” email for us and hands each reply to the right recruiter, so the desk spends its day on candidates who are ready.',
         },
+        ask: 'Which hiring managers would you want it chasing first?',
       },
     ],
   },
