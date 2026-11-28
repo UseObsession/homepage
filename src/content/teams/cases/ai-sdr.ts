@@ -177,4 +177,5 @@ export const useCase: TeamPage = {
     heading: 'Give your next AI rep its own inbox today.',
     capture: { kind: 'waitlist', source: 'case-ai-sdr', button: 'Start free', interest: 'outbound-agent' },
   },
+  desk: { line: 'Inbound leads answered in a minute and followed up until booked: run one team’s inbound for two weeks, at no cost.', to: '/for/revenue-teams', label: 'Start two weeks on one team' },
 }

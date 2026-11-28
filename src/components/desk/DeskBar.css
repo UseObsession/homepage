@@ -1,0 +1,18 @@
+/* The desk pages' bar and one-line footer (DeskBar.tsx): tokens only, sticky, the same height as the site's nav. */
+.d-bar { position: sticky; top: 0; z-index: 40; background: var(--ob-nav-bg, var(--ob-bg)); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: var(--ob-border-hair) solid var(--ob-line); }
+.d-bar__in { display: flex; align-items: center; justify-content: space-between; gap: var(--ob-space-16); max-width: var(--ob-container); margin-inline: auto; padding: var(--ob-space-12) var(--ob-gutter); min-height: 60px; }
+.d-bar__home { display: inline-flex; align-items: center; min-height: var(--ob-target-touch, 44px); color: var(--ob-text); }
+.d-bar__home:focus-visible, .d-foot a:focus-visible { outline: var(--ob-focus-width) solid var(--ob-focus); outline-offset: 3px; border-radius: var(--ob-radius-sm); }
+.d-bar__end { display: inline-flex; align-items: center; gap: var(--ob-space-12); }
+.d-foot { border-top: var(--ob-border-hair) solid var(--ob-line); }
+.d-foot__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ob-space-12) var(--ob-space-24); max-width: var(--ob-container); margin-inline: auto; padding: var(--ob-space-24) var(--ob-gutter); }
+.d-foot__brand { color: var(--ob-text-2); display: inline-flex; }
+.d-foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ob-space-8) var(--ob-space-20); }
+.d-foot a { display: inline-flex; align-items: center; min-height: 36px; font: var(--ob-type-small); color: var(--ob-text-2); text-decoration: none; }
+.d-foot a:hover { color: var(--ob-text); }
+/* Small phones (375px): logo, theme switch and button on one line with nothing past the edge. */
+@media (max-width: 420px) {
+  .d-bar__in { gap: var(--ob-space-8); }
+  .d-bar__end { gap: var(--ob-space-4); }
+  .d-bar__btn { padding-inline: var(--ob-space-12); }
+}

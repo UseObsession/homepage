@@ -163,3 +163,12 @@
   .t-sizes__list[data-armed] .t-size__bar i { width: calc(var(--fill) * 100%); }
   .t-kinds__jobs li { animation: none; }
 }
+
+/* The desk this job runs as (29 Nov 2026): one line and its button, before the questions. */
+.t-desk__card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ob-space-12) var(--ob-space-24); padding: var(--ob-space-24) var(--ob-space-28); border: var(--ob-border-hair) solid var(--ob-line-strong); border-radius: var(--ob-radius-lg); background: var(--ob-surface); color: var(--ob-text); text-decoration: none; }
+.t-desk__line { font: var(--ob-type-title); letter-spacing: var(--ob-type-title-tracking); max-width: 46ch; text-wrap: balance; }
+.t-desk__go { display: inline-flex; align-items: center; gap: var(--ob-space-8); font: var(--ob-type-small); font-weight: 600; white-space: nowrap; }
+.t-desk__go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: translate var(--ob-dur-fast) var(--ob-ease-out); }
+.t-desk__card:hover .t-desk__go svg { translate: 3px 0; }
+.t-desk__card:focus-visible { outline: var(--ob-focus-width) solid var(--ob-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .t-desk__go svg { transition: none; } }

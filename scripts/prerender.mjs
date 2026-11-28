@@ -344,7 +344,7 @@ function partOf(e) {
   const p = e.meta.path
   if (e.kind === 'post') return [`guides-${hubSlug(e.article?.section ?? 'other')}`, `Guides: ${e.article?.section ?? 'Other'}`]
   if (p.startsWith('/blueprints')) return ['blueprints', 'Blueprints and their types']
-  if (p.startsWith('/use-cases') || e.kind === 'team') return ['use-cases', 'Teams and use cases']
+  if (p.startsWith('/use-cases') || e.kind === 'team' || e.kind === 'desk') return ['use-cases', 'Teams and use cases']
   if (p.startsWith('/compare') || p.startsWith('/alternatives') || p.startsWith('/glossary')) return ['compare', 'Comparisons, alternatives and glossary']
   return ['product', 'The product, pricing and developers']
 }
@@ -376,6 +376,8 @@ const llmsSections = [
   ['Types of blueprints', ofKind('kit')],
   /* Each team, with the use cases from the six jobs (content/teams). */
   ['Teams', ofKind('team')],
+  /* One job run end to end for a company, two weeks on its own work first (content/desks, 29 Nov 2026). */
+  ['Desks', ofKind('desk')],
   /* The comparisons, alternatives and glossary (content/reference.ts), each under its hub. */
   ['Compare', ofKind('compare', 'comparison')],
   ['Alternatives', ofKind('alternatives-hub', 'alternatives')],

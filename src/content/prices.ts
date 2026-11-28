@@ -262,3 +262,26 @@ export const eventLogKept = eventLogKeptWords
    personas page both say it. */
 const PERSONA_HOURS = 10
 export const personaCostLine = `A persona with an inbox, a US number and ${PERSONA_HOURS} browser hours costs ${money(prices.inbox.value + prices.number.value + PERSONA_HOURS * prices.browser.value)} a month, before texts and emails.`
+
+/* The desk plan (29 Nov 2026): one job run end to end for a company, such as one ticket type in one market, one
+   recruiting desk or one case type, from the $20,000-a-year floor of the Clean Room's $20,000 plan (plan_20k). The
+   desk pages (/for/*) read it here, never from their own words (law 4). A proposal until James agrees the price sheet
+   (Mon 30 Nov to Fri 4 Dec 2026); when he does, move these numbers into pricing.json beside the plans. The term starts on
+   V1 day and is refunded in full if V1 is late; `extra` is each further desk at the same price; agencies carry up to
+   `agencyDesks` client desks on one account, then `agencyExtra` a year for each client beyond. */
+export const deskPlan = {
+  from: 20000,
+  per: 'a year',
+  extra: 20000,
+  agencyDesks: 20,
+  agencyExtra: 1000,
+  productAccounts: 500,
+  productExtraMonthly: 1,
+  v1: 'Wed 24 Feb 2027',
+  v2: 'Mon 24 May 2027',
+  refund: 'refunded in full if V1 is late',
+}
+/* Seun, 29 Nov 2026 ("should we lead with $20000 instead of the monthly? ... so we use the lower looking number"): the
+   desk pages lead with the month, billed yearly, beside the person it replaces in the same unit, and show the year
+   under it. Worked out here so it follows the yearly price. */
+export const deskMonthly = Math.round(deskPlan.from / 12)
