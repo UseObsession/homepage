@@ -7,6 +7,7 @@ import { kits } from '../../content/kits'
 import type { HomeProblem as Words } from '../../content/types'
 import { useInView } from '../../hooks/useReveal'
 import { PersonaGlyph } from './icons'
+import { IdentityDesk } from '../stage/IdentityDesk'
 import './HomeProblem.css'
 
 /* Home's problem and answer (#act, 22 Nov 2026), right after the hero: an AI agent can think but can't act until it's
@@ -94,7 +95,10 @@ export function HomeProblem({ problem, id, tone }: { problem: Words; id?: string
 
         <figure className="h-pr__fig">
           <div className={'h-pr__stage' + (motion ? ' has-motion' : '')} data-state={state}>
-            {/* The agent's ID card. */}
+            {/* The agent on the company's own desktop (29 Nov 2026), or, without the desk's words, its ID card. */}
+            {p.desk ? (
+              <IdentityDesk p={p} />
+            ) : (
             <div className="h-pr__card">
               <div className="h-pr__switch" role="group" aria-label={p.states.label}>
                 {(['alone', 'equipped'] as const).map((s) => (
@@ -193,6 +197,7 @@ export function HomeProblem({ problem, id, tone }: { problem: Words; id?: string
                 </span>
               </div>
             </div>
+            )}
 
             {/* Blueprints: the job done for you, on the same pieces. */}
             <div className="h-pr__bps">

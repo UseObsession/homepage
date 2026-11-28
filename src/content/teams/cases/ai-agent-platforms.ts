@@ -61,6 +61,32 @@ export const useCase: TeamPage = {
       { at: '10:14:44', kind: 'browser.page', text: 'taskboard.example · signed in · profile saved for next week' },
     ],
     caption: 'A user’s agent got its own identity and signed in to a tool in under a minute. Pathfinder is an invented example.',
+    desk: {
+      clock: 'Tue 10:14',
+      value: { n: '3 s', label: 'median time to a sign-in code' },
+      tool: {
+        kind: 'term',
+        brand: 'terminal',
+        app: 'Terminal · pathfinder-api',
+        lines: [
+          { text: '$ tail -f events.log', tone: 'cmd' },
+          { text: '10:14:02 user.created  maya@pathfinder.example', tone: 'dim' },
+          { text: '10:14:02 personas.create → nova', tone: 'cmd' },
+          { text: '10:14:03 persona ready: inbox, +1 number, browser', tone: 'ok' },
+          { text: '10:14:41 email.received  sign-in code 604218 (3 s)', tone: 'ok' },
+          { text: '10:14:44 taskboard.example signed in, profile saved', tone: 'ok' },
+          { text: '10:14:44 webhook → pathfinder backend  200', tone: 'ok' },
+        ],
+      },
+      toast: {
+        from: 'Nova',
+        title: 'Let Nova sign in to Taskboard?',
+        body: 'Maya’s agent has its inbox and number, and caught the sign-in code. Approve the sign-in for her profile?',
+        no: 'Not now',
+        ok: 'Approve the sign-in',
+        done: 'Signed in at 10:14',
+      },
+    },
   },
 
   uses: {

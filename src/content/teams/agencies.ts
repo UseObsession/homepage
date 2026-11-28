@@ -61,6 +61,36 @@ export const team: TeamPage = {
       { at: 'Wed 02:01', kind: 'webhook', text: 'Pitch list sent to your sheet: store, gap and the email itself' },
     ],
     caption: 'One run across 300 stores an agency wants to win, sorted by what each one never sent. The agency and its run are an invented example.',
+    desk: {
+      clock: 'Wed 02:01',
+      value: { n: '112', label: 'stores with a gap to pitch' },
+      tool: {
+        kind: 'table',
+        brand: 'sheets',
+        app: 'Google Sheets · Ashgrove pitch list',
+        title: 'Basket reminder check · 300 stores',
+        cols: ['Store', 'Reminder', 'Gap', 'Emails kept'],
+        status: 1,
+        rows: [
+          ['Larkspur Tea', '', 'No reminder in 48 h', '7'],
+          ['Brindle Pet Co', '+Sent in 1 h', 'None', '9'],
+          ['Oakmoor Candles', '+Sent in 3 h', 'None', '6'],
+          ['Nettlefold Home', 'x No reminder', 'Missed in 48 h', '4'],
+          ['Pale Ridge Coffee', '+Sent in 2 h', 'None', '8'],
+          ['Wren & Sparrow', 'x No reminder', 'Missed in 48 h', '3'],
+        ],
+        shift: { before: 'Waiting 48 h', after: 'No reminder', tone: 'fail' },
+        change: [{ col: 2, to: 'Missed in 48 h' }, { col: 3, to: '5' }],
+      },
+      toast: {
+        from: 'Persona run',
+        title: 'Add the 112 stores to your pitch list?',
+        body: '112 of 300 stores sent no basket reminder in 48 hours. Each row has the gap and the email itself.',
+        no: 'Not now',
+        ok: 'Add to my sheet',
+        done: 'Added to your sheet',
+      },
+    },
   },
 
   /* The four checks agencies run for clients today (23 Nov 2026), each tagged with its type of blueprint; the mystery

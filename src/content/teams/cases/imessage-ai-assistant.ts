@@ -55,6 +55,29 @@ export const useCase: TeamPage = {
       { at: 'Fri · 18:03', kind: 'webhook', text: 'Marlo replied in the iMessage thread, 61 s after the ask', tone: 'ok' },
     ],
     caption: 'One text in, one booking out: the line, the browser and the inbox under one identity. Marlo and the bistro are invented examples.',
+    desk: {
+      clock: 'Fri 18:03',
+      value: { n: '61 s', label: 'median ask to answer' },
+      tool: {
+        kind: 'chat',
+        brand: 'messages',
+        app: 'Messages',
+        channel: 'Marlo',
+        style: 'bubbles',
+        messages: [
+          { from: 'Dana', text: 'Table for 4 tonight, somewhere near Soho?', when: 'Fri 18:02' },
+          { from: 'Marlo', text: 'Booked: Bistro Alder, 4 people at 20:00. The confirmation is in my inbox if you need it.', when: 'Fri 18:03', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Marlo',
+        title: 'Send Dana the booking?',
+        body: 'Marlo booked a table for 4 at 20:00 on the restaurant’s site and the confirmation arrived.',
+        no: 'Not now',
+        ok: 'Reply to Dana',
+        done: 'Sent at 18:03',
+      },
+    },
   },
 
   uses: {

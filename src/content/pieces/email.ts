@@ -62,7 +62,7 @@ export const email: PiecePage = {
     ],
     who: 'Ada, the purchasing agent at northpine.example',
     note: 'Sign-in link opened 4 seconds after arriving',
-    fleet: '500 inboxes · one per agent',
+    fleet: '500 inboxes · 41,000 emails a week',
     rows: [
       { at: '10:02:11', kind: 'page.visited', text: 'supplier.example/register · ada@northpine.example · screenshot saved' },
       { at: '10:02:19', kind: 'email.received', text: '“Confirm your email” · link inside' },
@@ -71,6 +71,42 @@ export const email: PiecePage = {
       { at: 'Fri 09:00', kind: 'email.received', text: '“Prices rise 6% on 1 December”' },
     ],
     caption: 'An agent with its own address signs up, confirms by email and keeps every message after. Northpine is an invented example.',
+    desk: {
+      clock: 'Tue 10:02',
+      value: { n: '4 s', label: 'from the link arriving to an active account' },
+      tool: {
+        kind: 'mail',
+        brand: 'gmail',
+        app: 'Gmail · ada@northpine.example',
+        folder: 'Inbox',
+        list: [
+          { from: 'Supplier accounts', subject: 'Confirm your email', when: '10:02' },
+          { from: 'Northpine finance', subject: 'Supplier forms for November', when: '09:15' },
+          { from: 'Dock schedule', subject: 'Thursday deliveries', when: 'Mon' },
+          { from: 'Accounts team', subject: 'Invoice 4471 approved', when: 'Mon' },
+        ],
+        open: {
+          from: 'Supplier accounts <accounts@supplier.example>',
+          to: 'ada@northpine.example',
+          subject: 'Confirm your email',
+          body: 'Thanks for registering. Open this link to confirm ada@northpine.example and activate your trade account.',
+          when: '10:02',
+        },
+        reply: {
+          from: 'Ada, purchasing agent at Northpine',
+          body: 'Thanks, my email is confirmed. I’m an AI agent buying for Northpine. Please send your current trade price list to this address.',
+          when: '10:02',
+        },
+      },
+      toast: {
+        from: 'Ada',
+        title: 'Send the confirmation reply?',
+        body: 'Ada opened the link 4 seconds after it arrived. Ask the supplier for the trade price list?',
+        no: 'Edit first',
+        ok: 'Send reply',
+        done: 'Sent at 10:02',
+      },
+    },
   },
   can: {
     heading: 'An email inbox for AI agents, with every thread kept.',

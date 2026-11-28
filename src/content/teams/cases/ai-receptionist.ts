@@ -41,7 +41,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Robin, the receptionist at Hollybrook Plumbing',
     note: 'Booked at 9pm, with nobody at the desk',
-    fleet: '8 locations · every call answered',
+    fleet: '8 locations · 6,400 calls a month',
     rows: [
       { at: '21:04', kind: 'call.received', text: '+1 512 555 0187 · 4 min 05 s · transcript kept' },
       { at: '21:08', kind: 'call.ended', text: 'Booked: water heater repair, Thu 8 to 10 am · confirmation texted', tone: 'ok' },
@@ -50,6 +50,33 @@ export const useCase: TeamPage = {
       { at: '21:31', kind: 'webhook', text: 'Booking and reply sent to your calendar' },
     ],
     caption: 'A call at 9pm, booked, texted and emailed from one identity. Hollybrook Plumbing is an invented example.',
+    desk: {
+      clock: 'Tue 21:08',
+      value: { n: '4 min', label: 'call to booked visit' },
+      tool: {
+        kind: 'call',
+        brand: 'phone',
+        app: 'Calls · Hollybrook Plumbing',
+        caller: 'New customer',
+        number: '+1 512 555 0187',
+        length: '4:05',
+        lines: [
+          { who: 'them', text: 'My water heater stopped heating tonight. Can someone come out?' },
+          { who: 'agent', text: 'I’m Robin, an AI receptionist at Hollybrook Plumbing. I can book a visit on Thursday between 8 and 10 am.' },
+          { who: 'them', text: 'Thursday morning works.' },
+          { who: 'agent', text: 'Booked. I’ll text you the time and email the visit fee.' },
+        ],
+        shift: { before: 'Incoming call', after: 'Booked Thu 8 to 10 am', tone: 'ok' },
+      },
+      toast: {
+        from: 'Robin',
+        title: 'Confirm the Thursday visit?',
+        body: 'Water heater repair, Thu 8 to 10 am. The text and the email with the visit fee go out together.',
+        no: 'Not now',
+        ok: 'Confirm booking',
+        done: 'Booked at 21:08',
+      },
+    },
   },
 
   uses: {

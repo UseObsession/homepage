@@ -58,6 +58,34 @@ export const useCase: TeamPage = {
       { at: 'Mon · 06:32', kind: 'webhook', text: 'Both answers sent to your work queue', tone: 'ok' },
     ],
     caption: 'Sign-in, code and status checks done before the first clinic opens, every page kept. Northgate, a clinic group, and the payer portal are invented examples.',
+    desk: {
+      clock: 'Mon 06:32',
+      value: { n: '06:32', label: 'both answers in your queue' },
+      tool: {
+        kind: 'table',
+        brand: 'sheets',
+        app: 'Google Sheets · Northgate',
+        title: 'Prior authorization queue',
+        cols: ['Request', 'Status', 'Patient', 'Payer'],
+        status: 1,
+        rows: [
+          ['PA-44817', '', 'M. Okonkwo', 'Payer A'],
+          ['PA-44902', '!More info', 'L. Fernandez', 'Payer A'],
+          ['PA-44731', '+Approved', 'D. Hartley', 'Payer B'],
+          ['PA-44788', '+Approved', 'S. Ibrahim', 'Payer C'],
+          ['PA-44845', 'Pending', 'T. Novak', 'Payer B'],
+        ],
+        shift: { before: 'Pending', after: 'Approved', tone: 'ok' },
+      },
+      toast: {
+        from: 'Auth agent 2',
+        title: 'Update 2 requests in your queue?',
+        body: 'PA-44817 is approved and PA-44902 needs more information. Screenshots of both pages are kept.',
+        no: 'Not now',
+        ok: 'Update queue',
+        done: 'Updated at 06:32',
+      },
+    },
   },
 
   uses: {

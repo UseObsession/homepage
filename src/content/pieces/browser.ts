@@ -57,7 +57,7 @@ export const browser: PiecePage = {
     ],
     who: 'A buyer persona at portal.supplier.example',
     note: 'Still signed in on day 30',
-    fleet: '1,000 profiles · every morning',
+    fleet: '1,000 profiles · 30,000 page visits a day',
     rows: [
       { at: '1 Nov · 07:00', kind: 'page.visited', text: 'portal.supplier.example/login · code sent to its inbox' },
       { at: '1 Nov · 07:00', kind: 'email.received', text: 'Your sign-in code is 274019' },
@@ -66,6 +66,31 @@ export const browser: PiecePage = {
       { at: '30 Nov · 07:00', kind: 'page.visited', text: 'Still signed in · no new code needed', tone: 'ok' },
     ],
     caption: 'Signed in once on 1 November and still signed in on the 30th, every page kept. The supplier portal is an invented example.',
+    desk: {
+      clock: 'Mon 07:01',
+      value: { n: '30 days', label: 'signed in without a new code' },
+      tool: {
+        kind: 'page',
+        brand: 'browser',
+        url: 'portal.supplier.example/prices',
+        title: 'Trade prices',
+        lines: [
+          { label: 'Session', value: 'Signed in since 1 Nov' },
+          { label: 'Sign-in code', value: 'Not needed today' },
+          { label: 'Items listed', value: '1,240' },
+          { label: 'Screenshot', value: 'Saved 30 Nov, 07:00' },
+        ],
+        shift: { before: 'Signed in on day 29', after: 'Still signed in', tone: 'ok' },
+      },
+      toast: {
+        from: 'Buyer persona',
+        title: 'Send today’s prices to the buyer team?',
+        body: 'Signed in since 1 Nov with no new code. Send the page and its screenshot to your team?',
+        no: 'Not now',
+        ok: 'Send to team',
+        done: 'Sent at 07:01',
+      },
+    },
   },
   can: {
     heading: 'Your agent uses any site the way a person does.',

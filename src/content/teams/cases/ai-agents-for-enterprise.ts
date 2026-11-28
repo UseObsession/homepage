@@ -53,7 +53,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Otto, an accounts agent at Kestrel Group',
     note: 'Every step logged, one agent, one name',
-    fleet: '1,200 agents · 14 teams · one bill',
+    fleet: '1,200 agents · 38,000 supplier calls a month',
     rows: [
       { at: 'Tue 09:02', kind: 'call.ended', text: 'Supplier called about invoice 4417 · 3 min 10 s · transcript kept' },
       { at: 'Tue 09:05', kind: 'email.received', text: 'Credit note sent by the supplier to otto@kestrel.example' },
@@ -61,6 +61,42 @@ export const useCase: TeamPage = {
       { at: 'Tue 09:07', kind: 'blueprint.result', text: 'Dispute logged with the credit note attached', tone: 'ok' },
     ],
     caption: 'One agent took a supplier’s call, caught the credit note and updated the portal, and every step is on the record. Kestrel Group is an invented example.',
+    desk: {
+      clock: 'Tue 09:07',
+      value: { n: '5 min', label: 'supplier call to logged dispute' },
+      tool: {
+        kind: 'mail',
+        brand: 'outlook',
+        app: 'Mail · otto@kestrel.example',
+        folder: 'Accounts payable',
+        list: [
+          { from: 'Dmitri Volkov', subject: 'Credit note for invoice 4417', when: '09:05' },
+          { from: 'Aiyana Begay', subject: 'Remittance advice, October', when: '08:41' },
+          { from: 'Hollis Freight', subject: 'Statement of account', when: '08:12' },
+          { from: 'Nkechi Eze', subject: 'Updated bank details form', when: 'Mon' },
+        ],
+        open: {
+          from: 'Dmitri Volkov',
+          to: 'otto@kestrel.example',
+          subject: 'Credit note for invoice 4417',
+          body: 'Thanks for the call. The credit note for the duplicated freight line on invoice 4417 is attached.',
+          when: '09:05',
+        },
+        reply: {
+          from: 'Otto',
+          body: 'Thank you, Dmitri. I’m an AI accounts agent at Kestrel Group. I’ve logged the credit note against invoice 4417 and marked it disputed until finance approves it.',
+          when: '09:07',
+        },
+      },
+      toast: {
+        from: 'Otto',
+        title: 'Log the credit note on invoice 4417?',
+        body: 'The supplier called at 09:02 and emailed the credit note. Otto will mark the invoice disputed.',
+        no: 'Edit first',
+        ok: 'Log the dispute',
+        done: 'Logged at 09:07',
+      },
+    },
   },
 
   uses: {

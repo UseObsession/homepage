@@ -34,7 +34,7 @@ export const test: KitPage = {
     ],
     who: 'Journey 14, a test persona at app.example',
     note: 'The day-7 email never came',
-    fleet: '60 journeys · run on every release',
+    fleet: '60 journeys · 1,800 emails checked a release',
     rows: [
       { at: 'Day 0 · 08:00', kind: 'page.visited', text: 'app.example/signup · screenshot saved' },
       { at: 'Day 0 · 08:00', kind: 'sms.received', text: 'Your code is 482913' },
@@ -43,6 +43,30 @@ export const test: KitPage = {
       { at: 'Day 7 · 23:59', kind: 'blueprint.result', text: 'Missing: the day-7 email never arrived', tone: 'fail' },
     ],
     caption: 'A test as long as your journey, down to the day-7 email that never came. app.example is an invented example.',
+    desk: {
+      clock: 'Mon 00:00',
+      value: { n: '7 days', label: 'watched after every release' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · App',
+        channel: '# releases',
+        style: 'channel',
+        messages: [
+          { from: 'Deploy bot', text: 'Release 4.12 is live: new onboarding emails for every new account.', when: '24 Nov' },
+          { from: 'Ana Silva', text: 'The sign-up journeys will follow it for the full first week.', when: '24 Nov' },
+          { from: 'Obsession', text: 'Journey 14: the day-7 email never arrived after release 4.12. The code, the welcome email and the day-2 email all came on time. Screenshots and the event log are attached.', when: '1 Dec', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Journey 14',
+        title: 'The day-7 email never arrived',
+        body: 'Journey 14 on release 4.12. The other steps came on time. Post it to #releases?',
+        no: 'Not now',
+        ok: 'Post to #releases',
+        done: 'Posted to #releases',
+      },
+    },
   },
 
   pieces: {

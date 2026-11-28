@@ -50,6 +50,42 @@ export const useCase: TeamPage = {
       { at: 'Thu 11:05', kind: 'blueprint.result', text: 'Transcript received · file marked complete', tone: 'ok' },
     ],
     caption: 'An applicant’s missing transcript chased by email and text until it arrived. Northvale University is an invented example.',
+    desk: {
+      clock: 'Mon 09:12',
+      value: { n: '3 days', label: 'checklist to complete file' },
+      tool: {
+        kind: 'mail',
+        brand: 'outlook',
+        app: 'Mail · admissions@northvale.example',
+        folder: 'Applicant enquiries',
+        list: [
+          { from: 'Amara Okafor', subject: 'Missing documents for my application', when: '09:12' },
+          { from: 'Joon-ho Baek', subject: 'Deadline for the scholarship', when: '08:47' },
+          { from: 'Sofia Lindqvist', subject: 'Reference letter sent', when: '08:20' },
+          { from: 'Tariq Haddad', subject: 'Can I defer to January?', when: 'Sun' },
+        ],
+        open: {
+          from: 'Amara Okafor',
+          to: 'admissions@northvale.example',
+          subject: 'Missing documents for my application',
+          body: 'Which documents do you still need from me? I applied on 3 November.',
+          when: '09:12',
+        },
+        reply: {
+          from: 'Ellis',
+          body: 'Hello Amara, I’m Ellis, an AI admissions agent at Northvale University. We still need your transcript and one reference. Both upload links are below.',
+          when: '09:12',
+        },
+      },
+      toast: {
+        from: 'Ellis',
+        title: 'Send Amara her checklist?',
+        body: 'Two items are still due: a transcript and one reference. Ellis will remind her by text on Wednesday.',
+        no: 'Edit first',
+        ok: 'Send checklist',
+        done: 'Sent at 09:12',
+      },
+    },
   },
 
   uses: {

@@ -46,7 +46,7 @@ export const team: TeamPage = {
     ],
     who: 'A new saver persona at kittiwake.example',
     note: 'Chat says fixed. The rate page says variable.',
-    fleet: '24 journeys · 6 competitors',
+    fleet: '24 journeys · 9,000 rate checks a month',
     rows: [
       { at: 'Tue · 07:00', kind: 'page.visited', text: 'kittiwake.example/apply · 5 steps · screenshots saved' },
       { at: 'Tue · 07:01', kind: 'sms.received', text: 'Your Kittiwake code is 318540' },
@@ -55,6 +55,36 @@ export const team: TeamPage = {
       { at: 'Tue · 07:04', kind: 'blueprint.result', text: 'The rate page says variable', tone: 'fail' },
     ],
     caption: 'A chat answer that disagrees with the rate page, caught the morning it changed. Kittiwake Bank is an invented example.',
+    desk: {
+      clock: 'Tue 07:05',
+      value: { n: '7 min', label: 'from a rate change to a finding' },
+      tool: {
+        kind: 'table',
+        brand: 'sheets',
+        app: 'Google Sheets · Kittiwake product',
+        title: 'Saver rate checks · Tuesday',
+        cols: ['Product', 'Status', 'Chat says', 'Rate page says'],
+        status: 1,
+        rows: [
+          ['1-year fixed saver', '', 'Fixed 12 months', 'Variable'],
+          ['Easy access saver', '+Matches', 'Variable', 'Variable'],
+          ['2-year fixed saver', '+Matches', 'Fixed 24 months', 'Fixed'],
+          ['Cash ISA', '+Matches', 'Variable', 'Variable'],
+          ['Notice saver', '+Matches', '90 days notice', '90 days'],
+          ['Kids saver', '!Rate being updated', '3.9%', '3.9%'],
+        ],
+        shift: { before: 'Checking', after: 'Mismatch', tone: 'fail' },
+        change: [{ col: 2, to: '“Fixed for 12 months”' }],
+      },
+      toast: {
+        from: 'Journey 9',
+        title: 'Chat and the rate page disagree',
+        body: 'Chat calls the 4.6% saver fixed for 12 months. The rate page says variable. Send it to the product team?',
+        no: 'Edit first',
+        ok: 'Send to product',
+        done: 'Sent to product',
+      },
+    },
   },
 
   uses: {

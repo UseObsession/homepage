@@ -57,6 +57,31 @@ export const useCase: TeamPage = {
       { at: '02:06', kind: 'webhook', text: 'Regression sent to #evals: this task passed on the last model' },
     ],
     caption: 'One task in a nightly suite: the agent typed the new address and never saved it, and the log shows the step. evals.example and shop.example are invented examples.',
+    desk: {
+      clock: 'Tue 02:06',
+      value: { n: '02:06', label: 'in #evals before the team wakes' },
+      tool: {
+        kind: 'term',
+        brand: 'terminal',
+        app: 'evals.example · nightly suite',
+        lines: [
+          { text: 'task 118 of 2,400 · update the delivery address', tone: 'dim' },
+          { text: 'shop.example/signin · screenshot saved', tone: 'dim' },
+          { text: 'sign-in code received by text', tone: 'ok' },
+          { text: 'order 4417 · new address typed, never saved', tone: 'dim' },
+          { text: 'no “Address updated” email after 5 minutes', tone: 'fail' },
+          { text: 'regression: this task passed on the last model', tone: 'fail' },
+        ],
+      },
+      toast: {
+        from: 'Task 118',
+        title: 'Send this regression to #evals?',
+        body: 'The agent typed the new address and never saved it. The log shows the step and the missing email.',
+        no: 'Edit first',
+        ok: 'Send to #evals',
+        done: 'Sent at 02:06',
+      },
+    },
   },
 
   uses: {

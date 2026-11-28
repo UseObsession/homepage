@@ -45,7 +45,7 @@ export const team: TeamPage = {
     ],
     who: 'Journey 3, a test persona at larkfield.example',
     note: 'A dead link, caught one minute in',
-    fleet: '12 journeys · every deploy',
+    fleet: '12 journeys · 4,800 runs a month',
     rows: [
       { at: 'Tue · 09:02', kind: 'page.visited', text: 'larkfield.example/signup · screenshot saved' },
       { at: 'Tue · 09:02', kind: 'sms.received', text: 'Your Larkfield code is 604117' },
@@ -54,6 +54,30 @@ export const team: TeamPage = {
       { at: 'Tue · 09:05', kind: 'webhook', text: 'Sent to #growth' },
     ],
     caption: 'A dead link in the welcome email, caught a minute after it arrived. Larkfield is an invented team calendar app.',
+    desk: {
+      clock: 'Tue 09:05',
+      value: { n: '4 min', label: 'median time to a dead link' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · Larkfield',
+        channel: '# growth',
+        style: 'channel',
+        messages: [
+          { from: 'Deploy bot', text: 'Release 5.2 is live: new welcome email for every new team.', when: '09:00' },
+          { from: 'Ines Duarte', text: 'Can someone check the welcome email links after the release?', when: '09:01' },
+          { from: 'Obsession', text: 'Journey 3: the code and the welcome email both came on time. The “Open the app” link leads to a closed staging site. Screenshot and event log attached.', when: '09:05', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Journey 3',
+        title: 'The welcome email has a dead link',
+        body: '“Open the app” leads to a closed staging site. Journey 3 found it a minute after the email arrived. Post it to #growth?',
+        no: 'Not now',
+        ok: 'Post to #growth',
+        done: 'Posted to #growth',
+      },
+    },
   },
 
   uses: {

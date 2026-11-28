@@ -41,7 +41,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Iris, the sign-up tester at Cobalt Desk',
     note: 'Verification email arrived after the code expired',
-    fleet: '14 journeys a night · 3 regions · one inbox each',
+    fleet: '14 journeys a night · 3 regions · 1,260 sign-up checks a month',
     rows: [
       { at: '02:00', kind: 'browser.page', text: 'Signed up on cobaltdesk.example · 14-day trial started' },
       { at: '02:00', kind: 'email.received', text: 'Verify your email · sent 02:00, arrived 02:11' },
@@ -49,6 +49,30 @@ export const useCase: TeamPage = {
       { at: '02:12', kind: 'blueprint.result', text: 'Sign-up blocked for new users · reported to #growth', tone: 'fail' },
     ],
     caption: 'A sign-up that failed at 02:00, found before the morning’s new users hit it. Cobalt Desk is an invented example.',
+    desk: {
+      clock: 'Tue 02:12',
+      value: { n: '11 min', label: 'verification email delay' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · Cobalt Desk',
+        channel: '# growth',
+        style: 'channel',
+        messages: [
+          { from: 'Hana Jung', text: 'Two trial users wrote in yesterday saying their verification code didn’t work.', when: 'Mon 16:20' },
+          { from: 'Noor Karimi', text: 'Can someone repeat the sign-up from scratch tonight?', when: 'Mon 16:34' },
+          { from: 'Iris', text: 'Sign-up fails for new users. The verification email was sent at 02:00 and arrived at 02:11, after the code had expired.', when: '02:12', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Iris',
+        title: 'Post this finding to #growth?',
+        body: 'A new trial user could not finish sign-up. The log has the email times and the browser screenshots.',
+        no: 'Edit first',
+        ok: 'Post to #growth',
+        done: 'Posted at 02:12',
+      },
+    },
   },
 
   uses: {

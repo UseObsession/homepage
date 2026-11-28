@@ -51,7 +51,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Buying agent 4 at corrin.example',
     note: 'Order, receipt and delivery matched',
-    fleet: '12 agents, one per clinic',
+    fleet: '12 agents · 1,400 orders a month',
     rows: [
       { at: 'Wed · 07:02', kind: 'page.visited', text: 'supplier.example/checkout · paid with Corrin’s card · $214.80 · screenshot saved' },
       { at: 'Wed · 07:03', kind: 'email.received', text: 'Order confirmation SO-88412 · 12 cases of gloves · $214.80' },
@@ -60,6 +60,31 @@ export const useCase: TeamPage = {
       { at: 'Fri · 11:19', kind: 'blueprint.result', text: 'SO-88412 matched: order, receipt and delivery', tone: 'ok' },
     ],
     caption: 'One reorder from checkout to delivery: the page, the confirmation and each delivery text, dated in one log. Corrin, a clinic group, and its supplier are invented examples.',
+    desk: {
+      clock: 'Wed 07:02',
+      value: { n: '9 min', label: 'median time to a matched order' },
+      tool: {
+        kind: 'page',
+        brand: 'browser',
+        url: 'supplier.example/checkout',
+        title: 'Checkout · Corrin Eastgate clinic',
+        lines: [
+          { label: 'Item', value: '12 cases of gloves' },
+          { label: 'Total', value: '$214.80' },
+          { label: 'Limit', value: '$400 per order' },
+          { label: 'Pays with', value: 'Corrin’s card' },
+        ],
+        shift: { before: 'Awaiting approval', after: 'Order SO-88412 placed', tone: 'ok' },
+      },
+      toast: {
+        from: 'Buying agent 4',
+        title: 'Approve the glove reorder?',
+        body: '12 cases for $214.80 on Corrin’s card, inside the $400 limit. The agent pays only when you approve.',
+        no: 'Not now',
+        ok: 'Approve the order',
+        done: 'Order placed at 07:02',
+      },
+    },
   },
 
   uses: {

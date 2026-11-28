@@ -61,6 +61,32 @@ export const train: KitPage = {
       { at: '00:04', kind: 'score', text: 'Every step passed', tone: 'ok' },
     ],
     caption: 'One run among thousands: sign-up, code, basket and checkout, scored from the log. The lab and shop are invented examples.',
+    desk: {
+      clock: 'Sat 00:04',
+      value: { n: '10,000', label: 'runs scored overnight' },
+      tool: {
+        kind: 'term',
+        brand: 'terminal',
+        app: 'Terminal · eval-runner',
+        lines: [
+          { text: '$ node run.ts --run 4812', tone: 'cmd' },
+          { text: 'persona ready for run 4,812', tone: 'dim' },
+          { text: '00:00  page.visited  shop.example/signup', tone: 'dim' },
+          { text: '00:01  sms.received  code 730215 entered', tone: 'ok' },
+          { text: '00:03  basket total £42.10 matches the task', tone: 'ok' },
+          { text: '00:04  checkout reached, stopped before payment', tone: 'dim' },
+          { text: 'score: every step passed', tone: 'ok' },
+        ],
+      },
+      toast: {
+        from: 'Run 4,812',
+        title: 'Add run 4,812 to tonight’s results?',
+        body: 'Every step passed, from sign-up to checkout. Add it to the benchmark set?',
+        no: 'Not now',
+        ok: 'Add to results',
+        done: 'Added at 00:04',
+      },
+    },
   },
 
   pieces: {

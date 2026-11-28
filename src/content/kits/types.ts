@@ -1,5 +1,6 @@
 import type { KitId } from '../kitPaths'
 import type { PieceId, PriceKey } from '../prices'
+import type { SceneDesk } from '../stage'
 import type { Cta, Faq, Final, Meta, PersonaIcon } from '../types'
 
 /* The words of a kit's own page (/blueprints/SLUG, 22 Nov 2026), drawn by pages/Kit.tsx in this order: the hero (the job, in
@@ -18,7 +19,9 @@ export type KitPage = {
   name: string
   meta: Meta
   hero: { headline: string; sub: string }
-  scene: { steps: KitStep[]; who: string; note: string; fleet: string; rows: KitRow[]; caption: string; real?: boolean }
+  /* `desk` draws the scene as the reader's own day on a desktop (components/stage/StageScene, 29 Nov 2026); without it the
+     scene is the product window (components/kit/KitScene). */
+  scene: { steps: KitStep[]; who: string; note: string; fleet: string; rows: KitRow[]; caption: string; real?: boolean; desk?: SceneDesk }
   /* The pieces this job uses, each with what it does here. Names and addresses come from the piece pages. */
   pieces: { heading: string; line: string; items: { piece: PieceId; line: string }[]; prices: PriceKey[] }
   /* The blueprints in this kit, by slug (content/recipes): names and lines come from each blueprint's own file. */

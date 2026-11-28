@@ -57,6 +57,30 @@ export const useCase: TeamPage = {
       { at: 'Tue 12:17', kind: 'blueprint.result', text: 'Booked Thu 09:30 · confirmation texted', tone: 'ok' },
     ],
     caption: 'A missed call turned into a booking in three minutes. Meadowvale Clinics is an invented example.',
+    desk: {
+      clock: 'Tue 12:17',
+      value: { n: '3 min', label: 'missed call to booking' },
+      tool: {
+        kind: 'chat',
+        brand: 'messages',
+        app: 'Messages',
+        channel: '+1 614 555 0142',
+        style: 'bubbles',
+        messages: [
+          { from: 'Robin', text: 'Sorry we missed you. Want to book a visit?', when: 'Tue 12:14', agent: true },
+          { from: 'Patient', text: 'Thursday morning please.', when: 'Tue 12:16' },
+          { from: 'Robin', text: 'Booked for Thursday at 09:30 at Meadowvale Clinics. I’m an AI assistant, and the front desk can change it any time.', when: 'Tue 12:17', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Robin',
+        title: 'Confirm the Thursday 09:30 visit?',
+        body: 'A new patient asked for Thursday morning. The booking goes to your scheduling system with the text.',
+        no: 'Not now',
+        ok: 'Confirm booking',
+        done: 'Booked at 12:17',
+      },
+    },
   },
 
   uses: {

@@ -1,3 +1,4 @@
+import type { KitId } from './kitPaths'
 /* The content contract. Every page's words live in src/content as data of these types; components never hold copy.
    Copy rules: docs/REBUILD.md, "Copy". Screens are names of src/screens/NAME.tsx (see components/AppScreen). */
 
@@ -1292,8 +1293,25 @@ export type HomeProblem = {
     event: { label: string; none: string; at: string; name: string; text: string; borrowed?: { at: string; name: string; text: string } }
   }
   blueprints: { title: string; line: string; slugs: string[]; runs: string; out: string; link: Cta }
+  /* 29 Nov 2026 (Seun: "realism like the with and without employee login ... premium amazing"): the card drawn as the
+     company's own desktop, a Gmail inbox, the phone's Messages and the booking system's activity log, first on a person's
+     borrowed login and then equipped by Obsession (components/stage/IdentityDesk). Each pair is { borrowed, equipped }. */
+  desk?: IdentityDesk
   caption: string
   link: Cta
+}
+type Pair = { borrowed: string; equipped: string }
+export type IdentityDesk = {
+  clock: string
+  /* Who the desktop is signed in as. */
+  user: Pair
+  mail: { app: string; who: Pair; rows: { from: string; subject: string; when: string; tag?: Pair; hot?: boolean }[] }
+  phone: { who: Pair; them: { from: string; text: string; when: string }; reply: { text: string; when: string }; none: string }
+  log: { app: string; title: string; cols: string[]; hot: { when: string; change: string; by: Pair; pill: Pair }; rows: string[][] }
+  /* The hairline note for each state, 8 words or fewer. */
+  notes: Pair
+  /* The pieces strip under the desk: its label and the pointer's cue. */
+  own: string
 }
 export type PieceIdLite = 'email' | 'phone' | 'messaging' | 'browser' | 'sandbox' | 'personas'
 
@@ -1325,8 +1343,15 @@ export type HomeTeams = {
     sentence: (string | { v: string })[]
     note?: string
     result: { where: string; app: string; at: string; title: string; lines: { tone: HomeTeamsTone; text: string }[] }
+    /* The same job across the fleet, as the scene docks show it ("60 agents · 2,400 leads a week"): the last part counts up. */
+    scale: string
+    /* The latest items in the team's own tool under the result, so the reader sees work moving, not one message. */
+    feed: { a: string; b: string; tone: HomeTeamsTone }[]
     kpis: string[]
   }[]
+  /* The setup window's button the pointer presses, and the dock's scale line. */
+  run: string
+  built: string
   includes: { heading: string; items: { icon: PersonaIcon; name: string; line: string }[] }
   primary: Cta
   secondary: Cta
@@ -1338,4 +1363,10 @@ export type HomeBlueprints = {
   unit: { one: string; many: string }
   more: string
   all: { label: string; to: string }
+  /* Home's own order of the types and the blueprints each card leads with, from the clean n8n read (29 Nov 2026): what
+     builders build most and what buyers pay for first. Each type's card line in the buyer's words. Blueprints left out
+     of `lead` follow in their type's own order. */
+  order: KitId[]
+  lead: Partial<Record<KitId, string[]>>
+  lines: Partial<Record<KitId, string>>
 }

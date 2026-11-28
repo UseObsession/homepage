@@ -42,7 +42,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Login journey, 2 test users at ledgerly.example',
     note: 'The UK code never came',
-    fleet: '80 test users · 12 countries',
+    fleet: '80 test users · 9,600 codes a month',
     rows: [
       { at: '14:02', kind: 'page.visited', text: 'ledgerly.example/login · code requested · screenshot saved' },
       { at: '14:02', kind: 'sms.received', text: 'US +1 · Your Ledgerly code is 604218 · 4 s' },
@@ -50,6 +50,36 @@ export const useCase: TeamPage = {
       { at: '14:12', kind: 'blueprint.result', text: 'UK +44 · no code after 10 min · release 7.4 flagged', tone: 'fail' },
     ],
     caption: 'The US code came in 4 seconds and the UK code never came, so release 7.4 was flagged. Ledgerly is an invented example.',
+    desk: {
+      clock: 'Tue 14:12',
+      value: { n: '4 s', label: 'median time to a US code' },
+      tool: {
+        kind: 'table',
+        brand: 'airtable',
+        app: 'Airtable · Ledgerly QA',
+        title: 'Release 7.4 · login codes',
+        cols: ['Country', 'Status', 'Channel', 'Time to code'],
+        status: 1,
+        rows: [
+          ['United Kingdom +44', '', 'Text', 'Waiting'],
+          ['United States +1', '+Received', 'Text', '4 s'],
+          ['United States +1', '+Received', 'Email', '9 s'],
+          ['Germany +49', '+Received', 'Text', '7 s'],
+          ['Canada +1', '+Received', 'Text', '5 s'],
+          ['Ireland +353', '+Received', 'Text', '8 s'],
+        ],
+        shift: { before: 'Waiting', after: 'No code', tone: 'fail' },
+        change: [{ col: 3, to: 'None in 10 min' }],
+      },
+      toast: {
+        from: 'Test user 2',
+        title: 'The UK login code never came',
+        body: 'No code after 10 minutes on release 7.4. The US code took 4 seconds. Flag the release to engineering?',
+        no: 'Not now',
+        ok: 'Flag release 7.4',
+        done: 'Release 7.4 flagged',
+      },
+    },
   },
 
   uses: {

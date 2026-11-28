@@ -35,7 +35,7 @@ export const team: TeamPage = {
     ],
     who: 'A test lead on the demo form at northwind.example',
     note: '11 h 32 min to the first call',
-    fleet: '40 test leads a month',
+    fleet: '40 test leads · 1,800 forms timed a month',
     rows: [
       { at: 'Tue 21:40', kind: 'page.visited', text: 'northwind.example/demo · form sent · screenshot saved' },
       { at: 'Tue 21:41', kind: 'email.received', text: 'Thanks for your interest · automatic reply' },
@@ -43,6 +43,36 @@ export const team: TeamPage = {
       { at: 'Wed 09:13', kind: 'blueprint.result', text: 'Speed to lead sent to the CRM, by form' },
     ],
     caption: 'A lead sent at 21:40 heard from a person at 09:12 the next day. Northwind is an invented example.',
+    desk: {
+      clock: 'Wed 09:13',
+      value: { n: '11 h 32', label: 'median wait to a first call' },
+      tool: {
+        kind: 'table',
+        brand: 'salesforce',
+        app: 'Salesforce · Northwind sales',
+        title: 'Demo form · speed to lead',
+        cols: ['Lead source', 'Status', 'Form sent', 'First call'],
+        status: 1,
+        rows: [
+          ['Demo form · test lead', '', 'Tue 21:40', 'Waiting'],
+          ['Pricing page chat', '+Called', 'Tue 14:02', '4 min'],
+          ['Webinar sign-up', '+Called', 'Mon 16:30', '2 h 10 min'],
+          ['Partner referral', '+Called', 'Mon 11:15', '9 min'],
+          ['Contact form', '!Waiting', 'Mon 20:45', 'Waiting'],
+          ['Free trial', '+Called', 'Mon 10:05', '6 min'],
+        ],
+        shift: { before: 'Waiting', after: 'Called late', tone: 'fail' },
+        change: [{ col: 3, to: '11 h 32 min' }],
+      },
+      toast: {
+        from: 'Journey 11',
+        title: 'The demo form waited 11 h 32 min',
+        body: 'A test lead sent at 21:40 heard from a rep at 09:12. Add the timing to the lead record?',
+        no: 'Not now',
+        ok: 'Add to Salesforce',
+        done: 'Added to Salesforce',
+      },
+    },
   },
 
   uses: {

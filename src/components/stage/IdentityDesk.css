@@ -1,0 +1,114 @@
+/* Home's borrowed-login desk (IdentityDesk.tsx), on the scene desks' look (StageScene.css) and the design system's tokens.
+   At rest it is the agent equipped, every window finished. Motion lives only under prefers-reduced-motion: no-preference. */
+
+.id-desk { position: relative; display: grid; gap: var(--ob-space-12); min-width: 0; --rs-tone: var(--ob-success); --rs-tone-bg: var(--ob-success-bg); }
+.id-desk[data-state='borrowed'] { --rs-tone: var(--ob-warning); --rs-tone-bg: var(--ob-warning-bg); }
+
+/* The switch: the reader's control, above the desk. */
+.id-switch { display: inline-flex; justify-self: start; gap: 2px; padding: 3px; border: var(--ob-border-hair) solid var(--ob-line); border-radius: var(--ob-radius-pill); background: var(--ob-bg-sunken); }
+.id-switch__opt {
+  position: relative;
+  min-height: 36px;
+  padding: 0 var(--ob-space-16);
+  border: var(--ob-border-hair) solid transparent;
+  border-radius: var(--ob-radius-pill);
+  background: none;
+  font: var(--ob-type-small);
+  color: var(--ob-text-2);
+  cursor: pointer;
+  transition: color var(--ob-dur-base) var(--ob-ease-out), background-color var(--ob-dur-base) var(--ob-ease-out), border-color var(--ob-dur-base) var(--ob-ease-out);
+}
+.id-switch__opt[aria-pressed='true'] { color: var(--ob-text); background: var(--ob-surface-raised, var(--ob-surface)); border-color: var(--ob-line-strong); box-shadow: var(--ob-shadow-1, none); }
+.id-switch__opt:focus-visible { outline: var(--ob-focus-width, 2px) solid var(--ob-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .id-switch__opt[aria-pressed='false']:hover { color: var(--ob-text); } }
+
+/* The menu bar: whose desktop this is. */
+.id-user { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--ob-text); }
+.id-user__av { display: inline-grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ob-warning-bg); color: var(--ob-warning); font: 600 12px / 1 var(--ob-font-sans); }
+.id-user__av.is-agent { background: var(--ob-text); color: var(--ob-bg); }
+.id-clock { margin-left: var(--ob-space-12); }
+
+/* The windows: the inbox and the phone side by side, the activity log under them. */
+.id-wins { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: 'mail phone' 'log log'; gap: var(--ob-space-12); padding: var(--ob-space-16); }
+.id-wins .rs-win { position: relative; transform-origin: 50% 50%; }
+.id-mail { grid-area: mail; }
+.id-phone { grid-area: phone; }
+.id-log { grid-area: log; }
+.id-addr { font-family: var(--ob-font-mono); font-size: 12px; transition: color var(--ob-dur-slow, 0.5s) var(--ob-ease-out); }
+.id-addr.is-borrowed { color: var(--ob-warning); }
+.id-addr.is-own { color: var(--ob-text); }
+
+.id-mail__list { list-style: none; margin: 0; padding: var(--ob-space-8); display: grid; gap: 2px; }
+.id-mail__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'from when' 'subj subj' 'tag tag'; gap: 2px var(--ob-space-8); padding: var(--ob-space-8); border-radius: var(--ob-radius-sm); }
+.id-mail__row.is-hot { background: rgb(var(--ob-tint-rgb) / 0.06); box-shadow: inset 2px 0 0 var(--rs-tone); }
+.id-mail__from { grid-area: from; font: 600 12.5px / 1.3 var(--ob-font-sans); color: var(--ob-text); }
+.id-mail__subj { grid-area: subj; font: 400 12.5px / 1.35 var(--ob-font-sans); color: var(--ob-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.id-mail__row time { grid-area: when; font: 400 12px / 1.3 var(--ob-font-sans); color: var(--ob-text-3); }
+.id-tag { grid-area: tag; justify-self: start; margin-top: 2px; padding: 1px 8px; border-radius: var(--ob-radius-pill); font: 500 12px / 1.4 var(--ob-font-sans); transition: color var(--ob-dur-slow, 0.5s) var(--ob-ease-out), background-color var(--ob-dur-slow, 0.5s) var(--ob-ease-out); }
+.id-tag.is-borrowed { color: var(--ob-warning); background: var(--ob-warning-bg); }
+.id-tag.is-own { color: var(--ob-success); background: var(--ob-success-bg); }
+
+.id-thread { grid-template-rows: minmax(0, 1fr); }
+.id-thread .rs-chat__list { justify-content: flex-start; padding-top: var(--ob-space-16); }
+.id-none { align-self: flex-end; padding: 4px 10px; border: var(--ob-border-hair) dashed var(--ob-warning); border-radius: var(--ob-radius-pill); font: 500 12px / 1.4 var(--ob-font-sans); color: var(--ob-warning); }
+
+.id-log .rs-table { grid-template-rows: minmax(0, 1fr); }
+.id-log .rs-table__scroll { padding: var(--ob-space-4) var(--ob-space-8) var(--ob-space-8); }
+.id-log tr.is-hot td:first-child { box-shadow: inset 2px 0 0 var(--rs-tone); }
+.id-by { display: inline-flex; align-items: center; gap: var(--ob-space-8); }
+
+/* The pieces that give it each of those, under the desk. */
+.id-own { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ob-space-6); margin: 0; }
+.id-own__label { margin-right: var(--ob-space-4); font: var(--ob-type-caption); color: var(--ob-text-3); }
+.id-own__piece {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 var(--ob-space-12) 0 var(--ob-space-8);
+  border: var(--ob-border-hair) solid var(--ob-line);
+  border-radius: var(--ob-radius-pill);
+  font: var(--ob-type-caption);
+  color: var(--ob-text);
+  text-decoration: none;
+  transition: border-color var(--ob-dur-base) var(--ob-ease-out), translate var(--ob-dur-base) var(--ob-ease-out), opacity var(--ob-dur-slow, 0.5s) var(--ob-ease-out);
+}
+.id-own__piece svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.id-own__piece:focus-visible { outline: var(--ob-focus-width, 2px) solid var(--ob-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .id-own__piece:hover { border-color: var(--ob-line-strong); translate: 0 -2px; } }
+.id-desk[data-state='borrowed'] .id-own__piece { opacity: 0.5; }
+
+.id-note { justify-content: flex-start; }
+.id-pointer { z-index: 8; }
+
+@media (max-width: 720px) {
+  .id-wins { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'mail' 'phone' 'log'; padding: var(--ob-space-12); }
+  .id-user { display: none; }
+  .id-clock { margin-left: auto; }
+  .id-log th:nth-child(1), .id-log td:nth-child(1) { display: none; }
+  .id-by { flex-wrap: wrap; gap: 4px 8px; }
+  .id-switch { justify-self: stretch; }
+  .id-switch__opt { flex: 1; padding: 0 var(--ob-space-8); }
+}
+
+/* ---- Motion, only for readers who allow it ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .id-desk.is-live .rs-win { transition: opacity 600ms var(--ob-ease-out), transform 700ms cubic-bezier(.65, 0, .35, 1), filter 600ms var(--ob-ease-out); }
+  .id-desk.is-live[data-focus='mail'] .rs-win:not(.id-mail),
+  .id-desk.is-live[data-focus='phone'] .rs-win:not(.id-phone),
+  .id-desk.is-live[data-focus='log'] .rs-win:not(.id-log) { opacity: 0.5; filter: saturate(0.6); }
+  .id-desk.is-live[data-focus='mail'] .id-mail,
+  .id-desk.is-live[data-focus='phone'] .id-phone,
+  .id-desk.is-live[data-focus='log'] .id-log { transform: scale(1.025); }
+  .id-desk.is-live .id-reply { animation: id-land 600ms var(--ob-ease-out) both; }
+  .id-desk.is-live .id-none { animation: id-land 600ms var(--ob-ease-out) both; }
+  .id-desk.is-live .rs-note { transition: opacity 500ms var(--ob-ease-out); }
+  .id-desk.is-live .rs-note:not(.is-in) { opacity: 0; }
+  .id-desk.is-live .rs-note i { transform-origin: left; transition: transform 500ms var(--ob-ease-out); }
+  .id-desk.is-live .rs-note:not(.is-in) i { transform: scaleX(0); }
+  .id-switch__opt.is-press { animation: rs-press 260ms var(--ob-ease-out) both; }
+}
+@keyframes id-land { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
+  .id-desk.is-live[data-focus] .rs-win { transform: none; }
+}

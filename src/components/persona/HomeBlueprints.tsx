@@ -15,7 +15,8 @@ import './HomeBlueprints.css'
    colour, as James's blueprint tiles did: a faint glow from its top corner and the colour on its icon (styles/accents.css). The cards rise in order once, when
    the grid enters the view; nothing moves under prefers-reduced-motion, and nothing hides before the page's script arms
    the grid. Words: content/pages/home.ts (homeBlueprints); each type's name and line from content/kitPaths, its
-   blueprints from content/kits, each blueprint's name from its own file. */
+   blueprints from content/kits, each blueprint's name from its own file. 29 Nov 2026: the order of the cards, the blueprints
+   each leads with and the card lines follow the clean n8n read (what builders build most and buyers pay for first). */
 
 const SHOW = 3
 const nameOf = Object.fromEntries(catalog.recipes.map((r) => [r.slug, r.name]))
@@ -51,8 +52,12 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
         </div>
 
         <ul ref={ref} className={'h-bp__grid' + (inView ? ' is-in' : '')} data-armed={armed ? '' : undefined}>
-          {kitLinks.map((k, i) => {
-            const slugs = slugsOf[k.id] ?? []
+          {words.order.map((id, i) => {
+            const k = kitLinks.find((l) => l.id === id)
+            if (!k) return null
+            const own = slugsOf[k.id] ?? []
+            const lead = (words.lead[k.id] ?? []).filter((s) => own.includes(s))
+            const slugs = [...lead, ...own.filter((s) => !lead.includes(s))]
             const rest = slugs.length - SHOW
             return (
               <li className="h-bp__card" key={k.id} style={{ ['--i' as string]: i }} data-reader={k.reader}>
@@ -66,7 +71,7 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
                   </span>
                   <Chev className="h-bp__chev" />
                 </Link>
-                <p className="h-bp__line">{k.line}</p>
+                <p className="h-bp__line">{words.lines[k.id] ?? k.line}</p>
                 <ul className="h-bp__list">
                   {slugs.slice(0, SHOW).map((s) => (
                     <li key={s}>

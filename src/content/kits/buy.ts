@@ -52,7 +52,7 @@ export const buy: KitPage = {
     ],
     who: 'Purchasing agent 2 at a restaurant group with 18 sites',
     note: 'Basket to delivery date, in your sheet',
-    fleet: '18 agents, one per site',
+    fleet: '18 agents · 6,400 orders a month',
     rows: [
       { at: '09:12', kind: 'page.visited', text: 'supplies.example · 12 cases of takeaway boxes in the basket' },
       { at: '09:13', kind: 'page.visited', text: 'Checkout · paid with the group’s card ending 4417' },
@@ -61,6 +61,36 @@ export const buy: KitPage = {
       { at: '11:40', kind: 'webhook', text: 'Order, amount and delivery date added to your sheet', tone: 'ok' },
     ],
     caption: 'One reorder from basket to delivery date, every step kept. The restaurant group and supplier are invented examples.',
+    desk: {
+      clock: 'Tue 09:13',
+      value: { n: '1 min', label: 'from basket to confirmed order' },
+      tool: {
+        kind: 'table',
+        brand: 'sheets',
+        app: 'Google Sheets · Harbour & Pine',
+        title: 'Supplies reorders',
+        cols: ['Site', 'Order', 'Amount', 'Delivery'],
+        rows: [
+          ['Bankside', 'Reorder due', '£318.40', 'Pending'],
+          ['Mill Lane', '+Delivered', '£204.10', 'Mon'],
+          ['Quay Street', '+Ordered', '£276.00', 'Wed'],
+          ['Castle Road', '! Awaiting stock', '£189.50', 'Fri'],
+          ['Park Row', '+Delivered', '£352.80', 'Mon'],
+          ['Hill Top', '+Ordered', '£241.30', 'Thu'],
+        ],
+        status: 1,
+        shift: { before: 'Reorder due', after: 'SX-20931 ordered', tone: 'ok' },
+        change: [{ col: 3, to: 'Thu' }],
+      },
+      toast: {
+        from: 'Purchasing agent 2',
+        title: 'Place the supplies order for Bankside?',
+        body: '12 cases of takeaway boxes, £318.40 on the group’s card ending 4417.',
+        no: 'Not now',
+        ok: 'Approve order',
+        done: 'Order SX-20931 placed',
+      },
+    },
   },
 
   pieces: {

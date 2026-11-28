@@ -43,7 +43,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Nine agents at Tallow, four teams',
     note: 'Four teams covered before the first hire',
-    fleet: '15 people · 9 agents · 4 teams · one bill',
+    fleet: '15 people · 9 agents · 4 teams · 3,800 tasks a month',
     rows: [
       { at: '09:12', kind: 'call.ended', text: 'Sales · demo request called back in 44 s · meeting booked Thursday' },
       { at: '10:30', kind: 'email.sent', text: 'Support · refund question answered from your policy · ticket closed' },
@@ -51,6 +51,30 @@ export const useCase: TeamPage = {
       { at: '14:09', kind: 'blueprint.result', text: 'Product · release 3.8 stopped the welcome email · sent to #eng', tone: 'fail' },
     ],
     caption: 'One day at a 15-person startup: four teams’ first jobs, each run by an agent of its own. Tallow is an invented example.',
+    desk: {
+      clock: 'Wed 14:09',
+      value: { n: '44 s', label: 'median demo call-back' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · Tallow',
+        channel: '# eng',
+        style: 'channel',
+        messages: [
+          { from: 'Priya Nair', text: 'Release 3.8 is live. Rollback is ready if anything looks off.', when: '14:02' },
+          { from: 'Tomás Reyes', text: 'Has anyone tried the new sign-up flow yet?', when: '14:06' },
+          { from: 'Sign-up check', text: 'Release 3.8 stopped the welcome email. I signed up as a new user at 14:09 and nothing arrived. Release 3.7 sent it within a minute.', when: '14:09', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Sign-up check',
+        title: 'Post this finding to #eng?',
+        body: 'A new user signed up on release 3.8 and got no welcome email. The log has the screenshots.',
+        no: 'Edit first',
+        ok: 'Post to #eng',
+        done: 'Posted at 14:09',
+      },
+    },
   },
 
   uses: {

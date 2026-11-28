@@ -35,7 +35,7 @@ export const watch: KitPage = {
     ],
     who: 'A member persona at kestrelhome.example, a competitor',
     note: 'Members pay £19. The public page says £24.',
-    fleet: '30 competitors · read every morning',
+    fleet: '30 competitors · 2,100 pages and emails read a week',
     rows: [
       { at: 'Mon 06:00', kind: 'page.visited', text: 'Public page: Starter set at £24 · screenshot saved' },
       { at: 'Mon 06:01', kind: 'page.visited', text: 'Signed in as a member: the same set at £19 · screenshot saved' },
@@ -44,6 +44,30 @@ export const watch: KitPage = {
       { at: 'Mon 06:03', kind: 'webhook', text: 'Posted to #pricing in Slack' },
     ],
     caption: 'A member price and a members-only email that a public price check never sees. Kestrel Home is an invented example.',
+    desk: {
+      clock: 'Mon 06:03',
+      value: { n: '06:03', label: 'in Slack before stand-up' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · Fernway Home',
+        channel: '# pricing',
+        style: 'channel',
+        messages: [
+          { from: 'Maya Chen', text: 'Kestrel’s sales jumped last week and their public prices haven’t moved. What are we missing?', when: 'Fri 17:40' },
+          { from: 'Leo Hart', text: 'Their Starter set still shows £24 on the site.', when: 'Fri 17:52' },
+          { from: 'Obsession', text: 'Kestrel Home members pay £19 for the Starter set; the public page shows £24. Members also got an extra 10% off this week. Both screenshots are attached.', when: '06:03', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Member persona',
+        title: 'Kestrel members pay £19, not £24',
+        body: 'Found while signed in as a member this morning. Post it to #pricing with both screenshots?',
+        no: 'Not now',
+        ok: 'Post to #pricing',
+        done: 'Posted to #pricing',
+      },
+    },
   },
 
   pieces: {

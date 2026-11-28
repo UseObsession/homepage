@@ -42,7 +42,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Juno, the agent at Cedar Studio',
     note: 'Enquiry answered while you worked',
-    fleet: '10,000 freelancers · an agent each',
+    fleet: '10,000 agents · 62,000 enquiries a month',
     rows: [
       { at: 'Tue 14:02', kind: 'call.ended', text: 'Missed call from a new number · you were on a client call' },
       { at: 'Tue 14:02', kind: 'sms.received', text: '“Hi, I need a brand refresh for a launch in March.”' },
@@ -50,6 +50,42 @@ export const useCase: TeamPage = {
       { at: 'Tue 14:10', kind: 'blueprint.result', text: 'Call booked Thu 10:00 · summary sent to you', tone: 'ok' },
     ],
     caption: 'A new client booked while the designer was on another call. Cedar Studio is an invented example.',
+    desk: {
+      clock: 'Tue 14:09',
+      value: { n: '7 min', label: 'median first reply' },
+      tool: {
+        kind: 'mail',
+        brand: 'gmail',
+        app: 'Gmail · Cedar Studio',
+        folder: 'Inbox',
+        list: [
+          { from: 'Nadia Rahman', subject: 'Brand refresh, brief and budget', when: '14:09' },
+          { from: 'Invoice reminders', subject: 'Invoice 0231 is due Friday', when: '11:20' },
+          { from: 'Owen Price', subject: 'Re: logo files', when: '09:48' },
+          { from: 'Studio newsletter', subject: 'Ten type pairings for 2027', when: 'Mon' },
+        ],
+        open: {
+          from: 'Nadia Rahman',
+          to: 'Cedar Studio',
+          subject: 'Brand refresh, brief and budget',
+          body: 'Thanks for the text. We launch in March and need a new logo, site colours and a one-page guide. The budget is agreed. Could we talk this week?',
+          when: '14:09',
+        },
+        reply: {
+          from: 'Juno, for Cedar Studio',
+          body: 'Thanks, Nadia, that is clear. I am Cedar Studio’s AI assistant. A call is free on Thursday at 10:00. Shall I book it in the diary? Your brief goes to the designer today.',
+          when: '14:10',
+        },
+      },
+      toast: {
+        from: 'Juno',
+        title: 'Book Nadia for Thursday at 10:00?',
+        body: 'Brand refresh for a March launch. The designer was with a client.',
+        no: 'Edit first',
+        ok: 'Send and book',
+        done: 'Booked Thu 10:00',
+      },
+    },
   },
 
   uses: {

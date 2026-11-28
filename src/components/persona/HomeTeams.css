@@ -41,15 +41,52 @@
 
 /* ---- The blueprint's window: the product's chrome, three numbered steps inside ---- */
 .h-tm__main { display: grid; gap: var(--ob-space-12); min-width: 0; }
+/* 29 Nov 2026: the window sits on a desktop (the scene desks' look, components/stage/StageScene.css): Obsession's setup on
+   the left, the team's own tool on the right where the result lands, and the dock with the same job across the fleet. */
+.h-tm__desk { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: var(--ob-space-16); padding: var(--ob-space-20); }
+.h-tm__desk--own { grid-template-columns: minmax(0, 1fr); }
 .h-tm__win {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border: var(--ob-border-hair) solid var(--ob-line-strong);
-  border-radius: var(--ob-radius-xl);
+  border-radius: var(--ob-radius-lg);
   background: var(--ob-surface);
   box-shadow: var(--ob-shadow-3);
+  transform-origin: 40% 50%;
 }
+.h-tm__ob { display: inline-grid; flex: none; place-items: center; width: 18px; height: 18px; margin-left: calc(-1 * var(--ob-space-4)); border-radius: 5px; background: var(--ob-text); color: var(--ob-bg); }
+.h-tm__tool.rs-win { position: relative; margin-top: var(--ob-space-48); transform-origin: 60% 30%; }
+.h-tm__tool .h-tm__msg { padding: var(--ob-space-16); border: 0; border-radius: 0; background: none; gap: var(--ob-space-12); }
+.h-tm__post { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: var(--ob-space-12); align-items: start; }
+.h-tm__post-body { display: grid; gap: var(--ob-space-8); min-width: 0; }
+.h-tm__run { display: flex; margin: var(--ob-space-4) 0 0; }
+.h-tm__go {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ob-space-6);
+  min-height: 34px;
+  padding: 0 var(--ob-space-16) 0 var(--ob-space-12);
+  border-radius: var(--ob-radius-pill);
+  background: var(--ob-text);
+  color: var(--ob-bg);
+  font: var(--ob-type-small);
+  font-weight: var(--ob-weight-medium, 500);
+}
+.h-tm__go svg { width: 12px; height: 12px; fill: currentColor; }
+.h-tm__pointer { position: absolute; left: 62%; top: 58%; z-index: 3; width: 20px; height: 20px; pointer-events: none; opacity: 0; }
+.h-tm__pointer svg { width: 20px; height: 20px; fill: var(--ob-text); stroke: var(--ob-bg); stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)); }
+.h-tm__dock { margin: 0; }
+.h-tm__feed { list-style: none; margin: 0; padding: var(--ob-space-8) 0 0; display: grid; gap: 2px; border-top: var(--ob-border-hair) solid var(--ob-line); }
+.h-tm__feed li { display: grid; grid-template-columns: 7px minmax(0, auto) minmax(0, 1fr); align-items: baseline; gap: var(--ob-space-8); padding: 6px var(--ob-space-4); font: 400 12.5px / 1.4 var(--ob-font-sans); color: var(--ob-text-2); }
+.h-tm__feed i { width: 7px; height: 7px; border-radius: 50%; translate: 0 -1px; background: var(--ob-text-3); }
+.h-tm__feed b { font-weight: 500; color: var(--ob-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-tm__feed span { text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-tm__feed [data-tone='ok'] i { background: var(--ob-success); }
+.h-tm__feed [data-tone='warn'] i { background: var(--ob-warning); }
+.h-tm__feed [data-tone='fail'] i { background: var(--ob-danger); }
+.h-tm__feed [data-tone='info'] i { background: var(--s-accent, var(--ob-text-3)); }
 .h-tm__win::before {
   content: '';
   position: absolute;
@@ -129,6 +166,7 @@
 .h-tm__msg { display: grid; gap: var(--ob-space-8); padding: var(--ob-space-16); border: var(--ob-border-hair) solid var(--ob-line); border-radius: var(--ob-radius-lg); background: var(--ob-bg-sunken, var(--ob-bg)); }
 .h-tm__msg-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ob-space-4) var(--ob-space-8); margin: 0; font: var(--ob-type-caption); color: var(--ob-text-3); }
 .h-tm__msg-head b { font-weight: var(--ob-weight-medium, 500); color: var(--ob-text); }
+.h-tm__where { display: inline-flex; align-items: center; gap: 6px; }
 .h-tm__av { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: var(--ob-radius-sm); background: var(--ob-text); color: var(--ob-bg); }
 .h-tm__av svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; }
 .h-tm__at { margin-left: auto; font: var(--ob-type-label-mono); letter-spacing: var(--ob-type-label-mono-tracking); }
@@ -147,7 +185,7 @@
 /* Chips in a row of their own after a label, so a wrapped line starts under the first chip. */
 .h-tm__row { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: var(--ob-space-6); min-width: 0; }
 .h-tm__kpis .h-tm__row { gap: var(--ob-space-8); }
-.h-tm__format { padding: 2px var(--ob-space-8); border: var(--ob-border-hair) solid var(--ob-line); border-radius: var(--ob-radius-pill); font: var(--ob-type-caption); color: var(--ob-text-2); background: var(--ob-bg); }
+.h-tm__format { display: inline-flex; align-items: center; gap: 5px; padding: 2px var(--ob-space-8); border: var(--ob-border-hair) solid var(--ob-line); border-radius: var(--ob-radius-pill); font: var(--ob-type-caption); color: var(--ob-text-2); background: var(--ob-bg); }
 .h-tm__format:last-child { border-style: dashed; color: var(--ob-text); }
 
 /* The KPIs the job moves, under the window. */
@@ -174,6 +212,10 @@
 @media (hover: hover) and (pointer: fine) { .h-tm__cta:hover .h-tm__chev { translate: 3px 0; } }
 
 /* ---- Narrow screens: the teams wrap as chips above the window; the facts stack ---- */
+@media (max-width: 1100px) {
+  .h-tm__desk { grid-template-columns: minmax(0, 1fr); padding: var(--ob-space-12); gap: var(--ob-space-12); }
+  .h-tm__tool.rs-win { margin-top: 0; }
+}
 @media (max-width: 960px) {
   .h-tm__grid { grid-template-columns: minmax(0, 1fr); gap: var(--ob-space-16); }
   .h-tm__teams { display: flex; flex-wrap: wrap; gap: var(--ob-space-6); }
@@ -198,8 +240,23 @@
   0% { opacity: 0.25; background-size: 0% 100%; }
   100% { opacity: 1; background-size: 100% 100%; }
 }
+@keyframes h-tm-point { from { opacity: 0; translate: -190px 110px; } 25% { opacity: 1; } to { opacity: 1; translate: 0 0; } }
+@keyframes h-tm-gone { to { opacity: 0; } }
+@keyframes h-tm-press { 50% { scale: 0.94; } 100% { scale: 1; } }
+@keyframes h-tm-done { to { background: var(--ob-success-bg); color: var(--ob-success); } }
+@keyframes h-tm-land { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes h-tm-back { to { opacity: 0.62; filter: saturate(0.6); } }
+@keyframes h-tm-lean { 0% { transform: scale(1); } 40%, 100% { transform: scale(1.02); } }
 @media (prefers-reduced-motion: no-preference) {
-  .h-tm__win[data-armed]:not(.is-in) .h-tm__anim { opacity: 0; }
-  .h-tm__win.is-in .h-tm__anim { animation: h-tm-rise 460ms var(--ob-ease-out) both; animation-delay: calc(var(--d, 0) * 120ms); }
-  .h-tm__win.is-in .h-tm__blank { animation-name: h-tm-fill; }
+  .h-tm__screen[data-armed]:not(.is-in) :is(.h-tm__anim, .h-tm__tool) { opacity: 0; }
+  .h-tm__screen.is-in .h-tm__anim { animation: h-tm-rise 460ms var(--ob-ease-out) both; animation-delay: calc(var(--d, 0) * 120ms); }
+  .h-tm__screen.is-in .h-tm__blank { animation-name: h-tm-fill; }
+  /* The pointer presses Run it, then the result lands in the team's own tool and the setup window steps back. */
+  .h-tm__screen.is-played .h-tm__pointer { animation: h-tm-point 900ms cubic-bezier(.45, .05, .25, 1) var(--t-point) both, h-tm-gone 300ms var(--ob-ease-out) calc(var(--t-press) + 700ms) forwards; }
+  .h-tm__screen.is-played .h-tm__go { animation: h-tm-press 260ms var(--ob-ease-out) var(--t-press) both, h-tm-done 400ms var(--ob-ease-out) var(--t-press) forwards; }
+  .h-tm__screen.is-played .h-tm__ring { animation: rs-ring 600ms var(--ob-ease-out) var(--t-press) both; }
+  .h-tm__screen.is-played .h-tm__tool { animation: h-tm-land 620ms cubic-bezier(.22, 1, .36, 1) var(--t-land) both, h-tm-lean 1400ms cubic-bezier(.65, 0, .35, 1) var(--t-land) both; }
+  .h-tm__screen.is-played .h-tm__win { animation: h-tm-back 600ms var(--ob-ease-out) calc(var(--t-land) + 200ms) forwards; }
+  .h-tm__screen.is-played .h-tm__feed li { animation: h-tm-land 480ms var(--ob-ease-out) calc(var(--t-land) + 500ms + var(--f) * 140ms) both; }
+  .h-tm__screen.is-played .rs-field i { transition: background-color 420ms var(--ob-ease-out) calc(var(--c) * 18ms); }
 }

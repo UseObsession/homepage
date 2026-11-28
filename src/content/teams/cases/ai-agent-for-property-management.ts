@@ -41,7 +41,7 @@ export const useCase: TeamPage = {
     ],
     who: 'Ava, the leasing agent at Kestrel Living',
     note: 'A tour booked at 8pm',
-    fleet: '60 buildings · every call answered',
+    fleet: '60 buildings · 9,000 calls a month',
     rows: [
       { at: 'Thu 20:12', kind: 'call.received', text: '+1 480 555 0139 · 5 min 02 s · transcript kept' },
       { at: 'Thu 20:17', kind: 'call.ended', text: 'Tour booked: 2-bed at Saguaro Point, Sat 11:00 · confirmation texted', tone: 'ok' },
@@ -50,6 +50,33 @@ export const useCase: TeamPage = {
       { at: 'Sat 12:41', kind: 'webhook', text: 'Tour, question and transcript sent to your CRM' },
     ],
     caption: 'A call at 8pm, a tour on Saturday and the application link after it, on one identity. Kestrel Living is an invented example.',
+    desk: {
+      clock: 'Thu 20:17',
+      value: { n: '9,000', label: 'calls answered a month' },
+      tool: {
+        kind: 'call',
+        brand: 'phone',
+        app: 'Phone · Kestrel Living',
+        caller: 'Marcus Webb',
+        number: '+1 480 555 0139',
+        length: '5:02',
+        lines: [
+          { who: 'them', text: 'Hi, do you still have a two-bedroom at Saguaro Point?' },
+          { who: 'agent', text: 'Yes, I am Kestrel’s AI assistant. A two-bedroom is available from next month. Would you like to tour it?' },
+          { who: 'them', text: 'Saturday morning would work.' },
+          { who: 'agent', text: 'Saturday at 11:00 is free. I will text you the address.' },
+        ],
+        shift: { before: 'Incoming call', after: 'Tour booked Sat 11:00', tone: 'ok' },
+      },
+      toast: {
+        from: 'Ava',
+        title: 'Book Marcus for Saturday at 11:00?',
+        body: 'Two-bedroom at Saguaro Point. The confirmation text and the transcript go to your CRM.',
+        no: 'Not now',
+        ok: 'Book the tour',
+        done: 'Booked at 20:17',
+      },
+    },
   },
 
   uses: {
