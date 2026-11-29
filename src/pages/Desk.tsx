@@ -6,6 +6,7 @@ import { Faq } from '../components/sections/Faq'
 import { deskAt, desks, type DeskPage } from '../content/desks'
 import type { DeskInput, DeskPayback, SeatId } from '../content/desks/types'
 import { deskPrice, deskUi as ui, offerOf } from '../content/desks/ui'
+import { kitUi } from '../content/kits'
 import { useInView } from '../hooks/useReveal'
 import { track } from '../lib/analytics'
 import { arrivedFrom, newId } from '../lib/join'
@@ -76,8 +77,8 @@ function DeskHero({ desk, sub }: { desk: DeskPage; sub: string }) {
           </div>
           <Promises />
         </div>
-        <div className="s-pk-hero__stage s-bp-cross k-hero__stage ob-anim-hero-object">
-          <KitScene scene={desk.scene} ui={{ ...ui.scene, company: 'Obsession' }} kit={desk.name} />
+        <div className="s-pk-hero__stage s-bp-cross k-hero__stage d-hero__stage ob-anim-hero-object">
+          <KitScene scene={desk.scene} ui={kitUi} kit={desk.name} />
         </div>
       </div>
     </section>

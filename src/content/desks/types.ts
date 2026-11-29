@@ -82,6 +82,8 @@ export type DeskPage = {
   kpi: string
   /* What day one's baseline comes from ("a 30-day export of that ticket type, timestamps only"). */
   baseline: string
+  /* The hero: the reader's own day on a desktop (components/stage/StageScene, the site's shared picture since PR #103):
+     `scene.desk` holds their real tool, the decision, and the fleet behind the one job. */
   scene: KitPage['scene']
   /* Section 2: the work that waits, in their words. */
   waits: { heading: string; line: string; items: { title: string; line: string }[] }

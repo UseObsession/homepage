@@ -47,8 +47,8 @@ export const desk: DeskPage = {
       { icon: 'record', label: 'Their log holds their events, and no one else’s' },
     ],
     who: 'Quillhouse · customer acme-dental',
-    note: 'One customer’s mail never touches another’s',
-    fleet: '500 customer accounts · one API',
+    note: 'One call per customer, kept apart by design',
+    fleet: '12,000 customer accounts · 1,400,000 emails a month',
     rows: [
       { at: '10:14:02', kind: 'personas.create', text: 'Customer acme-dental · an agent and an inbox, ready in 1.1 s', tone: 'ok' },
       { at: '10:14:03', kind: 'webhook', text: 'Your app saves the persona ID against the account' },
@@ -56,6 +56,80 @@ export const desk: DeskPage = {
       { at: '10:31:41', kind: 'email.sent', text: 'Reply from the same address · the agent sees only acme-dental' },
       { at: '10:31:41', kind: 'blueprint.result', text: 'Log for acme-dental · 4 events, none from any other customer' },
     ],
+    desk: {
+      tool: {
+        kind: "term",
+        brand: "terminal",
+        app: "Terminal · quillhouse-api",
+        lines: [
+          {
+            text: "// a customer signs up in your product",
+            tone: "dim"
+          },
+          {
+            text: "const agent = await obsession.personas.create({",
+            tone: "cmd"
+          },
+          {
+            text: "  inbox: true,",
+            tone: "cmd"
+          },
+          {
+            text: "})",
+            tone: "cmd"
+          },
+          {
+            text: "await db.accounts.update(\"acme-dental\", { agent: agent.id })",
+            tone: "cmd"
+          },
+          {
+            text: "",
+            tone: "dim"
+          },
+          {
+            text: "→ agent per_8f2c ready in 1.1 s",
+            tone: "ok"
+          },
+          {
+            text: "→ front-desk@acme-dental.quillhouse.example",
+            tone: "ok"
+          },
+          {
+            text: "→ 0 events from any other customer",
+            tone: "ok"
+          },
+          {
+            text: "",
+            tone: "dim"
+          },
+          {
+            text: "// 17 minutes later, its first email",
+            tone: "dim"
+          },
+          {
+            text: "← email.received  front-desk@acme-dental  “Can we move Friday’s patient?”",
+            tone: "dim"
+          },
+          {
+            text: "→ email.sent      reply from the same address, in 1 s",
+            tone: "ok"
+          }
+        ]
+      },
+      toast: {
+        from: "quillhouse-api",
+        title: "acme-dental is live",
+        body: "Its own agent and inbox are ready, with a log only acme-dental appears in.",
+        ok: "Open its log",
+        no: "Dismiss",
+        done: "Log open"
+      },
+      clock: "Thu 10:14",
+      value: {
+        n: "1.1 s",
+        label: "to give a customer its agent"
+      }
+    },
     caption: 'A new customer gets its own agent and inbox in about a second, and its first email is answered from its own address with a log only it appears in. Quillhouse is an invented example.',
   },
 

@@ -46,8 +46,8 @@ export const desk: DeskPage = {
       { icon: 'person', label: 'The right rep gets the history' },
     ],
     who: 'Inbound desk at Tessaly · North America team',
-    note: 'Booked before a rep opened the lead',
-    fleet: '1 team · 2,000 leads and replies a month',
+    note: 'Answered in 52 seconds, booked by morning',
+    fleet: '4 sales regions · 9,000 leads and replies a month',
     rows: [
       { at: 'Thu 19:04', kind: 'email.received', text: 'Demo form · VP Operations, Ridgeline Freight · “Pricing for 40 seats?”' },
       { at: 'Thu 19:04', kind: 'email.sent', text: 'Reply from sales@ in 52 seconds · two times tomorrow and the pricing page' },
@@ -55,6 +55,90 @@ export const desk: DeskPage = {
       { at: 'Fri 09:12', kind: 'email.received', text: 'Lead · “Tomorrow at 2pm, and add our CFO”', tone: 'ok' },
       { at: 'Fri 09:12', kind: 'webhook', text: 'Handed to Dana, account executive for logistics · thread and CRM record attached' },
     ],
+    desk: {
+      tool: {
+        kind: "table",
+        brand: "salesforce",
+        app: "Salesforce · Tessaly",
+        title: "Inbound leads · North America",
+        cols: [
+          "Lead",
+          "Company",
+          "Source",
+          "First reply",
+          "Status"
+        ],
+        rows: [
+          [
+            "Jordan Price",
+            "Ridgeline Freight",
+            "Demo form",
+            "None yet",
+            "New"
+          ],
+          [
+            "Nina Volkov",
+            "Arcway Health",
+            "Webinar",
+            "2h 40m",
+            "!Waiting"
+          ],
+          [
+            "Sam Ortiz",
+            "Bluefin Labs",
+            "Demo form",
+            "6h 05m",
+            "!Waiting"
+          ],
+          [
+            "Mara Quinn",
+            "Halden Foods",
+            "Pricing page",
+            "0:48",
+            "+Meeting booked"
+          ],
+          [
+            "Theo Laine",
+            "Corrin Labs",
+            "Demo form",
+            "1:05",
+            "+Replied"
+          ],
+          [
+            "Ruth Adeyemi",
+            "Northpass",
+            "Chat",
+            "0:39",
+            "+Meeting booked"
+          ]
+        ],
+        status: 4,
+        shift: {
+          before: "New",
+          after: "Meeting booked",
+          tone: "ok"
+        },
+        change: [
+          {
+            col: 3,
+            to: "0:52"
+          }
+        ]
+      },
+      toast: {
+        from: "Inbound desk",
+        title: "Reply drafted for Jordan Price",
+        body: "Ridgeline Freight asked about 40 seats. Pricing and two times with Dana are drafted.",
+        ok: "Approve and send",
+        no: "Edit",
+        done: "Sent in 52 seconds"
+      },
+      clock: "Thu 19:04",
+      value: {
+        n: "52 s",
+        label: "first reply, day or night"
+      }
+    },
     caption: 'An evening demo request gets a reply in 52 seconds and a meeting by the next morning, handed to the right rep with the whole thread. Tessaly and Ridgeline Freight are invented examples.',
   },
 

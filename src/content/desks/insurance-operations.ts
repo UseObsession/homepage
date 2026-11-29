@@ -50,7 +50,7 @@ export const desk: DeskPage = {
     ],
     who: 'Case desk at Harbourline Mutual · Commercial property claims',
     note: 'Handed back complete, every message on record',
-    fleet: '1 case type · 900 waiting cases a month',
+    fleet: '14 case types · 12,000 waiting cases a month',
     rows: [
       { at: 'Mon 09:10', kind: 'blueprint.result', text: 'Case 31-0482 · commercial property claim · waiting on the signed proof of loss' },
       { at: 'Mon 09:11', kind: 'email.sent', text: 'To the broker at Whitlow & Pine · what’s missing and why, with the form attached' },
@@ -58,6 +58,61 @@ export const desk: DeskPage = {
       { at: 'Wed 15:26', kind: 'email.received', text: 'Broker · signed proof of loss attached' },
       { at: 'Wed 15:27', kind: 'webhook', text: 'Checked against the case · handed to the adjuster complete', tone: 'ok' },
     ],
+    desk: {
+      tool: {
+        kind: "mail",
+        brand: "outlook",
+        app: "Harbourline claims · Waiting on brokers",
+        folder: "Waiting on brokers",
+        list: [
+          {
+            from: "Whitlow & Pine",
+            subject: "Re: Case 31-0482, signed loss form",
+            when: "15:26"
+          },
+          {
+            from: "Marsh Lane Brokers",
+            subject: "Re: Case 31-0475, repair invoice",
+            when: "14:02"
+          },
+          {
+            from: "Kent & Co",
+            subject: "Re: Case 31-0469, site photos",
+            when: "Tue"
+          },
+          {
+            from: "Whitlow & Pine",
+            subject: "Re: Case 31-0451, schedule",
+            when: "Mon"
+          }
+        ],
+        open: {
+          from: "Whitlow & Pine",
+          to: "claims@harbourline.example",
+          subject: "Re: Case 31-0482, signed loss form",
+          body: "Signed form attached for your client, Fenwick Bakery. Shout if you need anything else.",
+          when: "15:26"
+        },
+        reply: {
+          from: "Harbourline claims",
+          body: "Thanks, that’s the form the case needed. It’s complete and with our adjuster now. I’m the AI agent on Harbourline’s claims desk.",
+          when: "15:27"
+        }
+      },
+      toast: {
+        from: "Claims desk",
+        title: "Document in for case 31-0482",
+        body: "The signed loss form matches the case. The hand-off to the adjuster is ready.",
+        ok: "Approve hand-off",
+        no: "Review",
+        done: "With the adjuster"
+      },
+      clock: "Wed 15:27",
+      value: {
+        n: "2 days",
+        label: "to a complete case"
+      }
+    },
     caption: 'A claim missing the broker’s signed loss form is chased twice by email and handed to the adjuster complete two days later. Harbourline Mutual is an invented example.',
   },
 

@@ -47,8 +47,8 @@ export const desk: DeskPage = {
       { icon: 'person', label: 'The lead answers, and the client’s team takes over' },
     ],
     who: 'Lead desk for Northgate Roofing · run by Fernway Digital',
-    note: 'Stopped the moment the lead replied',
-    fleet: '12 client desks · 1,900 leads a month',
+    note: 'Answered in 47 seconds, from the client’s domain',
+    fleet: '20 client desks · 3,800 leads a month',
     rows: [
       { at: 'Wed 19:42', kind: 'email.received', text: 'Northgate Roofing · new lead · “Quote for a full re-roof?”' },
       { at: 'Wed 19:42', kind: 'email.sent', text: 'Reply from hello@northgateroofing.example · 47 seconds after the form' },
@@ -56,6 +56,61 @@ export const desk: DeskPage = {
       { at: 'Fri 10:16', kind: 'email.received', text: 'Lead · “Thursday at 10 works”', tone: 'ok' },
       { at: 'Fri 10:16', kind: 'webhook', text: 'Handed to Northgate’s estimator with the thread · follow-ups stopped' },
     ],
+    desk: {
+      tool: {
+        kind: "mail",
+        brand: "gmail",
+        app: "hello@northgateroofing · New leads",
+        folder: "New leads",
+        list: [
+          {
+            from: "Chris Hale",
+            subject: "Quote for a full re-roof?",
+            when: "19:42"
+          },
+          {
+            from: "Jo Martin",
+            subject: "Gutter repair this week?",
+            when: "18:15"
+          },
+          {
+            from: "Ray Patel",
+            subject: "Re: Survey times",
+            when: "Wed"
+          },
+          {
+            from: "Kim Lowe",
+            subject: "Flat roof leak",
+            when: "Wed"
+          }
+        ],
+        open: {
+          from: "Chris Hale",
+          to: "hello@northgateroofing.example",
+          subject: "Quote for a full re-roof?",
+          body: "Hi, we need a quote for a full re-roof on a three-bed semi. When could someone come out?",
+          when: "19:42"
+        },
+        reply: {
+          from: "Northgate Roofing",
+          body: "Hi Chris, thanks for getting in touch. We can survey on Tuesday at 10am or Thursday at 2pm. Which suits you? I’m the AI assistant for Northgate’s team.",
+          when: "19:42"
+        }
+      },
+      toast: {
+        from: "Northgate desk",
+        title: "New lead for Northgate Roofing",
+        body: "Chris Hale asked for a re-roof quote. A reply with two survey times is drafted from the client’s own address.",
+        ok: "Approve and send",
+        no: "Edit",
+        done: "Sent in 47 seconds"
+      },
+      clock: "Wed 19:42",
+      value: {
+        n: "47 s",
+        label: "first reply, any hour"
+      }
+    },
     caption: 'A lead from a client’s form gets a reply in 47 seconds and books a survey two days later, and the chasing stops the moment they answer. Fernway Digital and Northgate Roofing are invented examples.',
   },
 

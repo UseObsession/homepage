@@ -48,8 +48,8 @@ export const desk: DeskPage = {
       { icon: 'mail', label: 'It replies in the customer’s own thread' },
     ],
     who: 'Desk agent at Larkpay · Blocked withdrawals, UK',
-    note: 'Fixed and answered in the customer’s thread',
-    fleet: '1 ticket type · 3,400 tickets a month',
+    note: 'Fixed and answered in 71 seconds',
+    fleet: '18 ticket types · 41,000 tickets a month',
     rows: [
       { at: 'Tue 09:02', kind: 'email.received', text: 'Ticket 48213 · “My withdrawal has been pending for 3 days”' },
       { at: 'Tue 09:02', kind: 'page.visited', text: 'Back office · Payments · on the desk’s own login' },
@@ -57,6 +57,61 @@ export const desk: DeskPage = {
       { at: 'Tue 09:03', kind: 'email.sent', text: 'Reply in the customer’s thread · payment on its way today', tone: 'ok' },
       { at: 'Tue 09:03', kind: 'webhook', text: 'Ticket closed in your help desk · 71 seconds, every step attached' },
     ],
+    desk: {
+      tool: {
+        kind: "mail",
+        brand: "zendesk",
+        app: "Larkpay support · Blocked payments",
+        folder: "Blocked payments · UK",
+        list: [
+          {
+            from: "Dana Okafor",
+            subject: "My withdrawal has been pending for 3 days",
+            when: "09:02"
+          },
+          {
+            from: "Sam Whitfield",
+            subject: "Card payment declined in Lisbon",
+            when: "08:51"
+          },
+          {
+            from: "Ana Ruiz",
+            subject: "Transfer still not arrived",
+            when: "08:40"
+          },
+          {
+            from: "Tom Becker",
+            subject: "Why is my account on hold?",
+            when: "08:12"
+          }
+        ],
+        open: {
+          from: "Dana Okafor",
+          to: "support@larkpay.example",
+          subject: "My withdrawal has been pending for 3 days",
+          body: "Hi, I withdrew £480 on Saturday and it still says pending. Can you sort it out please?",
+          when: "09:02"
+        },
+        reply: {
+          from: "Larkpay support",
+          body: "Hi Dana, I’ve released your £480 withdrawal and it will reach your bank today. I’m the AI agent on the Larkpay team, so reply here if anything looks wrong.",
+          when: "09:03"
+        }
+      },
+      toast: {
+        from: "Desk agent",
+        title: "Draft reply ready · ticket 48213",
+        body: "Payment 7781 is released in the back office. The reply to Dana is drafted in her thread.",
+        ok: "Approve and send",
+        no: "Edit",
+        done: "Sent in thread"
+      },
+      clock: "Tue 9:03",
+      value: {
+        n: "71 s",
+        label: "per ticket, fixed and answered"
+      }
+    },
     caption: 'One blocked-payment ticket, fixed in the back office and answered in the customer’s thread in 71 seconds. Larkpay is an invented example.',
   },
 

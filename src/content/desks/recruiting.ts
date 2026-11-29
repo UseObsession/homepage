@@ -49,8 +49,8 @@ export const desk: DeskPage = {
       { icon: 'person', label: 'Your recruiter gets a ready case' },
     ],
     who: 'Desk agent at Tallis Staffing · Engineering contracts',
-    note: 'Feedback back in hours, not days',
-    fleet: '1 desk · 240 candidates in play',
+    note: 'Feedback in hours, not four days',
+    fleet: '6 recruiting desks · 1,400 candidates in play',
     rows: [
       { at: 'Mon 08:00', kind: 'blueprint.result', text: 'Morning list · 9 candidates waiting on feedback for 4 days or more' },
       { at: 'Mon 08:01', kind: 'email.sent', text: 'To the hiring manager, same thread · “Any thoughts on Priya after Thursday?”' },
@@ -58,6 +58,61 @@ export const desk: DeskPage = {
       { at: 'Mon 11:48', kind: 'email.sent', text: 'To Priya, same thread · Wednesday 2pm or 4pm, with the interviewers named' },
       { at: 'Mon 11:48', kind: 'webhook', text: 'Case handed to the recruiter · the whole thread attached' },
     ],
+    desk: {
+      tool: {
+        kind: "mail",
+        brand: "outlook",
+        app: "Tallis Staffing · Engineering contracts",
+        folder: "Engineering contracts",
+        list: [
+          {
+            from: "Raj Mehta",
+            subject: "Re: Priya Nair, senior backend",
+            when: "11:47"
+          },
+          {
+            from: "Priya Nair",
+            subject: "Thanks for Thursday",
+            when: "Fri"
+          },
+          {
+            from: "Leah Cho",
+            subject: "Re: References for Tom Ellis",
+            when: "Fri"
+          },
+          {
+            from: "Omar Haddad",
+            subject: "Contract start date",
+            when: "Thu"
+          }
+        ],
+        open: {
+          from: "Raj Mehta",
+          to: "desk@tallis.example",
+          subject: "Re: Priya Nair, senior backend",
+          body: "Strong yes. Can she do a final round on Wednesday?",
+          when: "11:47"
+        },
+        reply: {
+          from: "Tallis Staffing",
+          body: "Thanks Raj. I’ve offered Priya Wednesday at 2pm or 4pm and will confirm the moment she picks. I’m the AI agent on the Tallis desk.",
+          when: "11:48"
+        }
+      },
+      toast: {
+        from: "Tallis desk",
+        title: "Feedback in for Priya Nair",
+        body: "Raj says strong yes. A reply offering Wednesday at 2pm or 4pm is drafted in the thread.",
+        ok: "Approve and send",
+        no: "Edit",
+        done: "Sent in thread"
+      },
+      clock: "Mon 11:48",
+      value: {
+        n: "3 h",
+        label: "to feedback, after 4 days quiet"
+      }
+    },
     caption: 'A hiring manager silent for four days answers within hours of one follow-up, and the candidate has a slot the same morning. Tallis Staffing is an invented example.',
   },
 

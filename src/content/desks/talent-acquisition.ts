@@ -50,7 +50,7 @@ export const desk: DeskPage = {
     ],
     who: 'Hiring agent at Corvana · Platform engineering roles',
     note: 'Feedback in two hours, not four days',
-    fleet: '1 hiring team · 38 open roles',
+    fleet: '9 hiring teams · 380 open roles',
     rows: [
       { at: 'Tue 08:00', kind: 'blueprint.result', text: 'Morning list · 7 roles waiting on hiring manager feedback for 3 days or more' },
       { at: 'Tue 08:01', kind: 'email.sent', text: 'To the hiring manager, same thread · “Any thoughts on Marco after Friday’s interview?”' },
@@ -58,6 +58,61 @@ export const desk: DeskPage = {
       { at: 'Tue 10:23', kind: 'email.sent', text: 'To Marco, same thread · Thursday 11am or 3pm, with who he’ll meet' },
       { at: 'Tue 10:23', kind: 'webhook', text: 'Your tracking system updated · recruiter told, thread attached' },
     ],
+    desk: {
+      tool: {
+        kind: "mail",
+        brand: "gmail",
+        app: "Corvana talent · Platform engineering",
+        folder: "Platform engineering",
+        list: [
+          {
+            from: "Elena Ruiz",
+            subject: "Re: Marco Silva, final round?",
+            when: "10:22"
+          },
+          {
+            from: "Marco Silva",
+            subject: "Thanks for Friday",
+            when: "Fri"
+          },
+          {
+            from: "Ben Ward",
+            subject: "Re: Interview slots next week",
+            when: "Mon"
+          },
+          {
+            from: "Ivy Chen",
+            subject: "Offer letter question",
+            when: "Mon"
+          }
+        ],
+        open: {
+          from: "Elena Ruiz",
+          to: "hiring@corvana.example",
+          subject: "Re: Marco Silva, final round?",
+          body: "Yes to a final round. Thursday works for me and two of the team.",
+          when: "10:22"
+        },
+        reply: {
+          from: "Corvana talent",
+          body: "Thanks Elena. I’ve offered Marco Thursday at 11am or 3pm and will book it the moment he picks. I’m the AI agent on the talent team.",
+          when: "10:23"
+        }
+      },
+      toast: {
+        from: "Hiring agent",
+        title: "Feedback in for Marco Silva",
+        body: "Elena said yes to a final round. A reply offering Thursday is drafted in the thread.",
+        ok: "Approve and send",
+        no: "Edit",
+        done: "Sent in thread"
+      },
+      clock: "Tue 10:23",
+      value: {
+        n: "2 h",
+        label: "to feedback, after 4 days quiet"
+      }
+    },
     caption: 'A hiring manager silent for four days answers two hours after one follow-up, and the candidate has a final round booked the same morning. Corvana is an invented example.',
   },
 
