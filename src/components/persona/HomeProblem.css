@@ -1,7 +1,8 @@
 /* Home's problem and answer (HomeProblem.tsx): the heading, the super agent figure (SuperAgent.css) and the links under it.
    Design system tokens only. */
 
-.h-pr__head { max-width: 48rem; }
+/* The heading sits centred over the film, which centres itself when a short screen makes it narrower than the column. */
+.h-pr__head { max-width: 48rem; margin-inline: auto; text-align: center; }
 .h-pr__h-line { display: block; }
 .h-pr__fig { margin: var(--ob-space-40) 0 0; display: grid; gap: var(--ob-space-12); }
 .h-pr__cap { font: var(--ob-type-caption); letter-spacing: var(--ob-type-caption-tracking); color: var(--ob-text-3); text-align: center; text-wrap: balance; }

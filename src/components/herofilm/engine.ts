@@ -87,14 +87,141 @@ export function mountFilm(root: HTMLElement): () => void {
     $('countl').textContent = s.scale.label; $('before').textContent = s.stakes[0]; $('afterx').textContent = s.stakes[1]
   }
 
+  // The score (30 Nov 2026; Seun: "i like the xylophone sound and clicky type ... more on beat with the interactions ...
+  // one premium"). Obsession's own films run at about 120 BPM in F major and D minor, warm and bass-led; this is one
+  // continuous piece at that tempo, an afro groove (Seun: "more afro style beat but with this type"): a marimba in the
+  // 3-3-2 tresillo, a xylophone above it, swung sixteenths on a shaker that never stops, congas, a syncopated kick with
+  // claps on 2 and 4, and a log drum bass, over F, D minor, B flat, C. It never restarts: each act fades layers in or out on the same clock,
+  // and every act and story change lands on a bar line. Before Obsession the mix sits behind glass with a ticking clock;
+  // with Obsession it opens. Every on-screen moment plays a mallet note from the chord of that moment, at the same instant
+  // on the grid, so the interactions are part of the music. Web Audio only: nothing to download.
+  const SND = (() => {
+    const B = 0.5, BAR = 2, S = B / 4
+    let ctx = null, master, bus, fx, lp, rev, noise, sat, L = {}, on = false, held = false, anchor = 0, next = 0, step = 0, iv = null, sec = 'chapter', act0 = 0
+    const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12)
+    const CH = [[53, 57, 60], [50, 53, 57], [46, 50, 53], [48, 52, 55]], ROOT = [41, 38, 34, 36]
+    const MIX = {
+      chapter: { f: 2600, marimba: .5, xylo: .12, kick: 0, rim: 0, shaker: .28, sub: .6, pad: .45, clock: 0, conga: .3, log: 0 },
+      without: { f: 1100, marimba: .28, xylo: 0, kick: 0, rim: 0, shaker: .12, sub: .55, pad: .35, clock: .45, conga: 0, log: 0 },
+      with: { f: 6000, marimba: .6, xylo: .26, kick: .7, rim: .4, shaker: .4, sub: .8, pad: .28, clock: 0, conga: .45, log: .6 },
+      super: { f: 8000, marimba: .62, xylo: .38, kick: .8, rim: .48, shaker: .48, sub: .9, pad: .24, clock: 0, conga: .55, log: .75 },
+      scale: { f: 10000, marimba: .66, xylo: .55, kick: .88, rim: .52, shaker: .52, sub: 1, pad: .32, clock: 0, conga: .6, log: .82 },
+      dive: { f: 900, marimba: .32, xylo: .18, kick: 0, rim: 0, shaker: .15, sub: .55, pad: .4, clock: 0, conga: .2, log: 0 },
+    }
+    function init() {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false
+      ctx = new AC()
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 2.5; comp.attack.value = .006; comp.release.value = .25
+      master = ctx.createGain(); master.gain.value = 0.0001
+      const air = ctx.createBiquadFilter(); air.type = 'highshelf'; air.frequency.value = 8500; air.gain.value = -3
+      const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 2; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .12
+      master.connect(air); air.connect(comp); comp.connect(lim); lim.connect(ctx.destination)
+      rev = ctx.createConvolver(); const n = Math.floor(ctx.sampleRate * 2.2), ib = ctx.createBuffer(2, n, ctx.sampleRate)
+      for (let c = 0; c < 2; c++) { const d = ib.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.6) }
+      rev.buffer = ib; const wet = ctx.createGain(); wet.gain.value = .28; rev.connect(wet); wet.connect(master)
+      lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.Q.value = .5; bus = ctx.createGain(); bus.gain.value = .6; bus.connect(lp); lp.connect(master)
+      const send = ctx.createGain(); send.gain.value = .35; bus.connect(send); send.connect(rev)
+      fx = ctx.createGain(); fx.gain.value = .78; const fxs = ctx.createBiquadFilter(); fxs.type = 'lowpass'; fxs.frequency.value = 6500; fxs.Q.value = .5; fx.connect(fxs); fxs.connect(master); const fs = ctx.createGain(); fs.gain.value = .42; fx.connect(fs); fs.connect(rev)
+      const PAN = { marimba: -.12, xylo: .22, shaker: .38, conga: -.32, rim: .14, clock: -.18 }
+      for (const k of Object.keys(MIX.chapter)) if (k !== 'f') { L[k] = ctx.createGain(); L[k].gain.value = 0.0001; if (PAN[k] && ctx.createStereoPanner) { const pn = ctx.createStereoPanner(); pn.pan.value = PAN[k]; L[k].connect(pn); pn.connect(bus) } else L[k].connect(bus) }
+      noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+      // The log drum's grit: a soft clip in front of its layer.
+      sat = ctx.createWaveShaper(); const cv = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; cv[i] = Math.tanh(2.2 * x) } sat.curve = cv; sat.connect(L.log)
+      return true
+    }
+    function env(g, t, a, d, peak = 1) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d) }
+    function partial(f, t, d, amp, out) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; env(g, t, .002, d, amp); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .05) }
+    function strike(t, out, v, f0 = 3500) { v *= .7; const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; f.type = 'bandpass'; f.frequency.value = f0; f.Q.value = 2; env(g, t, .001, .012, v); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * .5); s.stop(t + .03) }
+    // Marimba: a warm wooden bar (fundamental, the 4th partial, a soft mallet). Xylophone: brighter and shorter.
+    function marimba(t, m, v = .5, d = .9, out) { const f = mtof(m), o = out || L.marimba; partial(f, t, d, v, o); partial(f * 3.93, t, d * .22, v * .18, o); partial(f * 9.2, t, .05, v * .05, o); strike(t, o, v * .12, 2200) }
+    function xylo(t, m, v = .35, d = .42, out) { const f = mtof(m), o = out || L.xylo; partial(f, t, d, v, o); partial(f * 3, t, d * .4, v * .32, o); partial(f * 6.27, t, d * .15, v * .1, o); strike(t, o, v * .2, 4200) }
+    function click(t, v, f0, out) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * .6, t + .02); env(g, t, .001, .03, v); o.connect(g); g.connect(out); o.start(t); o.stop(t + .06); strike(t, out, v * .6, f0 * 1.6) }
+    function kick(t, v) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(40, t + .12); env(g, t, .002, .4, v); o.connect(g); g.connect(L.kick); o.start(t); o.stop(t + .4) }
+    function shaker(t, v) { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; f.type = 'highpass'; f.frequency.value = 6500; env(g, t, .008, .05, v); s.connect(f); f.connect(g); g.connect(L.shaker); s.start(t, Math.random() * .5); s.stop(t + .08) }
+    // Congas: a tuned skin with a quick pitch fall; the high drum rings open, the low one is round.
+    function conga(t, f0, v, d = .18) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(f0 * 1.35, t); o.frequency.exponentialRampToValueAtTime(f0, t + .025); env(g, t, .002, d, v); o.connect(g); g.connect(L.conga); o.start(t); o.stop(t + d + .05); strike(t, L.conga, v * .25, f0 * 6) }
+    // Log drum: the amapiano bass, a pitched hit that falls into the note and growls a little.
+    function logd(t, m, v, d = .32) { const f = mtof(m), o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f * 1.5, t); o.frequency.exponentialRampToValueAtTime(f, t + .04); env(g, t, .003, d, v); o.connect(g); g.connect(sat); o.start(t); o.stop(t + d + .05); partial(f * 2, t, d * .4, v * .32, L.log) }
+    function sub(t, m, d, v) { partial(mtof(m - 12), t, d, v, L.sub); partial(mtof(m), t, d * .7, v * .35, L.sub) }
+    function pad(t, ch) { ch.forEach((m) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = mtof(m + 12); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .6); g.gain.setValueAtTime(.05, t + BAR - .2); g.gain.exponentialRampToValueAtTime(0.0001, t + BAR + .5); o.connect(g); g.connect(L.pad); o.start(t); o.stop(t + BAR + .6) }) }
+    const chordAt = (t) => ((Math.floor((t - anchor + 1e-4) / BAR) % 4) + 4) % 4
+    const tones = (t, base = 0) => { const c = CH[chordAt(t)]; return [c[0], c[1], c[2], c[0] + 12, c[1] + 12, c[2] + 12, c[0] + 24].map((m) => m + base) }
+    // One sixteenth of the groove. The marimba walks the chord in a 3-3-2 pulse; the xylophone answers on the off-beats.
+    const ARP = [0, 3, 6, 8, 11, 14], ORD = [0, 2, 1, 3, 2, 4]
+    // The groove: swung sixteenths (the off-sixteenths sit a little late, the afro pocket), the marimba in 3-3-2, the
+    // kick on 1, the "and" of 2 and 3, claps on 2 and 4, congas answering, the log drum walking the chord.
+    const KICK = { 0: .95, 6: .55, 8: .8, 14: .35 }, LOGP = { 0: [0, .9], 3: [0, .6], 6: [7, .7], 10: [12, .75], 12: [7, .55], 14: [0, .45] }
+    const CONGA = { 3: [180, .5], 7: [265, .55], 10: [180, .45], 11: [265, .3], 14: [265, .5], 15: [220, .3] }
+    const SHK = [.3, .14, .55, .2, .3, .14, .6, .22, .3, .14, .55, .2, .3, .16, .65, .25]
+    function play(n, t0) {
+      const k = n % 16, bar = Math.floor(n / 16), ch = bar % 4, c = CH[ch], tn = tones(t0, 12), t = t0 + (k % 2 ? S * .22 : 0)
+      if (k === 0) { pad(t0, c); sub(t0, ROOT[ch], 1.5, .7) }
+      if (k === 10) sub(t0, ROOT[ch], .6, .5)
+      const ai = ARP.indexOf(k); if (ai >= 0) marimba(t, tn[ORD[ai]], ai === 0 ? .55 : .42, .8)
+      if (k === 7 || k === 15) xylo(t, tn[k === 7 ? 4 : 5] + 12, .2, .35)
+      if (k === 13 && bar % 2 === 1) xylo(t, tn[6], .16, .3)
+      if (KICK[k]) kick(t0, KICK[k])
+      if (k === 4 || k === 12) { click(t0, .36, 1700, L.rim); shaker(t0, .3) } if (k === 15) click(t, .12, 1900, L.rim)
+      shaker(t, SHK[k])
+      if (CONGA[k]) conga(t, CONGA[k][0], CONGA[k][1], CONGA[k][0] > 200 ? .14 : .22)
+      if (LOGP[k]) logd(t, ROOT[ch] + LOGP[k][0], LOGP[k][1], .38)
+      if (k % 4 === 0) click(t0, .24, k === 0 ? 2400 : 2000, L.clock)
+    }
+    function pump() { if (!on || held || !ctx) return; while (next < ctx.currentTime + .12) { play(step, next); next += S; step++ } }
+    function setMix(name, tc) { const m = MIX[name] || MIX.chapter, now = ctx.currentTime; for (const k of Object.keys(L)) L[k].gain.setTargetAtTime(Math.max(.0001, m[k]), now, tc); lp.frequency.setTargetAtTime(m.f, now, name === 'with' ? 1.1 : name === 'dive' ? .25 : .5) }
+    // Grid helpers: act0 is the audio time the current act started (a bar line).
+    const at = (ms) => { const now = ctx.currentTime + .005; if (ms == null) return anchor + Math.max(0, Math.ceil((now - anchor) / S)) * S; const tt = act0 + ms / 1000; return tt < now ? anchor + Math.ceil((now - anchor) / S) * S : tt }
+    const CUE = {
+      chime(t) { xylo(t, 77, .3, .9, fx); xylo(t + 2 * S, 84, .22, .9, fx) },
+      type(t, n = 11) { for (let i = 0; i < n; i++) click(t + i * S, .05 + Math.random() * .03, 2200 + Math.random() * 700, fx) },
+      cant(t) { const r = tones(t, 0)[0]; marimba(t, r, .5, .14, fx); click(t, .1, 900, fx) },
+      rise(t) { const tn = tones(t, 24); [0, 1, 2, 3].forEach((i) => xylo(t + i * S * 2, tn[i + 1], .12 + i * .04, .3, fx)) },
+      drop(t) { const tn = tones(t, 0); marimba(t, tn[0], .7, 1.4, fx); marimba(t, tn[2] + 12, .45, 1.2, fx); xylo(t, tn[3] + 24, .3, .9, fx) },
+      dock(t, i) { xylo(t, tones(t, 12)[i % 7] + 12, .26, .4, fx) },
+      slot(t, i) { xylo(t, tones(t, 24)[i % 3 + 2], .24, .45, fx); click(t, .07, 2600, fx) },
+      msg(t) { const tn = tones(t, 24); xylo(t, tn[2], .2, .35, fx); xylo(t + S, tn[3], .18, .35, fx) },
+      fly(t) { const tn = tones(t, 24); [0, 1, 2].forEach((i) => xylo(t + i * S / 2, tn[i + 2], .12, .25, fx)) },
+      code(t) { const tn = tones(t, 24); for (let i = 0; i < 6; i++) xylo(t + i * S / 2, tn[i % 7] + (i > 2 ? 0 : 0), .16 + i * .02, .3, fx) },
+      crm(t) { const tn = tones(t, 12); for (let i = 0; i < 3; i++) marimba(t + i * S * 2, tn[i + 3], .32, .4, fx) },
+      click(t) { click(t, .2, 2700, fx); const tn = tones(t, 24); [0, 1, 2].forEach((i) => xylo(t + (i + 1) * S, tn[i + 3], .22, .5, fx)) },
+      learn(t) { const tn = tones(t, 36); xylo(t, tn[0], .12, .4, fx); xylo(t + S, tn[2], .1, .4, fx) },
+      riser(t) { for (let i = 0; i < 12; i++) { const tt = t + i * S * 2; xylo(tt, tones(tt, 12)[i % 7] + (i >= 7 ? 12 : 0), .1 + i * .015, .3, fx) } },
+      impact(t) { const tn = tones(t, 0); kick(t, 1); marimba(t, tn[0] - 12, .6, 1.6, fx); marimba(t, tn[2], .45, 1.4, fx); xylo(t, tn[3] + 24, .3, 1.1, fx) },
+      next(t) { const tn = tones(t, 24); xylo(t, tn[3], .26, .8, fx); xylo(t + 2 * S, tn[5], .2, .8, fx) },
+      dive(t) { const tn = tones(t, 24); for (let i = 0; i < 8; i++) xylo(t + i * S / 2, tn[6 - (i % 7)], .2 - i * .015, .25, fx) },
+    }
+    return {
+      get on() { return on },
+      // The act that starts now sits on the next bar line of the piece; small timer drift is absorbed here.
+      sync() { if (!on || !ctx) return; const now = ctx.currentTime, k = Math.round((now - anchor) / BAR), line = anchor + k * BAR; if (Math.abs(now - line) < .2) { anchor += now - line; act0 = now } else act0 = anchor + Math.ceil((now - anchor) / BAR) * BAR; next = anchor + Math.ceil((now + .02 - anchor) / S) * S; step = Math.round((next - anchor) / S) },
+      // How long to hold a title card so the next act starts on a bar line (at least min ms).
+      align(min) { if (!on || !ctx || held) return min; const now = ctx.currentTime, tt = anchor + Math.ceil((now + min / 1000 - anchor) / BAR) * BAR; return Math.round((tt - now) * 1000) },
+      section(s) { sec = s; if (on && ctx) setMix(s, s === 'with' ? .9 : .45) },
+      enable(refMs) { if (!ctx && !init()) return false; ctx.resume(); on = true; const now = ctx.currentTime; anchor = now + ((refMs != null ? refMs : performance.now()) - performance.now()) / 1000; act0 = anchor; next = anchor + Math.ceil((now + .03 - anchor) / S) * S; step = Math.round((next - anchor) / S); setMix(sec, .3); master.gain.cancelScheduledValues(now); master.gain.setTargetAtTime(held ? 0.0001 : .78, now, .2); if (!iv) iv = setInterval(pump, 25); return true },
+      disable() { on = false; if (ctx) master.gain.setTargetAtTime(0.0001, ctx.currentTime, .12) },
+      hold(h) { const was = held; held = !!h; if (!ctx || !on) return; master.gain.setTargetAtTime(held ? 0.0001 : .78, ctx.currentTime, .15); if (was && !held) { anchor = ctx.currentTime + .03; act0 = anchor; next = anchor; step = 0 } },
+      cue(name, arg, ms) { if (!on || held || !ctx || !CUE[name]) return; const tt = at(ms); bus.gain.setTargetAtTime(.5, tt, .03); bus.gain.setTargetAtTime(.6, tt + .18, .22); CUE[name](tt, arg) },
+      stop() { if (iv) clearInterval(iv); iv = null; on = false; if (ctx) ctx.close(); ctx = null },
+      level() { if (!ctx) return 0; if (!this.an) { this.an = ctx.createAnalyser(); master.connect(this.an) } const a = new Float32Array(2048); this.an.getFloatTimeDomainData(a); return Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length) },
+    }
+  })()
+  FILM.__snd = SND
+
   const tabs = $('tabs'), rail = $('rail'), CH = $('chapter')
-  ;[...tabs.children].forEach((b, i) => { b.onclick = () => { paused = false; icon(); start(i, 1200) } })
+  ;[...tabs.children].forEach((b, i) => { b.onclick = () => { paused = false; icon(); start(i, 1500) } })
   const ACTS = [['Without Obsession', 'The chat it’s used to', 'Without'], ['With Obsession', 'Its own inbox, number and browser', 'With'], ['A super agent', 'Blueprints give it the job', 'Super agent'], ['At scale', 'What it took before, and now', 'At scale']]
-  ;[...rail.querySelectorAll('.ch')].forEach((b, k) => { b.onclick = () => { paused = false; icon(); go(k) } })
-  const play = rail.querySelector('.play')
+  const play = rail.querySelector('.play') || Object.assign(document.createElement('button'), { className: 'play', type: 'button' }); if (!play.parentNode) rail.appendChild(play)
+  const sndb = rail.querySelector('.snd') || Object.assign(document.createElement('button'), { className: 'snd', type: 'button' }); if (!sndb.parentNode) rail.insertBefore(sndb, play)
   let paused = false
   const icon = () => { play.setAttribute('aria-label', paused ? 'Play' : 'Pause'); play.innerHTML = paused ? '<svg viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z"/></svg>' : '<svg viewBox="0 0 16 16"><path d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z"/></svg>' }
   icon(); play.onclick = () => { paused = !paused; icon(); if (paused) { clear(); freeze() } else go(Math.max(0, act)) }
+  // Sound: off until the viewer turns it on (browsers allow sound only after a tap), remembered in this browser.
+  const SPK = '<svg viewBox="0 0 16 16" class="ic-off"><path d="M3 6.2h2.2L8.4 3.6v8.8L5.2 9.8H3z"/><path d="M11 6.2l3 3.6M14 6.2l-3 3.6"/></svg>'
+  const sicon = () => { sndb.setAttribute('aria-pressed', SND.on); sndb.setAttribute('aria-label', SND.on ? 'Turn sound off' : 'Turn sound on'); sndb.innerHTML = `${SPK}<span class="eq"><i></i><i></i><i></i></span><span class="l">${SND.on ? 'Sound on' : 'Sound'}</span>` }
+  const SECTIONS = ['without', 'with', 'super', 'scale']
+  sndb.onclick = () => { if (SND.on) SND.disable(); else { SND.enable(barRef); SND.section(act < 0 ? 'chapter' : SECTIONS[act]); SND.hold(paused) } sicon(); try { localStorage.setItem('hf-sound', SND.on ? '1' : '0') } catch (e) {} }
+  sicon()
+  document.addEventListener('visibilitychange', () => SND.hold(document.hidden || paused))
 
   // The camera. Wide screens see the whole world and lean a little toward the action; narrow screens stay close enough
   // to read and follow it, pulling back just enough to show the whole window in focus.
@@ -124,42 +251,48 @@ export function mountFilm(root: HTMLElement): () => void {
   const look = (f) => { focus = f; camera() }
   camera(); const ro = 'ResizeObserver' in window ? new ResizeObserver(camera) : null; if (ro) ro.observe(VP); window.addEventListener('resize', camera)
 
-  let story = 0, act = -1, rendered = -1, timers = []
+  let story = 0, act = -1, rendered = -1, timers = [], barRef = performance.now()
   const clear = () => { timers.forEach(clearTimeout); timers = [] }
   const after = (ms, f) => timers.push(setTimeout(f, ms))
   const show = (id) => W.querySelectorAll(`[data-at="${id}"]`).forEach((e) => e.classList.remove('hide'))
   const rows = (n) => [...$('logrows').children].forEach((li, i) => { li.classList.toggle('on', i < n); li.classList.toggle('new', i === n - 1) })
   const dim = (ids) => ['TL', 'TR', 'BR', 'BL', 'log'].forEach((id) => { const e = id === 'log' ? $('log') : $('s-' + id); if (!e) return; e.classList.toggle('dim', ids.length > 0 && !ids.includes(id)); e.classList.toggle('focus', ids.includes(id)) })
-  const codes = () => W.querySelectorAll('.boxes').forEach((b) => [...b.children].forEach((i, k) => setTimeout(() => { i.textContent = b.dataset.code[k]; i.classList.add('in') }, k * 70)))
-  const crm = () => W.querySelectorAll('dd[data-after]').forEach((d, i) => setTimeout(() => { d.textContent = d.dataset.after; d.classList.add('changed') }, i * 280))
+  const codes = () => W.querySelectorAll('.boxes').forEach((b) => [...b.children].forEach((i, k) => setTimeout(() => { i.textContent = b.dataset.code[k]; i.classList.add('in') }, k * 62.5)))
+  const crm = () => W.querySelectorAll('dd[data-after]').forEach((d, i) => setTimeout(() => { d.textContent = d.dataset.after; d.classList.add('changed') }, i * 500))
   const status = (t, idle) => { const e = $('status'); e.textContent = t; e.className = 'st ' + (idle ? 'idle' : 'ok') }
   function type(el, text, ms) { el.textContent = ''; const n = text.length; for (let i = 1; i <= n; i++) after((ms / n) * i, () => { el.textContent = text.slice(0, i) }); after(ms + 200, () => el.classList.remove('caret')) }
-  function beat(b) {
+  function beat(b, ms) {
     const s = S[story]
     if (b.look) look(b.look)
     if (b.dim) dim(b.dim)
     if (b.clock) { $('clock').textContent = b.clock; if ($('ptime') && s.slots.TR.kind === 'phone') $('ptime').textContent = b.clock.slice(-5) }
     if (b.day && $('pday')) $('pday').textContent = s.slots.TR.day[1]
     if (b.show) { show(b.show); if (b.show === 'crm') crm(); W.querySelectorAll(`tr[data-at="${b.show}"]`).forEach((r) => r.classList.add('fresh')) }
+    if (b.show && b.show !== 'crm' && b.show !== 'approved') SND.cue('msg', 0, ms)
+    if (b.show === 'crm') SND.cue('crm', 0, ms)
+    if (b.fly === 'start') SND.cue('fly', 0, ms)
+    if (b.code) SND.cue('code', 0, ms)
+    if (b.exp) SND.cue('learn', 0, ms)
     if (b.rows) rows(b.rows)
     if (b.status) status(b.status, b.idle)
     if (b.code) codes()
     if (b.fly && s.fly) { const f = $('fly'); if (b.fly === 'start') f.style.opacity = 1; if (b.fly === 'go') { f.style.left = s.fly.to[0] + 'px'; f.style.top = s.fly.to[1] + 'px' } if (b.fly === 'end') f.style.opacity = 0 }
-    if (b.show === 'approved') press()
+    if (b.show === 'approved') press(ms)
     if (b.exp) { const e = $('exp'); e.textContent = s.persona.exp[1]; e.classList.add('learned') }
   }
-  function press() {
+  function press(ms = 0) {
     const c = $('cursor'), btn = $('gobtn'), a = $('appr'); if (!btn) return
     const w = W.getBoundingClientRect(), r = btn.getBoundingClientRect(), sc = w.width / 1200
     c.style.left = '760px'; c.style.top = '300px'; c.style.opacity = 1
     after(60, () => { c.style.left = ((r.left - w.left) / sc + 22) + 'px'; c.style.top = ((r.top - w.top) / sc + 10) + 'px' })
-    after(1000, () => { c.classList.add('press'); a.classList.add('done') })
+    after(1000, () => { c.classList.add('press'); a.classList.add('done'); SND.cue('click', 0, ms + 1000) })
     after(1700, () => { c.style.opacity = 0; c.classList.remove('press') })
   }
 
   // Timing. Act 4 ends by diving into the next story's agent, so its length runs to the dive.
-  const DUR = [8200, 6200, 0, 7700]
-  const durOf = (s, k) => k === 2 ? s.act3 : DUR[k]
+  const DUR = [8000, 6000, 0, 7000]
+  const snap = (ms) => Math.round(ms / 250) * 250
+  const durOf = (s, k) => k === 2 ? Math.ceil(s.act3 / 1000) * 1000 : DUR[k]
   const total = (s) => [0, 1, 2, 3].reduce((a, k) => a + durOf(s, k), 0)
   function setTabs(k, running) {
     const s = S[story], T = total(s); let before = 0; for (let i = 0; i < k; i++) before += durOf(s, i)
@@ -178,6 +311,7 @@ export function mountFilm(root: HTMLElement): () => void {
     })
   }
   function freeze() {
+    SND.hold(true)
     rail.querySelectorAll('.pb').forEach((pb) => { pb.style.animationPlayState = 'paused' })
     const bar = tabs.children[story].querySelector('.tp i'), m = getComputedStyle(bar).transform; bar.style.transition = 'none'; bar.style.transform = m
   }
@@ -195,8 +329,9 @@ export function mountFilm(root: HTMLElement): () => void {
     $('chw').innerHTML = `<span class="ring">${mark(14)}</span><span><b>${p.name}</b> · ${p.role.replace(/^AI agent · /, 'an AI agent, ')}</span>`
     CH.classList.add('on'); setHead(s); sub(`${s.tab}: ${s.tabLine}`, lg(s.logo, 'xs'))
   }
-  function start(i, hold = 1400, fromDive = false) {
-    clear(); story = i; act = -1
+  function start(i, hold = 1500, fromDive = false) {
+    clear(); story = i; act = -1; SND.hold(paused || document.hidden); SND.section(fromDive ? 'dive' : 'chapter'); SND.cue('chime'); after(500, () => SND.section('chapter'))
+    hold = SND.align(hold); barRef = performance.now() + hold
     setTabs(-1, false); setRail(-1)
     if (!fromDive) { W.classList.add('away'); $('fleet').classList.remove('on', 'dive'); $('count').classList.remove('on') }
     chapter(i)
@@ -206,6 +341,7 @@ export function mountFilm(root: HTMLElement): () => void {
   function go(k) {
     clear(); const s = S[story], seq = rendered === story && k === act + 1; act = k
     setRail(k); setTabs(k, !paused); CH.classList.remove('on')
+    SND.hold(paused || document.hidden); SND.sync(); barRef = performance.now(); SND.section(['without', 'with', 'super', 'scale'][k])
     if (!seq) {
       render(s); rendered = story; setHead(s)
       W.className = 'world snap enter a' + (k + 1); W.offsetWidth; W.classList.remove('snap')
@@ -215,15 +351,18 @@ export function mountFilm(root: HTMLElement): () => void {
     $('fleet').classList.remove('on', 'dive'); $('count').classList.remove('on')
     look(k === 0 ? 'chat' : k === 3 ? 'fleet' : 'card')
     if (k === 0) {
-      type($('asktext'), s.ask.text, 1400)
-      after(1700, () => show('think'))
-      after(2700, () => { $('typing').style.display = 'none'; $('planwrap').style.display = '' })
-      s.plan.forEach((_, i) => after(3700 + i * 1100, () => { const e = W.querySelector(`[data-s="${i}"]`); e.className = 'st bad'; e.textContent = 'Can’t'; $('pl' + i).classList.add('blocked'); show('b' + i) }))
+      type($('asktext'), s.ask.text, 1375); SND.cue('type', 11, 0)
+      after(1500, () => show('think'))
+      after(2500, () => { $('typing').style.display = 'none'; $('planwrap').style.display = '' })
+      after(6000, () => SND.cue('rise', 0, 6000))
+      s.plan.forEach((_, i) => after(3500 + i * 1000, () => { SND.cue('cant', 0, 3500 + i * 1000); const e = W.querySelector(`[data-s="${i}"]`); e.className = 'st bad'; e.textContent = 'Can’t'; $('pl' + i).classList.add('blocked'); show('b' + i) }))
     }
+    if (k === 1) { SND.cue('drop', 0, 0); [0, 1, 2, 3, 4, 5, 6].forEach((i) => after(500 + i * 250, () => SND.cue('dock', i, 500 + i * 250))); after(4000, () => SND.cue('rise', 0, 4000)) }
     if (k === 2) {
       W.classList.add('arriving'); after(1500, () => W.classList.remove('arriving'))
-      ;[0, 1, 2].forEach((i) => after(1100 + i * 380, () => $('bp' + i).classList.add('on')))
-      s.beats.forEach(([ms, b]) => after(ms, () => beat(b)))
+      ;[0, 1, 2].forEach((i) => after(1000 + i * 500, () => { $('bp' + i).classList.add('on'); SND.cue('slot', i, 1000 + i * 500) }))
+      s.beats.forEach(([ms, b]) => after(snap(ms), () => beat(b, snap(ms))))
+      after(durOf(s, 2) - 2000, () => SND.cue('rise', 0, durOf(s, 2) - 2000))
     }
     if (k === 3) {
       ;[0, 1, 2].forEach((i) => $('bp' + i).classList.add('on'))
@@ -231,15 +370,16 @@ export function mountFilm(root: HTMLElement): () => void {
       const ap = $('appr'); if (ap) ap.classList.add('done'); const e = $('exp'); e.textContent = s.persona.exp[1]; e.classList.add('learned'); dim([])
       $('num').textContent = '1'
       after(250, () => $('fleet').classList.add('on'))
+      after(4500, () => SND.cue('impact', 0, 4500))
       after(1500, () => {
-        $('count').classList.add('on'); const t0 = performance.now(), D = 3000, to = s.scale.to
+        SND.cue('riser', 0, 1500); $('count').classList.add('on'); const t0 = performance.now(), D = 3000, to = s.scale.to
         const tick = (now) => { const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3); $('num').textContent = Math.round(Math.pow(to, e)).toLocaleString('en-US'); if (p < 1 && act === 3 && root.isConnected) requestAnimationFrame(tick) }
         requestAnimationFrame(tick)
       })
       if (!paused) {
-        after(6300, () => { $('count').classList.remove('on'); $('nexttile').classList.add('lit') })
-        after(6800, () => $('fleet').classList.add('dive'))
-        after(7150, () => start((story + 1) % S.length, 1800, true))
+        after(6000, () => { $('count').classList.remove('on'); $('nexttile').classList.add('lit'); SND.cue('next', 0, 6000) })
+        after(6500, () => { $('fleet').classList.add('dive'); SND.cue('dive', 0, 6500) })
+        after(7000, () => start((story + 1) % S.length, 3000, true))
       }
     }
     if (!paused && k < 3) after(durOf(s, k), () => go(k + 1))
@@ -254,5 +394,5 @@ export function mountFilm(root: HTMLElement): () => void {
     } else if (seen && !paused && !away) { away = true; clear(); freeze() }
   }, { threshold: 0.35 })
   io.observe(root)
-  return () => { clear(); io.disconnect(); if (ro) ro.disconnect(); window.removeEventListener('resize', camera) }
+  return () => { clear(); SND.stop(); io.disconnect(); if (ro) ro.disconnect(); window.removeEventListener('resize', camera) }
 }
