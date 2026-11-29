@@ -232,4 +232,5 @@ export const useCase: TeamPage = {
     heading: 'Give every user’s agent its own identity.',
     capture: { kind: 'waitlist', source: 'case-ai-agent-platforms', button: 'Start free', interest: 'any' },
   },
+  desk: { line: 'An agent and inbox for every customer account: run your next 50 accounts for two weeks, at no cost.', to: '/for/product-teams', label: 'Start two weeks on 50 accounts' },
 }

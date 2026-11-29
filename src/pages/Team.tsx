@@ -218,6 +218,26 @@ export function Team({ team }: { team: TeamPage }) {
       <BlueprintGrid b={team.blueprints} />
       <KitPrices keys={team.prices} id="pricing" />
       <WhoSection who={team.who} examples={team.examples} />
+      {team.desk && (
+        <section className="s-section t-desk">
+          <div className="s-wrap">
+            <Link className="t-desk__card ob-lit ob-lit--lift" to={team.desk.to}>
+              <span className="t-desk__line">{team.desk.line}</span>
+              <span className="t-desk__go">
+                {team.desk.label}
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </span>
+            </Link>
+            {team.desk.also && (
+              <p className="t-desk__also">
+                {team.desk.also.line} <Link to={team.desk.also.to}>{team.desk.also.label}</Link>
+              </p>
+            )}
+          </div>
+        </section>
+      )}
       <Faq faq={team.faq} id="questions" className="s-faq--ruled" />
       <LinkGroups groups={connectionsFor(team.meta.path, team.meta.path.startsWith('/use-cases/') ? 'useCase' : 'reader')} className="s-lg--then-final" />
       <FinalCta final={team.final} id="join" />

@@ -4,6 +4,7 @@ import { ConsentBanner } from './components/ConsentBanner'
 import { SignupPanel } from './components/SignupPanel'
 import { SoonDialog } from './components/SoonDialog'
 import { Footer } from './components/Footer'
+import { DeskBar, DeskFoot } from './components/desk/DeskBar'
 import { Nav } from './components/Nav'
 import { NavProgress } from './components/NavProgress'
 import { catalog } from './content/catalog'
@@ -12,6 +13,7 @@ import { ctaFor, nav } from './content/nav'
 import { absolute, cleanPath } from './content/paths'
 import { kitLinks } from './content/kitPaths'
 import { casePathList, teamPathList, teamPathSet } from './content/teamPaths'
+import { deskPathList, deskPathSet } from './content/deskPaths'
 import { pieceOrder, piecePaths } from './content/piecePaths'
 import { recipeWords, refWords, studyWords } from './content/words'
 import { JAMES_PATHS, isJamesPath } from './legacy/jamesPaths'
@@ -59,6 +61,8 @@ const Piece = page<{ path: string }>('Piece', 'PieceAt')
 const Kit = page<{ path: string }>('Kit', 'KitAt')
 /* Each team's page (content/teams, 22 Nov), one component for all 8, at the addresses the nav's Teams column links. */
 const Team = page<{ path: string }>('Team', 'TeamAt')
+/* Each desk page (content/desks, 29 Nov 2026): the landing pages of the $20,000 campaign, one component for all 6. */
+const Desk = page<{ path: string }>('Desk', 'DeskAt')
 const Agents = page('Agents')
 const NotFound = page('NotFound')
 const Reference = page<{ path: string }>('Reference', 'ReferenceAt')
@@ -109,6 +113,7 @@ function routeOf(path: string): { page: LazyPage; words?: { preload: () => Promi
   const p = cleanPath(path)
   const [, first, slug] = p.split('/')
   if (teamPathSet.has(p)) return { page: Team }
+  if (deskPathSet.has(p)) return { page: Desk }
   if (PAGES[p]) return { page: PAGES[p] }
   if (PIECES.has(p)) return { page: Piece }
   if (KITS.has(p)) return { page: Kit }
@@ -339,13 +344,14 @@ function Layout() {
       <a className="ob-skip s-skip" href="#main">
         {nav.skip}
       </a>
-      <Nav cta={ctaAt(pathname)} heroForm={heroFormAt(clean)} />
+      {/* The desk pages (/for/*) keep one offer: the landing bar and a one-line footer instead of the menu. */}
+      {deskPathSet.has(clean) ? <DeskBar /> : <Nav cta={ctaAt(pathname)} heroForm={heroFormAt(clean)} />}
       <main id="main" tabIndex={-1}>
         <Suspense>
           <Outlet />
         </Suspense>
       </main>
-      <Footer />
+      {deskPathSet.has(clean) ? <DeskFoot /> : <Footer />}
       <ConsentBanner />
       <SoonDialog />
       <SignupPanel />
@@ -428,6 +434,9 @@ export function AppRoutes() {
         ))}
         {[...teamPathList, ...casePathList].map((p) => (
           <Route key={p} path={p.slice(1)} element={<Team key={p} path={p} />} />
+        ))}
+        {deskPathList.map((p) => (
+          <Route key={p} path={p.slice(1)} element={<Desk key={p} path={p} />} />
         ))}
         {kitLinks.map((k) => (
           <Route key={k.id} path={k.path.slice(1)} element={<Kit key={k.id} path={k.path} />} />

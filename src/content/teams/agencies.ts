@@ -243,4 +243,5 @@ export const team: TeamPage = {
     heading: 'Shop every client’s store under your own brand.',
     capture: { kind: 'waitlist', source: 'team-agencies', button: 'Start free', interest: 'mystery' },
   },
+  desk: { line: 'A lead desk for every client, resold inside the retainer: run one client for two weeks, at no cost.', to: '/for/agencies', label: 'Start two weeks on one client' },
 }

@@ -184,4 +184,5 @@ export const useCase: TeamPage = {
     heading: 'Give your support agent its own number and inbox today.',
     capture: { kind: 'waitlist', source: 'case-ai-agent-for-customer-support', button: 'Start free', interest: 'voice-agent' },
   },
+  desk: { line: 'Tickets that need a back-office fix: run one ticket type end to end for two weeks, at no cost.', to: '/for/support-operations', label: 'Start two weeks on one ticket type' },
 }
