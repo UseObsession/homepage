@@ -153,18 +153,22 @@
 .hf .plan li::before {content: counter(s); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line-2); font: 500 11px/1 var(--sans); color: var(--ink-3);}
 .hf .plan li.blocked {background: color-mix(in srgb, var(--bad-bg) 60%, transparent);}
 .hf .why {grid-column: 2 / -1; font: 400 12.5px/1.4 var(--sans); color: var(--bad);}
-.hf .viewport:not(.narrow) .chat {left: 120px; top: 84px; width: 960px; height: 472px; border-radius: 20px;}
-.hf .viewport:not(.narrow) .chat .wbar {padding: 11px 16px; font-size: 13.5px;}
-.hf .viewport:not(.narrow) .chat .thread {gap: 22px; padding: 30px 36px;}
+.hf .viewport:not(.narrow) .chat {left: 148px; top: 78px; width: 904px; height: 484px; border-radius: 29px; border-color: var(--line);
+  background: linear-gradient(180deg, rgb(var(--tint) / .05), transparent 42%), var(--surface);
+  box-shadow: inset 0 1px 0 rgb(var(--tint) / .07), 0 2px 6px -2px var(--shadow), 0 50px 110px -46px var(--shadow);}
+.hf .viewport:not(.narrow) .chat::before {content: ''; position: absolute; z-index: -1; inset: -70% 35% 50% -25%; background: radial-gradient(closest-side, rgb(var(--tint) / .06), transparent); pointer-events: none;}
+.hf .viewport:not(.narrow) .chat .wbar {padding: 13px 22px; font-size: 13.5px; background: transparent;}
+.hf .viewport:not(.narrow) .chat .thread {gap: 22px; padding: 28px 34px 32px;}
 .hf .viewport:not(.narrow) .chat .msg {grid-template-columns: 36px 1fr; gap: 14px;}
 .hf .viewport:not(.narrow) .chat .av {width: 36px; height: 36px; font-size: 13px;}
 .hf .viewport:not(.narrow) .chat .msg b {margin-bottom: 4px; font-size: 15.5px;}
-.hf .viewport:not(.narrow) .chat .msg p {font-size: 18px; line-height: 1.5; color: var(--ink);}
+.hf .viewport:not(.narrow) .chat .msg p {font-size: 19px; line-height: 1.5; color: var(--ink);}
+.hf .viewport:not(.narrow) .chat #planwrap > p {font-size: 17px;}
 .hf .viewport:not(.narrow) .chat #planwrap > p {color: var(--ink-2);}
 .hf .viewport:not(.narrow) .chat .typing i {width: 8px; height: 8px;}
 .hf .viewport:not(.narrow) .chat .caret::after {width: 9px; height: 19px; vertical-align: -3px;}
 .hf .viewport:not(.narrow) .chat .plan {margin-top: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;}
-.hf .viewport:not(.narrow) .chat .plan li {grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; align-items: start; gap: 12px 10px; min-height: 172px; padding: 16px 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: rgb(var(--tint) / .035); font-size: 16px; line-height: 1.35; transition: background 500ms, border-color 500ms;}
+.hf .viewport:not(.narrow) .chat .plan li {grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; align-items: start; gap: 12px 10px; min-height: 172px; padding: 16px 16px 18px; border-radius: 18px; border: 1px solid var(--line); background: rgb(var(--tint) / .035); font-size: 16px; line-height: 1.35; transition: background 500ms, border-color 500ms;}
 .hf .viewport:not(.narrow) .chat .plan li::before {grid-area: 1 / 1; width: 26px; height: 26px; font-size: 12px;}
 .hf .viewport:not(.narrow) .chat .plan li .st {grid-area: 1 / 2; font-size: 12.5px;}
 .hf .viewport:not(.narrow) .chat .plan li .pt {grid-column: 1 / -1; grid-row: 2; font-weight: 500;}
