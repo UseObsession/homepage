@@ -1278,7 +1278,8 @@ export type BlueprintJourneys = {
    piece), beside the blueprints for teams who'd rather have the job done. */
 export type HomeProblem = {
   heading: string
-  line: string
+  /* Optional since 29 Nov 2026 (Seun: "cut subhero"): the heading and the picture carry the section. */
+  line?: string
   /* 29 Nov 2026 (Seun: "illustration of agents without obsession and with obsession, the pieces what they are, the blueprints,
      embodying super agents ... frame by frame"): one example agent in three frames (components/persona/SuperAgent). */
   agent: SuperAgent

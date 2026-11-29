@@ -68,7 +68,7 @@ const PIECES: Record<PieceId, { icon: PersonaIcon; name: string; line: string; c
 
 const pieces: HomePieces = {
   heading: 'One API, not five vendors.',
-  line: 'An inbox, a number, messaging, a browser and a computer to run code, on one key, one webhook and one bill.',
+  line: 'An inbox, a number, messaging, a browser and a sandbox, on one key and one bill.',
   items: pieceOrder.map((id) => ({ ...PIECES[id], to: piecePaths[id], whole: id === 'personas' })),
 }
 
@@ -155,7 +155,7 @@ export const page: Page = {
     /* 26 Nov 2026: the problem section already says "Not building agents? Pick a blueprint.", so this one names the seven. */
     heading: 'Seven types of blueprints, one for each job AI agents do.',
     /* The one place Home defines a blueprint (26 Nov 2026, Seun: picture it as a package, the container idea). */
-    line: 'Each blueprint packages one job with the agent that does it. Stack a few and one agent covers a whole role, from one location to 20,000.',
+    line: 'Each blueprint packages one job with the agent that does it, from one location to 20,000.',
     unit: { one: 'blueprint', many: 'blueprints' },
     more: 'more',
     all: { label: 'Browse blueprints', to: '/blueprints' },
@@ -188,7 +188,7 @@ export const page: Page = {
   homeTeams: {
     heading: 'Your team defines the job. Obsession runs it, every day.',
     /* 26 Nov 2026: the blueprints section above defines a blueprint, so this line shows the team using one. */
-    line: 'Choose your team’s blueprint, fill in its blanks in plain language, and each result arrives where you already work. Or describe a job of your own, and we package it as a blueprint for you.',
+    line: 'Pick a blueprint or describe your own job, and results land where you already work.',
     /* The last tab: a B2B job only Obsession can do, typed in the reader's words (29 Nov 2026, Seun: "type your own but
        b2b"). Prospecting with proof (_research/prospecting-proof-25nov): a persona signs up to each target account as a
        new customer, through self-serve sign-ups only, never a demo or contact-sales form, stays for 30 days, and puts what
@@ -656,7 +656,8 @@ export const page: Page = {
        in three frames of one example agent (components/persona/SuperAgent): on its own it can think but not act; equipped
        by Obsession it has its own inbox, number and browser; given blueprints it runs whole jobs, a super agent. */
     heading: 'An AI agent on its own can think, but it can’t act. Obsession equips it for any job.',
-    line: 'A new hire gets an email address, a phone number and logins on day one. Obsession gives your agent the same, under one identity, with every action in one event log. Add blueprints, and it becomes a super agent: one agent that runs whole jobs, every day.',
+    /* Seun, 29 Nov 2026: "Its meant to shorting the subheaders": one short line, and the four frames say the rest. */
+    line: 'Its own inbox, number and browser, then blueprints that make it a super agent.',
     agent: {
       label: 'Show the agent',
       frames: [
@@ -756,7 +757,7 @@ export const page: Page = {
     heading: 'Build with it, run it without code, roll it out across teams, or resell it.',
     scale: {
       heading: 'One agent or 100 million, each with its own number, inbox and browser.',
-      line: 'Add agents as the work grows. Each one gets its own identity, and you pay for what each one uses.',
+      line: 'Add agents as the work grows, and pay for what each one uses.',
       label: 'Agents',
       steps: [
         { n: 1, short: '1', case: 'A freelancer’s agent answers every new enquiry within a minute.' },
@@ -785,7 +786,7 @@ export const page: Page = {
 
   final: {
     heading: 'Start with the piece your agent needs first.',
-    sub: 'Tell us which pieces, or which blueprint, and we’ll set you up on the Free plan.',
+    sub: 'Tell us what you need first, and we’ll set you up on the Free plan.',
     /* James's line (21 Nov), on this closing button only; the hero's main button still says what it does. */
     /* Seun, 23 Nov 2026: the closing button says the campaign line. */
     capture: { ...access, button: 'Kit up your agent', source: 'home-final' },

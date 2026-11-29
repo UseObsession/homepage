@@ -30,7 +30,7 @@ export function HomeProblem({ problem, id, tone }: { problem: Words; id?: string
               </span>
             ))}
           </h2>
-          <p className="s-bp-line">{p.line}</p>
+          {p.line && <p className="s-bp-line">{p.line}</p>}
         </div>
 
         <figure className="h-pr__fig">
