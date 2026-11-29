@@ -9,13 +9,8 @@ import './HomeProblem.css'
    they are, the blueprints, embodying super agents"): the heading says it, and one figure shows it frame by frame
    (components/persona/SuperAgent): an agent on its own, equipped by Obsession, then given blueprints. 30 Nov 2026: the
    figure is now the hero film (components/herofilm, generated from the mockup in _research/illus/home-hero-30nov): six
-   example stories in four acts each. Then the links to every piece and every blueprint. Words: content/pages/home.ts (homeProblem). */
-
-const Arrow = () => (
-  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-    <path d="M6 3.5 10.5 8 6 12.5" />
-  </svg>
-)
+   example stories in four acts each, with sound. 30 Nov 2026, later: the links under the film and its act rail are gone
+   (James and Seun: not needed, and the links sat off-centre from the film); the caption is for screen readers. Words: content/pages/home.ts (homeProblem). */
 
 /* The line under the heading may hold one link to a page of the site, written [text](/path). */
 function withLink(text: string) {
@@ -51,24 +46,8 @@ export function HomeProblem({ problem, id, tone }: { problem: Words; id?: string
 
         <figure className="h-pr__fig">
           <HeroFilm label={p.caption} />
-          <figcaption className="h-pr__cap">{p.caption}</figcaption>
+          <figcaption className="sr-only">{p.caption}</figcaption>
         </figure>
-
-        <p className="h-pr__links">
-          {p.links.map((l) =>
-            l.to.startsWith('/') ? (
-              <Link key={l.to} className="h-pr__more" to={l.to}>
-                {l.label}
-                <Arrow />
-              </Link>
-            ) : (
-              <a key={l.to} className="h-pr__more" href={l.to}>
-                {l.label}
-                <Arrow />
-              </a>
-            ),
-          )}
-        </p>
       </div>
     </section>
   )

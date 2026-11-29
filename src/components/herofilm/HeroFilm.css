@@ -6,7 +6,7 @@
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, Menlo, monospace;
   --ease: cubic-bezier(.22, 1, .36, 1); --draw: cubic-bezier(.65, 0, .35, 1);}
 .hf, .hf * {box-sizing: border-box;}
-.hf.film {--chrome: 300px; container: hffilm / inline-size; display: block; width: 100%; max-width: max(920px, min(1240px, calc((100svh - var(--chrome)) * 1.906))); margin: 0 auto;}
+.hf.film {--chrome: 238px; container: hffilm / inline-size; display: block; width: 100%; max-width: max(920px, min(1240px, calc((100svh - var(--chrome)) * 1.906))); margin: 0 auto;}
 .hf .lg {display: inline-grid; flex: none; width: 26px; height: 26px; border-radius: 7px; overflow: hidden;}
 .hf .lg svg {width: 100%; height: 100%; display: block;}
 .hf .lg.sm {width: 18px; height: 18px; border-radius: 5px;}
@@ -237,6 +237,20 @@
 .hf .subtitle .n {display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line-2); font: 600 12px/1 var(--sans); color: var(--ink-2); flex: none;}
 .hf .subtitle .t {animation: hf-up 600ms var(--ease) both;}
 .hf .subtitle .ex {margin-left: auto; flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); font: 500 12px/1.3 var(--sans); color: var(--ink-3);}
+.hf .subtitle .ctl {flex: none; display: flex; align-items: center; gap: 6px; margin-left: 10px;}
+.hf .snd {display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px 0 11px; border-radius: 999px; border: 1px solid var(--line-2); background: rgb(var(--tint) / .04); color: var(--ink-2); font: 500 12.5px/1 var(--sans); cursor: pointer; transition: background 300ms, color 300ms, border-color 300ms;}
+.hf .snd svg {width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;}
+.hf .snd:hover {background: rgb(var(--tint) / .09); color: var(--ink);}
+.hf .snd[aria-pressed="true"] {color: var(--ink); border-color: color-mix(in srgb, var(--ok) 45%, var(--line-2)); background: color-mix(in srgb, var(--ok) 10%, transparent);}
+.hf .snd .eq {display: none; gap: 2px; align-items: end; height: 12px;}
+.hf .snd[aria-pressed="true"] .eq {display: inline-flex;}
+.hf .snd[aria-pressed="true"] .ic-off {display: none;}
+.hf .snd .eq i {width: 2px; border-radius: 1px; background: var(--ok); animation: eq 900ms ease-in-out infinite;}
+.hf .snd .eq i:nth-child(2) {animation-delay: -300ms;}
+.hf .snd .eq i:nth-child(3) {animation-delay: -600ms;}
+@keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+.hf .subtitle .play {width: 34px; height: 34px;}
+.hf .snd:focus-visible, .hf .subtitle .play:focus-visible {outline: 2px solid var(--ink); outline-offset: 2px;}
 @keyframes hf-up { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 .hf .rail {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 40px; gap: 18px; margin-top: 16px; align-items: start; padding: 0 4px;}
 .hf .ch {display: grid; gap: 4px; padding: 4px 0 2px; border: 0; background: none; color: var(--ink-3); text-align: left; cursor: pointer; font-family: var(--sans); min-width: 0;}
@@ -259,15 +273,15 @@
 .hf .world.a2 .card, .hf .world.a3 .card, .hf .world.a4 .card {opacity: 1; transform: none;}
 .hf .world.a2 .piece {opacity: 1; transform: none;}
 .hf .world.a2 .wires path {stroke-dashoffset: 0;}
-.hf .world.a2 .card {transition-delay: 240ms;}
-.hf .world.a2 .wires path {transition-delay: 700ms;}
-.hf .world.a2 .p1 {transition-delay: 620ms;}
-.hf .world.a2 .p5 {transition-delay: 700ms;}
-.hf .world.a2 .p2 {transition-delay: 780ms;}
-.hf .world.a2 .p6 {transition-delay: 860ms;}
-.hf .world.a2 .p3 {transition-delay: 940ms;}
-.hf .world.a2 .p7 {transition-delay: 1020ms;}
-.hf .world.a2 .p4 {transition-delay: 1100ms;}
+.hf .world.a2 .card {transition-delay: 250ms;}
+.hf .world.a2 .wires path {transition-delay: 750ms;}
+.hf .world.a2 .p1 {transition-delay: 500ms;}
+.hf .world.a2 .p5 {transition-delay: 750ms;}
+.hf .world.a2 .p2 {transition-delay: 1000ms;}
+.hf .world.a2 .p6 {transition-delay: 1250ms;}
+.hf .world.a2 .p3 {transition-delay: 1500ms;}
+.hf .world.a2 .p7 {transition-delay: 1750ms;}
+.hf .world.a2 .p4 {transition-delay: 2000ms;}
 .hf .world.a3 .piece, .hf .world.a4 .piece {opacity: 0; transform: translate(var(--ix), var(--iy)) scale(.35); transition: opacity 500ms var(--ease) 120ms, transform 800ms var(--draw);}
 .hf .world.a3 .wires path, .hf .world.a4 .wires path {transition-duration: 500ms;}
 .hf .world.arriving .win, .hf .world.arriving .phone, .hf .world.arriving .log {transition-delay: 520ms;}
@@ -305,6 +319,9 @@
 .hf .viewport.narrow .p7 {left: 656px; top: 62px; --fx: 0; --fy: -20px; --ix: -106px; --iy: 162px;}
 .hf.film.narrow .subtitle {font-size: 14px; padding: 12px 14px;}
 .hf.film.narrow .subtitle .ex {display: none;}
+.hf.film.narrow .snd span.l {display: none;}
+.hf.film.narrow .snd {padding: 0 10px;}
+.hf.film.narrow .subtitle .ctl {margin-left: auto;}
 .hf.film.narrow .rail {gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)) 36px; padding: 0 2px;}
 .hf.film.narrow .ch .lb {display: none;}
 .hf.film.narrow .ch b {font-size: 11.5px;}
@@ -325,7 +342,7 @@
 .hf.film.narrow .tab .tl {display: none;}
 .hf.film.narrow .tab .tp {bottom: 4px;}
 @media (max-height: 880px) {
-.hf.film {--chrome: 224px;}
+.hf.film {--chrome: 172px;}
 .hf.film .tabs {margin: 18px 0 10px;}
 .hf.film .tab .tl {display: none;}
 .hf.film .tab {min-height: 0; padding: 10px 12px 13px;}
@@ -345,8 +362,8 @@
 /* On the site: the film sits under the section heading, below the sticky header, and stays a dark screen in light themes. */
 .hf { color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 .hf.film .tabs { margin-top: 0; }
-.hf.film { --chrome: 342px; }
-@media (max-height: 880px) { .hf.film { --chrome: 282px; } }
+.hf.film { --chrome: 280px; }
+@media (max-height: 880px) { .hf.film { --chrome: 222px; } }
 @container hffilm (max-width: 758px) { .hf .viewport { height: var(--vh, clamp(360px, calc(100svh - 364px), 512px)); } }
 :is([data-theme="light"], [data-theme="hybrid"]) .hf.film { padding: 14px 14px 12px; border-radius: 30px; background: #080807; box-shadow: 0 40px 100px -40px rgb(0 0 0 / .45); }
 .hf .lg svg { display: block; }
