@@ -305,6 +305,10 @@ function Sellers() {
       </ol>
       <p className="th-prose">{s.north}</p>
       <p className="th-when">{s.when}</p>
+      <Link to={s.link.to} className="th-more">
+        {s.link.label}
+        <Chev />
+      </Link>
     </div>
   )
 }

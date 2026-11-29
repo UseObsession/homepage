@@ -326,6 +326,7 @@ export const superAgentsPage = {
     ],
     north: 'From V3 in August 2027, 100,000 agents work at the same moment, and teams publish their own go-to-market blueprints when the store opens. Where it goes: a full team of agents beside every person who sells.',
     when: 'Email and browser from V1, Feb 2027; its own number from V2, May 2027',
+    link: { label: 'AI agents for sales teams, role by role', to: '/use-cases/ai-agents-for-sales-teams' } as Cta,
   },
 
   ladder: {
@@ -474,6 +475,7 @@ export const superAgentsPage = {
       { label: 'Service as software: what it means, the model and examples', to: '/blog/service-as-software' },
       { label: 'Types of AI agents for business: 10 jobs, with examples', to: '/blog/types-of-ai-agents-for-business' },
       { label: 'Best AI super agents in 2026, and how to build your own', to: '/blog/best-ai-super-agents' },
+      { label: 'AI agents for sales teams: an agent beside every rep', to: '/use-cases/ai-agents-for-sales-teams' },
       { label: 'Obsession vs n8n', to: '/compare/obsession-vs-n8n' },
       { label: 'What is a super agent in AI?', to: SUPER_AGENT.path },
     ] as Cta[],
