@@ -115,7 +115,7 @@ obsession.on("blueprint.result", async (e) => {
     },
   },
 
-  buyer: 'For trades and home services, installers, B2B suppliers and agencies, and anyone whose quotes go quiet after they’re sent.',
+  buyer: 'For trades and home services, installers, B2B suppliers and agencies, and anyone whose quotes go quiet after they’re sent. At 400 quotes a month and $14,200 a quote, that’s $5.7 million a month waiting on an answer.',
   unit: 'quote followed to an answer',
   per: 'team',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */
@@ -144,7 +144,7 @@ obsession.on("blueprint.result", async (e) => {
     ],
     finding: 'Nadia’s quote went quiet for 3 days, and nobody had to remember it. Her question about the loft was answered within a minute, and she signed the next morning.',
     fix: 'The deal moved to Won at 08:40. The Monday list showed the three other quotes still waiting, with the day each was last touched.',
-    ledger: 'Every email, reply and timer kept with the time it happened, and the outcome written to the deal.',
+    ledger: 'Every email, reply and timer kept with the time it happened, and won, lost or a question written to the deal.',
   },
 
   steps: [
@@ -197,7 +197,7 @@ obsession.on("blueprint.result", async (e) => {
   outputs: {
     heading: 'Every quote comes back answered, with the result on the deal.',
     items: [
-      { format: 'Won, lost or a question', line: 'The outcome of each quote, written to the deal in your CRM or a sheet.' },
+      { format: 'Won, lost or a question', line: 'Won, lost or a question for each quote, written to the deal in your CRM or a sheet.' },
       { format: 'The thread', line: 'Every check-in and reply, in the thread the quote went out in.' },
       { format: 'Answers given', line: 'What it told the client from the quote and your notes, and who approved it.' },
       { format: 'Handed over', line: 'Each question it passed to the person who quoted, with the client’s words.' },

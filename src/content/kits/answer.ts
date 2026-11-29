@@ -105,9 +105,9 @@ export const answer: KitPage = {
   who: {
     heading: 'Who runs it, and what they watch.',
     items: [
-      { role: 'Customer experience and support', gets: 'Every email, text and call on one timeline per customer, with the unsure ones held for your team.', watch: 'First response time, first-contact resolution, CSAT' },
+      { role: 'Support and CX teams', gets: 'Every email, text and call on one timeline per customer, with the unsure ones held for your team.', watch: 'First response time, first-contact resolution, CSAT' },
       { role: 'Operations and front desk', gets: 'Reminders sent the day before, and a new time offered to anyone who can’t make it.', watch: 'No-show rate, appointments kept, calls handled' },
-      { role: 'Voice and AI operations', gets: 'A number per agent, with every transcript and outcome in one place.', watch: 'Calls handled, escalations, callbacks kept' },
+      { role: 'Voice and AI operations', gets: 'A number per agent, with every call’s transcript and result (solved, booked or passed to a person) in one place.', watch: 'Calls handled, escalations, callbacks kept' },
     ],
   },
 

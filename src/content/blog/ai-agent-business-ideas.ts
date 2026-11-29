@@ -489,7 +489,7 @@ export const post: BlogPost = {
     {
       kind: 'list',
       items: [
-        'Turn a missed-call desk into a quote chaser by following up each quote it booked (ideas 1 and 4).',
+        'Turn a missed-call desk into a quote chaser by following up each quote it booked (ideas 1 and 4; the [Quote follow-up](/blueprints/quote-follow-up) blueprint runs that chase).',
         'Let a returns desk reorder from the supplier when stock drops, with the supplier portal login it already holds (ideas 8 and 11).',
         'Add a tender watch to an accountant’s document chaser, so each client hears about notices that fit them (ideas 14 and 16).',
       ],
@@ -578,6 +578,7 @@ export const post: BlogPost = {
     'recipe:missed-call-text-back',
     'recipe:appointment-reminders',
     'recipe:document-chaser',
+    'recipe:quote-follow-up',
     'how-to-build-an-ai-receptionist',
     'ai-voice-agent-for-small-business',
   ],

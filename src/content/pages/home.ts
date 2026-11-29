@@ -157,7 +157,7 @@ export const page: Page = {
        (nine since 29 Nov: Talk to customers split into Win, Chase and Answer). */
     heading: 'Nine types of blueprints, one for each job AI agents do.',
     /* The one place Home defines a blueprint (26 Nov 2026, Seun: picture it as a package, the container idea). */
-    line: 'Each blueprint packages one job with the agent that does it, from one location to 20,000.',
+    line: 'Each blueprint packages one job with the agent that does it, from one location to a million.',
     unit: { one: 'blueprint', many: 'blueprints' },
     more: 'more',
     all: { label: 'Browse blueprints', to: '/blueprints' },

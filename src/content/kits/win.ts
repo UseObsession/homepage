@@ -25,14 +25,14 @@ export const win: KitPage = {
     ],
   },
 
-  hero: { headline: 'Answer every lead in a minute, and follow up until they book.', sub },
+  hero: { headline: 'Every lead answered in a minute, by email, call or text, and followed up until they book.', sub },
 
   scene: {
     steps: [
       { icon: 'browser', label: 'A lead asks for a quote' },
       { icon: 'chat', label: 'The agent texts back in seconds' },
       { icon: 'mail', label: 'It follows up on day 2 and day 4' },
-      { icon: 'calendar', label: 'They book a visit' },
+      { icon: 'check', label: 'They book a visit' },
     ],
     who: 'Wren, the lead agent at Harbour & Finch Windows',
     note: 'Followed up until she booked',
@@ -128,6 +128,6 @@ export const win: KitPage = {
 
   final: {
     heading: 'Answer your next lead in a minute.',
-    capture: { kind: 'waitlist', source: 'kit-win', button: 'Start free', interest: 'lead-response' },
+    capture: { kind: 'waitlist', source: 'kit-win', button: 'Start free', interest: 'lead-follow' },
   },
 }

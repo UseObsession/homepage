@@ -188,7 +188,7 @@ export const team: TeamPage = {
   blueprints: {
     heading: 'Start with the job that slips first.',
     line: 'No code. Pick a blueprint or describe the job in your own words, and every result lands in Slack, your inbox or a sheet.',
-    slugs: ['speed-to-lead-callback', 'inbox-agent', 'website-audit', 'mystery-shopper', 'competitor-tracking', 'missed-call-text-back'],
+    slugs: ['lead-follow-up', 'payment-chaser', 'speed-to-lead-callback', 'inbox-agent', 'competitor-tracking', 'missed-call-text-back'],
   },
 
   prices: ['persona', 'number', 'inbox', 'voice', 'browser', 'sandbox'],

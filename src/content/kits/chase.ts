@@ -90,7 +90,7 @@ export const chase: KitPage = {
 
   blueprints: {
     heading: 'Chase it until it’s done.',
-    line: 'Ready-made jobs for the three things most businesses chase by hand.',
+    line: 'Ready-made jobs for the invoices, quotes and documents most businesses chase by hand.',
     slugs: ['payment-chaser', 'quote-follow-up', 'document-chaser'],
   },
 
@@ -133,6 +133,6 @@ export const chase: KitPage = {
 
   final: {
     heading: 'Stop chasing by hand.',
-    capture: { kind: 'waitlist', source: 'kit-chase', button: 'Start free', interest: 'payment-chaser' },
+    capture: { kind: 'waitlist', source: 'kit-chase', button: 'Start free', interest: 'pay-chase' },
   },
 }

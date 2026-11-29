@@ -28,7 +28,7 @@ export const recipe: Recipe = {
     'A timer that wakes each thread on its day',
   ],
   build: {
-    line: 'A form or CRM record starts the thread, and every reply, follow-up and outcome comes back as an event your code can handle.',
+    line: 'A form or CRM record starts the thread, and every reply, follow-up and result (booked, handed over or stopped) comes back as an event your code can handle.',
     code: `await obsession.blueprints.run("lead-follow-up", {
   sources: ["website-form", "crm"],
   followUp: ["2d", "4d", "7d"],
@@ -121,8 +121,8 @@ obsession.on("blueprint.result", async (e) => {
   per: 'team',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */
   tiers: [
-    { name: 'Free', includes: ['Your next 25 leads answered and followed up', 'An inbox on your own domain for the agent', 'Every email and outcome in your event log'] },
-    { name: 'Starter', includes: ['Every new lead answered by email in a minute, day and night', 'Follow-ups on day 2, 4 and 7 in the same thread', 'Each outcome written to the lead’s CRM contact'] },
+    { name: 'Free', includes: ['Your next 25 leads answered and followed up', 'An inbox on your own domain for the agent', 'Every email, and whether the lead booked, in your event log'] },
+    { name: 'Starter', includes: ['Every new lead answered by email in a minute, day and night', 'Follow-ups on day 2, 4 and 7 in the same thread', 'Booked, handed over or stopped, written to the lead’s CRM contact'] },
     { name: 'Team', includes: ['Every reply read and answered until the lead books', 'Warm leads handed to a named person, with the thread', 'Reply rate, bookings and time to first reply in Slack each morning'] },
     { name: 'Agency', includes: ['A persona, an inbox and a report for each client', 'Each client’s rhythm, calendar and hand-off person', 'One morning report across every client'] },
   ],
@@ -191,7 +191,7 @@ obsession.on("blueprint.result", async (e) => {
       items: [
         { title: 'Your CRM', line: 'The stage, the answers and the thread on the lead’s contact, as each email goes.' },
         { title: 'Slack or email', line: 'Each booking as it happens, and reply rate and time to first reply every morning.' },
-        { title: 'Your event log', line: 'Every email, timer and outcome, dated, for your developers and your compliance team.' },
+        { title: 'Your event log', line: 'Every email, timer and result (booked, handed over or stopped), dated, for your developers and your compliance team.' },
       ],
     },
   ],
@@ -265,7 +265,7 @@ obsession.on("blueprint.result", async (e) => {
       },
       {
         q: 'Can we use our own CRM?',
-        a: 'Yes. Each outcome reaches HubSpot directly. Any other CRM gets it through Zapier, a webhook or our API, and every email stays in your event log.',
+        a: 'Yes. Each result (booked, handed over or stopped) reaches HubSpot directly. Any other CRM gets it through Zapier, a webhook or our API, and every email stays in your event log.',
       },
       {
         q: 'What does Lead follow-up cost?',
