@@ -72,6 +72,44 @@ obsession.on('message.received', async (e) => {
     },
   },
 
+  scene: {
+    who: 'Mabel, a personal assistant on iMessage',
+    note: 'A receipt split in three seconds',
+    fleet: '40 agents · 900,000 messages a month',
+    rows: [
+      { at: 'Fri 19:41:02', kind: 'message.received', text: 'Maya sends a dinner receipt on iMessage · “Split this 4 ways?”' },
+      { at: 'Fri 19:41:04', kind: 'blueprint.result', text: 'A sandbox read 7 items and the 12.5% service charge · £93.60 in all' },
+      { at: 'Fri 19:41:05', kind: 'message.sent', text: '3 s after the photo · “£23.40 each, service included”', tone: 'ok' },
+      { at: 'Fri 19:44:10', kind: 'sms.received', text: 'Leo, on Android, texts the UK number · “Remind me at 6 tomorrow”' },
+      { at: 'Sat 18:00', kind: 'sms.sent', text: 'The reminder reaches Leo’s phone by text, as he asked' },
+    ],
+    caption: 'A receipt photo split four ways in 3 seconds on iMessage, and a reminder sent by text to Android. Mabel is an invented example.',
+    desk: {
+      clock: 'Fri 19:41',
+      value: { n: '3 s', label: 'from photo to answer' },
+      tool: {
+        kind: 'chat',
+        brand: 'messages',
+        app: 'Messages · Mabel',
+        channel: 'Maya',
+        style: 'bubbles',
+        messages: [
+          { from: 'Maya', text: 'Split this 4 ways?', when: '19:41' },
+          { from: 'Maya', text: '[Photo] Dinner receipt, 7 items', when: '19:41' },
+          { from: 'Mabel', text: 'I’m Mabel, an AI assistant. The bill is £93.60 with the 12.5% service charge, so £23.40 each.', when: '19:41', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Mabel',
+        title: 'Send Maya the split?',
+        body: 'Mabel read 7 items and the 12.5% service charge: £93.60 in all, so £23.40 each for four.',
+        no: 'Edit first',
+        ok: 'Send the reply',
+        done: 'Sent at 19:41',
+      },
+    },
+  },
+
   buyer: 'For founders and engineers building an AI assistant people text.',
   unit: 'reply',
   per: 'line',

@@ -70,6 +70,47 @@ obsession.on('blueprint.result', async (e) => {
     },
   },
 
+  scene: {
+    who: 'Four test personas at Fernpay, a payments app at fernpay.example',
+    note: 'The UK code came after it expired',
+    fleet: '40 personas · 5,200 codes timed a week',
+    rows: [
+      { at: '02:00:02', kind: 'page.visited', text: '4 personas ask for a sign-in code: US and UK text, email, call' },
+      { at: '02:00:06', kind: 'sms.received', text: 'US text in 4 seconds. Typed in, signed in' },
+      { at: '02:00:23', kind: 'email.received', text: 'Email code in 9 seconds. The call reads its code at 21 seconds' },
+      { at: '02:05:02', kind: 'blueprint.result', text: 'The UK code expires at 5 minutes. No text has arrived', tone: 'fail' },
+      { at: '02:06:42', kind: 'sms.received', text: 'UK text arrives. The page says “This code has expired.”' },
+      { at: '02:06:50', kind: 'webhook', text: 'Posted to #auth-alerts with the text and the screenshot' },
+    ],
+    caption: 'Every code timed against your own expiry. Fernpay and its numbers are an invented example.',
+    desk: {
+      clock: 'Tue 02:07',
+      value: { n: '6m 40s', label: 'UK code, asked to arrived' },
+      tool: {
+        kind: 'term',
+        brand: 'terminal',
+        app: 'Terminal · nightly sign-in check',
+        lines: [
+          { text: '$ obsession run codes --target fernpay.example --expiry 5m', tone: 'cmd' },
+          { text: 'asking for 4 codes: us-text, uk-text, email, call', tone: 'dim' },
+          { text: 'us-text   code in 4 s       signed in', tone: 'ok' },
+          { text: 'email     code in 9 s       signed in', tone: 'ok' },
+          { text: 'call      read aloud, 21 s  signed in', tone: 'ok' },
+          { text: 'uk-text   code in 6 m 40 s  expired at 5 m', tone: 'fail' },
+          { text: 'UK sign-in late · screenshot saved', tone: 'fail' },
+        ],
+      },
+      toast: {
+        from: 'Journey 2',
+        title: 'UK sign-in codes arrive too late',
+        body: 'The UK text came 1 minute 40 seconds after it expired. Post it to #auth-alerts?',
+        no: 'Not now',
+        ok: 'Post alert',
+        done: 'Posted to #auth-alerts',
+      },
+    },
+  },
+
   buyer: 'For QA leads and engineers who own login and sign-in.',
   unit: 'sign-in check',
   per: 'channel',

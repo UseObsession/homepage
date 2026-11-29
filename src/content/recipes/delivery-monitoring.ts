@@ -52,6 +52,48 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'Three test personas at your app, UK and US, on release 4.2',
+    note: 'Both UK personas never got a day-6 code',
+    fleet: '30 personas · 2,600 messages timed each release',
+    rows: [
+      { at: 'Day 1 · 09:00', kind: 'page.visited', text: '3 personas sign up: UK on iPhone, US and UK on Android' },
+      { at: 'Day 1 · 09:03', kind: 'email.received', text: 'Welcome email in 2 to 3 minutes. Codes by text in under 10 s' },
+      { at: 'Day 3 · 10:00', kind: 'email.received', text: 'Setup tips arrive for all 3. Every link opens' },
+      { at: 'Day 6 · 09:12', kind: 'sms.received', text: 'US persona: login code in 6 seconds' },
+      { at: 'Day 6 · 09:22', kind: 'blueprint.result', text: 'Both UK personas: no code after 10 minutes', tone: 'fail' },
+    ],
+    caption: 'Every email, text and code timed for 14 days. The app and its numbers are an invented example.',
+    desk: {
+      clock: 'Fri 09:22',
+      value: { n: '2 of 3', label: 'personas got no UK code' },
+      tool: {
+        kind: 'table',
+        brand: 'sheets',
+        app: 'Google Sheets · Delivery log',
+        title: 'Release 4.2 · every message timed',
+        cols: ['Persona', 'Login code', 'Welcome email', 'Setup tips'],
+        rows: [
+          ['UK · iPhone, day 6', '! Waiting, 9 min', '2 min', 'On time'],
+          ['UK · Android, day 6', 'x No code, 10 min', '3 min', 'On time'],
+          ['US · Android, day 6', '+ Code in 6 s', '2 min', 'On time'],
+          ['All 3, day 3', '+ Setup tips arrived', '2 to 3 min', 'Links open'],
+          ['All 3, day 1', '+ Codes under 10 s', '2 to 3 min', 'Links open'],
+        ],
+        status: 1,
+        shift: { before: '! Waiting, 9 min', after: 'x No code, 10 min', tone: 'fail' },
+      },
+      toast: {
+        from: 'Journey 3',
+        title: 'UK login codes stopped on day 6',
+        body: 'Both UK personas got no code after 10 minutes. The US one got it in 6 seconds. Open a ticket?',
+        no: 'Edit first',
+        ok: 'Open ticket',
+        done: 'Ticket opened',
+      },
+    },
+  },
+
   /* Its buyer (21 Nov 2026, James): growth engineers and QA leads, sold as lifecycle testing of their own email and SMS
      flows. The trigger is a broken sequence that reached customers before anyone noticed. */
   buyer: 'For growth engineers and QA leads who ship email and SMS flows.',

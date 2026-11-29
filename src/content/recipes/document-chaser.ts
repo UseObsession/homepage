@@ -73,6 +73,57 @@ obsession.on("blueprint.result", async (e) => {
     },
   },
 
+  scene: {
+    who: 'Juno, the documents agent at Fernhill Lending',
+    note: 'A short statement sent back within a minute',
+    fleet: '12 agents · 8,400 applications a month',
+    rows: [
+      { at: 'Mon 09:00', kind: 'email.sent', text: 'Priya’s list: 2 payslips, 3 months of statements, proof of address' },
+      { at: 'Tue 08:12', kind: 'email.received', text: 'Two payslips arrive · both pass: name, September, October, readable' },
+      { at: 'Wed 13:05', kind: 'email.received', text: '3 statements · August and September pass · October stops on the 14th' },
+      { at: 'Wed 13:06', kind: 'email.sent', text: 'Full October statement asked for, within a minute', tone: 'ok' },
+      { at: 'Thu 10:22', kind: 'blueprint.result', text: 'Statement and utility bill arrive · file complete, sent to underwriting' },
+    ],
+    caption: 'A statement cut short at the 14th, asked for again a minute after it arrived. Fernhill Lending is an invented example.',
+    desk: {
+      clock: 'Wed 13:06',
+      value: { n: '<1 min', label: 'to flag a short statement' },
+      tool: {
+        kind: 'mail',
+        brand: 'gmail',
+        app: 'Gmail · documents@fernhill-lending.example',
+        folder: 'Inbox',
+        list: [
+          { from: 'Priya Nair', subject: 'Re: Documents for your loan', when: '13:05' },
+          { from: 'Callum Reid', subject: 'Payslips attached', when: '11:48' },
+          { from: 'Fatima Yusuf', subject: 'Re: Documents for your loan', when: '10:20' },
+          { from: 'Marek Nowak', subject: 'Proof of address', when: '09:02' },
+          { from: 'Ines Duarte', subject: 'Bank statements', when: 'Tue' },
+        ],
+        open: {
+          from: 'Priya Nair',
+          to: 'documents@fernhill-lending.example',
+          subject: 'Re: Documents for your loan',
+          body: 'Hi, here are my bank statements for August, September and October. The payslips went in yesterday. Thanks, Priya',
+          when: '13:05',
+        },
+        reply: {
+          from: 'Fernhill Lending’s AI assistant',
+          body: 'Thanks, Priya. August and September are complete. October stops on the 14th, so please send the full month. I’m Fernhill’s AI assistant; reply here or call us to reach a person.',
+          when: '13:06',
+        },
+      },
+      toast: {
+        from: 'Juno',
+        title: 'Ask Priya for the full October statement?',
+        body: 'October stops on the 14th. The reply asks for the full month and lists what is still missing.',
+        no: 'Edit first',
+        ok: 'Send the reply',
+        done: 'Sent at 13:06',
+      },
+    },
+  },
+
   buyer: 'For lenders, mortgage brokers, insurers, accountants and onboarding teams that wait on documents from applicants and clients.',
   unit: 'applicant chased to a complete file',
   per: 'team',

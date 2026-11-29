@@ -17,8 +17,9 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | whatsapp api for ai agents, imessage api | `/messaging` | Title, description, 2 questions |
 | browser for ai agents, headless browser for ai agents | `/browser` | Title, H1, description, a question |
 | sandbox for ai agents, code sandbox for ai agents | `/sandbox` | Title, H1, a question |
-| api for ai agents, api for ai agents mcp, sdk for ai agents | `/developers` | Title, H1, description, the MCP H2, a question |
-| ai agent toolkit, tools for ai agents | `/` | The H1 (locked brand line), description, the entity line |
+| api for ai agents, api for ai agents mcp, sdk for ai agents | `/developers` | Title, the hero's first line ("One API for AI agents gives every agent…"), the MCP H2 (mcp), a question |
+| ai agent toolkit, toolkit for ai agents | `/developers` | The H1 (James's line, moved from Home 29 Nov 2026), description, answer |
+| ai super agent, ai super agents, super ai agent, what is a super agent in ai | `/` | Title, H1 ("We turn AI agents into super agents, equipped for any job.", 29 Nov 2026), description, the #act section that shows one (Google suggestions, US and UK, 29 Nov: Genspark, ClickUp, Walmart, Perplexity and OpenAI use the term) |
 | ai agent templates | `/blueprints` | Title, description, first sentence, the questions H2 |
 | mystery shopping software, mystery shopper software | `/blueprints/mystery-shopper` | Title, description, a question; `/blog/best-ai-mystery-shopping-tools` dropped both and links here |
 | ai agent inbox | `/blog/ai-customers-for-developers` | Retitled 21 Nov; it hands "email api for ai agents" to `/email` and links it |
@@ -130,7 +131,7 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | telnyx alternatives | `/alternatives/telnyx` | Title, H1, answer (23 Nov, AI visibility wave: `_research/seo/ai-visibility-23nov/PLAN.md`) |
 | whatsapp ai agent, whatsapp ai agent for business, whatsapp ai agent price, whatsapp ai agent free | `/blog/whatsapp-ai-agent` | Title, H1, answer (23 Nov, AI visibility wave: `_research/seo/ai-visibility-23nov/PLAN.md`) |
 | sms for ai agents, sms api for ai agents | `/blog/sms-for-ai-agents` | Title, H1, answer (23 Nov, AI visibility wave: `_research/seo/ai-visibility-23nov/PLAN.md`) |
-| best tools for ai agents, best tools for building ai agents, where to buy an inbox phone number and browser for an ai agent | `/blog/best-tools-for-ai-agents` | Title, H1, answer (24 Nov, best-of wave: `_research/seo/agent-business-24nov/PLAN.md`) |
+| best tools for ai agents, tools for ai agents, best tools for building ai agents, where to buy an inbox phone number and browser for an ai agent | `/blog/best-tools-for-ai-agents` | Title, H1, answer (24 Nov, best-of wave: `_research/seo/agent-business-24nov/PLAN.md`) |
 | best ai agent builders, where can i build ai agents, best ai agent builder platform, best ai agent builder free | `/blog/best-ai-agent-builders` | Title, H1, answer (24 Nov, best-of wave: `_research/seo/agent-business-24nov/PLAN.md`); ai agent builder no code stays with `/no-code` |
 | best mcp servers, best mcp servers for claude code, best mcp servers for developers | `/blog/best-mcp-servers` | Title, H1, answer (24 Nov, best-of wave: `_research/seo/agent-business-24nov/PLAN.md`); mcp server email stays with `/blog/mcp-server-email` |
 | best sms api, best sms api for developers, best sms api provider | `/blog/best-sms-api` | Title, H1, answer (24 Nov, best-of wave: `_research/seo/agent-business-24nov/PLAN.md`); sms api for ai agents stays with `/blog/sms-for-ai-agents` |

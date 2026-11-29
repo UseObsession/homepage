@@ -52,6 +52,53 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'A new-subscriber persona at Lumen Skincare, a competitor of Fernway Skin',
+    note: 'Free delivery fell to £35 on Thursday.',
+    fleet: '30 competitors · 12,000 emails, texts and ads a month',
+    rows: [
+      { at: 'Mon 07:02', kind: 'email.received', text: 'Signed up from the pop up. Welcome email: 15% off your first order.' },
+      { at: 'Tue 19:30', kind: 'sms.received', text: 'First text: a free gift on orders over £40' },
+      { at: 'Thu 08:15', kind: 'page.visited', text: 'Free delivery now starts at £35, down from £50', tone: 'ok' },
+      { at: 'Fri 11:40', kind: 'blueprint.result', text: '14 new public ads, 9 of them leading with the free gift' },
+      { at: 'Fri 11:40', kind: 'webhook', text: 'Row added to your Airtable base and #competitors' },
+    ],
+    caption: 'One competitor’s emails, texts, prices and ads on one dated timeline. Fernway Skin and Lumen Skincare are invented.',
+    desk: {
+      clock: 'Fri 11:40',
+      value: { n: '9 ads', label: 'of 14 new lead with a free gift' },
+      tool: {
+        kind: 'table',
+        brand: 'airtable',
+        app: 'Airtable · Fernway Skin',
+        title: 'Competitor log',
+        cols: ['Competitor', 'Status', 'Offer now', 'Seen'],
+        rows: [
+          ['Lumen Skincare', 'Quiet since Mon', 'Free delivery over £50', 'Mon 07:04'],
+          ['Pelham Botanics', '+15% off first order', 'Gift set at £34', 'Thu 08:10'],
+          ['Roselake Beauty', '!Sale ends Sunday', '20% off serums', 'Fri 06:30'],
+          ['Aster & Oak', '+Texts logged', 'Free sample over £30', 'Thu 19:30'],
+          ['Verdant Lab', 'Quiet', 'Delivery £3.95', 'Tue 09:00'],
+          ['Mossgate Care', 'x Texts stopped', 'Free delivery over £40', 'Wed 12:15'],
+        ],
+        status: 1,
+        shift: { before: 'Quiet since Mon', after: 'Free delivery cut to £35', tone: 'ok' },
+        change: [
+          { col: 2, to: 'Free delivery from £35' },
+          { col: 3, to: 'Fri 11:40' },
+        ],
+      },
+      toast: {
+        from: 'Subscriber persona',
+        title: 'Lumen now ships free from £35',
+        body: 'Down from £50 on Thursday, and 9 of its 14 new ads lead with a free gift. Add both to Monday’s summary?',
+        no: 'Not now',
+        ok: 'Add to summary',
+        done: 'Added to the summary',
+      },
+    },
+  },
+
   buyer: 'For CRO agencies and ecommerce marketers.',
   unit: 'competitor check',
   per: 'competitor',

@@ -51,6 +51,50 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'The Leeds persona for Harbour & Finch Opticians, a buyer in each of its towns',
+    note: 'One old directory fed the wrong hours.',
+    fleet: '60 towns · 9,600 listings and answers checked a month',
+    rows: [
+      { at: 'Mon 09:00', kind: 'blueprint.result', text: 'Asked 4 AI assistants. Assistant C says Leeds opens at 9. It opens at 8.' },
+      { at: 'Mon 09:05', kind: 'page.visited', text: 'Assistant C cites Directory B, which still lists the old hours', tone: 'ok' },
+      { at: 'Mon 09:12', kind: 'page.visited', text: 'Maps shows the wrong hours, Review site B says closed, Review site C has no listing' },
+      { at: 'Mon 11:30', kind: 'webhook', text: 'Your team updates Maps and Review site B, and asks Directory B to correct its hours' },
+      { at: 'Week 3, Mon', kind: 'blueprint.result', text: 'Directory B updated. Asked again, Assistant C says Leeds opens at 8.' },
+    ],
+    caption: 'A wrong AI answer traced to the page it read, then asked again until it turned right. Harbour & Finch is an invented example.',
+    desk: {
+      clock: 'Mon 11:30',
+      value: { n: '3 weeks', label: 'from wrong answer to right' },
+      tool: {
+        kind: 'table',
+        brand: 'airtable',
+        app: 'Airtable · Harbour & Finch',
+        title: 'Leeds listings and answers',
+        cols: ['Source', 'Status', 'Shows opening', 'Checked'],
+        rows: [
+          ['Directory B', 'Old hours', '9am', 'Mon 09:05'],
+          ['Assistant C', 'x Says opens at 9', '9am', 'Mon 09:00'],
+          ['Maps', 'x Wrong hours', '9am', 'Mon 09:12'],
+          ['Review site B', 'x Says closed', 'Closed', 'Mon 09:12'],
+          ['Review site C', 'x No listing', 'None', 'Mon 09:12'],
+          ['Assistant A', '+Opens at 8', '8am', 'Mon 09:01'],
+        ],
+        status: 1,
+        shift: { before: 'Old hours', after: 'Correction requested', tone: 'ok' },
+        change: [{ col: 2, to: '8am requested' }],
+      },
+      toast: {
+        from: 'Leeds persona',
+        title: 'Directory B still lists Leeds at 9am',
+        body: 'It is the page Assistant C reads. Ask Directory B to correct the hours to 8am?',
+        no: 'Not now',
+        ok: 'Send request',
+        done: 'Sent to Directory B',
+      },
+    },
+  },
+
   unit: 'listings and AI answers check',
   per: 'brand',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */
