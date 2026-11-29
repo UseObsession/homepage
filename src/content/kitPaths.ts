@@ -21,16 +21,18 @@ export const kitsPath = '/blueprints'
    lead, chase until it's done, answer every customer: V1's three engines), then operations and the market, then build
    and check. Talk to customers split into Win and Answer, and Chase was added; /blueprints/talk-to-customers 301s to
    Answer (public/_redirects). */
+/* `line` is the menu's one line under each type's name: 40 characters at most, so it sits on one line in the Solutions
+   menu's 3 by 3 grid (Nav.css .s-sm__types) from 1024. */
 export const kitLinks: KitLink[] = [
-  { id: 'win', name: 'Win every lead', line: 'Every lead answered, followed up to a booking', path: '/blueprints/win-every-lead', icon: 'target', reader: 'sales' },
+  { id: 'win', name: 'Win every lead', line: 'Every lead answered and followed up', path: '/blueprints/win-every-lead', icon: 'target', reader: 'sales' },
   { id: 'chase', name: 'Chase until it’s done', line: 'Invoices, quotes and documents, chased', path: '/blueprints/chase-until-done', icon: 'clock', reader: 'founders' },
   { id: 'answer', name: 'Answer every customer', line: 'Every email, call and message answered', path: '/blueprints/answer-every-customer', icon: 'chat', reader: 'sales' },
-  { id: 'portals', name: 'Work behind logins', line: 'Portals signed in for weeks, every code caught', path: '/blueprints/work-behind-logins', icon: 'key', reader: 'founders' },
-  { id: 'watch', name: 'Watch the market', line: 'Competitors’ trials, emails and prices, kept', path: '/blueprints/watch-the-market', icon: 'record', reader: 'marketing' },
-  { id: 'buy', name: 'Buy, book and order', line: 'Orders, bookings and receipts, every confirmation kept', path: '/blueprints/buy-book-and-order', icon: 'cart', reader: 'founders' },
-  { id: 'build', name: 'Build agent products', line: 'Every piece for every agent you ship, on one key', path: '/blueprints/build-agent-products', icon: 'code', reader: 'developers' },
-  { id: 'test', name: 'Test sign-up and agents', line: 'A new user’s codes, emails and your own bot’s answers', path: '/blueprints/test-sign-up-and-agents', icon: 'check', reader: 'agencies' },
-  { id: 'train', name: 'Train and test agents', line: 'Real inboxes, numbers and browsers for every run', path: '/blueprints/train-and-test-agents', icon: 'flask', reader: 'developers' },
+  { id: 'portals', name: 'Work behind logins', line: 'Portals worked, signed in for weeks', path: '/blueprints/work-behind-logins', icon: 'key', reader: 'founders' },
+  { id: 'watch', name: 'Watch the market', line: 'Competitors’ emails, trials and prices', path: '/blueprints/watch-the-market', icon: 'record', reader: 'marketing' },
+  { id: 'buy', name: 'Buy, book and order', line: 'Orders, bookings and receipts, kept', path: '/blueprints/buy-book-and-order', icon: 'cart', reader: 'founders' },
+  { id: 'build', name: 'Build agent products', line: 'Every piece your agents need, one key', path: '/blueprints/build-agent-products', icon: 'code', reader: 'developers' },
+  { id: 'test', name: 'Test sign-up and agents', line: 'Your sign-up and bots, as users see them', path: '/blueprints/test-sign-up-and-agents', icon: 'check', reader: 'agencies' },
+  { id: 'train', name: 'Train and test agents', line: 'Real inboxes and browsers for every run', path: '/blueprints/train-and-test-agents', icon: 'flask', reader: 'developers' },
 ]
 
 export const kitPathOf = Object.fromEntries(kitLinks.map((k) => [k.id, k.path])) as Record<KitId, string>
