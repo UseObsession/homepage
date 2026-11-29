@@ -656,7 +656,9 @@ export const page: Page = {
     /* 29 Nov 2026 (Seun): the hero says "We turn AI agents into super agents, equipped for any job"; this section shows how,
        in three frames of one example agent (components/persona/SuperAgent): on its own it can think but not act; equipped
        by Obsession it has its own inbox, number and browser; given blueprints it runs whole jobs, a super agent. */
-    heading: 'An AI agent on its own can think, but it can’t act. Obsession equips it for any job.',
+    /* Seun, 29 Nov 2026, on the three-line version: "this too long". Two short sentences, one line each at 1280; the hero
+       above already says "equipped for any job", so this one doesn't repeat it. */
+    heading: 'An AI agent can think. Obsession equips it to act.',
     /* Seun, 29 Nov 2026: "Its meant to shorting the subheaders": one short line, and the four frames say the rest. */
     /* "a super agent" links to the definition (29 Nov 2026, the super agents plan, PR 1): Home owns "ai super agent(s)" in
        search, /glossary/super-agent owns "what is a super agent in ai". [text](/path) is parsed by HomeProblem. */
