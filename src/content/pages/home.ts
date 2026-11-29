@@ -206,7 +206,7 @@ export const page: Page = {
      teams, each an agent before Obsession, equipped, on a real job, then at scale (components/herofilm). */
   homeFilm: {
     heading: 'Your team defines the job. Obsession runs it, every day.',
-    line: 'Your AI can plan the job but can\'t do it. Obsession equips an agent to do the whole job, then spins up one for every client, rep or user.',
+    line: 'Set up a job once as a blueprint. Obsession spins up an agent for every client, rep or user to run it, from ten to millions.',
     caption: 'Six example AI agents: each on its own, then equipped by Obsession, given blueprints for a real job, and run at scale. Every company and person is invented; real tools keep their logos.',
   },
 
