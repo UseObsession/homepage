@@ -174,4 +174,5 @@ export const useCase: TeamPage = {
     heading: 'Give your quotes agent its own number.',
     capture: { kind: 'waitlist', source: 'case-ai-agent-for-insurance', button: 'Start free', interest: 'voice-agent' },
   },
+  desk: { line: 'Cases waiting on a broker’s document: run one case type end to end for two weeks, at no cost.', to: '/for/insurance-operations', label: 'Start two weeks on one case type' },
 }

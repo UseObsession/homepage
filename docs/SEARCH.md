@@ -17,8 +17,10 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | whatsapp api for ai agents, imessage api | `/messaging` | Title, description, 2 questions |
 | browser for ai agents, headless browser for ai agents | `/browser` | Title, H1, description, a question |
 | sandbox for ai agents, code sandbox for ai agents | `/sandbox` | Title, H1, a question |
-| api for ai agents, api for ai agents mcp, sdk for ai agents | `/developers` | Title, H1, description, the MCP H2, a question |
-| ai agent toolkit, tools for ai agents | `/` | The H1 (locked brand line), description, the entity line |
+| api for ai agents, api for ai agents mcp, sdk for ai agents | `/developers` | Title, the hero's first line ("One API for AI agents gives every agent…"), the MCP H2 (mcp), a question |
+| ai agent toolkit, toolkit for ai agents | `/developers` | The H1 (James's line, moved from Home 29 Nov 2026), description, answer |
+| ai super agent, ai super agents, super ai agent | `/` | Title, H1 ("We turn AI agents into super agents, equipped for any job.", 29 Nov 2026), description, the #act section that shows one, whose line links the definition (Google suggestions, US and UK, 29 Nov: Genspark, ClickUp, Walmart, Perplexity and OpenAI use the term). The definition phrases moved to `/glossary/super-agent` on 29 Nov |
+| what is a super agent in ai, what is a super agent, super agent, super agents ai, super agent ai, super agent meaning, what are super agents in ai, ai agent vs super agent | `/glossary/super-agent` | Title, H1, answer (`SUPER_AGENT` in `content/glossary.ts`, word for word in llms.txt's Super agents section). Page one on 29 Nov was vendors defining a planner of agents; the term adds what a super agent needs to act (_research/seo/super-agents-29nov/PLAN.md) |
 | ai agent templates | `/blueprints` | Title, description, first sentence, the questions H2 |
 | mystery shopping software, mystery shopper software | `/blueprints/mystery-shopper` | Title, description, a question; `/blog/best-ai-mystery-shopping-tools` dropped both and links here |
 | ai agent inbox | `/blog/ai-customers-for-developers` | Retitled 21 Nov; it hands "email api for ai agents" to `/email` and links it |
@@ -62,6 +64,13 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | ai agent for contact centers, ai agents for call centers, contact center ai agent testing | `/use-cases/ai-agent-for-contact-centers` | Title, H1, first sentence, a question (23 Nov, the range pages) |
 | multi tenant ai agents, multi-tenant ai agents, inbox and phone number per user agent | `/use-cases/ai-agent-platforms` | Title, description, first sentence, a question (26 Nov: “ai agent platform” released, Google reads it as agent builders) |
 | ai agents for enterprise, enterprise ai agents | `/use-cases/ai-agents-for-enterprise` | Title, H1, first sentence, a question (23 Nov, the range pages) |
+| ai agent for support tickets, back office automation ai, back office automation agents | `/for/support-operations` | Title, first sentence, description (29 Nov 2026, the $20,000 campaign's desk pages, _research/seo/landing-20k-29nov/PLAN.md; ai agent for customer support stays with its use case) |
+| ai for staffing agencies, ai agents for recruitment agencies, ai automation for recruitment agencies | `/for/recruiting` | Title, description, first sentence (29 Nov 2026; ai recruiter stays with `/use-cases/ai-recruiter`; candidate follow up goes to `/blueprints/candidate-follow-up` when it ships) |
+| ai for talent acquisition, ai tools for talent acquisition, agentic ai for talent acquisition, reduce time to hire | `/for/talent-acquisition` | Title, description, first sentence (29 Nov 2026; the in-house version of the recruiting desk; ai recruiter stays with `/use-cases/ai-recruiter`) |
+| ai lead follow up for agencies, ai lead follow up agency | `/for/agencies` | Title, description (29 Nov 2026; white label ai agents stays with `/agencies`; the general ai lead follow up agent, system and automation go to `/blueprints/lead-follow-up` when it ships) |
+| ai agent per customer account, inbox per customer api | `/for/product-teams` | Title, description (29 Nov 2026; multi tenant ai agents stays with `/use-cases/ai-agent-platforms`) |
+| ai inbound sdr, ai inbound leads | `/for/revenue-teams` | Title, description (29 Nov 2026; speed to lead and inbound lead follow up stay with `/blog/ai-customers-for-b2b-sales-teams`) |
+| ai agent for insurance claims, ai agent for claims processing, ai for insurance operations | `/for/insurance-operations` | Title, description (29 Nov 2026; ai agent for insurance agency stays with `/use-cases/ai-agent-for-insurance`) |
 | missed call text back, missed call text back software, missed call text back automation | `/blueprints/missed-call-text-back` | Title, H1, first sentence, a question (wave 2, 23 Nov) |
 | appointment reminder text, appointment reminder service, appointment reminder app, automated appointment reminders, appointment confirmation text | `/blueprints/appointment-reminders` | Title, H1, first sentence, a question (wave 2, 23 Nov) |
 | speed to lead automation | `/blueprints/speed-to-lead-callback` | Title, H1, first sentence (wave 2, 23 Nov; speed to lead AI stays with `/blog/ai-customers-for-b2b-sales-teams`) |
@@ -135,7 +144,7 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | telnyx alternatives | `/alternatives/telnyx` | Title, H1, answer (23 Nov, AI visibility wave: `_research/seo/ai-visibility-23nov/PLAN.md`) |
 | whatsapp ai agent, whatsapp ai agent for business, whatsapp ai agent price, whatsapp ai agent free | `/blog/whatsapp-ai-agent` | Title, H1, answer (23 Nov, AI visibility wave: `_research/seo/ai-visibility-23nov/PLAN.md`) |
 | sms for ai agents, sms api for ai agents | `/blog/sms-for-ai-agents` | Title, H1, answer (23 Nov, AI visibility wave: `_research/seo/ai-visibility-23nov/PLAN.md`) |
-| best tools for ai agents, best tools for building ai agents, where to buy an inbox phone number and browser for an ai agent | `/blog/best-tools-for-ai-agents` | Title, H1, answer (24 Nov, best-of wave: `_research/seo/agent-business-24nov/PLAN.md`) |
+| best tools for ai agents, tools for ai agents, best tools for building ai agents, where to buy an inbox phone number and browser for an ai agent | `/blog/best-tools-for-ai-agents` | Title, H1, answer (24 Nov, best-of wave: `_research/seo/agent-business-24nov/PLAN.md`) |
 | best ai agent builders, where can i build ai agents, best ai agent builder platform, best ai agent builder free | `/blog/best-ai-agent-builders` | Title, H1, answer (24 Nov, best-of wave: `_research/seo/agent-business-24nov/PLAN.md`); ai agent builder no code stays with `/no-code` |
 | best mcp servers, best mcp servers for claude code, best mcp servers for developers | `/blog/best-mcp-servers` | Title, H1, answer (24 Nov, best-of wave: `_research/seo/agent-business-24nov/PLAN.md`); mcp server email stays with `/blog/mcp-server-email` |
 | best sms api, best sms api for developers, best sms api provider | `/blog/best-sms-api` | Title, H1, answer (24 Nov, best-of wave: `_research/seo/agent-business-24nov/PLAN.md`); sms api for ai agents stays with `/blog/sms-for-ai-agents` |
@@ -424,6 +433,7 @@ Two of our pages never target the same query. The non-owner links to the owner w
 | `/glossary/a2p-messaging` | a2p messaging, a2p messaging meaning, a2p sms. Added 24 Nov 2026 |
 | `/glossary/toll-free-verification` | toll free verification, toll-free verification required. Added 24 Nov 2026 |
 | `/glossary/ai-agent-persona` | ai agent persona, ai agent personas. Added 24 Nov 2026 |
+| `/glossary/super-agent` | what is a super agent in ai, super agent meaning, ai agent vs super agent ("ai super agent(s)" stays with `/`). Added 29 Nov 2026 (_research/seo/super-agents-29nov/PLAN.md) |
 | `/glossary` | ai agent glossary, ai agent terminology, ai agent definitions. Retitled 24 Nov 2026 |
 | Post 1 | is it legal to mystery shop competitors |
 | Post 2 | free audit lead generation for agencies, outside-in audit |

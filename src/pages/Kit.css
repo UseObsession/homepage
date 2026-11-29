@@ -1,7 +1,7 @@
 /* A kit's page (Kit.tsx) and the kits hub (Kits.tsx): only what the piece pages' styles lack. */
 
 .k-hero__stage { margin-top: var(--ob-space-48); }
-.k-hero .s-pk-hero__h { max-width: 22ch; margin-inline: auto; }
+.k-hero .s-pk-hero__h { max-width: 30em; margin-inline: auto; }
 
 /* ---- The blueprints in a kit: the other pieces' grid, in 3 columns ---- */
 .k-bps__list {

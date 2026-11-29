@@ -10,6 +10,7 @@ import { noCodePage } from './noCode'
 import { pieces } from './pieces'
 import { kits } from './kits'
 import { cases, teams } from './teams'
+import { desks } from './desks'
 import { pricingPage, ratesPage } from './pricing'
 import { securityPage } from './security'
 import type { Faq, Meta, ShareFindings } from './types'
@@ -47,6 +48,7 @@ export type PageKind =
   | 'piece'
   | 'kit'
   | 'team'
+  | 'desk'
 
 /* A post's facts for its BlogPosting JSON-LD and the RSS feed. */
 export type Article = {
@@ -225,6 +227,20 @@ export const entries: Entry[] = [
       line: firstSentence(t.hero.sub),
       faq: t.faq,
       source: `src/content/teams/${t.id}.ts`,
+    }),
+  ),
+  /* The desk pages (content/desks, 29 Nov 2026): the $20,000 campaign's landing pages, one job run end to end. */
+  ...desks.map(
+    (d): Entry => ({
+      kind: 'desk',
+      /* Its own share image name: /for/agencies and /agencies would both be agencies.png. */
+      meta: ogFor({ ...d.meta, ogImage: d.meta.ogImage ?? `/og/for-${d.id}.png` }),
+      name: d.name,
+      headline: d.hero.headline,
+      line: firstSentence(d.hero.sub),
+      faq: d.faq,
+      source: `src/content/desks/${d.id}.ts`,
+      place: 'Desks',
     }),
   ),
   /* The use case pages in the team template (content/teams/cases, 22 Nov): one job in one industry each. */

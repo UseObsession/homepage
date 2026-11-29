@@ -963,7 +963,7 @@ export type AgentsPage = {
 export type SecurityPage = PrivacyPage & { contact: AgentsPage['contact'] }
 export type NotFoundPage = { meta: Meta; headline: string; sub: string; links: Cta[]; capture: Capture }
 /* `companies` (26 Nov 2026): the questions companies ask before a rollout, each answered in a line, for llms.txt. */
-export type Llms = { summary: string; intro: string; companies: { q: string; a: string }[] }
+export type Llms = { summary: string; intro: string; superAgents: string[]; companies: { q: string; a: string }[] }
 
 /* ---- Use case studies (/use-cases/SLUG, content/usecases): James's worked examples, 1 job from start to finish for
    1 kind of customer, with invented names and numbers. Appended 2 Oct; nothing above changes.
@@ -1300,40 +1300,47 @@ export type BlueprintJourneys = {
    piece), beside the blueprints for teams who'd rather have the job done. */
 export type HomeProblem = {
   heading: string
-  line: string
-  states: { alone: string; equipped: string; label: string }
-  card: {
-    name: string
-    role: string
-    think: { label: string; items: string[] }
-    act: { label: string; locked: string; with: string; items: { ability: string; piece: PieceIdLite; name: string; to: string }[] }
-    /* `borrowed`: on a borrowed login the field shows a person's value (Maya's address, her password), in the warning tone. */
-    ids: { label: string; none: string; value: string; borrowed?: boolean }[]
-    online: string
-    offline: string
-    /* `borrowed`: the event row on a borrowed login, logged under a person's name, so nobody can tell who did it. */
-    event: { label: string; none: string; at: string; name: string; text: string; borrowed?: { at: string; name: string; text: string } }
-  }
-  blueprints: { title: string; line: string; slugs: string[]; runs: string; out: string; link: Cta }
-  /* 29 Nov 2026 (Seun: "realism like the with and without employee login ... premium amazing"): the card drawn as the
-     company's own desktop, a Gmail inbox, the phone's Messages and the booking system's activity log, first on a person's
-     borrowed login and then equipped by Obsession (components/stage/IdentityDesk). Each pair is { borrowed, equipped }. */
-  desk?: IdentityDesk
+  /* Optional since 29 Nov 2026 (Seun: "cut subhero"): the heading and the picture carry the section. */
+  line?: string
+  /* 29 Nov 2026 (Seun: "illustration of agents without obsession and with obsession, the pieces what they are, the blueprints,
+     embodying super agents ... frame by frame"): one example agent in three frames (components/persona/SuperAgent). */
+  agent: SuperAgent
   caption: string
-  link: Cta
+  links: Cta[]
 }
-type Pair = { borrowed: string; equipped: string }
-export type IdentityDesk = {
-  clock: string
-  /* Who the desktop is signed in as. */
-  user: Pair
-  mail: { app: string; who: Pair; rows: { from: string; subject: string; when: string; tag?: Pair; hot?: boolean }[] }
-  phone: { who: Pair; them: { from: string; text: string; when: string }; reply: { text: string; when: string }; none: string }
-  log: { app: string; title: string; cols: string[]; hot: { when: string; change: string; by: Pair; pill: Pair }; rows: string[][] }
-  /* The hairline note for each state, 8 words or fewer. */
-  notes: Pair
-  /* The pieces strip under the desk: its label and the pointer's cue. */
-  own: string
+export type SuperAgentFrame = 'alone' | 'equipped' | 'super' | 'scale'
+export type SuperAgentEvent = { at: string; name: string; text: string }
+export type SuperAgent = {
+  /* The three frames: the tab the reader can press, and the hairline note when the frame lands (8 words or fewer). */
+  frames: { id: SuperAgentFrame; tab: string; note: string }[]
+  label: string
+  name: string
+  role: string
+  status: Record<SuperAgentFrame, string> & { one: string }
+  think: { label: string; items: string[] }
+  /* Its own identity: "None" on its own, its own address and number once equipped. */
+  ids: { label: string; none: string; value: string }[]
+  /* On its own: what goes wrong when the work needs it to act. */
+  fails: string[]
+  /* The job slots on its card: empty once equipped, filled by blueprints. */
+  slots: { label: string; empty: string }
+  piecesLabel: string
+  /* `icon` draws a part that isn't one of the six pieces (Memory, 29 Nov 2026, Seun: "the ability for the agent to improve
+     itself and learn"). */
+  pieces: { piece?: PieceIdLite; icon?: PersonaIcon; name: string; what: string; to: string }[]
+  blueprintsLabel: string
+  add: string
+  added: string
+  toggle: string
+  open: string
+  /* Each blueprint by slug (its name comes from its own file), what it does for this agent's company, and its latest event. */
+  blueprints: { slug: string; result: string; event: SuperAgentEvent }[]
+  log: { label: string; none: string; pick: string; equipped: SuperAgentEvent[] }
+  /* The last frame (29 Nov 2026, Seun: "showing scale and power and up to 50"): the same super agent as a fleet, the ladder
+     from one to 100 million, and what every one of them has. */
+  scale: { label: string; steps: { n: string; who: string }[]; line: string; built: string }
+  /* The play control beside the frames. */
+  controls: { pause: string; play: string }
 }
 export type PieceIdLite = 'email' | 'phone' | 'messaging' | 'browser' | 'sandbox' | 'personas'
 
@@ -1350,6 +1357,8 @@ export type HomeTeams = {
   /* The four steps of every team's window (29 Nov 2026): pick the blueprint, set it up in plain words, watch it work one
      person's thread for days, and see the week land where the team works. */
   steps: { pick: string; fill: string; run: string; close: string; get: string }
+  /* The wizard over the window (29 Nov 2026): its four screens' names, the rail's label, and Back and Next. */
+  wizard: { label: string; steps: string[]; back: string; next: string }
   open: string
   /* The same results in the team's own tools: the format never matters (Seun, 23 Nov 2026). */
   formats: { label: string; items: string[] }

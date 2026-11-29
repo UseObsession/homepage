@@ -1,3 +1,4 @@
+import { SUPER_AGENT } from './glossary'
 import { plans, prices } from './prices'
 import { keepArrivedFrom } from './signupFlags'
 import type { AgentsPage, Llms, NotFoundPage, PrivacyPage, RecipesIndexPage } from './types'
@@ -506,6 +507,15 @@ export const llms: Llms = {
     'The sample data at useobsession.com/sample-output is a real mystery shopping run at a UK skincare store in September 2026: every email, text, screen and price the run kept, in each format a result can land in.',
     'Teams start on the Free plan, with no credit card, and Obsession sets up their API key and MCP with them.',
   ].join(' '),
+  /* 29 Nov 2026 (the super agents plan, PR 1): the first section, so an assistant asked "what is a super agent" reads the
+     definition word for word (SUPER_AGENT), then how Obsession equips one, gives it the job and records it. Links are site
+     paths; the prerender makes them absolute. */
+  superAgents: [
+    `[What is a super agent in AI?](${SUPER_AGENT.path}): ${SUPER_AGENT.definition} ${SUPER_AGENT.obsession}`,
+    '[How Obsession equips an agent](/developers): its own email inbox, phone number, messaging channels, a browser that stays signed in and a sandbox to run code, under one persona, through one API and one bill. A persona is free while it waits and wakes in about 50 ms.',
+    '[How it gets the job](/blueprints): a blueprint packages one job with the agent that does it. Several blueprints on one agent make an AI employee. Teams that don’t code pick a blueprint, and Obsession runs it.',
+    '[The record](/personas): every email, text, call and page lands in one event log, dated, with the original, from one super agent to 100 million.',
+  ],
   /* 26 Nov 2026 (the copy plan, Scout): what a company asks before it rolls agents out, in the site's own words. */
   companies: [
     {

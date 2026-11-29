@@ -24,6 +24,9 @@ import './HomeTeams.css'
    The camera bar (premium-illustration): the whole desk stays in view while a spotlight walks the journey, each window
    leaning in as its beat plays, a pointer that presses Run it, a light along the route, a hairline note, a hold; then the
    next team, until the reader picks one. Reduced motion, the prerender and no script show every window finished.
+   29 Nov 2026 (Seun: "make it more wizard, screen by screen ... it's too long", "a long screen illustration, not polished"):
+   the four windows are now four screens of one wizard at one height, a step rail across the top with Back and Next. The
+   tour walks the steps as the story plays; pressing a step or Next stops it and shows that screen finished.
    Words: content/pages/home.ts (homeTeams). */
 
 const bySlug = Object.fromEntries(catalog.recipes.map((r) => [r.slug, r]))
@@ -39,6 +42,10 @@ const CELLS = 96
 
 type Phase = 'set' | 'press' | 'work' | 'thread' | 'res' | 'done'
 const ORDER: Phase[] = ['set', 'press', 'work', 'thread', 'res', 'done']
+/* The wizard's four screens, and the screen each beat of the story plays on. */
+const STEPS = 4
+const STEP_HOLD = 8000
+const STEP_OF: Record<Phase, number> = { set: 0, press: 0, work: 1, thread: 2, res: 3, done: 3 }
 
 const Chev = ({ className }: { className: string }) => (
   <svg className={className} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -109,6 +116,8 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
   const [mN, setMN] = useState(t.thread.items.length)
   const [typed, setTyped] = useState(ownWords?.typed.length ?? 0)
   const [fill, setFill] = useState(1)
+  /* The step the reader pressed; null while the tour walks the steps. */
+  const [stepPick, setStepPick] = useState<number | null>(null)
 
   useEffect(() => setMotion(!window.matchMedia(REDUCE).matches), [])
   useEffect(() => {
@@ -131,6 +140,15 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
     const q = t.queue.length
     const n = t.thread.items.length
     const typedLen = ownWords?.typed.length ?? 0
+    /* The reader pressed a step: that screen, finished, and no tour. */
+    if (stepPick !== null) {
+      setPhase('done')
+      setQN(q)
+      setMN(n)
+      setTyped(typedLen)
+      setFill(1)
+      return
+    }
     setPhase('set')
     setQN(0)
     setMN(0)
@@ -166,12 +184,12 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
       raf = requestAnimationFrame(tick)
     })
     at(tDone, () => setPhase('done'))
-    if (!picked) {
-      at(tDone + HOLD, () => {
-        setI((x) => (x + 1) % all.length)
-        setRun((r) => r + 1)
-      })
-    }
+    /* It keeps playing (Seun, 29 Nov 2026: "it still playing and moving"): after the team the reader picked has played,
+       the tour moves on to the next team too. */
+    at(tDone + HOLD, () => {
+      setI((x) => (x + 1) % all.length)
+      setRun((r) => r + 1)
+    })
     return () => {
       ts.forEach((x) => window.clearTimeout(x))
       ivs.forEach((x) => window.clearInterval(x))
@@ -179,13 +197,27 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
     }
     // The story restarts when the team, the run or the reader's place changes; the words are fixed per team.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [motion, seen, onScreen, i, run, picked])
+  }, [motion, seen, onScreen, i, run, picked, stepPick])
 
   const pick = (n: number) => {
     setPicked(true)
+    setStepPick(null)
     setI(n)
     setRun((r) => r + 1)
   }
+  const go = (k: number) => {
+    setPicked(true)
+    setStepPick(Math.max(0, Math.min(STEPS - 1, k)))
+  }
+  /* A step the reader picked holds, then the story plays again from the start. */
+  useEffect(() => {
+    if (!motion || stepPick === null || !onScreen) return
+    const id = window.setTimeout(() => {
+      setStepPick(null)
+      setRun((r) => r + 1)
+    }, STEP_HOLD)
+    return () => window.clearTimeout(id)
+  }, [motion, stepPick, onScreen])
 
   const past = (p: Phase) => ORDER.indexOf(phase) >= ORDER.indexOf(p)
   const focus = phase === 'set' || phase === 'press' ? 'set' : phase === 'done' ? 'none' : phase
@@ -194,7 +226,7 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
   const lit = Math.round(CELLS * fill)
   const bubbles = t.thread.app === 'Messages'
   const failed = t.result.rows.some((r) => r.tone === 'fail')
-  const touring = motion && !picked
+  const touring = motion
   /* How long this team's story runs before the tour moves on: the active tab's hairline fills over it. */
   const tPressAt = ownWords ? Math.ceil(ownWords.typed.length / 2) * TYPE + 500 : (3 + blanks) * BLANK + 900
   /* Without motion every window shows finished, whichever team is picked. */
@@ -202,6 +234,10 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
   const mShown = motion ? mN : t.thread.items.length
   const typedShown = motion ? typed : (ownWords?.typed.length ?? 0)
   const cycle = tPressAt + 1150 + t.queue.length * EVENT + 500 + t.thread.items.length * MESSAGE + 300 + 1600 + HOLD
+  /* The wizard's screen: the one the reader pressed, else the one the story is on (the first, without motion). */
+  const view = stepPick ?? (motion ? STEP_OF[phase] : 0)
+  /* How long the story stays on each screen, for the step's hairline. */
+  const segs = [tPressAt + 1150, t.queue.length * EVENT + 500, t.thread.items.length * MESSAGE + 300, 1600 + HOLD]
 
   return (
     <section className="s-section h-tm" id={id} data-tone={tone} aria-labelledby={`${hid}-h`}>
@@ -232,6 +268,7 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
         <div
           ref={ref}
           className={'tm rs-screen' + (motion && seen ? ' is-live' : '')}
+          data-on={onScreen ? 'true' : 'false'}
           data-phase={phase}
           data-focus={focus}
           data-reader={t.reader}
@@ -251,9 +288,32 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
             <span className="rs-bar__clock tm-bar-clock">{t.result.at}</span>
           </div>
 
-          <div className="tm-desk" key={`${t.id}-${run}`}>
+          <div className="tm-rail" role="group" aria-label={words.wizard.label}>
+            <span className="tm-rail__steps">
+              {words.wizard.steps.map((label, k) => (
+                <button key={label} type="button" className="tm-stab" aria-pressed={view === k} onClick={() => go(k)}>
+                  <span className="tm-stab__n">{k + 1}</span>
+                  <span className="tm-stab__t">{label}</span>
+                  {motion && seen && stepPick === null && view === k && (
+                    <i className="tm-stab__prog" key={`${t.id}-${run}-${k}`} style={{ ['--seg' as string]: `${segs[k]}ms` } as CSSProperties} aria-hidden="true" />
+                  )}
+                </button>
+              ))}
+            </span>
+            <span className="tm-rail__nav">
+              <button type="button" className="tm-nav" onClick={() => go(view - 1)} disabled={view === 0} aria-label={words.wizard.back}>
+                <Chev className="tm-chev tm-chev--back" />
+              </button>
+              <button type="button" className="tm-nav tm-nav--next" onClick={() => go(view + 1)} disabled={view === STEPS - 1}>
+                {words.wizard.next}
+                <Chev className="tm-chev" />
+              </button>
+            </span>
+          </div>
+
+          <div className="tm-desk" key={`${t.id}-${run}`} data-step={view}>
             {/* 1-2 · The job, and the agent it runs from. */}
-            <section className="tm-win tm-set" data-win="set">
+            <section className="tm-win tm-set" data-k="0" aria-hidden={view !== 0} data-win="set">
               <header className="rs-win__bar">
                 <Dots />
                 <Ob />
@@ -363,7 +423,7 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
             </section>
 
             {/* 3 · The blueprint at work: one queue, the main agent, a thread for each person. */}
-            <section className="tm-win tm-work" data-win="work">
+            <section className="tm-win tm-work" data-k="1" aria-hidden={view !== 1} data-win="work">
               <header className="rs-win__bar">
                 <Dots />
                 <Ob />
@@ -420,7 +480,7 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
             </section>
 
             {/* 4 · One thread up close, in the channel it happens in. */}
-            <section className="tm-win tm-thread" data-win="thread">
+            <section className="tm-win tm-thread" data-k="2" aria-hidden={view !== 2} data-win="thread">
               <header className="rs-win__bar">
                 <Dots />
                 {appByName(t.thread.app) && <AppIcon app={appByName(t.thread.app)!} />}
@@ -441,15 +501,31 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
                     </li>
                   ))}
                 </ol>
-                <p className={'tm-stop' + (mShown >= t.thread.items.length ? ' is-in' : '')}>
-                  <Tick />
-                  {t.thread.stop}
-                </p>
+                <div className="tm-side">
+                  <p className="tm-side__who">
+                    {appByName(t.thread.app) && <AppIcon app={appByName(t.thread.app)!} size={16} />}
+                    <span>{t.thread.with}</span>
+                  </p>
+                  <p className="tm-side__agent">
+                    <span className="rs-av rs-av--agent" aria-hidden="true">
+                      <Mark size={11} />
+                    </span>
+                    <span>
+                      <b>{t.agent.name}</b>
+                      <span>{t.agent.ids}</span>
+                    </span>
+                  </p>
+                  <p className={'tm-stop' + (mShown >= t.thread.items.length ? ' is-in' : '')}>
+                    <Tick />
+                    {t.thread.stop}
+                  </p>
+                  <p className="tm-side__sleep">{words.sleep}</p>
+                </div>
               </div>
             </section>
 
             {/* 5 · The week, where the team works. */}
-            <section className="tm-win tm-res" data-win="res">
+            <section className="tm-win tm-res" data-k="3" aria-hidden={view !== 3} data-win="res">
               <header className="rs-win__bar">
                 <Dots />
                 {appByName(t.result.app) && <AppIcon app={appByName(t.result.app)!} />}

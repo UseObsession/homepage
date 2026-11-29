@@ -68,7 +68,7 @@ const PIECES: Record<PieceId, { icon: PersonaIcon; name: string; line: string; c
 
 const pieces: HomePieces = {
   heading: 'One API, not five vendors.',
-  line: 'An inbox, a number, messaging, a browser and a computer to run code, on one key, one webhook and one bill.',
+  line: 'An inbox, a number, messaging, a browser and a sandbox, on one key and one bill.',
   items: pieceOrder.map((id) => ({ ...PIECES[id], to: piecePaths[id], whole: id === 'personas' })),
 }
 
@@ -82,25 +82,30 @@ const access = {
 export const page: Page = {
   meta: {
     path: '/',
-    title: 'Obsession: inboxes, phone numbers and browsers for AI agents',
+    /* 29 Nov 2026 (Seun: "the seo for We turn AI agents into super agents"): "ai super agent", "ai super agents" and "super ai
+       agent" are searched (Google suggestions, US and UK, _research/seo/super-agents-29nov/), so the title carries them with the
+       pieces people type. The H1 is the brand line. */
+    title: 'AI super agents: inbox, phone number and browser · Obsession',
     description:
-      'An inbox, a phone number and a browser for every AI agent, on one API and one bill. Build with the API, or pick a blueprint and Obsession runs the job.',
+      'We turn AI agents into super agents: each gets its own inbox, phone number and browser on one API and one bill. Build with the API or pick a blueprint.',
     /* The sentence AI assistants quote. Its first sentence opens the first answer below (scripts/prerender.mjs). */
     /* Its first sentence must be on the page (scripts/prerender.mjs): since Home's questions went (23 Nov 2026), it opens
        with the headline's first line. */
     answer:
-      'The toolkit for AI agents. Obsession gives every agent an inbox, a phone number and a browser, through one API and one bill. Use one piece, like email, or all of them under one identity, with messaging and a sandbox when a job needs them. Every email, text, call and page lands in your event log.',
+      'We turn AI agents into super agents, equipped for any job. Obsession is the toolkit for AI agents: every agent gets its own inbox, phone number and browser, plus messaging and a sandbox, through one API and one bill. Developers build on the pieces; every other team picks a blueprint, and Obsession runs the job. Every email, text, call and page lands in your event log.',
+    /* The share card's second line, under the headline, so the two never repeat. */
     ogLine: 'An inbox, a phone number and a browser for every agent.',
     ogImage: '/og/home.png',
   },
 
   hero: {
     /* No pill: the form's own line under the box says "Free plan, no credit card", so the hero says it once. */
-    /* Locked by James, 21 Nov: "toolkit" leads, the sub names what is in the kit at once. */
-    headline: 'The toolkit for AI agents. One API, one bill.',
+    /* 29 Nov 2026 (Seun: "we are going with We turn AI agents into super agents, equipped for any job" for the hero). James's
+       21 Nov line, "The toolkit for AI agents. One API, one bill.", moved to the /developers hero the same day, at Seun's word. */
+    headline: 'We turn AI agents into super agents, equipped for any job.',
     /* 23 Nov 2026 (Seun, version 1 of the hero copy): the whole toolkit in one sentence (every piece, under one identity),
        then both ways in, so a developer and a team that doesn't code each see their door on the first screen. */
-    sub: 'Give every AI agent its own inbox, phone number and browser, plus messaging and a computer to run code, all under one identity. Developers build on them in code. Every other team picks a blueprint, and Obsession runs the job.',
+    sub: 'We give every AI agent its own inbox, phone number and browser, plus messaging and a computer to run code, all under one identity. Developers build on them in code. Every other team picks a blueprint, and Obsession runs the job.',
     /* The hero's main action (23 Nov 2026): the email form, then the sign-up card asks which way in. */
     capture: { ...access, source: 'home-hero' },
     /* The scale and the proof, under the form. */
@@ -152,7 +157,7 @@ export const page: Page = {
        (nine since 29 Nov: Talk to customers split into Win, Chase and Answer). */
     heading: 'Nine types of blueprints, one for each job AI agents do.',
     /* The one place Home defines a blueprint (26 Nov 2026, Seun: picture it as a package, the container idea). */
-    line: 'Each blueprint packages one job with the agent that does it. Stack a few and one agent covers a whole role, from one location to 20,000.',
+    line: 'Each blueprint packages one job with the agent that does it, from one location to 20,000.',
     unit: { one: 'blueprint', many: 'blueprints' },
     more: 'more',
     all: { label: 'Browse blueprints', to: '/blueprints' },
@@ -192,7 +197,7 @@ export const page: Page = {
   homeTeams: {
     heading: 'Your team defines the job. Obsession runs it, every day.',
     /* 26 Nov 2026: the blueprints section above defines a blueprint, so this line shows the team using one. */
-    line: 'Choose your team’s blueprint, fill in its blanks in plain language, and each result arrives where you already work. Or describe a job of your own, and we package it as a blueprint for you.',
+    line: 'Pick a blueprint or describe your own job, and results land where you already work.',
     /* The last tab: a B2B job only Obsession can do, typed in the reader's words (29 Nov 2026, Seun: "type your own but
        b2b"). Prospecting with proof (_research/prospecting-proof-25nov): a persona signs up to each target account as a
        new customer, through self-serve sign-ups only, never a demo or contact-sales form, stays for 30 days, and puts what
@@ -269,6 +274,7 @@ export const page: Page = {
     },
     teamsLabel: 'Your team',
     steps: { pick: 'Choose a blueprint', fill: 'Set it up in plain language', run: 'One queue, a thread for each person', close: 'One thread, over days', get: 'The week, where you work' },
+    wizard: { label: 'How the blueprint runs, step by step', steps: ['Set up the job', 'It runs', 'One thread, over days', 'Your week'], back: 'Back', next: 'Next' },
     open: 'See the blueprint',
     formats: { label: 'Also delivered to', items: ['Gmail', 'HubSpot', 'Salesforce', 'Clay', 'Google Sheets', 'A PDF report', 'Your AI assistant', 'Any tool you use'] },
     kpisLabel: 'Measured in',
@@ -655,85 +661,93 @@ export const page: Page = {
      and one bill as the problem; that is the pieces section's line). Juno at Larkfield is the persona section's example,
      invented. */
   homeProblem: {
-    /* 26 Nov 2026 (the copy plan, Seun's yes): the problem is the borrowed login. A new hire gets their own address,
-       number and logins on day one; most agents borrow a person's, so nobody can tell who did what. */
-    heading: 'Your AI agent can think. Obsession equips it to act as itself.',
-    line: 'A new hire gets an email address, a phone number and logins of their own on day one. Most AI agents borrow a person’s, so every email and sign-in looks like theirs and nobody can tell who did what. Obsession gives each agent its own, under one identity, with every action in one event log.',
-    states: { alone: 'On a borrowed login', equipped: 'Equipped by Obsession', label: 'Show the agent' },
-    card: {
-      name: 'Juno',
-      role: 'AI agent, bookings at Larkfield',
-      think: { label: 'Can think', items: ['Plan the steps', 'Write the reply', 'Decide what’s next'] },
-      act: {
-        label: 'Can act',
-        locked: 'Not as itself',
-        with: 'with',
-        items: [
-          { ability: 'Get a login code', piece: 'email', name: 'Email', to: '/email' },
-          { ability: 'Take a customer’s call', piece: 'phone', name: 'Phone', to: '/phone' },
-          { ability: 'Reply on WhatsApp or iMessage', piece: 'messaging', name: 'Messaging', to: '/messaging' },
-          { ability: 'Stay signed in to a portal', piece: 'browser', name: 'Browser', to: '/browser' },
-          { ability: 'Run the code it wrote', piece: 'sandbox', name: 'Sandbox', to: '/sandbox' },
-          { ability: 'Show you what it did', piece: 'personas', name: 'Event log', to: '/personas' },
-        ],
-      },
-      ids: [
-        { label: 'Email', none: 'maya@larkfield.example', value: 'juno@larkfield.example', borrowed: true },
-        { label: 'Phone', none: 'None', value: '+1 415 555 0142' },
-        { label: 'Logins', none: 'Maya’s password', value: 'Only the ones you give it', borrowed: true },
+    /* 29 Nov 2026 (Seun): the hero says "We turn AI agents into super agents, equipped for any job"; this section shows how,
+       in three frames of one example agent (components/persona/SuperAgent): on its own it can think but not act; equipped
+       by Obsession it has its own inbox, number and browser; given blueprints it runs whole jobs, a super agent. */
+    heading: 'An AI agent on its own can think, but it can’t act. Obsession equips it for any job.',
+    /* Seun, 29 Nov 2026: "Its meant to shorting the subheaders": one short line, and the four frames say the rest. */
+    /* "a super agent" links to the definition (29 Nov 2026, the super agents plan, PR 1): Home owns "ai super agent(s)" in
+       search, /glossary/super-agent owns "what is a super agent in ai". [text](/path) is parsed by HomeProblem. */
+    line: 'Its own inbox, number and browser, then blueprints that make it [a super agent](/glossary/super-agent).',
+    agent: {
+      label: 'Show the agent',
+      controls: { pause: 'Pause the picture', play: 'Play the picture' },
+      frames: [
+        { id: 'alone', tab: 'On its own', note: 'It can think, but it can’t act' },
+        { id: 'equipped', tab: 'Equipped by Obsession', note: 'Its own inbox, number and browser' },
+        { id: 'super', tab: 'A super agent', note: 'Add blueprints, and it runs whole jobs' },
+        { id: 'scale', tab: 'One or 100 million', note: 'Every agent equipped, at any scale' },
       ],
-      online: 'Ready for work',
-      offline: 'On Maya’s login',
-      event: {
-        label: 'Latest event',
-        none: 'No events yet',
-        at: '09:41:07',
-        name: 'booking.changed',
-        text: 'By juno@larkfield.example, with the original',
-        borrowed: { at: '09:41:07', name: 'booking.changed', text: 'By maya@larkfield.example. Maya, or the agent?' },
-      },
-    },
-    blueprints: {
-      title: 'Not building agents? Pick a blueprint.',
-      line: 'A blueprint is a job, or a whole role, packaged with the agent that does it. Obsession runs it and sends you each result.',
-      slugs: ['document-chaser', 'voice-agent-check', 'mystery-shopper'],
-      runs: 'Runs on',
-      out: 'Results land in Slack, a sheet, your CRM or our dashboard.',
-      link: { label: 'Browse blueprints', to: '/blueprints' },
-    },
-    desk: {
-      clock: 'Tue 09:41',
-      user: { borrowed: 'Signed in as Maya Ortiz', equipped: 'Juno, AI agent' },
-      mail: {
-        app: 'Gmail',
-        who: { borrowed: 'maya@larkfield.example', equipped: 'juno@larkfield.example' },
-        rows: [
-          { from: 'Bookings portal', subject: 'Your sign-in code is 482913', when: '09:40', tag: { borrowed: 'Meant for the agent', equipped: 'Used by Juno' }, hot: true },
-          { from: 'Priya Shah', subject: 'Re: Moving my Thursday booking', when: '09:38' },
-          { from: 'Sent', subject: 'You’re moved to Friday at 10:00', when: '09:41', tag: { borrowed: 'Sent as Maya', equipped: 'Sent by Juno' } },
+      name: 'Juno',
+      role: 'AI agent · Larkfield',
+      /* {n} is how many blueprints the reader has added; `one` is the status with one. */
+      status: { alone: 'Can’t act on its own', equipped: 'Equipped · ready for work', super: 'Super agent · {n} jobs running', scale: 'Super agent · {n} jobs running', one: 'Super agent · 1 job running' },
+      think: { label: 'Thinks', items: ['Plans', 'Writes', 'Decides'] },
+      ids: [
+        { label: 'Email', none: 'None', value: 'juno@larkfield.example' },
+        { label: 'Phone', none: 'None', value: '+1 415 555 0142' },
+        { label: 'Browser', none: 'None', value: 'Signed in to 3 portals' },
+      ],
+      fails: [
+        'A sign-in code arrives: no inbox to get it',
+        'A customer calls: no number to answer',
+        'A portal asks it to sign in: no browser of its own',
+      ],
+      slots: { label: 'Jobs', empty: 'Add a blueprint' },
+      piecesLabel: 'The pieces',
+      pieces: [
+        { piece: 'email', name: 'Email', what: 'Its own inbox', to: '/email' },
+        { piece: 'phone', name: 'Phone', what: 'Its own number, for calls and texts', to: '/phone' },
+        { piece: 'messaging', name: 'Messaging', what: 'WhatsApp, iMessage, Slack and Telegram', to: '/messaging' },
+        { piece: 'browser', name: 'Browser', what: 'Stays signed in to portals', to: '/browser' },
+        { piece: 'sandbox', name: 'Sandbox', what: 'Runs the code it writes', to: '/sandbox' },
+        { piece: 'personas', name: 'Event log', what: 'Every action, with the original', to: '/personas' },
+        { icon: 'retry', name: 'Memory', what: 'Learns from every job and improves itself', to: '/blog/long-running-ai-agents' },
+      ],
+      blueprintsLabel: 'Blueprints',
+      add: 'Add all to Juno',
+      added: 'All added to Juno',
+      /* Each card is a switch: the reader picks one, two or all three. */
+      toggle: 'Add to Juno',
+      open: 'See the blueprint',
+      /* Three types of blueprint, each in its type's colour (Talk, Watch, Test), so one agent visibly takes any job. */
+      blueprints: [
+        { slug: 'speed-to-lead-callback', result: 'Every new lead called within a minute', event: { at: '18:53:41', name: 'call.ended', text: 'New lead called in 41 seconds, meeting booked' } },
+        { slug: 'competitor-tracking', result: '40 competitors’ emails and prices, read every morning', event: { at: '06:00:12', name: 'email.received', text: 'Kestrel Home: members-only 20% off, saved' } },
+        { slug: 'mystery-shopper', result: 'Your store shopped as a new customer, every week', event: { at: '09:12:30', name: 'blueprint.result', text: 'Store check: no basket reminder after 48 hours' } },
+      ],
+      /* The ladder the doors section uses (1 to 100 million, Seun 26 Nov: never a lower top), shown as capacity, never as
+         customers. */
+      scale: {
+        label: 'Super agents',
+        /* Seun, 29 Nov 2026: "it's not one per user ... 1 person can whip up 100,000 super agents or a million or 10 million
+           for a task ... used by a platform or enterprise internally". */
+        steps: [
+          { n: '1', who: 'One super agent for one job' },
+          { n: '100', who: 'A hundred, started for one task' },
+          { n: '100,000', who: 'One person, a hundred thousand at once' },
+          { n: '10 million', who: 'One task, ten million agents, for as long as it runs' },
+          { n: '100 million', who: 'Platforms and enterprises, across every team and customer' },
         ],
-      },
-      phone: {
-        who: { borrowed: 'The agent has no number', equipped: 'Juno · +1 415 555 0142' },
-        them: { from: 'Priya Shah', text: 'Running late. Can Thursday move to Friday at 10?', when: '09:39' },
-        reply: { text: 'Done, you’re in on Friday at 10:00. I’m Juno, Larkfield’s AI agent.', when: '09:41' },
-        none: 'Sent to the front desk line. No reply yet.',
+        line: 'Anyone can start one or millions for a task, each with its own inbox, phone number and browser, its blueprints and its event log, on one bill.',
+        built: 'Built for millions of agents',
       },
       log: {
-        app: 'Bookings · Larkfield',
-        title: 'Activity',
-        cols: ['Time', 'Change', 'By'],
-        hot: { when: '09:41', change: 'Booking 2281 moved to Fri 10:00', by: { borrowed: 'Maya Ortiz', equipped: 'Juno, AI agent' }, pill: { borrowed: 'Maya, or the agent?', equipped: 'Original kept' } },
-        rows: [
-          ['09:12', 'Booking 2279 cancelled', 'Sam Lee'],
-          ['08:55', 'Booking 2275 created', 'Maya Ortiz'],
+        label: 'Event log',
+        none: 'No events of its own',
+        equipped: [
+          { at: '09:40:12', name: 'email.received', text: 'Sign-in code to juno@larkfield.example, used' },
+          { at: '09:41:07', name: 'sms.sent', text: 'Priya moved to Friday at 10:00' },
         ],
+        /* With blueprints added, the log shows each added blueprint's latest event (blueprints[].event). */
+        pick: 'Pick a blueprint to give Juno a job',
       },
-      notes: { borrowed: 'Nobody can tell who did what', equipped: 'Every action under its own name' },
-      own: 'Its own',
     },
-    caption: 'One example AI agent on a person’s login, then equipped by Obsession. Larkfield and Maya are invented.',
-    link: { label: 'See every piece', to: '#pieces' },
+    caption: 'One example AI agent: on its own, then equipped by Obsession, then given three blueprints. Larkfield and its people are invented.',
+    links: [
+      { label: 'See every piece', to: '#pieces' },
+      { label: 'Browse blueprints', to: '/blueprints' },
+    ],
   },
 
   /* 26 Nov 2026: the persona section ("A persona is one AI agent with its own inbox, number and browser.") left the home
@@ -756,7 +770,7 @@ export const page: Page = {
     heading: 'Build with it, run it without code, roll it out across teams, or resell it.',
     scale: {
       heading: 'One agent or 100 million, each with its own number, inbox and browser.',
-      line: 'Add agents as the work grows. Each one gets its own identity, and you pay for what each one uses.',
+      line: 'Add agents as the work grows, and pay for what each one uses.',
       label: 'Agents',
       steps: [
         { n: 1, short: '1', case: 'A freelancer’s agent answers every new enquiry within a minute.' },
@@ -785,7 +799,7 @@ export const page: Page = {
 
   final: {
     heading: 'Start with the piece your agent needs first.',
-    sub: 'Tell us which pieces, or which blueprint, and we’ll set you up on the Free plan.',
+    sub: 'Tell us what you need first, and we’ll set you up on the Free plan.',
     /* James's line (21 Nov), on this closing button only; the hero's main button still says what it does. */
     /* Seun, 23 Nov 2026: the closing button says the campaign line. */
     capture: { ...access, button: 'Kit up your agent', source: 'home-final' },

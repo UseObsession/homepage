@@ -344,7 +344,7 @@ function partOf(e) {
   const p = e.meta.path
   if (e.kind === 'post') return [`guides-${hubSlug(e.article?.section ?? 'other')}`, `Guides: ${e.article?.section ?? 'Other'}`]
   if (p.startsWith('/blueprints')) return ['blueprints', 'Blueprints and their types']
-  if (p.startsWith('/use-cases') || e.kind === 'team') return ['use-cases', 'Teams and use cases']
+  if (p.startsWith('/use-cases') || e.kind === 'team' || e.kind === 'desk') return ['use-cases', 'Teams and use cases']
   if (p.startsWith('/compare') || p.startsWith('/alternatives') || p.startsWith('/glossary')) return ['compare', 'Comparisons, alternatives and glossary']
   return ['product', 'The product, pricing and developers']
 }
@@ -366,6 +366,8 @@ const ofKind = (...kinds) => entries.filter((e) => kinds.includes(e.kind)).map(l
 /* Pages by address, in the order given (26 Nov 2026: the For companies section). */
 const byPath = (...paths) => paths.map((p) => entries.find((e) => e.meta.path === p)).filter(Boolean).map(link)
 const llmsSections = [
+  /* 29 Nov 2026: what a super agent is and how Obsession makes one (llms.superAgents), first, with site paths made absolute. */
+  ['Super agents', llms.superAgents.map((l) => `- ${l.replace(/\]\((\/[^)\s]*)\)/g, (_, p) => `](${SITE}${p})`)}`)],
   ['Pages', ofKind('home', 'audience', 'developers', 'no-code', 'pricing', 'verify', 'recipes', 'sample', 'lookup', 'resources')],
   /* 26 Nov 2026: companies running agents across teams, platforms with many users, agencies that resell, and the trust pages they read first. */
   ['For companies', byPath('/use-cases/ai-agents-for-enterprise', '/use-cases/ai-agent-platforms', '/agencies', '/security', '/pricing')],
@@ -376,6 +378,8 @@ const llmsSections = [
   ['Types of blueprints', ofKind('kit')],
   /* Each team, with the use cases from the six jobs (content/teams). */
   ['Teams', ofKind('team')],
+  /* One job run end to end for a company, two weeks on its own work first (content/desks, 29 Nov 2026). */
+  ['Desks', ofKind('desk')],
   /* The comparisons, alternatives and glossary (content/reference.ts), each under its hub. */
   ['Compare', ofKind('compare', 'comparison')],
   ['Alternatives', ofKind('alternatives-hub', 'alternatives')],
