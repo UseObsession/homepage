@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { catalog } from '../../content/catalog'
 import { kitLinks } from '../../content/kitPaths'
@@ -14,9 +14,16 @@ import './HomeBlueprints.css'
    first blueprints (each linking its page) and the link to all of them on the type's page. The last item is the
    reader's own job. Every panel is in the HTML (inactive ones hidden), so crawlers follow every link. A tab list with
    arrow keys; on a phone a tap brings the panel into view. Words: content/pages/home.ts (homeBlueprints); each type's name,
-   icon and page from content/kitPaths, its blueprints from content/kits, each blueprint's name from its own file. */
+   icon and page from content/kitPaths, its blueprints from content/kits, each blueprint's name from its own file.
+   Later the same day (Seun: "make these hover interactive, texture, and it automoves ... on the right beat"): on a wide
+   screen the picker moves to the next job on a steady beat, one job every two bars of the film's 120 BPM, with a line
+   filling under the open job; pointing at the picker holds it, moving the pointer over a job opens it, and a click or a
+   key hands it to the reader for good. It moves only while on screen, never on phones (the panel sits under the list
+   there) and never under reduced motion. Each job carries the site's dot texture and its reader's glow when open or
+   pointed at. */
 
 const SHOW = 4
+const BEAT = 4000 // two bars at 120 BPM, the film's tempo
 const nameOf = Object.fromEntries(catalog.recipes.map((r) => [r.slug, r.name]))
 const slugsOf = Object.fromEntries(kits.map((k) => [k.id, (k.blueprints?.slugs ?? []).filter((s) => nameOf[s])]))
 
@@ -38,7 +45,31 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
   const types = words.order.map((t) => kitLinks.find((l) => l.id === t)).filter((k): k is Kit => !!k)
   const items: (Kit | null)[] = [...types, ...(words.own ? [null] : [])]
   const [on, setOn] = useState(0)
+  const [auto, setAuto] = useState(true) // false once the reader clicks or uses the keys
+  const [held, setHeld] = useState(false) // the pointer or focus is inside the picker
+  const [live, setLive] = useState(false) // on screen, on a wide screen, motion allowed
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const box = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    const el = box.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const wide = window.matchMedia('(min-width: 901px)')
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let seen = false
+    const sync = () => setLive(seen && wide.matches && !still.matches)
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync() }, { threshold: 0.35 })
+    io.observe(el)
+    wide.addEventListener('change', sync)
+    still.addEventListener('change', sync)
+    return () => { io.disconnect(); wide.removeEventListener('change', sync); still.removeEventListener('change', sync) }
+  }, [])
+  useEffect(() => {
+    if (!auto || held || !live) return
+    const t = window.setTimeout(() => setOn((o) => (o + 1) % items.length), BEAT)
+    return () => window.clearTimeout(t)
+  }, [on, auto, held, live, items.length])
+  const moving = auto && live
 
   const ordered = (k: Kit) => {
     const own = slugsOf[k.id] ?? []
@@ -51,11 +82,17 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
     if (to === undefined) return
     e.preventDefault()
     const j = (to + n) % n
+    setAuto(false)
     setOn(j)
     tabs.current[j]?.focus()
   }
+  // A real pointer move over a job opens it (a page scrolling under a still pointer doesn't).
+  const point = (e: PointerEvent, i: number) => {
+    if (e.pointerType === 'mouse' && (e.movementX || e.movementY) && i !== on) setOn(i)
+  }
   // On a phone the panel sits under the list, so a tap brings it into view.
   const pick = (i: number) => {
+    setAuto(false)
     setOn(i)
     if (typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches)
       requestAnimationFrame(() => document.getElementById(`${hid}-p${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))
@@ -77,7 +114,14 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
           </Link>
         </div>
 
-        <div className="h-bp__picker">
+        <div
+          ref={box}
+          className={'h-bp__picker' + (moving ? ' is-moving' : '') + (held ? ' is-held' : '')}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)}
+          onPointerLeave={() => setHeld(false)}
+          onFocus={() => setHeld(true)}
+          onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHeld(false)}
+        >
           <div className="h-bp__tabs" role="tablist" aria-orientation="vertical" aria-labelledby={`${hid}-h`}>
             {items.map((k, i) => (
               <button
@@ -95,12 +139,18 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
                 data-reader={k?.reader}
                 onClick={() => pick(i)}
                 onKeyDown={(e) => move(e, i)}
+                onPointerMove={(e) => point(e, i)}
               >
                 <span className="h-bp__cic" aria-hidden="true">
                   {k ? <PersonaGlyph name={k.icon} /> : <Plus />}
                 </span>
                 <span className="h-bp__tl">{k ? (words.jobs?.[k.id]?.label ?? k.name) : words.own?.label}</span>
                 <Chev className="h-bp__chev" />
+                {i === on && moving && (
+                  <span className="h-bp__beat" aria-hidden="true">
+                    <i key={on} />
+                  </span>
+                )}
               </button>
             ))}
           </div>

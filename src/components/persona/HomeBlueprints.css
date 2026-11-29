@@ -22,6 +22,25 @@
   font: var(--ob-type-body); font-size: 16px; color: var(--ob-text-2); text-align: left; cursor: pointer;
   transition: background-color var(--ob-dur-base) var(--ob-ease-out), border-color var(--ob-dur-base) var(--ob-ease-out), color var(--ob-dur-base) var(--ob-ease-out);
 }
+.h-bp__tab { position: relative; isolation: isolate; overflow: hidden; }
+/* Texture and light (30 Nov 2026, Seun: "hover interactive, texture"): the site's dot texture fading from the icon, and
+   the job's reader colour as a faint glow behind it, both shown on the open job and on the one pointed at. */
+.h-bp__tab::before, .h-bp__tab::after { content: ''; position: absolute; z-index: -1; pointer-events: none; opacity: 0; transition: opacity var(--ob-dur-base) var(--ob-ease-out); }
+.h-bp__tab::before {
+  inset: 0;
+  background: radial-gradient(circle, rgb(var(--ob-tint-rgb) / 0.16) 1px, transparent 1.4px) 0 0 / 10px 10px;
+  -webkit-mask-image: radial-gradient(110% 140% at 0% 50%, currentColor 0%, transparent 72%);
+  mask-image: radial-gradient(110% 140% at 0% 50%, currentColor 0%, transparent 72%);
+}
+.h-bp__tab::after { inset: -60% 55% -60% -25%; background: radial-gradient(closest-side, color-mix(in srgb, var(--s-accent-glow, transparent) 70%, transparent), transparent); }
+.h-bp__tab[aria-selected='true']::before, .h-bp__tab[aria-selected='true']::after { opacity: 1; }
+.h-bp__tab .h-bp__cic { transition: border-color var(--ob-dur-base) var(--ob-ease-out), translate var(--ob-dur-base) var(--ob-ease-out); }
+.h-bp__tab[aria-selected='true'] .h-bp__cic { border-color: color-mix(in srgb, var(--s-accent, var(--ob-text)) 45%, var(--ob-line-strong)); }
+/* The beat: a line under the open job fills over one move, and holds while the reader points at the picker. */
+.h-bp__beat { position: absolute; left: var(--ob-space-12); right: var(--ob-space-12); bottom: 5px; height: 2px; border-radius: 2px; background: rgb(var(--ob-tint-rgb) / 0.08); overflow: hidden; }
+.h-bp__beat i { position: absolute; inset: 0; border-radius: inherit; background: var(--s-accent, var(--ob-text-2)); transform-origin: left center; animation: h-bp-beat 4000ms linear both; }
+.is-held .h-bp__beat i { animation-play-state: paused; }
+@keyframes h-bp-beat { from { scale: 0 1; } to { scale: 1 1; } }
 .h-bp__tab .h-bp__chev { opacity: 0; color: var(--ob-text-3); }
 .h-bp__tab[aria-selected='true'] { border-color: var(--ob-line); background: var(--ob-surface); color: var(--ob-text); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.5); }
 .h-bp__tab[aria-selected='true'] .h-bp__chev { opacity: 1; color: var(--s-accent, var(--ob-text)); }
@@ -69,6 +88,10 @@
   .h-bp__all:hover { background: rgba(var(--ob-tint-rgb), 0.06); }
   .h-bp__all:hover .h-bp__chev, .h-bp__item:hover .h-bp__chev, .h-bp__more:hover .h-bp__chev, .h-bp__cta:hover .h-bp__chev { translate: 3px 0; color: currentColor; }
   .h-bp__tab:not([aria-selected='true']):hover { background: rgba(var(--ob-tint-rgb), 0.04); color: var(--ob-text); }
+  .h-bp__tab:not([aria-selected='true']):hover::before { opacity: 0.8; }
+  .h-bp__tab:not([aria-selected='true']):hover::after { opacity: 0.55; }
+  .h-bp__tab:not([aria-selected='true']):hover .h-bp__cic { translate: 2px 0; }
+  .h-bp__tab:not([aria-selected='true']):hover .h-bp__chev { opacity: 0.6; }
   .h-bp__item:hover { border-color: var(--ob-line-strong); background: rgba(var(--ob-tint-rgb), 0.06); translate: 0 -1px; }
 }
 
