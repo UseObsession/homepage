@@ -4,7 +4,8 @@
   --ok: #94CF9F; --ok-bg: #152318; --bad: #F5A39B; --bad-bg: #2E1817; --tint: 237 235 229;
   --founders: #A1B2FF; --sales: #3ECCE2; --marketing: #CAA3F4; --agencies: #E899D5; --dev: #6CC0FD;
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, Menlo, monospace;
-  --ease: cubic-bezier(.22, 1, .36, 1); --draw: cubic-bezier(.65, 0, .35, 1);}
+  --ease: cubic-bezier(.22, 1, .36, 1); --draw: cubic-bezier(.65, 0, .35, 1);
+  --shadow: #000; --glass: rgb(13 13 12 / .94); --glass-2: rgb(18 18 17 / .86); --phone-edge: #2a2927;}
 .hf, .hf * {box-sizing: border-box;}
 .hf.film {--chrome: 238px; container: hffilm / inline-size; display: block; width: 100%; max-width: max(920px, min(1240px, calc((100svh - var(--chrome)) * 1.906))); margin: 0 auto;}
 .hf .lg {display: inline-grid; flex: none; width: 26px; height: 26px; border-radius: 7px; overflow: hidden;}
@@ -19,7 +20,7 @@
 .hf .tab .tl {font: 400 12px/1.35 var(--sans); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
 .hf .tab:hover {background: rgb(var(--tint) / .035);}
 .hf .tab:hover b {color: var(--ink);}
-.hf .tab.on {border-color: color-mix(in srgb, var(--c) 40%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 12%, var(--surface)), var(--surface)); color: var(--ink-2); box-shadow: 0 10px 30px -18px #000;}
+.hf .tab.on {border-color: color-mix(in srgb, var(--c) 40%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 12%, var(--surface)), var(--surface)); color: var(--ink-2); box-shadow: 0 10px 30px -18px var(--shadow);}
 .hf .tab.on b {color: var(--ink);}
 .hf .tab.on b .lg {filter: none;}
 .hf .tab .tp {position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px; background: rgb(var(--tint) / .08); opacity: 0; transition: opacity 300ms; overflow: hidden;}
@@ -28,7 +29,7 @@
 .hf .tab:focus-visible, .hf .ch:focus-visible, .hf .play:focus-visible {outline: 2px solid var(--ink); outline-offset: 2px;}
 .hf .screen {container-type: inline-size; position: relative; border: 1px solid var(--line-2); border-radius: 26px; overflow: hidden; background:
   radial-gradient(70% 60% at 50% 0%, rgb(var(--tint) / .07), transparent 60%), radial-gradient(60% 60% at 100% 100%, rgb(var(--tint) / .04), transparent 65%), var(--sunken);
-  box-shadow: 0 60px 140px -40px #000, 0 0 120px -30px rgb(var(--tint) / .08);}
+  box-shadow: 0 60px 140px -40px var(--shadow), 0 0 120px -30px rgb(var(--tint) / .08);}
 .hf .screen::before {content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, rgb(var(--tint) / .07) 1px, transparent 1.4px) 0 0 / 18px 18px;
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%);}
 .hf .bar {position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-bottom: 1px solid var(--line); background: rgb(var(--tint) / .04); font: 500 12.5px/1 var(--sans); color: var(--ink-2); white-space: nowrap;}
@@ -42,7 +43,7 @@
 .hf .world.away {transition: opacity 350ms var(--ease);}
 .hf .world.enter .chat {opacity: 0; transform: translateY(22px) scale(.985);}
 .hf .viewport.narrow {-webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);}
-.hf .win {position: absolute; z-index: 4; border: 1px solid var(--line-2); border-radius: 16px; background: var(--surface); box-shadow: 0 30px 80px -30px #000; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease), transform 900ms var(--ease), filter 700ms var(--ease), box-shadow 700ms var(--ease);}
+.hf .win {position: absolute; z-index: 4; border: 1px solid var(--line-2); border-radius: 16px; background: var(--surface); box-shadow: 0 30px 80px -30px var(--shadow); overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease), transform 900ms var(--ease), filter 700ms var(--ease), box-shadow 700ms var(--ease);}
 .hf .wbar {display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: rgb(var(--tint) / .03); font: 500 12px/1.2 var(--sans); color: var(--ink-2); white-space: nowrap; overflow: hidden;}
 .hf .dots {display: inline-flex; gap: 5px; flex: none;}
 .hf .dots i {width: 8px; height: 8px; border-radius: 50%; background: var(--line-2);}
@@ -115,19 +116,20 @@
 .hf .appr .ok2 {display: none;}
 .hf .appr.done .ok2 {display: inline-flex;}
 .hf .cursor {position: absolute; z-index: 10; width: 20px; height: 20px; opacity: 0; transition: left 900ms var(--draw), top 900ms var(--draw), opacity 300ms; pointer-events: none;}
-.hf .cursor svg {width: 20px; height: 20px; filter: drop-shadow(0 2px 4px #000);}
+.hf .cursor svg {width: 20px; height: 20px; filter: drop-shadow(0 2px 4px var(--shadow));}
+.hf .cursor svg path {fill: var(--ink); stroke: var(--bg);}
 .hf .cursor.press::after {content: ''; position: absolute; left: -10px; top: -10px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); animation: hf-ping 600ms var(--ease) forwards;}
 @keyframes hf-ping { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
 .hf .TL {left: 34px; top: 40px; width: 360px; height: 250px;}
 .hf .TR {left: 806px; top: 40px; width: 360px; height: 250px;}
 .hf .BR {left: 806px; top: 318px; width: 360px; height: 250px;}
 .hf .BL {left: 34px; top: 318px; width: 360px; height: 250px;}
-.hf .phone {position: absolute; z-index: 4; left: 868px; top: 30px; width: 230px; height: 270px; padding: 30px 12px 12px; border-radius: 32px 32px 0 0; border: 5px solid #2a2927; border-bottom: 0;
+.hf .phone {position: absolute; z-index: 4; left: 868px; top: 30px; width: 230px; height: 270px; padding: 30px 12px 12px; border-radius: 32px 32px 0 0; border: 5px solid var(--phone-edge); border-bottom: 0;
   background: linear-gradient(170deg, color-mix(in srgb, var(--sales) 22%, var(--sunken)), var(--sunken) 70%); text-align: center; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease), transform 800ms var(--ease), filter 700ms;}
 .hf .phone .isl {position: absolute; top: 8px; left: 50%; width: 64px; height: 18px; border-radius: 10px; background: #000; transform: translateX(-50%);}
 .hf .phone .day {margin: 4px 0 0; font: 500 12px/1.2 var(--sans); color: var(--ink-2);}
 .hf .phone .tm {margin: 0 0 12px; font: 600 40px/1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums;}
-.hf .notif {display: grid; gap: 2px; padding: 9px 11px; border-radius: 14px; text-align: left; background: rgb(18 18 17 / .86); border: 1px solid var(--line);}
+.hf .notif {display: grid; gap: 2px; padding: 9px 11px; border-radius: 14px; text-align: left; background: var(--glass-2); border: 1px solid var(--line);}
 .hf .notif p {margin: 0;}
 .hf .notif .a {font: 500 11px/1.3 var(--sans); color: var(--ink-3); text-transform: uppercase; letter-spacing: .02em;}
 .hf .notif .f {font: 600 12.5px/1.3 var(--sans);}
@@ -153,7 +155,7 @@
 .hf .why {grid-column: 2 / -1; font: 400 12.5px/1.4 var(--sans); color: var(--bad);}
 .hf .card {position: absolute; left: 420px; top: 116px; width: 360px; z-index: 5; padding: 18px; border: 1px solid var(--line-2); border-radius: 24px; display: grid; gap: 11px;
   background: radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), var(--surface);
-  box-shadow: 0 40px 100px -30px #000, 0 0 0 1px rgb(var(--tint) / .04); opacity: 0; transform: translateY(10px) scale(.94); transition: opacity 800ms var(--ease), transform 1000ms var(--ease), top 1200ms var(--draw), filter 700ms;}
+  box-shadow: 0 40px 100px -30px var(--shadow), 0 0 0 1px rgb(var(--tint) / .04); opacity: 0; transform: translateY(10px) scale(.94); transition: opacity 800ms var(--ease), transform 1000ms var(--ease), top 1200ms var(--draw), filter 700ms;}
 .hf .card header {display: flex; align-items: center; gap: 12px;}
 .hf .card header .lg {margin-left: auto;}
 .hf .ring {display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sunken); color: var(--ink); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--c); flex: none;}
@@ -171,7 +173,7 @@
 .hf .slot i {flex: none; width: 9px; height: 9px; border-radius: 2px; border: 1.5px solid var(--bc);}
 .hf .slot.on {border-style: solid; border-color: color-mix(in srgb, var(--bc) 45%, var(--line)); background: color-mix(in srgb, var(--bc) 9%, transparent); color: var(--ink);}
 .hf .slot.on i {background: var(--bc); box-shadow: 0 0 10px var(--bc);}
-.hf .piece {position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; width: 236px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--raised); box-shadow: 0 20px 50px -24px #000; opacity: 0; transform: translate(var(--fx, 0), var(--fy, 0)) scale(.92); transition: opacity 600ms var(--ease), transform 800ms var(--ease);}
+.hf .piece {position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; width: 236px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--raised); box-shadow: 0 20px 50px -24px var(--shadow); opacity: 0; transform: translate(var(--fx, 0), var(--fy, 0)) scale(.92); transition: opacity 600ms var(--ease), transform 800ms var(--ease);}
 .hf .piece .ic {display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; flex: none; background: rgb(var(--tint) / .07); color: var(--ink);}
 .hf .piece .ic svg {width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;}
 .hf .piece b {display: block; font: 600 13px/1.25 var(--sans);}
@@ -210,7 +212,7 @@
 .hf .tile i {position: absolute; right: 9px; top: 10px; width: 7px; height: 7px; border-radius: 2px; background: var(--c); box-shadow: 0 0 8px var(--c);}
 .hf .tile.self {border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 30px -6px var(--c); background: color-mix(in srgb, var(--c) 10%, var(--surface));}
 .hf .count {position: absolute; z-index: 8; left: 50%; bottom: 16px; width: min(calc(100% - 48px), 840px); display: grid; gap: 12px; padding: 16px 16px 14px; border-radius: 20px; border: 1px solid var(--line-2);
-  background: rgb(13 13 12 / .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 30px 80px -30px #000;
+  background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 30px 80px -30px var(--shadow);
   opacity: 0; transform: translate(-50%, 12px); transition: opacity 600ms var(--ease), transform 900ms var(--ease);}
 .hf .count .top {display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 14px; text-align: center;}
 .hf .count .top b {font: 600 44px/1 var(--sans); letter-spacing: -.03em; background: linear-gradient(90deg, var(--dev), var(--founders), var(--agencies)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums;}
@@ -225,7 +227,7 @@
 .hf .chapter.on {opacity: 1;}
 .hf .chapter .in {position: relative; display: grid; justify-items: center; gap: 12px; padding: 0 24px; text-align: center; transform: translateY(14px) scale(.97); transition: transform 1100ms var(--ease);}
 .hf .chapter.on .in {transform: none;}
-.hf .chapter .lg {width: 60px; height: 60px; border-radius: 16px; box-shadow: 0 24px 60px -24px #000, 0 0 0 1px rgb(var(--tint) / .1);}
+.hf .chapter .lg {width: 60px; height: 60px; border-radius: 16px; box-shadow: 0 24px 60px -24px var(--shadow), 0 0 0 1px rgb(var(--tint) / .1);}
 .hf .chapter .ey {font: 500 11.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);}
 .hf .chapter .h3 {margin: 0; font: 600 clamp(24px, 3vw, 34px)/1.1 var(--sans); letter-spacing: -.025em;}
 .hf .chapter p {margin: 0; max-width: 42ch; font: 400 15px/1.5 var(--sans); color: var(--ink-2);}
@@ -293,7 +295,7 @@
 .hf .world.a3 .win, .hf .world.a3 .phone, .hf .world.a3 .log, .hf .world.a4 .win, .hf .world.a4 .phone, .hf .world.a4 .log {opacity: 1; transform: none;}
 .hf .world.a3 .chat, .hf .world.a4 .chat {opacity: 0 !important;}
 .hf .world .dim {opacity: .38 !important; filter: saturate(.45) blur(.4px);}
-.hf .world .focus {box-shadow: 0 44px 100px -30px #000, 0 0 0 1px rgb(var(--tint) / .22);}
+.hf .world .focus {box-shadow: 0 44px 100px -30px var(--shadow), 0 0 0 1px rgb(var(--tint) / .22);}
 .hf .world.a3 .win.focus, .hf .world.a3 .phone.focus, .hf .world.a3 .log.focus {transform: translateY(-4px);}
 .hf .world.a4 {transform: translateY(calc(640px * var(--h) * -.16)) scale(calc(var(--s) * .1033)); opacity: 0; transition: transform 1700ms var(--draw), opacity 500ms var(--ease) 1200ms;}
 .hf .fleet.on {opacity: 1; transition: opacity 1200ms var(--ease) 500ms;}
@@ -358,6 +360,15 @@
 @media (prefers-reduced-motion: reduce) {
 .hf *, .hf *::before, .hf *::after {transition: none !important; animation: none !important;}
 }
+[data-theme="light"] .hf.film, [data-theme="hybrid"] .hf.film {--bg: #F5F4F0; --sunken: #EFEEE9; --surface: #FCFBF9; --raised: #FFFFFF;
+  --line: #E1DED7; --line-2: #CFCBC2; --ink: #121211; --ink-2: #4A4843; --ink-3: #6E6B64;
+  --ok: #2F7A41; --ok-bg: #E6F2E8; --bad: #B42318; --bad-bg: #FDECEA; --tint: 18 18 17;
+  --founders: #4D5AAF; --sales: #02707E; --marketing: #774B9F; --agencies: #914080; --dev: #1F6FB2;
+  --shadow: rgb(18 18 17 / .22); --glass: rgb(252 251 249 / .95); --glass-2: rgb(255 255 255 / .94); --phone-edge: #D6D3CB;
+  color: var(--ink);}
+[data-theme="light"] .hf.film .screen, [data-theme="hybrid"] .hf.film .screen {box-shadow: 0 40px 100px -50px rgb(18 18 17 / .3), 0 0 0 1px rgb(18 18 17 / .02);}
+[data-theme="light"] .hf.film .phone, [data-theme="hybrid"] .hf.film .phone {background: linear-gradient(170deg, color-mix(in srgb, var(--sales) 12%, var(--surface)), var(--surface) 70%);}
+[data-theme="light"] .hf.film .world .dim, [data-theme="hybrid"] .hf.film .world .dim {opacity: .45 !important;}
 
 /* On the site: the film sits under the section heading, below the sticky header, and stays a dark screen in light themes. */
 .hf { color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
@@ -365,5 +376,6 @@
 .hf.film { --chrome: 280px; }
 @media (max-height: 880px) { .hf.film { --chrome: 222px; } }
 @container hffilm (max-width: 758px) { .hf .viewport { height: var(--vh, clamp(360px, calc(100svh - 364px), 512px)); } }
-:is([data-theme="light"], [data-theme="hybrid"]) .hf.film { padding: 14px 14px 12px; border-radius: 30px; background: #080807; box-shadow: 0 40px 100px -40px rgb(0 0 0 / .45); }
 .hf .lg svg { display: block; }
+.h-film__fig { margin: var(--ob-space-40, 40px) 0 0; }
+.h-film__fig .hf.film { margin-inline: 0; }

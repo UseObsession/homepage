@@ -2,6 +2,7 @@ import { HomeBlueprints } from '../components/persona/HomeBlueprints'
 import { HomeDoors } from '../components/persona/HomeDoors'
 import { HomePieces } from '../components/persona/HomePieces'
 import { HomeProblem } from '../components/persona/HomeProblem'
+import { HomeFilm } from '../components/herofilm/HomeFilm'
 import { PersonaAnatomy } from '../components/persona/PersonaAnatomy'
 import { PersonaHero } from '../components/persona/PersonaHero'
 import { FinalCta } from '../components/sections/FinalCta'
@@ -31,6 +32,7 @@ export function Home() {
       {page.homePieces && <HomePieces pieces={page.homePieces} id="pieces" />}
       {page.personaAnatomy && <PersonaAnatomy anatomy={page.personaAnatomy} id="personas" tone="alt" />}
       {page.homeBlueprints && <HomeBlueprints words={page.homeBlueprints} id="blueprints" />}
+      {page.homeFilm && <HomeFilm words={page.homeFilm} id="teams" tone="alt" />}
       {page.homeDoors && <HomeDoors doors={page.homeDoors} id="start" />}
       <FinalCta final={page.final} id="join" />
     </>

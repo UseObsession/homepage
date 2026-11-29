@@ -411,7 +411,11 @@
    inside an ink chapter (the gap story, the closing call, the footer) it stays ink, as that chapter does. Every token
    the dark set re-declares on an object (ds/tokens.css, accents.css and the --s-* above) is handed back to the ground
    with inherit, so the object reads the same values as whatever holds it. Dark is untouched. */
-:root[data-theme="light"] .ob-object {
+/* 30 Nov 2026 (Seun: "make sure all illustrations have white theme versions"): the ink chapters that hold a picture (a
+   blueprint's console and code, the hub, a piece's log, the gap story, the thesis chapters) turn paper too on the light
+   page, the same way; only the closing call and the footer stay ink. */
+:root[data-theme="light"] .ob-object,
+:root[data-theme="light"] [data-tone="ink"]:not(.s-final):not(.s-foot) {
   color-scheme: inherit;
   --ob-bg: inherit; --ob-bg-sunken: inherit; --ob-surface: inherit; --ob-surface-raised: inherit;
   --ob-surface-hover: inherit; --ob-overlay: inherit; --ob-solid: inherit; --ob-solid-hover: inherit;
@@ -442,7 +446,8 @@
 /* A paper object's material: a white face set down with a hairline and a soft warm shadow, in place of the gloss's dark
    ring (which drew a black frame round a white face). Anything inside an object takes its object's material. */
 :root[data-theme="light"],
-:root[data-theme="light"] [data-tone="paper"] {
+:root[data-theme="light"] [data-tone="paper"],
+:root[data-theme="light"] [data-tone="ink"]:not(.s-final):not(.s-foot) {
   --s-obj-lift: 0;
   --s-obj-sheen: 0;
   --s-obj-rim: 0;
@@ -461,5 +466,9 @@
    chapter keeps the ink one. */
 :root[data-theme="light"] .ob-object .s-on-dark { display: none; }
 :root[data-theme="light"] .ob-object .s-on-paper { display: inline-block; }
-:root[data-theme="light"] .ob-theme-dark .ob-object .s-on-dark { display: inline-block; }
-:root[data-theme="light"] .ob-theme-dark .ob-object .s-on-paper { display: none; }
+:root[data-theme="light"] :is(.s-final, .s-foot) .ob-object .s-on-dark { display: inline-block; }
+:root[data-theme="light"] :is(.s-final, .s-foot) .ob-object .s-on-paper { display: none; }
+:root[data-theme="light"] [data-tone="ink"]:not(.s-final):not(.s-foot) .s-on-dark { display: none; }
+:root[data-theme="light"] [data-tone="ink"]:not(.s-final):not(.s-foot) .s-on-paper { display: inline-block; }
+/* A flipped chapter sits on the page's alternate ground, so it still reads as its own chapter. */
+:root[data-theme="light"] [data-tone="ink"]:not(.s-final):not(.s-foot) { background-color: var(--s-ground-alt); box-shadow: none; }

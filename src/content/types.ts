@@ -748,6 +748,8 @@ export type Page = {
      words come from content/kitPaths and content/kits. */
   homeBlueprints?: HomeBlueprints
   homeTeams?: HomeTeams
+  /* Home's hero film section (components/herofilm/HomeFilm), 30 Nov 2026. */
+  homeFilm?: { heading: string; line?: string; caption: string }
   homeUseCase?: HomeUseCase
 }
 

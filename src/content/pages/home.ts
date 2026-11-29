@@ -202,6 +202,14 @@ export const page: Page = {
     },
   },
 
+  /* The hero film's section (#teams), 30 Nov 2026 (James: "move this to the bottom to the 'Your team ...'"): six example
+     teams, each an agent before Obsession, equipped, on a real job, then at scale (components/herofilm). */
+  homeFilm: {
+    heading: 'Your team defines the job. Obsession runs it, every day.',
+    line: 'From finance and sales to agencies and developers: one agent takes the whole job, then runs it for every client, rep or user.',
+    caption: 'Six example AI agents: each on its own, then equipped by Obsession, given blueprints for a real job, and run at scale. Every company and person is invented; real tools keep their logos.',
+  },
+
   /* For teams that don't write code (#teams, 23 Nov 2026, components/persona/HomeTeams). Seun: will non-technical teams
      understand they can use blueprints to achieve amazing things; a clear-to-anyone section that gives them the full
      view. Five teams, each one blueprint that lives on the site today, its job as a sentence with blanks, what lands
@@ -757,7 +765,7 @@ export const page: Page = {
         pick: 'Pick a blueprint to give Juno a job',
       },
     },
-    caption: 'Six example AI agents: each on its own, then equipped by Obsession, given blueprints for a real job, and run at scale. Every company and person is invented; real tools keep their logos.',
+    caption: 'One example AI agent: on its own, then equipped by Obsession, then given three blueprints. Larkfield and its people are invented.',
     links: [
       { label: 'See every piece', to: '#pieces' },
       { label: 'Browse blueprints', to: '/blueprints' },
