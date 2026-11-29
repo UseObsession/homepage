@@ -160,6 +160,7 @@
 .h-bp__cic svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .h-bp__jw { display: grid; gap: 4px; min-width: 0; }
 .h-bp__jt { font: var(--ob-type-body); letter-spacing: var(--ob-type-body-tracking, normal); color: var(--ob-text); text-wrap: pretty; }
+.h-bp__js { white-space: nowrap; color: var(--ob-text-2); }
 .h-bp__jm { font: var(--ob-type-label-mono); letter-spacing: var(--ob-type-label-mono-tracking); color: var(--ob-text-3); }
 .h-bp__job .h-bp__chev { margin-top: 4px; color: var(--ob-text-3); }
 .h-bp__job:focus-visible { outline: var(--ob-focus-width) solid var(--ob-focus); outline-offset: 2px; }

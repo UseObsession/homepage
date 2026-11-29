@@ -115,7 +115,7 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
                       </span>
                       <span className="h-bp__jw">
                         <span className="h-bp__jt">{j?.title ?? k.name}</span>
-                        <span className="h-bp__jm">{j ? `${k.name} · ${j.scale}` : (words.lines[k.id] ?? k.line)}</span>
+                        <span className="h-bp__jm">{j ? (<>{k.name} · <span className="h-bp__js">{j.scale}</span></>) : (words.lines[k.id] ?? k.line)}</span>
                       </span>
                       <Chev className="h-bp__chev" />
                     </Link>
