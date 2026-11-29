@@ -100,6 +100,7 @@ export const ref: ReferencePage = {
     },
   ],
   related: [
+    '/glossary/super-agent',
     '/personas',
     '/email',
     '/phone',

@@ -19,7 +19,8 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | sandbox for ai agents, code sandbox for ai agents | `/sandbox` | Title, H1, a question |
 | api for ai agents, api for ai agents mcp, sdk for ai agents | `/developers` | Title, the hero's first line ("One API for AI agents gives every agent…"), the MCP H2 (mcp), a question |
 | ai agent toolkit, toolkit for ai agents | `/developers` | The H1 (James's line, moved from Home 29 Nov 2026), description, answer |
-| ai super agent, ai super agents, super ai agent, what is a super agent in ai | `/` | Title, H1 ("We turn AI agents into super agents, equipped for any job.", 29 Nov 2026), description, the #act section that shows one (Google suggestions, US and UK, 29 Nov: Genspark, ClickUp, Walmart, Perplexity and OpenAI use the term) |
+| ai super agent, ai super agents, super ai agent | `/` | Title, H1 ("We turn AI agents into super agents, equipped for any job.", 29 Nov 2026), description, the #act section that shows one, whose line links the definition (Google suggestions, US and UK, 29 Nov: Genspark, ClickUp, Walmart, Perplexity and OpenAI use the term). The definition phrases moved to `/glossary/super-agent` on 29 Nov |
+| what is a super agent in ai, what is a super agent, super agent, super agents ai, super agent ai, super agent meaning, what are super agents in ai, ai agent vs super agent | `/glossary/super-agent` | Title, H1, answer (`SUPER_AGENT` in `content/glossary.ts`, word for word in llms.txt's Super agents section). Page one on 29 Nov was vendors defining a planner of agents; the term adds what a super agent needs to act (_research/seo/super-agents-29nov/PLAN.md) |
 | ai agent templates | `/blueprints` | Title, description, first sentence, the questions H2 |
 | mystery shopping software, mystery shopper software | `/blueprints/mystery-shopper` | Title, description, a question; `/blog/best-ai-mystery-shopping-tools` dropped both and links here |
 | ai agent inbox | `/blog/ai-customers-for-developers` | Retitled 21 Nov; it hands "email api for ai agents" to `/email` and links it |
@@ -420,6 +421,7 @@ Two of our pages never target the same query. The non-owner links to the owner w
 | `/glossary/a2p-messaging` | a2p messaging, a2p messaging meaning, a2p sms. Added 24 Nov 2026 |
 | `/glossary/toll-free-verification` | toll free verification, toll-free verification required. Added 24 Nov 2026 |
 | `/glossary/ai-agent-persona` | ai agent persona, ai agent personas. Added 24 Nov 2026 |
+| `/glossary/super-agent` | what is a super agent in ai, super agent meaning, ai agent vs super agent ("ai super agent(s)" stays with `/`). Added 29 Nov 2026 (_research/seo/super-agents-29nov/PLAN.md) |
 | `/glossary` | ai agent glossary, ai agent terminology, ai agent definitions. Retitled 24 Nov 2026 |
 | Post 1 | is it legal to mystery shop competitors |
 | Post 2 | free audit lead generation for agencies, outside-in audit |
