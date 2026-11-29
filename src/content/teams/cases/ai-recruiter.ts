@@ -175,5 +175,5 @@ export const useCase: TeamPage = {
     heading: 'Give your AI recruiter its own number today.',
     capture: { kind: 'waitlist', source: 'case-ai-recruiter', button: 'Start free', interest: 'voice-agent' },
   },
-  desk: { line: 'Candidates and hiring managers chased until they answer: run one desk for two weeks, at no cost.', to: '/for/recruiting', label: 'Start two weeks on one desk' },
+  desk: { line: 'Candidates and hiring managers chased until they answer: run one desk for two weeks, at no cost.', to: '/for/recruiting', label: 'Start two weeks on one desk', also: { line: 'Hiring for your own company?', to: '/for/talent-acquisition', label: 'The desk for in-house hiring teams' } },
 }

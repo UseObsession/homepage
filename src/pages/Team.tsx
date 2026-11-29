@@ -230,6 +230,11 @@ export function Team({ team }: { team: TeamPage }) {
                 </svg>
               </span>
             </Link>
+            {team.desk.also && (
+              <p className="t-desk__also">
+                {team.desk.also.line} <Link to={team.desk.also.to}>{team.desk.also.label}</Link>
+              </p>
+            )}
           </div>
         </section>
       )}

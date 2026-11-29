@@ -6,7 +6,7 @@ import type { DeskPage } from './types'
    The founder or CEO decides, the CTO or head of engineering champions it, the backend engineer owns it after
    (plan_20k/brief.json P4; COUNCIL/plan_20k/sterling_penny.md). The emails it matches: emails/P4_*.txt (email 4: two
    weeks on the next 50 customer accounts at no cost). These readers are developers, so Start free stays as a quiet
-   second link here. Peer proof: Flow AI's own published result, never ours. Texts come with V2 (prices.ts deskPlan.v2).
+   second link here. Peer proof: Flow AI's own published result, never ours. The pages give the start date we agree in writing; the build dates stay in the agreement (prices.ts deskPlan).
    Quillhouse is invented, at a .example address. 
    Proof source (kept here, never linked on the page, Seun 29 Nov 2026): https://n8n.io/case-studies/flow-ai/ */
 
@@ -35,7 +35,7 @@ export const desk: DeskPage = {
   hero: { pill: 'For product teams', headline: 'An AI agent for every customer account: kept apart by design, created in one call.', sub, second: { label: 'Start free', to: '/developers' } },
 
   unit: { one: 'customer accounts', button: 'Start two weeks on 50 customer accounts', question: 'How many customers would you want on it first?', placeholder: 'Our next 50 sign-ups' },
-  start: `Desks booked now start on ${deskPlan.v1}, with a one-day API test in your first week.`,
+  start: 'Your desk starts on the date we agree in writing, with a one-day API test in your first week.',
   kpi: 'setup hours per new customer',
   baseline: 'your last five customer onboardings',
 
@@ -263,7 +263,7 @@ export const desk: DeskPage = {
   price: {
     per: `year, up to ${deskPlan.productAccounts} active customer accounts`,
     beside: { label: 'one software developer’s median pay', dollars: 134040, source: 'US Bureau of Labor Statistics, software developers, May 2025' },
-    grows: `Each active account beyond ${deskPlan.productAccounts} is ${deskPrice.usd(deskPlan.productExtraMonthly)} a month. Texts join from ${deskPlan.v2}.`,
+    grows: `Each active account beyond ${deskPlan.productAccounts} is ${deskPrice.usd(deskPlan.productExtraMonthly)} a month.`,
     payback: {
       heading: 'From about 1,550 engineering hours a year, it pays for itself five times over.',
       line: 'Set your own numbers.',
@@ -291,7 +291,7 @@ export const desk: DeskPage = {
       },
       {
         q: 'Our customers need texts too.',
-        a: `Email runs from your start date. Texts join on the same agents from ${deskPlan.v2}, with no change to your code.`,
+        a: 'Email and texts run on the same agents from the start date we agree, with no change to your code.',
       },
       {
         q: 'What happens past 500 customers?',
@@ -313,5 +313,6 @@ export const desk: DeskPage = {
     line: 'The same call gives every new customer its agent, from 500 accounts to 500,000.',
     scale: ['50 accounts', 'Every new sign-up', 'Every customer, kept apart'],
   },
+  runs: [{ label: 'Personas', to: '/personas' }, { label: 'Email', to: '/email' }, { label: 'API and MCP', to: '/developers' }, { label: 'Browse blueprints', to: '/blueprints' }],
   more: { label: 'Inboxes and numbers for every user of your AI product', to: '/use-cases/ai-agent-platforms' },
 }

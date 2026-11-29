@@ -298,6 +298,7 @@
 .d-others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ob-space-8) var(--ob-space-20); }
 .d-others a { font: var(--ob-type-small); color: var(--ob-text-2); text-underline-offset: 3px; }
 .d-others a:hover { color: var(--ob-text); }
+.d-others__break { flex-basis: 100%; height: 0; }
 
 /* ---- Phones ---- */
 @media (max-width: 960px) {

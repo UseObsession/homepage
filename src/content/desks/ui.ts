@@ -62,6 +62,7 @@ export const deskUi = {
   },
   foot: { label: 'Site', links: [{ label: 'Pricing', to: '/pricing' }, { label: 'Security', to: '/security' }, { label: 'How agents behave', to: '/agents' }, { label: 'Privacy', to: '/privacy' }, { label: 'Start free', to: '/#join' }] },
   others: 'Desks for other teams',
+  runs: 'What this desk runs on',
 }
 
 export const deskPrice = { monthly: deskMonthly, yearly: deskPlan.from, usd }

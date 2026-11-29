@@ -1,4 +1,3 @@
-import { deskPlan } from '../prices'
 import { deskPrice } from './ui'
 import type { DeskPage } from './types'
 
@@ -36,7 +35,7 @@ export const desk: DeskPage = {
   hero: { pill: 'For staffing and recruiting desks', headline: 'Placements lost to silence: every candidate and hiring manager chased until they answer.', sub },
 
   unit: { one: 'desk', button: 'Start two weeks on one desk', question: 'Which desk loses the most candidates to slow feedback?', placeholder: 'Engineering contract desk, Boston' },
-  start: `The first 20 chases on your stalled candidates can start this month. The full desk runs from ${deskPlan.v1}.`,
+  start: 'The first 20 chases on your stalled candidates can start this month, and the full desk runs from the start date we agree in writing.',
 
   kpi: 'days from interview to feedback',
   baseline: 'last month’s stage dates in your tracking system',
@@ -274,7 +273,7 @@ export const desk: DeskPage = {
       },
       {
         q: 'Candidates prefer texts to email.',
-        a: `The hiring-manager chase leads, because managers answer email. Texts to candidates join on the same desk from ${deskPlan.v2}.`,
+        a: 'The hiring-manager chase leads, because managers answer email. Texts to candidates run on the same desk, from the same agent.',
       },
       {
         q: 'There’s no connector for our applicant tracking system.',
@@ -282,7 +281,7 @@ export const desk: DeskPage = {
       },
       {
         q: 'Our procurement won’t prepay.',
-        a: `Then sign now and be invoiced on your start date, ${deskPlan.v1}, at the same price. If you prepay, every dollar comes back if we miss that date.`,
+        a: 'Then sign now and be invoiced on the start date we agree in writing, at the same price. If you prepay, every dollar comes back if we miss that date.',
       },
       {
         q: 'What do the two weeks cost, and what happens after?',
@@ -296,5 +295,6 @@ export const desk: DeskPage = {
     line: 'The same agent takes your next desk and your next client, from 200 candidates in play to 20,000.',
     scale: ['1 desk', 'Every client book', 'Every hiring push'],
   },
+  runs: [{ label: 'Document chaser blueprint', to: '/blueprints/document-chaser' }, { label: 'Email', to: '/email' }, { label: 'AI recruiter', to: '/use-cases/ai-recruiter' }, { label: 'Browse blueprints', to: '/blueprints' }],
   more: { label: 'AI recruiter', to: '/use-cases/ai-recruiter' },
 }

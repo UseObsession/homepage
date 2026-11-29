@@ -1,4 +1,3 @@
-import { deskPlan } from '../prices'
 import { deskPrice } from './ui'
 import type { DeskPage } from './types'
 
@@ -37,15 +36,15 @@ export const desk: DeskPage = {
   hero: { pill: 'For talent acquisition teams', headline: 'Time to hire: every hiring manager chased for slots and feedback until they answer.', sub },
 
   unit: { one: 'hiring team', button: 'Start two weeks on one hiring team', question: 'Which hiring team would you want it on first?', placeholder: 'Platform engineering' },
-  start: `The first 20 chases on your stalled roles can start this month. The agent runs every role from ${deskPlan.v1}.`,
+  start: 'The first 20 chases on your stalled roles can start this month, and the agent takes every role from the start date we agree in writing.',
   kpi: 'days from interview to feedback',
   baseline: 'last quarter’s stage dates in your tracking system',
 
   scene: {
     steps: [
       { icon: 'clock', label: 'A hiring manager sits on feedback after an interview' },
-      { icon: 'mail', label: 'The agent follows up in the same thread' },
-      { icon: 'check', label: 'Feedback arrives, the candidate gets the next slot' },
+      { icon: 'mail', label: 'The agent nudges them in the thread they already use' },
+      { icon: 'check', label: 'Feedback lands, and the candidate is offered the next round' },
       { icon: 'person', label: 'Your recruiter gets the answer' },
     ],
     who: 'Hiring agent at Corvana · Platform engineering roles',
@@ -127,7 +126,7 @@ export const desk: DeskPage = {
   },
 
   seats: {
-    heading: 'Three people decide, and each sees a different number move.',
+    heading: 'Three people decide, and each watches a different hiring number.',
     line: 'Whoever runs talent acquisition, whoever runs recruiting operations, and whoever schedules the interviews.',
     items: [
       {
@@ -149,7 +148,7 @@ export const desk: DeskPage = {
       {
         id: 'champions',
         tab: 'I run recruiting operations',
-        role: 'Head of recruiting or talent operations',
+        role: 'Head of talent acquisition operations',
         outcome: 'Days to feedback fall and offers accepted rise against last quarter, and you can see which hiring managers hold roles up.',
         watch: ['Days from interview to feedback', 'Offer acceptance', 'Days at each stage', 'Candidates waiting on feedback'],
         fear: {
@@ -209,11 +208,11 @@ export const desk: DeskPage = {
       {
         day: 'Day 7',
         title: 'Chasing runs itself',
-        line: 'Each reply goes to the recruiter with the thread. Anyone still quiet gets a second, shorter note.',
+        line: 'Each answer reaches the recruiter with the thread before your weekly hiring review. A manager still quiet gets a second, shorter note.',
         rows: [
           { k: 'Days to feedback', v: '1.2, down from 4.8', tone: 'ok' },
           { k: 'Interviews booked', v: '23' },
-          { k: 'Recruiter hours chasing', v: 'Near zero' },
+          { k: 'Hours your recruiters spend chasing', v: 'Under 1 a week' },
         ],
       },
       {
@@ -223,7 +222,7 @@ export const desk: DeskPage = {
         rows: [
           { k: 'Offer acceptance', v: '86%', tone: 'ok' },
           { k: 'Roles waiting on feedback', v: '2, down from 14' },
-          { k: 'Every message', v: 'In the event log, with its thread' },
+          { k: 'Every follow-up', v: 'Logged against its role' },
         ],
       },
     ],
@@ -233,26 +232,26 @@ export const desk: DeskPage = {
   },
 
   proof: {
-    heading: 'An HR team published what same-day answers are worth.',
+    heading: 'Same-day answers decide who accepts your offer.',
     stat: { from: '61%', to: '84%', label: 'offer acceptance' },
-    who: 'One HR team posted that once they started answering applicants the same day instead of in 2 to 3 weeks, offer acceptance rose from 61% to 84%.',
+    who: 'When one HR team moved from answering applicants in 2 to 3 weeks to answering them the same day, it reported offer acceptance rising from 61% to 84%. Candidates stopped accepting elsewhere first.',
     holds: [
       { title: 'It keeps every thread for weeks', line: 'Each hiring manager is followed in the thread they already have, however long they take.' },
-      { title: 'It never chases twice', line: 'It stops the moment someone answers, and a restart never repeats a message.' },
-      { title: 'Every message, with the original', line: 'Each email and reply lands in the event log, in order, with the original.' },
+      { title: 'One nudge at a time', line: 'It stops the moment a manager answers, and a restart never sends the same note again.' },
+      { title: 'A trail for every role', line: 'Each follow-up and answer is logged against the role, in order, with the original, for HR and legal to review.' },
     ],
   },
 
   price: {
     per: 'hiring team',
-    beside: { label: 'one recruiter’s median pay', dollars: 75940, source: 'US Bureau of Labor Statistics, human resources specialists, May 2025' },
+    beside: { label: 'the median pay of one recruiter on your team', dollars: 75940, source: 'US Bureau of Labor Statistics, human resources specialists, May 2025' },
     grows: 'Another hiring team or department is another plan at the same price.',
     payback: {
       heading: 'From about 53 hours of chasing a week, it pays for itself five times over.',
       line: 'Set your own numbers for one hiring team.',
       inputs: [
         { id: 'people', label: 'Recruiters and coordinators on the team', min: 1, max: 200, step: 1, value: 7 },
-        { id: 'hours', label: 'Hours each spends chasing a week', min: 1, max: 20, step: 1, value: 8, suffix: ' h' },
+        { id: 'hours', label: 'Hours each spends chasing managers a week', min: 1, max: 20, step: 1, value: 8, suffix: ' h' },
       ],
       model: 'hours-per-person',
       rate: { dollars: 36.51, source: 'BLS median for human resources specialists, May 2025' },
@@ -265,28 +264,28 @@ export const desk: DeskPage = {
     heading: 'The questions legal, IT and your hiring managers will ask.',
     items: [
       {
-        q: 'Does an AI decide anything about candidates?',
-        a: 'No. It asks hiring managers for slots and feedback, waits, and hands the recruiter the answer. It says it’s an AI and writes only about candidates already in your process.',
+        q: 'Will the agent make any hiring decision?',
+        a: 'No. Hiring decisions stay with your hiring managers and recruiters. The agent asks for feedback and interview slots, waits, and passes on the answer. It says it’s an AI and writes only about candidates already in your process.',
       },
       {
-        q: 'Where does candidate data sit?',
-        a: 'You get a written security pack setting out what is stored, where and who can see it, your questionnaire answered, and a data processing agreement before it goes live.',
+        q: 'Where does candidate data sit, and who can see it?',
+        a: 'Before it goes live, your security and HR teams get a written pack on what is stored, where it is kept and who can see it. We answer your security questionnaire and sign a data processing agreement.',
       },
       {
         q: 'Our hiring managers are senior. Will they mind being chased?',
         a: 'Each follow-up is short, sits in the thread they already have, and stops the moment they answer. You choose how often it follows up.',
       },
       {
-        q: 'There’s no connector for our applicant tracking system.',
-        a: 'The agent connects to your tracking system the way your other tools do, through its API, or the automations you already run write the update from the event log. Name your system before signing and we confirm it.',
+        q: 'Our applicant tracking system isn’t on any connector list.',
+        a: 'Your HR systems team connects it the way they connect other tools, through the system’s API, or an automation you already run writes each update from the event log. Name your system before signing and we confirm it in writing.',
       },
       {
         q: 'Our procurement won’t prepay.',
-        a: `Then sign now and be invoiced on your start date, ${deskPlan.v1}, at the same price. If you prepay, every dollar comes back if we miss that date.`,
+        a: 'Sign now and we invoice on the start date we agree in writing, at the price agreed today. If your team prefers to prepay, every dollar comes back if we miss that date.',
       },
       {
-        q: 'What do the two weeks cost, and what happens after?',
-        a: 'Nothing. Before they start we agree in writing the hiring team, the price of the plan and the date of your review. On day 14 you keep it on that plan or hand it back.',
+        q: 'What do the two weeks cost, and what happens on day 14?',
+        a: 'Nothing. Before they start we agree in writing which hiring team, the plan’s price and your review date. On day 14 you keep it on that plan or hand it back, judged on your own days to feedback.',
       },
     ],
   },
@@ -296,5 +295,6 @@ export const desk: DeskPage = {
     line: 'The same agent takes your next team and your next hiring push, from 40 open roles to 4,000.',
     scale: ['1 hiring team', 'Every department', 'Every hiring push'],
   },
+  runs: [{ label: 'Document chaser blueprint', to: '/blueprints/document-chaser' }, { label: 'Email', to: '/email' }, { label: 'Personas', to: '/personas' }, { label: 'Browse blueprints', to: '/blueprints' }],
   more: { label: 'AI recruiter', to: '/use-cases/ai-recruiter' },
 }

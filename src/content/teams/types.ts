@@ -73,5 +73,6 @@ export type TeamPage = {
   final: Final
   /* The desk page (/for/SLUG, 29 Nov 2026) that runs this job for a company end to end, with two weeks on its own work
      first: one line and the desk's own button, set before the questions. */
-  desk?: { line: string; to: string; label: string }
+  /* `also` is a quieter second door for a different reader (in-house teams beside agencies). */
+  desk?: { line: string; to: string; label: string; also?: { line: string; to: string; label: string } }
 }

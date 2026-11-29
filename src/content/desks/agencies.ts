@@ -22,7 +22,7 @@ export const desk: DeskPage = {
   name: 'Agencies',
   meta: {
     path,
-    title: 'AI lead follow-up agent for every client your agency runs',
+    title: 'AI lead follow-up for agencies, resold inside each retainer',
     description:
       'Answer every client’s leads in a minute and follow up until booked, from one account you resell inside each retainer. Two weeks on one client, no cost.',
     answer: sub,
@@ -35,7 +35,7 @@ export const desk: DeskPage = {
   hero: { pill: 'For agencies running client desks', headline: 'Every client’s leads: answered in a minute and followed up until booked, from one account you resell.', sub },
 
   unit: { one: 'client', button: 'Start two weeks on one client', question: 'Which client would you want it running for first?', placeholder: 'Northgate Roofing' },
-  start: `A first run of 20 follow-ups on that client’s quiet leads can start this month. The full desk runs from ${deskPlan.v1}.`,
+  start: 'A first run of 20 follow-ups on that client’s quiet leads can start this month, and the full desk runs from the start date we agree in writing.',
   kpi: 'minutes to first reply for that client',
   baseline: 'that client’s last 30 days of leads',
 
@@ -273,5 +273,6 @@ export const desk: DeskPage = {
     line: 'The same account takes your next client and the one after, from 1,900 leads a month to 190,000.',
     scale: ['1 client', 'Every client you sign', 'A product you resell'],
   },
+  runs: [{ label: 'Speed-to-lead callback blueprint', to: '/blueprints/speed-to-lead-callback' }, { label: 'Email', to: '/email' }, { label: 'Agencies', to: '/agencies' }, { label: 'Browse blueprints', to: '/blueprints' }],
   more: { label: 'Obsession for agencies', to: '/agencies' },
 }

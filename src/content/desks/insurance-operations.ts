@@ -1,4 +1,3 @@
-import { deskPlan } from '../prices'
 import { deskPrice } from './ui'
 import type { DeskPage } from './types'
 
@@ -37,7 +36,7 @@ export const desk: DeskPage = {
   hero: { pill: 'For insurance operations', headline: 'Cases waiting on a broker or provider: chased until the document arrives and handed back complete.', sub },
 
   unit: { one: 'case type', button: 'Start two weeks on one case type', question: 'Which case type would you want it on first?', placeholder: 'Commercial property claims, proof of loss' },
-  start: `Desks booked now start on ${deskPlan.v1}, with one month of your waiting cases counted before then.`,
+  start: 'Your desk starts on the date we agree in writing, with one month of your waiting cases counted before then.',
   kpi: 'days a waiting case stays open',
   baseline: 'one month of your waiting cases, counts only',
 
@@ -283,7 +282,7 @@ export const desk: DeskPage = {
       },
       {
         q: 'Our procurement won’t prepay.',
-        a: `Then sign now and be invoiced on your start date, ${deskPlan.v1}, at the same price. If you prepay, every dollar comes back if we miss that date.`,
+        a: 'Then sign now and be invoiced on the start date we agree in writing, at the same price. If you prepay, every dollar comes back if we miss that date.',
       },
       {
         q: 'What do the two weeks cost, and what happens after?',
@@ -297,5 +296,6 @@ export const desk: DeskPage = {
     line: 'The same agent takes your next case type and your next line of business, from 900 waiting cases a month to 90,000.',
     scale: ['1 case type', 'Every line of business', 'Every document you wait on'],
   },
+  runs: [{ label: 'Document chaser blueprint', to: '/blueprints/document-chaser' }, { label: 'Email', to: '/email' }, { label: 'AI agent for insurance', to: '/use-cases/ai-agent-for-insurance' }, { label: 'Browse blueprints', to: '/blueprints' }],
   more: { label: 'AI agent for insurance', to: '/use-cases/ai-agent-for-insurance' },
 }

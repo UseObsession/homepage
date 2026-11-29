@@ -171,4 +171,6 @@
 .t-desk__go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: translate var(--ob-dur-fast) var(--ob-ease-out); }
 .t-desk__card:hover .t-desk__go svg { translate: 3px 0; }
 .t-desk__card:focus-visible { outline: var(--ob-focus-width) solid var(--ob-focus); outline-offset: 3px; }
+.t-desk__also { margin: var(--ob-space-12) 0 0; padding-inline: var(--ob-space-4); font: var(--ob-type-small); color: var(--ob-text-2); }
+.t-desk__also a { color: var(--ob-text); text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .t-desk__go svg { transition: none; } }

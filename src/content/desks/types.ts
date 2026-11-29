@@ -113,5 +113,7 @@ export type DeskPage = {
   /* Section 8: one desk first, then every desk (the north star at their size). */
   close: { heading: string; line: string; scale: string[] }
   /* The use case or team page this desk grows from, linked in the closing band. */
+  /* What the desk runs on: its blueprint and pieces, linked quietly under the other desks (website laws 3 and 11). */
+  runs: { label: string; to: string }[]
   more: { label: string; to: string }
 }

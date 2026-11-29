@@ -1,4 +1,3 @@
-import { deskPlan } from '../prices'
 import { deskPrice } from './ui'
 import type { DeskPage } from './types'
 
@@ -35,7 +34,7 @@ export const desk: DeskPage = {
   hero: { pill: 'For support operations', headline: 'Back-office tickets: fixed and answered end to end, so headcount stops growing with volume.', sub },
 
   unit: { one: 'ticket type', button: 'Start two weeks on one ticket type', question: 'Which ticket type would you want it on first?', placeholder: 'Blocked withdrawals, UK' },
-  start: `Desks booked now start on ${deskPlan.v1}, with your 30-day baseline counted before then.`,
+  start: 'Your desk starts on the date we agree in writing, with your 30-day baseline counted before then.',
 
   kpi: 'handling time on that ticket type',
   baseline: 'a 30-day export of that ticket type, timestamps only',
@@ -283,7 +282,7 @@ export const desk: DeskPage = {
       },
       {
         q: 'Our procurement won’t prepay.',
-        a: `Then sign now and be invoiced on your start date, ${deskPlan.v1}, at the same price. If you prepay, every dollar comes back if we miss that date.`,
+        a: 'Then sign now and be invoiced on the start date we agree in writing, at the same price. If you prepay, every dollar comes back if we miss that date.',
       },
       {
         q: 'What do the two weeks cost, and what happens after?',
@@ -297,5 +296,6 @@ export const desk: DeskPage = {
     line: 'The same agent takes your next ticket type and your next market, from 3,000 tickets a month to 300,000.',
     scale: ['1 ticket type', 'Every market', 'Every back-office queue'],
   },
+  runs: [{ label: 'Inbox agent blueprint', to: '/blueprints/inbox-agent' }, { label: 'Browser', to: '/browser' }, { label: 'Email', to: '/email' }, { label: 'Browse blueprints', to: '/blueprints' }],
   more: { label: 'AI agent for customer support', to: '/use-cases/ai-agent-for-customer-support' },
 }

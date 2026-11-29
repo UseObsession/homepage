@@ -734,6 +734,15 @@ function DeskOthers({ desk }: { desk: DeskPage }) {
               </li>
             ))}
         </ul>
+        <span className="d-others__break" aria-hidden="true" />
+        <p className="d-others__label d-others__label--runs">{ui.runs}</p>
+        <ul className="d-others__runs">
+          {desk.runs.map((r) => (
+            <li key={r.to}>
+              <Link to={r.to}>{r.label}</Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </nav>
   )
