@@ -153,6 +153,23 @@
 .hf .plan li::before {content: counter(s); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line-2); font: 500 11px/1 var(--sans); color: var(--ink-3);}
 .hf .plan li.blocked {background: color-mix(in srgb, var(--bad-bg) 60%, transparent);}
 .hf .why {grid-column: 2 / -1; font: 400 12.5px/1.4 var(--sans); color: var(--bad);}
+.hf .viewport:not(.narrow) .chat {left: 120px; top: 84px; width: 960px; height: 472px; border-radius: 20px;}
+.hf .viewport:not(.narrow) .chat .wbar {padding: 11px 16px; font-size: 13.5px;}
+.hf .viewport:not(.narrow) .chat .thread {gap: 22px; padding: 30px 36px;}
+.hf .viewport:not(.narrow) .chat .msg {grid-template-columns: 36px 1fr; gap: 14px;}
+.hf .viewport:not(.narrow) .chat .av {width: 36px; height: 36px; font-size: 13px;}
+.hf .viewport:not(.narrow) .chat .msg b {margin-bottom: 4px; font-size: 15.5px;}
+.hf .viewport:not(.narrow) .chat .msg p {font-size: 18px; line-height: 1.5; color: var(--ink);}
+.hf .viewport:not(.narrow) .chat #planwrap > p {color: var(--ink-2);}
+.hf .viewport:not(.narrow) .chat .typing i {width: 8px; height: 8px;}
+.hf .viewport:not(.narrow) .chat .caret::after {width: 9px; height: 19px; vertical-align: -3px;}
+.hf .viewport:not(.narrow) .chat .plan {margin-top: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;}
+.hf .viewport:not(.narrow) .chat .plan li {grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; align-items: start; gap: 12px 10px; min-height: 172px; padding: 16px 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: rgb(var(--tint) / .035); font-size: 16px; line-height: 1.35; transition: background 500ms, border-color 500ms;}
+.hf .viewport:not(.narrow) .chat .plan li::before {grid-area: 1 / 1; width: 26px; height: 26px; font-size: 12px;}
+.hf .viewport:not(.narrow) .chat .plan li .st {grid-area: 1 / 2; font-size: 12.5px;}
+.hf .viewport:not(.narrow) .chat .plan li .pt {grid-column: 1 / -1; grid-row: 2; font-weight: 500;}
+.hf .viewport:not(.narrow) .chat .plan li .why {grid-column: 1 / -1; grid-row: 3; font-size: 14px; line-height: 1.45;}
+.hf .viewport:not(.narrow) .chat .plan li.blocked {border-color: color-mix(in srgb, var(--bad) 28%, var(--line));}
 .hf .card {position: absolute; left: 420px; top: 116px; width: 360px; z-index: 5; padding: 18px; border: 1px solid var(--line-2); border-radius: 24px; display: grid; gap: 11px;
   background: radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), var(--surface);
   box-shadow: 0 40px 100px -30px var(--shadow), 0 0 0 1px rgb(var(--tint) / .04); opacity: 0; transform: translateY(10px) scale(.94); transition: opacity 800ms var(--ease), transform 1000ms var(--ease), top 1200ms var(--draw), filter 700ms;}

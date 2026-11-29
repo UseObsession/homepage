@@ -51,7 +51,7 @@ export function mountFilm(root: HTMLElement): () => void {
           <div class="msg"><span class="av">${s.ask.av}</span><div><b>${s.ask.who}</b><p id="hf-asktext" class="caret"></p></div></div>
           <div class="msg m hide" data-at="think"><span class="av agent">AI</span><div><b>AI agent</b><span class="typing" id="hf-typing"><i></i><i></i><i></i></span>
             <div id="hf-planwrap" style="display:none"><p>Here’s the plan. I can write every step. I can’t do any of them as myself.</p>
-            <ol class="plan">${s.plan.map((x, i) => `<li id="hf-pl${i}">${x[0]}<span class="st idle" data-s="${i}">Ready</span><span class="why m hide" data-at="b${i}">${x[1]}</span></li>`).join('')}</ol></div></div></div>
+            <ol class="plan">${s.plan.map((x, i) => `<li id="hf-pl${i}"><span class="pt">${x[0]}</span><span class="st idle" data-s="${i}">Ready</span><span class="why m hide" data-at="b${i}">${x[1]}</span></li>`).join('')}</ol></div></div></div>
         </div></section>
       <svg class="wires" viewBox="0 0 1200 640" aria-hidden="true">
         <path d="M376 135 C398 135 400 178 420 178"/><path d="M376 217 C398 217 400 228 420 228"/><path d="M376 299 C398 299 400 278 420 278"/><path d="M376 381 C398 381 400 328 420 328"/>
