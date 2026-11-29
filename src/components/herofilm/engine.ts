@@ -112,14 +112,18 @@ export function mountFilm(root: HTMLElement): () => void {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false
       ctx = new AC()
       const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 2.5; comp.attack.value = .006; comp.release.value = .25
-      master = ctx.createGain(); master.gain.value = 0.0001; master.connect(comp); comp.connect(ctx.destination)
+      master = ctx.createGain(); master.gain.value = 0.0001
+      const air = ctx.createBiquadFilter(); air.type = 'highshelf'; air.frequency.value = 8500; air.gain.value = -3
+      const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 2; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .12
+      master.connect(air); air.connect(comp); comp.connect(lim); lim.connect(ctx.destination)
       rev = ctx.createConvolver(); const n = Math.floor(ctx.sampleRate * 2.2), ib = ctx.createBuffer(2, n, ctx.sampleRate)
       for (let c = 0; c < 2; c++) { const d = ib.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.6) }
       rev.buffer = ib; const wet = ctx.createGain(); wet.gain.value = .28; rev.connect(wet); wet.connect(master)
       lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.Q.value = .5; bus = ctx.createGain(); bus.gain.value = .6; bus.connect(lp); lp.connect(master)
       const send = ctx.createGain(); send.gain.value = .35; bus.connect(send); send.connect(rev)
-      fx = ctx.createGain(); fx.gain.value = 1.35; fx.connect(master); const fs = ctx.createGain(); fs.gain.value = .3; fx.connect(fs); fs.connect(rev)
-      for (const k of Object.keys(MIX.chapter)) if (k !== 'f') { L[k] = ctx.createGain(); L[k].gain.value = 0.0001; L[k].connect(bus) }
+      fx = ctx.createGain(); fx.gain.value = .78; const fxs = ctx.createBiquadFilter(); fxs.type = 'lowpass'; fxs.frequency.value = 6500; fxs.Q.value = .5; fx.connect(fxs); fxs.connect(master); const fs = ctx.createGain(); fs.gain.value = .42; fx.connect(fs); fs.connect(rev)
+      const PAN = { marimba: -.12, xylo: .22, shaker: .38, conga: -.32, rim: .14, clock: -.18 }
+      for (const k of Object.keys(MIX.chapter)) if (k !== 'f') { L[k] = ctx.createGain(); L[k].gain.value = 0.0001; if (PAN[k] && ctx.createStereoPanner) { const pn = ctx.createStereoPanner(); pn.pan.value = PAN[k]; L[k].connect(pn); pn.connect(bus) } else L[k].connect(bus) }
       noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
       // The log drum's grit: a soft clip in front of its layer.
       sat = ctx.createWaveShaper(); const cv = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; cv[i] = Math.tanh(2.2 * x) } sat.curve = cv; sat.connect(L.log)
@@ -127,7 +131,7 @@ export function mountFilm(root: HTMLElement): () => void {
     }
     function env(g, t, a, d, peak = 1) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d) }
     function partial(f, t, d, amp, out) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; env(g, t, .002, d, amp); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .05) }
-    function strike(t, out, v, f0 = 3500) { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; f.type = 'bandpass'; f.frequency.value = f0; f.Q.value = 2; env(g, t, .001, .012, v); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * .5); s.stop(t + .03) }
+    function strike(t, out, v, f0 = 3500) { v *= .7; const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; f.type = 'bandpass'; f.frequency.value = f0; f.Q.value = 2; env(g, t, .001, .012, v); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * .5); s.stop(t + .03) }
     // Marimba: a warm wooden bar (fundamental, the 4th partial, a soft mallet). Xylophone: brighter and shorter.
     function marimba(t, m, v = .5, d = .9, out) { const f = mtof(m), o = out || L.marimba; partial(f, t, d, v, o); partial(f * 3.93, t, d * .22, v * .18, o); partial(f * 9.2, t, .05, v * .05, o); strike(t, o, v * .12, 2200) }
     function xylo(t, m, v = .35, d = .42, out) { const f = mtof(m), o = out || L.xylo; partial(f, t, d, v, o); partial(f * 3, t, d * .4, v * .32, o); partial(f * 6.27, t, d * .15, v * .1, o); strike(t, o, v * .2, 4200) }
@@ -157,11 +161,11 @@ export function mountFilm(root: HTMLElement): () => void {
       if (k === 7 || k === 15) xylo(t, tn[k === 7 ? 4 : 5] + 12, .2, .35)
       if (k === 13 && bar % 2 === 1) xylo(t, tn[6], .16, .3)
       if (KICK[k]) kick(t0, KICK[k])
-      if (k === 4 || k === 12) { click(t0, .5, 1700, L.rim); shaker(t0, .35) } if (k === 15) click(t, .18, 1900, L.rim)
+      if (k === 4 || k === 12) { click(t0, .36, 1700, L.rim); shaker(t0, .3) } if (k === 15) click(t, .12, 1900, L.rim)
       shaker(t, SHK[k])
       if (CONGA[k]) conga(t, CONGA[k][0], CONGA[k][1], CONGA[k][0] > 200 ? .14 : .22)
       if (LOGP[k]) logd(t, ROOT[ch] + LOGP[k][0], LOGP[k][1], .38)
-      if (k % 4 === 0) click(t0, .35, k === 0 ? 2600 : 2100, L.clock)
+      if (k % 4 === 0) click(t0, .24, k === 0 ? 2400 : 2000, L.clock)
     }
     function pump() { if (!on || held || !ctx) return; while (next < ctx.currentTime + .12) { play(step, next); next += S; step++ } }
     function setMix(name, tc) { const m = MIX[name] || MIX.chapter, now = ctx.currentTime; for (const k of Object.keys(L)) L[k].gain.setTargetAtTime(Math.max(.0001, m[k]), now, tc); lp.frequency.setTargetAtTime(m.f, now, name === 'with' ? 1.1 : name === 'dive' ? .25 : .5) }
@@ -169,17 +173,17 @@ export function mountFilm(root: HTMLElement): () => void {
     const at = (ms) => { const now = ctx.currentTime + .005; if (ms == null) return anchor + Math.max(0, Math.ceil((now - anchor) / S)) * S; const tt = act0 + ms / 1000; return tt < now ? anchor + Math.ceil((now - anchor) / S) * S : tt }
     const CUE = {
       chime(t) { xylo(t, 77, .3, .9, fx); xylo(t + 2 * S, 84, .22, .9, fx) },
-      type(t, n = 11) { for (let i = 0; i < n; i++) click(t + i * S, .1 + Math.random() * .05, 2400 + Math.random() * 900, fx) },
-      cant(t) { const r = tones(t, 0)[0]; marimba(t, r, .5, .14, fx); click(t, .18, 900, fx) },
+      type(t, n = 11) { for (let i = 0; i < n; i++) click(t + i * S, .05 + Math.random() * .03, 2200 + Math.random() * 700, fx) },
+      cant(t) { const r = tones(t, 0)[0]; marimba(t, r, .5, .14, fx); click(t, .1, 900, fx) },
       rise(t) { const tn = tones(t, 24); [0, 1, 2, 3].forEach((i) => xylo(t + i * S * 2, tn[i + 1], .12 + i * .04, .3, fx)) },
       drop(t) { const tn = tones(t, 0); marimba(t, tn[0], .7, 1.4, fx); marimba(t, tn[2] + 12, .45, 1.2, fx); xylo(t, tn[3] + 24, .3, .9, fx) },
       dock(t, i) { xylo(t, tones(t, 12)[i % 7] + 12, .26, .4, fx) },
-      slot(t, i) { xylo(t, tones(t, 24)[i % 3 + 2], .24, .45, fx); click(t, .12, 2800, fx) },
+      slot(t, i) { xylo(t, tones(t, 24)[i % 3 + 2], .24, .45, fx); click(t, .07, 2600, fx) },
       msg(t) { const tn = tones(t, 24); xylo(t, tn[2], .2, .35, fx); xylo(t + S, tn[3], .18, .35, fx) },
       fly(t) { const tn = tones(t, 24); [0, 1, 2].forEach((i) => xylo(t + i * S / 2, tn[i + 2], .12, .25, fx)) },
       code(t) { const tn = tones(t, 24); for (let i = 0; i < 6; i++) xylo(t + i * S / 2, tn[i % 7] + (i > 2 ? 0 : 0), .16 + i * .02, .3, fx) },
       crm(t) { const tn = tones(t, 12); for (let i = 0; i < 3; i++) marimba(t + i * S * 2, tn[i + 3], .32, .4, fx) },
-      click(t) { click(t, .35, 3000, fx); const tn = tones(t, 24); [0, 1, 2].forEach((i) => xylo(t + (i + 1) * S, tn[i + 3], .22, .5, fx)) },
+      click(t) { click(t, .2, 2700, fx); const tn = tones(t, 24); [0, 1, 2].forEach((i) => xylo(t + (i + 1) * S, tn[i + 3], .22, .5, fx)) },
       learn(t) { const tn = tones(t, 36); xylo(t, tn[0], .12, .4, fx); xylo(t + S, tn[2], .1, .4, fx) },
       riser(t) { for (let i = 0; i < 12; i++) { const tt = t + i * S * 2; xylo(tt, tones(tt, 12)[i % 7] + (i >= 7 ? 12 : 0), .1 + i * .015, .3, fx) } },
       impact(t) { const tn = tones(t, 0); kick(t, 1); marimba(t, tn[0] - 12, .6, 1.6, fx); marimba(t, tn[2], .45, 1.4, fx); xylo(t, tn[3] + 24, .3, 1.1, fx) },
@@ -196,7 +200,7 @@ export function mountFilm(root: HTMLElement): () => void {
       enable(refMs) { if (!ctx && !init()) return false; ctx.resume(); on = true; const now = ctx.currentTime; anchor = now + ((refMs != null ? refMs : performance.now()) - performance.now()) / 1000; act0 = anchor; next = anchor + Math.ceil((now + .03 - anchor) / S) * S; step = Math.round((next - anchor) / S); setMix(sec, .3); master.gain.cancelScheduledValues(now); master.gain.setTargetAtTime(held ? 0.0001 : .78, now, .2); if (!iv) iv = setInterval(pump, 25); return true },
       disable() { on = false; if (ctx) master.gain.setTargetAtTime(0.0001, ctx.currentTime, .12) },
       hold(h) { const was = held; held = !!h; if (!ctx || !on) return; master.gain.setTargetAtTime(held ? 0.0001 : .78, ctx.currentTime, .15); if (was && !held) { anchor = ctx.currentTime + .03; act0 = anchor; next = anchor; step = 0 } },
-      cue(name, arg, ms) { if (!on || held || !ctx || !CUE[name]) return; const tt = at(ms); bus.gain.setTargetAtTime(.38, tt, .012); bus.gain.setTargetAtTime(.6, tt + .14, .1); CUE[name](tt, arg) },
+      cue(name, arg, ms) { if (!on || held || !ctx || !CUE[name]) return; const tt = at(ms); bus.gain.setTargetAtTime(.5, tt, .03); bus.gain.setTargetAtTime(.6, tt + .18, .22); CUE[name](tt, arg) },
       stop() { if (iv) clearInterval(iv); iv = null; on = false; if (ctx) ctx.close(); ctx = null },
       level() { if (!ctx) return 0; if (!this.an) { this.an = ctx.createAnalyser(); master.connect(this.an) } const a = new Float32Array(2048); this.an.getFloatTimeDomainData(a); return Math.sqrt(a.reduce((s, x) => s + x * x, 0) / a.length) },
     }
