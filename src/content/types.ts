@@ -1294,7 +1294,7 @@ export type SuperAgent = {
   label: string
   name: string
   role: string
-  status: Record<SuperAgentFrame, string>
+  status: Record<SuperAgentFrame, string> & { one: string }
   think: { label: string; items: string[] }
   /* Its own identity: "None" on its own, its own address and number once equipped. */
   ids: { label: string; none: string; value: string }[]
@@ -1309,12 +1309,16 @@ export type SuperAgent = {
   blueprintsLabel: string
   add: string
   added: string
-  /* Each blueprint by slug (its name comes from its own file), and what it does for this agent's company. */
-  blueprints: { slug: string; result: string }[]
-  log: { label: string; none: string; equipped: SuperAgentEvent[]; super: SuperAgentEvent[] }
+  toggle: string
+  open: string
+  /* Each blueprint by slug (its name comes from its own file), what it does for this agent's company, and its latest event. */
+  blueprints: { slug: string; result: string; event: SuperAgentEvent }[]
+  log: { label: string; none: string; pick: string; equipped: SuperAgentEvent[] }
   /* The last frame (29 Nov 2026, Seun: "showing scale and power and up to 50"): the same super agent as a fleet, the ladder
      from one to 100 million, and what every one of them has. */
   scale: { label: string; steps: { n: string; who: string }[]; line: string; built: string }
+  /* The play control beside the frames. */
+  controls: { pause: string; play: string }
 }
 export type PieceIdLite = 'email' | 'phone' | 'messaging' | 'browser' | 'sandbox' | 'personas'
 

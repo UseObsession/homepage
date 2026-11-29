@@ -386,3 +386,5 @@
 @media (prefers-reduced-motion: no-preference) and (min-width: 1081px) {
   .tm.is-live[data-phase='work'] .tm-route__line i { animation-name: tm-light-x; }
 }
+/* Off screen, its loops pause with it. */
+.tm[data-on='false'] *, .tm[data-on='false'] *::before, .tm[data-on='false'] *::after { animation-play-state: paused !important; }

@@ -660,6 +660,7 @@ export const page: Page = {
     line: 'Its own inbox, number and browser, then blueprints that make it a super agent.',
     agent: {
       label: 'Show the agent',
+      controls: { pause: 'Pause the picture', play: 'Play the picture' },
       frames: [
         { id: 'alone', tab: 'On its own', note: 'It can think, but it can’t act' },
         { id: 'equipped', tab: 'Equipped by Obsession', note: 'Its own inbox, number and browser' },
@@ -668,7 +669,8 @@ export const page: Page = {
       ],
       name: 'Juno',
       role: 'AI agent · Larkfield',
-      status: { alone: 'Can’t act on its own', equipped: 'Equipped · ready for work', super: 'Super agent · 3 jobs running', scale: 'Super agent · 3 jobs running' },
+      /* {n} is how many blueprints the reader has added; `one` is the status with one. */
+      status: { alone: 'Can’t act on its own', equipped: 'Equipped · ready for work', super: 'Super agent · {n} jobs running', scale: 'Super agent · {n} jobs running', one: 'Super agent · 1 job running' },
       think: { label: 'Thinks', items: ['Plans', 'Writes', 'Decides'] },
       ids: [
         { label: 'Email', none: 'None', value: 'juno@larkfield.example' },
@@ -692,13 +694,16 @@ export const page: Page = {
         { icon: 'retry', name: 'Memory', what: 'Learns from every job and improves itself', to: '/blog/long-running-ai-agents' },
       ],
       blueprintsLabel: 'Blueprints',
-      add: 'Add to Juno',
-      added: 'Added to Juno',
+      add: 'Add all to Juno',
+      added: 'All added to Juno',
+      /* Each card is a switch: the reader picks one, two or all three. */
+      toggle: 'Add to Juno',
+      open: 'See the blueprint',
       /* Three types of blueprint, each in its type's colour (Talk, Watch, Test), so one agent visibly takes any job. */
       blueprints: [
-        { slug: 'speed-to-lead-callback', result: 'Every new lead called within a minute' },
-        { slug: 'competitor-tracking', result: '40 competitors’ emails and prices, read every morning' },
-        { slug: 'mystery-shopper', result: 'Your store shopped as a new customer, every week' },
+        { slug: 'speed-to-lead-callback', result: 'Every new lead called within a minute', event: { at: '18:53:41', name: 'call.ended', text: 'New lead called in 41 seconds, meeting booked' } },
+        { slug: 'competitor-tracking', result: '40 competitors’ emails and prices, read every morning', event: { at: '06:00:12', name: 'email.received', text: 'Kestrel Home: members-only 20% off, saved' } },
+        { slug: 'mystery-shopper', result: 'Your store shopped as a new customer, every week', event: { at: '09:12:30', name: 'blueprint.result', text: 'Store check: no basket reminder after 48 hours' } },
       ],
       /* The ladder the doors section uses (1 to 100 million, Seun 26 Nov: never a lower top), shown as capacity, never as
          customers. */
@@ -723,11 +728,8 @@ export const page: Page = {
           { at: '09:40:12', name: 'email.received', text: 'Sign-in code to juno@larkfield.example, used' },
           { at: '09:41:07', name: 'sms.sent', text: 'Priya moved to Friday at 10:00' },
         ],
-        super: [
-          { at: '06:00:12', name: 'email.received', text: 'Kestrel Home: members-only 20% off, saved' },
-          { at: '09:12:30', name: 'blueprint.result', text: 'Store check: no basket reminder after 48 hours' },
-          { at: '18:53:41', name: 'call.ended', text: 'New lead called in 41 seconds, meeting booked' },
-        ],
+        /* With blueprints added, the log shows each added blueprint's latest event (blueprints[].event). */
+        pick: 'Pick a blueprint to give Juno a job',
       },
     },
     caption: 'One example AI agent: on its own, then equipped by Obsession, then given three blueprints. Larkfield and its people are invented.',

@@ -44,6 +44,7 @@ type Phase = 'set' | 'press' | 'work' | 'thread' | 'res' | 'done'
 const ORDER: Phase[] = ['set', 'press', 'work', 'thread', 'res', 'done']
 /* The wizard's four screens, and the screen each beat of the story plays on. */
 const STEPS = 4
+const STEP_HOLD = 8000
 const STEP_OF: Record<Phase, number> = { set: 0, press: 0, work: 1, thread: 2, res: 3, done: 3 }
 
 const Chev = ({ className }: { className: string }) => (
@@ -183,12 +184,12 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
       raf = requestAnimationFrame(tick)
     })
     at(tDone, () => setPhase('done'))
-    if (!picked) {
-      at(tDone + HOLD, () => {
-        setI((x) => (x + 1) % all.length)
-        setRun((r) => r + 1)
-      })
-    }
+    /* It keeps playing (Seun, 29 Nov 2026: "it still playing and moving"): after the team the reader picked has played,
+       the tour moves on to the next team too. */
+    at(tDone + HOLD, () => {
+      setI((x) => (x + 1) % all.length)
+      setRun((r) => r + 1)
+    })
     return () => {
       ts.forEach((x) => window.clearTimeout(x))
       ivs.forEach((x) => window.clearInterval(x))
@@ -208,6 +209,15 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
     setPicked(true)
     setStepPick(Math.max(0, Math.min(STEPS - 1, k)))
   }
+  /* A step the reader picked holds, then the story plays again from the start. */
+  useEffect(() => {
+    if (!motion || stepPick === null || !onScreen) return
+    const id = window.setTimeout(() => {
+      setStepPick(null)
+      setRun((r) => r + 1)
+    }, STEP_HOLD)
+    return () => window.clearTimeout(id)
+  }, [motion, stepPick, onScreen])
 
   const past = (p: Phase) => ORDER.indexOf(phase) >= ORDER.indexOf(p)
   const focus = phase === 'set' || phase === 'press' ? 'set' : phase === 'done' ? 'none' : phase
@@ -216,7 +226,7 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
   const lit = Math.round(CELLS * fill)
   const bubbles = t.thread.app === 'Messages'
   const failed = t.result.rows.some((r) => r.tone === 'fail')
-  const touring = motion && !picked
+  const touring = motion
   /* How long this team's story runs before the tour moves on: the active tab's hairline fills over it. */
   const tPressAt = ownWords ? Math.ceil(ownWords.typed.length / 2) * TYPE + 500 : (3 + blanks) * BLANK + 900
   /* Without motion every window shows finished, whichever team is picked. */
@@ -227,7 +237,7 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
   /* The wizard's screen: the one the reader pressed, else the one the story is on (the first, without motion). */
   const view = stepPick ?? (motion ? STEP_OF[phase] : 0)
   /* How long the story stays on each screen, for the step's hairline. */
-  const segs = [tPressAt + 1150, t.queue.length * EVENT + 500, t.thread.items.length * MESSAGE + 300, 1600 + (picked ? 0 : HOLD)]
+  const segs = [tPressAt + 1150, t.queue.length * EVENT + 500, t.thread.items.length * MESSAGE + 300, 1600 + HOLD]
 
   return (
     <section className="s-section h-tm" id={id} data-tone={tone} aria-labelledby={`${hid}-h`}>
@@ -258,6 +268,7 @@ export function HomeTeams({ words, id, tone }: { words: Words; id?: string; tone
         <div
           ref={ref}
           className={'tm rs-screen' + (motion && seen ? ' is-live' : '')}
+          data-on={onScreen ? 'true' : 'false'}
           data-phase={phase}
           data-focus={focus}
           data-reader={t.reader}
