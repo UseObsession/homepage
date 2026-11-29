@@ -346,7 +346,7 @@ export const post: BlogPost = {
 
   related: [
     '/super-agents',
-    '/use-cases/ai-agents-for-enterprise', 
+    '/use-cases/ai-agents-for-enterprise', '/use-cases/ai-agents-for-sales-teams', 
     '/no-code',
     'recipe:speed-to-lead-callback',
     'recipe:inbox-agent',

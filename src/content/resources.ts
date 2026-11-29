@@ -116,7 +116,7 @@ export const useCasesPage: UseCasesIndexPage = {
   byKit: [
     /* 29 Nov 2026: Talk to customers split into Win, Chase and Answer (content/kitPaths.ts); each page sits under the job
        it leads with. */
-    { kit: 'win', paths: ['/sales', '/use-cases/ai-agent-for-insurance', '/use-cases/ai-agent-for-property-management'] },
+    { kit: 'win', paths: ['/sales', '/use-cases/ai-agents-for-sales-teams', '/use-cases/ai-agent-for-insurance', '/use-cases/ai-agent-for-property-management'] },
     {
       kit: 'chase',
       paths: ['/use-cases/ai-recruiter', '/use-cases/ai-agents-for-financial-services', '/use-cases/ai-agents-for-professional-services'],

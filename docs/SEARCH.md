@@ -53,6 +53,8 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | ai agent for customer support, ai voice agent for customer support | `/use-cases/ai-agent-for-customer-support` | Title, H1, first sentence, a question |
 | otp testing, otp testing phone number, otp testing tool | `/use-cases/otp-testing` | Title, H1, first sentence, a question (the planned OTP guide links here instead) |
 | ai sdr agent, ai sdr tools | `/use-cases/ai-sdr` | Title, H1, first sentence, a question |
+| ai agents for sales teams, ai agents for sales reps, ai agent for sales team, ai agents for sales people, ai assistant for sales reps, best ai assistant for sales reps | `/use-cases/ai-agents-for-sales-teams` | Title, H1, first sentence, a question (30 Nov 2026, the seller desk: _research/seo/seller-agents-30nov/PLAN.md; ai sdr agent stays with `/use-cases/ai-sdr`, ai inbound sdr with `/for/revenue-teams`) |
+| agentic gtm, agentic gtm platform, agentic gtm tools | `/for/sales-teams` | Title, description, first sentence (30 Nov 2026, the seller desk landing page) |
 | imessage ai assistant, best imessage ai assistant | `/use-cases/imessage-ai-assistant` | Title, H1, first sentence, a question (imessage api stays with `/messaging`) |
 | prior authorization ai agent, prior authorization ai automation | `/use-cases/prior-authorization-ai-agent` | Title, H1, first sentence, a question |
 | ai agent for freight broker, ai agents for trucking | `/use-cases/ai-agent-for-freight-brokers` | Title, H1, first sentence, a question |

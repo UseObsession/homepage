@@ -319,6 +319,7 @@ export const post: BlogPost = {
 
   related: [
     '/use-cases/ai-sdr',
+    '/use-cases/ai-agents-for-sales-teams',
     '/email',
     'recipe:speed-to-lead-callback',
     'recipe:inbox-agent',

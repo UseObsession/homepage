@@ -22,6 +22,7 @@ export const casePathList = [
   '/use-cases/ai-agent-for-customer-support',
   '/use-cases/otp-testing',
   '/use-cases/ai-sdr',
+  '/use-cases/ai-agents-for-sales-teams',
   '/use-cases/imessage-ai-assistant',
   '/use-cases/prior-authorization-ai-agent',
   '/use-cases/ai-agent-for-freight-brokers',
