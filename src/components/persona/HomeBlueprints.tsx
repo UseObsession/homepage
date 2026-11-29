@@ -16,7 +16,10 @@ import './HomeBlueprints.css'
    the grid enters the view; nothing moves under prefers-reduced-motion, and nothing hides before the page's script arms
    the grid. Words: content/pages/home.ts (homeBlueprints); each type's name and line from content/kitPaths, its
    blueprints from content/kits, each blueprint's name from its own file. 29 Nov 2026: the order of the cards, the blueprints
-   each leads with and the card lines follow the clean n8n read (what builders build most and buyers pay for first). */
+   each leads with and the card lines follow the clean n8n read (what builders build most and buyers pay for first).
+   30 Nov 2026 (James: "reduce/redo this to link to those pages"; Seun: combine it with the teams section, and add that
+   readers can make their own blueprint): the three types that pay back first lead as cards, each naming its first
+   blueprints; a card for the reader's own blueprint follows; the other six types are one row of links to their pages. */
 
 const SHOW = 3
 const nameOf = Object.fromEntries(catalog.recipes.map((r) => [r.slug, r.name]))
@@ -35,6 +38,14 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
   useEffect(() => {
     if (!inView) setArmed(true)
   }, [inView])
+  const types = words.order.map((id) => kitLinks.find((l) => l.id === id)).filter((k): k is (typeof kitLinks)[number] => !!k)
+  const top = types.slice(0, words.feature ?? types.length)
+  const rest = types.slice(top.length)
+  const ordered = (id: string) => {
+    const own = slugsOf[id] ?? []
+    const lead = (words.lead[id as keyof typeof words.lead] ?? []).filter((s) => own.includes(s))
+    return [...lead, ...own.filter((s) => !lead.includes(s))]
+  }
   return (
     <section className="s-section h-bp" id={id} data-tone={tone} aria-labelledby={`${hid}-h`}>
       <div className="s-wrap">
@@ -52,13 +63,8 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
         </div>
 
         <ul ref={ref} className={'h-bp__grid' + (inView ? ' is-in' : '')} data-armed={armed ? '' : undefined}>
-          {words.order.map((id, i) => {
-            const k = kitLinks.find((l) => l.id === id)
-            if (!k) return null
-            const own = slugsOf[k.id] ?? []
-            const lead = (words.lead[k.id] ?? []).filter((s) => own.includes(s))
-            const slugs = [...lead, ...own.filter((s) => !lead.includes(s))]
-            const rest = slugs.length - SHOW
+          {top.map((k, i) => {
+            const slugs = ordered(k.id)
             return (
               <li className="h-bp__card" key={k.id} style={{ ['--i' as string]: i }} data-reader={k.reader}>
                 <Link className="h-bp__type" to={k.path}>
@@ -72,28 +78,46 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
                   <Chev className="h-bp__chev" />
                 </Link>
                 <p className="h-bp__line">{words.lines[k.id] ?? k.line}</p>
-                <ul className="h-bp__list">
-                  {slugs.slice(0, SHOW).map((s) => (
-                    <li key={s}>
-                      <Link className="h-bp__item" to={`/blueprints/${s}`}>
-                        <span>{nameOf[s]}</span>
-                        <Chev className="h-bp__chev" />
-                      </Link>
-                    </li>
-                  ))}
-                  {rest > 0 && (
-                    <li>
-                      <Link className="h-bp__item h-bp__item--more" to={k.path} aria-label={`${rest} ${words.more}: ${k.name}`}>
-                        <span>{`${rest} ${words.more}`}</span>
-                        <Chev className="h-bp__chev" />
-                      </Link>
-                    </li>
-                  )}
-                </ul>
+                <p className="h-bp__names">{slugs.slice(0, SHOW).map((s) => nameOf[s]).join(' · ')}</p>
               </li>
             )
           })}
+          {words.own && (
+            <li className="h-bp__card h-bp__card--own" style={{ ['--i' as string]: top.length }}>
+              <Link className="h-bp__type" to={words.own.to}>
+                <span className="h-bp__ic" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M8 3.5v9M3.5 8h9" />
+                  </svg>
+                </span>
+                <span className="h-bp__words">
+                  <span className="h-bp__name">{words.own.name}</span>
+                </span>
+                <Chev className="h-bp__chev" />
+              </Link>
+              <p className="h-bp__line">{words.own.line}</p>
+            </li>
+          )}
         </ul>
+
+        {rest.length > 0 && (
+          <nav className="h-bp__others" aria-label={words.others}>
+            <span className="h-bp__olbl">{words.others}</span>
+            <ul className="h-bp__chips">
+              {rest.map((k) => (
+                <li key={k.id} data-reader={k.reader}>
+                  <Link className="h-bp__chip" to={k.path}>
+                    <span className="h-bp__cic" aria-hidden="true">
+                      <PersonaGlyph name={k.icon} />
+                    </span>
+                    {k.name}
+                    <Chev className="h-bp__chev" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </section>
   )

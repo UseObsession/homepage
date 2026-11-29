@@ -1423,4 +1423,10 @@ export type HomeBlueprints = {
   order: KitId[]
   lead: Partial<Record<KitId, string[]>>
   lines: Partial<Record<KitId, string>>
+  /* 30 Nov 2026 (James: "reduce/redo this to link to those pages"): how many types lead as cards; the rest sit as one row
+     of links under `others`. */
+  feature?: number
+  others?: string
+  /* The card for the reader's own job, after the featured types. */
+  own?: { name: string; line: string; to: string }
 }
