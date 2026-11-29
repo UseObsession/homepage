@@ -658,7 +658,9 @@ export const page: Page = {
        by Obsession it has its own inbox, number and browser; given blueprints it runs whole jobs, a super agent. */
     heading: 'An AI agent on its own can think, but it can’t act. Obsession equips it for any job.',
     /* Seun, 29 Nov 2026: "Its meant to shorting the subheaders": one short line, and the four frames say the rest. */
-    line: 'Its own inbox, number and browser, then blueprints that make it a super agent.',
+    /* "a super agent" links to the definition (29 Nov 2026, the super agents plan, PR 1): Home owns "ai super agent(s)" in
+       search, /glossary/super-agent owns "what is a super agent in ai". [text](/path) is parsed by HomeProblem. */
+    line: 'Its own inbox, number and browser, then blueprints that make it [a super agent](/glossary/super-agent).',
     agent: {
       label: 'Show the agent',
       controls: { pause: 'Pause the picture', play: 'Play the picture' },

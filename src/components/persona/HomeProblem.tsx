@@ -16,6 +16,21 @@ const Arrow = () => (
   </svg>
 )
 
+/* The line under the heading may hold one link to a page of the site, written [text](/path). */
+function withLink(text: string) {
+  const m = /\[([^\]]+)\]\((\/[^)\s]+)\)/.exec(text)
+  if (!m) return text
+  return (
+    <>
+      {text.slice(0, m.index)}
+      <Link className="h-pr__a" to={m[2]}>
+        {m[1]}
+      </Link>
+      {text.slice(m.index + m[0].length)}
+    </>
+  )
+}
+
 export function HomeProblem({ problem, id, tone }: { problem: Words; id?: string; tone?: 'alt' }) {
   const hid = useId()
   const p = problem
@@ -30,7 +45,7 @@ export function HomeProblem({ problem, id, tone }: { problem: Words; id?: string
               </span>
             ))}
           </h2>
-          {p.line && <p className="s-bp-line">{p.line}</p>}
+          {p.line && <p className="s-bp-line">{withLink(p.line)}</p>}
         </div>
 
         <figure className="h-pr__fig">
