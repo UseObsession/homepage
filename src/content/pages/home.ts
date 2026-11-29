@@ -155,24 +155,28 @@ export const page: Page = {
   homeBlueprints: {
     /* 26 Nov 2026: the problem section already says "Not building agents? Pick a blueprint.", so this one names the types
        (nine since 29 Nov: Talk to customers split into Win, Chase and Answer). */
-    /* 30 Nov 2026 (Seun: "the blueprint and this section combine ... no need for use case but add they can create their
-       own blueprint"): the teams section's heading and line lead the one blueprints section. */
-    heading: 'Your team defines the job. Obsession runs it, every day.',
-    /* The one place Home defines a blueprint (26 Nov 2026, Seun: picture it as a package, the container idea). */
-    line: 'Pick a blueprint or describe your own job, and results land where you already work.',
+    /* 30 Nov 2026 (Seun: "simplify the blueprint section, the title is abstract and why it's there"): what the section
+       holds, said plainly, and why the reader cares. */
+    heading: 'Ready-made jobs for your AI agents.',
+    line: 'Pick a job and Obsession runs it every day, or describe your own. Results land in the tools you already use.',
     unit: { one: 'blueprint', many: 'blueprints' },
     more: 'more',
     all: { label: 'Browse blueprints', to: '/blueprints' },
-    /* 30 Nov 2026 (James, on the nine-card grid: "if we need to highlight the high leverage variant, we can reduce/redo
-       this to link to those pages"): the three types that pay back first lead as cards; the other six are one row of
-       links to their pages. */
-    feature: 3,
-    others: 'Six more types',
-    own: { name: 'Your own blueprint', line: 'Describe any job in your own words, and we set it up as a blueprint that runs for you.', to: '/blueprints#your-own' },
-    /* The clean n8n read (Obsession Clean Room, 27 to 28 Nov 2026): the job that pays first is answering every lead or
-       reply within a minute and following up in the same thread until the person books, sold to sales teams and through
-       agencies; then chasing what's owed (invoices, documents, portal updates); then prospects and competitors watched.
-       Talking to customers is also what n8n's builders build most (4,614 templates, 8.9 million views). */
+    /* 30 Nov 2026 (Seun: "interactive but smaller ... progressive disclosure"): one picker; each job in plain words, its
+       sentence and how far it scales open in its panel. */
+    allOf: 'All {n} blueprints for this job',
+    jobs: {
+      win: { label: 'Follow up every lead', title: 'Every lead answered in a minute, then followed up until they book.', scale: '1 lead or 100,000 a month' },
+      chase: { label: 'Chase invoices and documents', title: 'Invoices, quotes and documents chased until they’re paid, answered or in.', scale: '10 a week or 10,000' },
+      answer: { label: 'Answer every customer', title: 'Every customer email and message answered, with anything unsure sent to a person.', scale: '1 inbox or 1,000' },
+      portals: { label: 'Check every portal', title: 'Every portal you log into, checked before 9am.', scale: '1 portal or 1,000' },
+      watch: { label: 'Watch your competitors', title: 'Competitors’ prices, offers and emails, watched every morning.', scale: '5 competitors or 5,000' },
+      buy: { label: 'Order, book and match receipts', title: 'Supplies reordered, trips booked and every receipt matched.', scale: '10 orders a month or 10,000' },
+      build: { label: 'Give each user an agent', title: 'An inbox, a number and a browser for every user of your app.', scale: '1 user or 100 million' },
+      test: { label: 'Test your sign-up and agent', title: 'Your sign-up and AI agent tested as a new customer, after every release.', scale: '1 site or 10,000' },
+      train: { label: 'Score your AI agents', title: 'Your AI agents scored on real tasks, every night.', scale: '1 agent or 100,000' },
+    },
+    own: { label: 'Describe your own job', title: 'Describe the job in your own words.', line: 'We set it up as a blueprint that runs for you, every day, and results land where you work.', cta: { label: 'Describe your job', to: '/blueprints#your-own' } },
     order: ['win', 'chase', 'answer', 'portals', 'watch', 'buy', 'build', 'test', 'train'],
     lead: {
       win: ['lead-follow-up', 'speed-to-lead-callback', 'missed-call-text-back'],
