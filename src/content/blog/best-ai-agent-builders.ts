@@ -418,6 +418,7 @@ export const post: BlogPost = {
   ],
 
   related: [
+    '/super-agents',
     '/no-code',
     '/blueprints',
     '/developers',

@@ -344,7 +344,9 @@ export const post: BlogPost = {
     { title: 'Pricing', publisher: 'Relevance AI', url: RELEVANCE },
   ],
 
-  related: ['/use-cases/ai-agents-for-enterprise', 
+  related: [
+    '/super-agents',
+    '/use-cases/ai-agents-for-enterprise', 
     '/no-code',
     'recipe:speed-to-lead-callback',
     'recipe:inbox-agent',

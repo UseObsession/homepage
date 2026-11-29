@@ -1325,7 +1325,7 @@ export type SuperAgent = {
   /* The job slots on its card: empty once equipped, filled by blueprints. */
   slots: { label: string; empty: string }
   piecesLabel: string
-  /* `icon` draws a part that isn't one of the six pieces (Memory, 29 Nov 2026, Seun: "the ability for the agent to improve
+  /* `icon` draws a part that isn't one of the six pieces (Experience, named Memory until 30 Nov 2026; 29 Nov 2026, Seun: "the ability for the agent to improve
      itself and learn"). */
   pieces: { piece?: PieceIdLite; icon?: PersonaIcon; name: string; what: string; to: string }[]
   blueprintsLabel: string

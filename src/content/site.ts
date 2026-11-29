@@ -511,6 +511,7 @@ export const llms: Llms = {
      definition word for word (SUPER_AGENT), then how Obsession equips one, gives it the job and records it. Links are site
      paths; the prerender makes them absolute. */
   superAgents: [
+    '[The super agent thesis](/super-agents): why an AI agent becomes a super agent when it can act as itself, what it takes (equip it, give it the job, keep the record), eight what ifs from companies already leading with agents, the climb from a task to an AI employee to a firm run on blueprints, and where it goes, from one agent to 100 million.',
     `[What is a super agent in AI?](${SUPER_AGENT.path}): ${SUPER_AGENT.definition} ${SUPER_AGENT.obsession}`,
     '[How Obsession equips an agent](/developers): its own email inbox, phone number, messaging channels, a browser that stays signed in and a sandbox to run code, under one persona, through one API and one bill. A persona is free while it waits and wakes in about 50 ms.',
     '[How it gets the job](/blueprints): a blueprint packages one job with the agent that does it. Several blueprints on one agent make an AI employee. Teams that don’t code pick a blueprint, and Obsession runs it.',
