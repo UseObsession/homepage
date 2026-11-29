@@ -5,6 +5,7 @@ import { desk as recruiting } from './recruiting'
 import { desk as revenueTeams } from './revenue-teams'
 import { desk as support } from './support-operations'
 import { desk as talent } from './talent-acquisition'
+import { desk as salesTeams } from './sales-teams'
 import type { DeskPage } from './types'
 
 /* The desk pages (/for/SLUG, 29 Nov 2026): one landing page for each buyer type in the $20,000 campaign, in the plan's
@@ -12,6 +13,6 @@ import type { DeskPage } from './types'
    meta.ts, the sitemap and llms.txt read `desks`. */
 export type { DeskPage } from './types'
 
-export const desks: DeskPage[] = [support, recruiting, talent, agencies, productTeams, revenueTeams, insurance]
+export const desks: DeskPage[] = [support, recruiting, talent, agencies, productTeams, revenueTeams, insurance, salesTeams]
 
 export const deskAt = (path: string): DeskPage | undefined => desks.find((d) => d.meta.path === path)

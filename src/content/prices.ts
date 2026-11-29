@@ -285,3 +285,13 @@ export const deskPlan = {
    desk pages lead with the month, billed yearly, beside the person it replaces in the same unit, and show the year
    under it. Worked out here so it follows the yearly price. */
 export const deskMonthly = Math.round(deskPlan.from / 12)
+
+/* The seller desk (30 Nov 2026, /for/sales-teams; _research/seo/seller-agents-30nov/PLAN.md): an agent beside every seller
+   at companies with 300 or more sellers, priced per seller beside the in-house build it replaces. We learn how one team
+   sells and build bespoke agents around it (no quarter named on the page, Seun 30 Nov: "q1 becomes stale"), then run
+   them for up to `runSellers` sellers for `runDays` days, `run` in all with `deposit` paid when the plan is signed,
+   credited to the year; then `perSeat` a seller a year from `minSeats` sellers. A
+   proposal for Seun and James (decision 1 in the plan); move it into pricing.json when they agree. */
+export const sellerDesk = { perSeat: 400, minSeats: 250, run: 10000, deposit: 5000, runSellers: 50, runDays: 90 }
+export const sellerDeskMonthly = Math.round(sellerDesk.perSeat / 12)
+export const sellerDeskYearly = (seats: number) => Math.max(seats, sellerDesk.minSeats) * sellerDesk.perSeat

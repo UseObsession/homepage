@@ -11,7 +11,7 @@ import type { Faq, Meta } from '../types'
    published number and the three things that make it safe) > beside what it costs today (a payback on their own
    number) > the room's questions > one desk first, then the form. The plan: _research/seo/landing-20k-29nov/PLAN.md. */
 
-export type DeskId = 'support-operations' | 'recruiting' | 'talent-acquisition' | 'agencies' | 'product-teams' | 'revenue-teams' | 'insurance-operations'
+export type DeskId = 'support-operations' | 'recruiting' | 'talent-acquisition' | 'agencies' | 'product-teams' | 'revenue-teams' | 'insurance-operations' | 'sales-teams'
 
 /* The three people in the deal (the Clean Room's buying rooms): who signs, who brings it in, who runs it after. */
 export type SeatId = 'decides' | 'champions' | 'owns'
@@ -40,7 +40,7 @@ export type DeskPayback = {
   line: string
   inputs: [DeskInput, DeskInput]
   /* What the two numbers are worth in a year, in dollars, and the words for the result. */
-  model: 'hours-per-unit' | 'hours-per-person' | 'billings' | 'accounts' | 'deals' | 'chases'
+  model: 'hours-per-unit' | 'hours-per-person' | 'billings' | 'accounts' | 'deals' | 'chases' | 'seats'
   /* For the hour models: the hourly cost and its source; for `hours-per-unit` also the share handled and the minutes
      left per unit (the peer's published numbers); for `chases`, the minutes per chase. */
   rate?: { dollars: number; source: string }
@@ -56,7 +56,7 @@ export type DeskPayback = {
 export type DeskPage = {
   id: DeskId
   /* The buyer type, as the plan and the emails name it (P1 to P6), and the campaign tag in each email's link. */
-  play: 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6'
+  play: 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6' | 'P7'
   /* The sign-up sheet's Source when it isn't 20k-pN (the in-house variant of P2: 20k-p2-inhouse). */
   tag?: string
   /* Another page for a variant the email's link names with ?k= (recruiting: inhouse forwards to /for/talent-acquisition). */
@@ -116,4 +116,19 @@ export type DeskPage = {
   /* What the desk runs on: its blueprint and pieces, linked quietly under the other desks (website laws 3 and 11). */
   runs: { label: string; to: string }[]
   more: { label: string; to: string }
+  /* A desk whose offer isn't the two weeks at no cost (30 Nov 2026, the seller desk: we learn the team's workflow in Q1
+     and run it for 50 sellers in Q2, then every seller, priced per seller). Every field it sets replaces the shared words
+     in ui.ts for this page only; the other desks are unchanged. */
+  terms?: DeskTerms
+}
+
+export type DeskTerms = {
+  /* The three promises under the hero's button and above the form. */
+  risk: string[]
+  offer: { heading: string; line: string; then: string; stack: { title: string; line: string }[]; guarantees: { title: string; line: string }[]; lock: string }
+  /* The price per seat, read from prices.ts by the desk file (law 4): the month leads, the year under it, and the yearly
+     price at a number of seats for the payback. */
+  money: { monthly: string; yearly: string; yearlyAt: (seats: number) => number }
+  weeks: { caption: string; back: string; label: string }
+  form: { heading: string; button: string; note: string; interest: string; thanks: (first: string) => string }
 }

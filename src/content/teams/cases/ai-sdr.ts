@@ -153,7 +153,7 @@ export const useCase: TeamPage = {
     ],
   },
 
-  examples: { heading: 'Worked examples', paths: ['/use-cases/prospect-intelligence-with-clay', '/use-cases/sales-intelligence-behind-the-login'] },
+  examples: { heading: 'Worked examples', paths: ['/use-cases/ai-agents-for-sales-teams', '/use-cases/prospect-intelligence-with-clay', '/use-cases/sales-intelligence-behind-the-login'] },
 
   faq: {
     heading: 'Before your next rep sends its first email.',

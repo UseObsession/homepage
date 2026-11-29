@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { deskBarStart } from '../../content/deskPaths'
 import { deskUi as ui } from '../../content/desks/ui'
 import { Lockup } from '../Logo'
 import { ThemeToggle } from '../ThemeToggle'
@@ -8,6 +9,8 @@ import './DeskBar.css'
    is ready to act, so the full menu gives way to the logo, the theme switch and one button to the form. The footer
    on these pages is one line (DeskFoot). */
 export function DeskBar() {
+  const { pathname } = useLocation()
+  const start = deskBarStart[pathname.replace(/\/$/, '')] ?? ui.bar.start
   return (
     <header className="d-bar">
       <div className="d-bar__in">
@@ -17,7 +20,7 @@ export function DeskBar() {
         <div className="d-bar__end">
           <ThemeToggle />
           <a className="ob-btn ob-btn--sm d-bar__btn" href="#start">
-            <span className="ob-btn-label">{ui.bar.start}</span>
+            <span className="ob-btn-label">{start}</span>
           </a>
         </div>
       </div>

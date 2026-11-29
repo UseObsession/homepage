@@ -75,7 +75,7 @@ function DeskHero({ desk, sub }: { desk: DeskPage; sub: string }) {
               </a>
             )}
           </div>
-          <Promises />
+          <Promises risk={desk.terms?.risk ?? ui.risk} />
         </div>
         <div className="s-pk-hero__stage s-bp-cross k-hero__stage d-hero__stage ob-anim-hero-object">
           <KitScene scene={desk.scene} ui={kitUi} kit={desk.name} />
@@ -85,10 +85,10 @@ function DeskHero({ desk, sub }: { desk: DeskPage; sub: string }) {
   )
 }
 
-function Promises({ className = '' }: { className?: string }) {
+function Promises({ risk, className = '' }: { risk: string[]; className?: string }) {
   return (
     <ul className={'d-promise ' + className}>
-      {ui.risk.map((r) => (
+      {risk.map((r) => (
         <li key={r}>
           <Tick />
           {r}
@@ -270,12 +270,12 @@ function DeskWeeks({ desk }: { desk: DeskPage }) {
                 <span>/</span>
                 {desk.name}
                 <span>/</span>
-                {ui.weeks.label}
+                {desk.terms?.weeks.label ?? ui.weeks.label}
               </span>
             </span>
             <span className="d-win__tag">{ui.weeks.example}</span>
           </div>
-          <div className="d-win__days" role="tablist" aria-label={ui.weeks.label}>
+          <div className="d-win__days" role="tablist" aria-label={desk.terms?.weeks.label ?? ui.weeks.label}>
             {days.map((d, i) => (
               <button
                 key={d.day}
@@ -319,12 +319,12 @@ function DeskWeeks({ desk }: { desk: DeskPage }) {
               )}
               {i === last && (
                 <p className="d-win__after" aria-live="polite">
-                  {choice === 'keep' ? desk.weeks.kept : choice === 'back' ? ui.weeks.back : ''}
+                  {choice === 'keep' ? desk.weeks.kept : choice === 'back' ? (desk.terms?.weeks.back ?? ui.weeks.back) : ''}
                 </p>
               )}
             </div>
           ))}
-          <figcaption className="d-win__cap">{ui.weeks.caption}</figcaption>
+          <figcaption className="d-win__cap">{desk.terms?.weeks.caption ?? ui.weeks.caption}</figcaption>
         </figure>
       </div>
     </section>
@@ -415,15 +415,19 @@ function worth(p: DeskPayback, a: number, b: number): { value: number; hours?: n
       return { value: a * b * 12 }
     case 'deals':
       return { value: a * b }
+    case 'seats': {
+      const hours = a * b * 12
+      return { value: hours * rate, hours }
+    }
   }
 }
 
-function Payback({ p }: { p: DeskPayback }) {
+function Payback({ p, yearlyAt }: { p: DeskPayback; yearlyAt?: (a: number) => number }) {
   const hid = useId()
   const [va, setA] = useState(p.inputs[0].value)
   const [vb, setB] = useState(p.inputs[1].value)
   const { value, hours } = worth(p, va, vb)
-  const times = value / deskPrice.yearly
+  const times = value / (yearlyAt ? yearlyAt(va) : deskPrice.yearly)
   const fill = Math.min(1, times / 10)
   const field = (inp: DeskInput, v: number, set: (n: number) => void) => (
     <label className="d-pay__field" key={inp.id}>
@@ -495,16 +499,18 @@ function Payback({ p }: { p: DeskPayback }) {
    the payback, and three guarantees. ---- */
 function DeskOffer({ desk }: { desk: DeskPage }) {
   const hid = useId()
-  const offer = useMemo(() => offerOf(desk), [desk])
+  const offer = useMemo(() => desk.terms?.offer ?? offerOf(desk), [desk])
+  const head = desk.terms?.offer ?? ui.offer
+  const money = desk.terms?.money
   const beside = Math.round(desk.price.beside.dollars / 12)
   return (
     <section className="s-section d-offer" id="offer" aria-labelledby={`${hid}-h`}>
       <div className="s-wrap">
         <div className="s-bp-head">
           <h2 className="s-bp-h" id={`${hid}-h`}>
-            {ui.offer.heading}
+            {head.heading}
           </h2>
-          <p className="s-bp-line">{ui.offer.line}</p>
+          <p className="s-bp-line">{head.line}</p>
         </div>
         <ol className="d-offer__stack">
           {offer.stack.map((s, i) => (
@@ -519,14 +525,14 @@ function DeskOffer({ desk }: { desk: DeskPage }) {
         </ol>
         <div className="d-offer__money">
           <div className="d-price ob-lit">
-            <p className="d-price__then">{ui.offer.then}</p>
+            <p className="d-price__then">{head.then}</p>
             <p className="d-price__fig">
-              <b>{ui.price.monthly}</b> <span>{ui.price.month}</span>
+              <b>{money?.monthly ?? ui.price.monthly}</b> <span>{ui.price.month}</span>
             </p>
             <p className="d-price__per">
               {ui.price.per} {desk.price.per}
             </p>
-            <p className="d-price__year">{ui.price.yearly}</p>
+            <p className="d-price__year">{money?.yearly ?? ui.price.yearly}</p>
             <div className="d-price__beside">
               <span className="d-price__vs">{ui.price.beside}</span>
               <p>
@@ -540,7 +546,7 @@ function DeskOffer({ desk }: { desk: DeskPage }) {
             <p className="d-price__lock">{offer.lock}</p>
             <p className="d-price__grows">{desk.price.grows}</p>
           </div>
-          <Payback p={desk.price.payback} />
+          <Payback p={desk.price.payback} yearlyAt={money?.yearlyAt} />
         </div>
         <ul className="d-offer__guard">
           {offer.guarantees.map((g, i) => (
@@ -564,6 +570,7 @@ type Problem = { field: 'unit' | 'email' | 'form'; text: string } | null
 function DeskForm({ desk, seat }: { desk: DeskPage; seat: SeatId }) {
   const question = desk.seats.items.find((s) => s.id === seat)?.ask ?? desk.unit.question
   const tag = desk.tag ?? `20k-${desk.play.toLowerCase()}`
+  const words = desk.terms?.form
   const hid = useId()
   const [unit, setUnit] = useState('')
   const [name, setName] = useState('')
@@ -602,7 +609,7 @@ function DeskForm({ desk, seat }: { desk: DeskPage; seat: SeatId }) {
       company: email.split('@')[1] ?? '',
       first_job: `${question} ${unit.trim()}`.slice(0, 400),
       role: seat,
-      interest: 'two-week desk',
+      interest: words?.interest ?? 'two-week desk',
       arrived_from: arrivedFrom(),
       website: trap,
       sid: newId(),
@@ -619,11 +626,11 @@ function DeskForm({ desk, seat }: { desk: DeskPage; seat: SeatId }) {
   const first = name.trim().split(/\s+/)[0] ?? ''
   return (
     <div className="d-form ob-lit">
-      <h3 className="d-form__h">{ui.form.heading}</h3>
+      <h3 className="d-form__h">{words?.heading ?? ui.form.heading}</h3>
       <p className="d-form__start">{desk.start}</p>
       {done ? (
         <p className="d-form__thanks" role="status">
-          {ui.form.thanks(first, desk.unit.one)}
+          {words ? words.thanks(first) : ui.form.thanks(first, desk.unit.one)}
         </p>
       ) : (
         <form className="d-form__form" method="post" action={WAITLIST_URL} onSubmit={submit} noValidate>
@@ -674,15 +681,15 @@ function DeskForm({ desk, seat }: { desk: DeskPage; seat: SeatId }) {
           <input type="hidden" name="source" value={tag} />
           <input type="hidden" name="page" value={desk.meta.path} />
           <button type="submit" className="ob-btn ob-btn--lg d-form__btn" disabled={sending}>
-            <span className="ob-btn-label">{sending ? ui.form.sending : ui.form.button}</span>
+            <span className="ob-btn-label">{sending ? ui.form.sending : (words?.button ?? ui.form.button)}</span>
           </button>
           <p className="d-form__err" id={`${hid}-err`} role="alert">
             {problem?.text ?? ''}
           </p>
-          <p className="d-form__note">{ui.form.note}</p>
+          <p className="d-form__note">{words?.note ?? ui.form.note}</p>
         </form>
       )}
-      <Promises className="d-promise--form" />
+      <Promises risk={desk.terms?.risk ?? ui.risk} className="d-promise--form" />
     </div>
   )
 }
