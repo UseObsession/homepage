@@ -399,4 +399,6 @@
 @container hffilm (max-width: 758px) { .hf .viewport { height: var(--vh, clamp(360px, calc(100svh - 364px), 512px)); } }
 .hf .lg svg { display: block; }
 .h-film__fig { margin: var(--ob-space-40, 40px) 0 0; }
-.h-film__fig .hf.film { margin-inline: 0; }
+/* In its section the film takes the circles picture's frame (Seun, 30 Nov: "the same as hero position and frame size"):
+   the whole column at every screen height, never capped to fit one view and never pinned left. */
+.h-film__fig .hf.film { max-width: none; width: 100%; margin-inline: 0; }
