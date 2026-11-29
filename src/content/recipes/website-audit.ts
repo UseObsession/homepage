@@ -52,6 +52,44 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'A new-user persona at your-store.example, on release v2.15',
+    note: 'The launch code is rejected at checkout',
+    fleet: '40 flows · 3,400 steps checked a week',
+    rows: [
+      { at: 'Thu 06:02', kind: 'page.visited', text: 'v2.15 ships. A new persona signs up on a phone' },
+      { at: 'Thu 06:05', kind: 'sms.received', text: 'Login code by text in 8 seconds. It works' },
+      { at: 'Thu 06:07', kind: 'email.received', text: 'Welcome email in 2 minutes. Every link opens' },
+      { at: 'Thu 06:09', kind: 'blueprint.result', text: 'LAUNCH20 rejected at checkout. Your 08:00 email promises it', tone: 'fail' },
+      { at: 'Thu 06:10', kind: 'webhook', text: 'Posted to Releases with the screenshot' },
+    ],
+    caption: 'A new user’s whole path, tested after every release. The store is an invented example.',
+    desk: {
+      clock: 'Thu 06:10',
+      value: { n: '8 min', label: 'from release to finding' },
+      tool: {
+        kind: 'chat',
+        brand: 'teams',
+        app: 'Microsoft Teams · Engineering',
+        channel: 'Releases',
+        style: 'channel',
+        messages: [
+          { from: 'Deploy bot', text: 'v2.15 is live on your-store.example.', when: 'Thu 06:02' },
+          { from: 'Ngoc Anh Tran', text: 'The 08:00 launch email goes out with the code LAUNCH20.', when: 'Thu 06:03' },
+          { from: 'Obsession', text: 'On v2.15 a new persona signed up and got its code in 8 seconds. At checkout LAUNCH20 was rejected, and your 08:00 email promises it. Screenshot attached. Stopped before payment.', when: 'Thu 06:10', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Journey 1',
+        title: 'LAUNCH20 is rejected at checkout',
+        body: 'Found on v2.15 at 06:09. Your 08:00 email promises the code. Post it to Releases?',
+        no: 'Not now',
+        ok: 'Post to Releases',
+        done: 'Posted to Releases',
+      },
+    },
+  },
+
   unit: 'flow test',
   per: 'product',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

@@ -51,6 +51,52 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'A subscriber persona on 3 competitors’ lists for Fernway Skin',
+    note: 'Competitor B dropped 20% off for a gift.',
+    fleet: '40 brands · 9,000 emails and texts a month',
+    rows: [
+      { at: 'Thu 08:30', kind: 'email.received', text: 'Competitor A: “The autumn edit is here”, no offer' },
+      { at: 'Thu 10:00', kind: 'sms.received', text: 'Competitor B: last day for 20% off everything' },
+      { at: 'Thu 12:30', kind: 'email.received', text: 'Competitor C: free delivery, all week' },
+      { at: 'Thu 19:02', kind: 'email.received', text: 'Competitor B: “Ends tonight”, its 2nd 20% reminder in 24 hours' },
+      { at: 'Fri 09:14', kind: 'blueprint.result', text: 'Competitor B text: the 20% is gone. Now a free gift over £40.', tone: 'ok' },
+    ],
+    caption: 'Every competitor email and text kept as it arrived, with the offer that replaced a sale. Fernway Skin is an invented example.',
+    desk: {
+      clock: 'Fri 09:14',
+      value: { n: '9 h 14', label: 'after the sale, the next offer' },
+      tool: {
+        kind: 'table',
+        brand: 'sheets',
+        app: 'Google Sheets · Fernway Skin',
+        title: 'Competitor messages',
+        cols: ['Message', 'Status', 'Offer', 'Arrived'],
+        rows: [
+          ['B · text', 'Last day, 20% off', '20% off everything', 'Thu 10:00'],
+          ['C · email', '+Free delivery', 'All week', 'Thu 12:30'],
+          ['B · email', '!2nd 20% reminder', 'Ends tonight', 'Thu 19:02'],
+          ['A · email', 'Autumn edit', 'No offer', 'Thu 08:30'],
+          ['C · text', 'Quiet', 'None this week', 'Wed 14:00'],
+        ],
+        status: 1,
+        shift: { before: 'Last day, 20% off', after: 'Swapped for a free gift', tone: 'ok' },
+        change: [
+          { col: 2, to: 'Free gift over £40' },
+          { col: 3, to: 'Fri 09:14' },
+        ],
+      },
+      toast: {
+        from: 'Subscriber persona',
+        title: 'Competitor B swapped 20% off for a gift',
+        body: 'The morning after its sale ended, B’s text offers a free gift over £40. Post it to #competitors with the text?',
+        no: 'Not now',
+        ok: 'Post to Slack',
+        done: 'Posted to #competitors',
+      },
+    },
+  },
+
   unit: 'email and SMS check',
   per: 'brand',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

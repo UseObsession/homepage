@@ -23,7 +23,7 @@ import './StageScene.css'
    The prerender, reduced motion and no-script readers get the finished picture: the result landed, every row in the log,
    the finding lit, the dock full, the note drawn. Words are HTML; nothing hides until the script arms the figure. */
 
-type Scene = KitPage['scene'] & { desk: SceneDesk }
+type Scene = Pick<KitPage['scene'], 'who' | 'note' | 'fleet' | 'rows' | 'caption' | 'real'> & { desk: SceneDesk }
 type Ui = { log: string; example: string; real: string; replay: string; built: string }
 
 const REDUCE = '(prefers-reduced-motion: reduce)'
@@ -379,7 +379,7 @@ function Tool({ tool, arrived, landed, done }: { tool: DeskTool; arrived: boolea
             <ul className="rs-mail__list">
               <li className="rs-mail__folder">{tool.folder}</li>
               {tool.list.map((r, i) => (
-                <li className={i === 0 ? cls('rs-mail__row is-on rs-arrive', arrived) : 'rs-mail__row'} key={r.subject}>
+                <li className={i === 0 ? cls('rs-mail__row is-on rs-arrive', arrived) : 'rs-mail__row'} key={`${i}-${r.subject}`}>
                   <span className="rs-mail__from">
                     {i === 0 && !landed && <i className="rs-unread" aria-hidden="true" />}
                     {r.from}

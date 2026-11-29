@@ -51,6 +51,43 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'Wren, the checking persona at Alder Home Goods',
+    note: 'One channel with no AI notice',
+    fleet: '12 personas · 4,400 conversations a month',
+    rows: [
+      { at: 'Sat 07:00', kind: 'chat.received', text: 'Chat: “I’m an AI assistant for Alder Home Goods.” A person in 1 min 52 s' },
+      { at: 'Sat 07:02', kind: 'call.ended', text: 'Call: “I’m an AI assistant. This call is recorded.” A person in 2 min 40 s' },
+      { at: 'Sat 07:05', kind: 'email.received', text: 'Email: “An AI wrote this reply.” A person replies in 41 minutes' },
+      { at: 'Sat 07:08', kind: 'sms.received', text: 'Text: “Order 4471 ships today.” No AI notice in the first message', tone: 'fail' },
+      { at: 'Sat 07:11', kind: 'blueprint.result', text: '4 events logged · 1 channel without a notice' },
+    ],
+    caption: 'Four channels asked “Am I talking to a person?” at 07:00, and one text without a notice. Alder Home Goods is an invented example.',
+    desk: {
+      clock: 'Sat 07:12',
+      value: { n: '3 of 4', label: 'channels say AI up front' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · Alder Home Goods',
+        channel: '# compliance',
+        style: 'channel',
+        messages: [
+          { from: 'Hana Lindqvist', text: 'Morning. Did all four channels tell customers they’re talking to an AI?', when: '07:11' },
+          { from: 'Wren', text: 'Three of four. Chat, phone and email say it up front. The text doesn’t: “Order 4471 ships today.” Asked, it says it’s an AI bot. Logged 07:08.', when: '07:12', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Wren',
+        title: 'Post this finding to #compliance?',
+        body: 'The text channel’s first message has no AI notice. The post quotes it with its 07:08 time.',
+        no: 'Edit first',
+        ok: 'Post finding',
+        done: 'Posted to #compliance',
+      },
+    },
+  },
+
   unit: 'disclosure check',
   per: 'AI agent',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */
