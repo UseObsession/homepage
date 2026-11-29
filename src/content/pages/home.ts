@@ -663,10 +663,11 @@ export const page: Page = {
         { id: 'alone', tab: 'On its own', note: 'It can think, but it can’t act' },
         { id: 'equipped', tab: 'Equipped by Obsession', note: 'Its own inbox, number and browser' },
         { id: 'super', tab: 'A super agent', note: 'Add blueprints, and it runs whole jobs' },
+        { id: 'scale', tab: 'One or 100 million', note: 'Every agent equipped, at any scale' },
       ],
       name: 'Juno',
       role: 'AI agent · Larkfield',
-      status: { alone: 'Can’t act on its own', equipped: 'Equipped · ready for work', super: 'Super agent · 3 jobs running' },
+      status: { alone: 'Can’t act on its own', equipped: 'Equipped · ready for work', super: 'Super agent · 3 jobs running', scale: 'Super agent · 3 jobs running' },
       think: { label: 'Thinks', items: ['Plans', 'Writes', 'Decides'] },
       ids: [
         { label: 'Email', none: 'None', value: 'juno@larkfield.example' },
@@ -687,6 +688,7 @@ export const page: Page = {
         { piece: 'browser', name: 'Browser', what: 'Stays signed in to portals', to: '/browser' },
         { piece: 'sandbox', name: 'Sandbox', what: 'Runs the code it writes', to: '/sandbox' },
         { piece: 'personas', name: 'Event log', what: 'Every action, with the original', to: '/personas' },
+        { icon: 'retry', name: 'Memory', what: 'Learns from every job and improves itself', to: '/blog/long-running-ai-agents' },
       ],
       blueprintsLabel: 'Blueprints',
       add: 'Add to Juno',
@@ -697,6 +699,20 @@ export const page: Page = {
         { slug: 'competitor-tracking', result: '40 competitors’ emails and prices, read every morning' },
         { slug: 'mystery-shopper', result: 'Your store shopped as a new customer, every week' },
       ],
+      /* The ladder the doors section uses (1 to 100 million, Seun 26 Nov: never a lower top), shown as capacity, never as
+         customers. */
+      scale: {
+        label: 'Super agents',
+        steps: [
+          { n: '1', who: 'A founder’s front desk' },
+          { n: '100', who: 'A sales team, one per rep' },
+          { n: '10,000', who: 'An agency, one per client store' },
+          { n: '1 million', who: 'An enterprise, one per supplier and site' },
+          { n: '100 million', who: 'A consumer app, one for each user' },
+        ],
+        line: 'Each one with its own inbox, phone number and browser, its blueprints and its event log, on one bill.',
+        built: 'Built for millions of agents',
+      },
       log: {
         label: 'Event log',
         none: 'No events of its own',

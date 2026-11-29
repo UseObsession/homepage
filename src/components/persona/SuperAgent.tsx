@@ -28,16 +28,21 @@ const REDUCE = '(prefers-reduced-motion: reduce)'
 const T = {
   alone: { fail: 400, failGap: 450, note: 1800, len: 4800 },
   equipped: { piece: 350, pieceGap: 280, log: 2300, logGap: 450, note: 3000, len: 5800 },
-  super: { point: 300, press: 1250, slot: 1500, slotGap: 480, log: 1800, logGap: 520, note: 3500, len: 8000 },
+  super: { point: 300, press: 1250, slot: 1500, slotGap: 480, log: 1800, logGap: 520, note: 3500, len: 7200 },
+  scale: { step: 500, stepGap: 750, note: 4400, len: 7800 },
 }
-/* The six places around the agent, in % of the orbit: top left, top right, right, bottom right, bottom left, left. */
+/* The fleet's field, and how many of its places are lit at each step of the ladder (1, 100, 10,000, 1 million, 100 million). */
+const CELLS = 126
+const LIT = [0, 1, 14, 46, 90, CELLS]
+/* The seven places around the agent, in % of the orbit, clockwise from the top. */
 const POS = [
-  { x: 18, y: 12 },
-  { x: 82, y: 12 },
-  { x: 89, y: 50 },
-  { x: 82, y: 88 },
-  { x: 18, y: 88 },
-  { x: 11, y: 50 },
+  { x: 50, y: 7 },
+  { x: 82, y: 23 },
+  { x: 89, y: 58 },
+  { x: 73, y: 92 },
+  { x: 27, y: 92 },
+  { x: 11, y: 58 },
+  { x: 18, y: 23 },
 ]
 const bySlug = Object.fromEntries(catalog.recipes.map((r) => [r.slug, r]))
 const readerOfType = Object.fromEntries(kitLinks.map((k) => [k.id, k.reader]))
@@ -64,7 +69,7 @@ const Chev = () => (
   </svg>
 )
 
-type View = { frame: SuperAgentFrame; fails: number; lit: number; slots: number; logs: number; note: boolean; point: boolean; press: boolean }
+type View = { frame: SuperAgentFrame; fails: number; lit: number; slots: number; logs: number; step: number; note: boolean; point: boolean; press: boolean }
 
 export function SuperAgent({ w }: { w: Words }) {
   const bps = w.blueprints.filter((b) => bySlug[b.slug])
@@ -72,13 +77,14 @@ export function SuperAgent({ w }: { w: Words }) {
     frame,
     fails: w.fails.length,
     lit: frame === 'alone' ? 0 : w.pieces.length,
-    slots: frame === 'super' ? bps.length : 0,
-    logs: frame === 'equipped' ? w.log.equipped.length : frame === 'super' ? w.log.super.length : w.fails.length,
+    slots: frame === 'super' || frame === 'scale' ? bps.length : 0,
+    logs: frame === 'equipped' ? w.log.equipped.length : frame === 'alone' ? w.fails.length : w.log.super.length,
+    step: frame === 'scale' ? w.scale.steps.length : 0,
     note: true,
     point: false,
     press: false,
   })
-  const start: View = { frame: 'alone', fails: 0, lit: 0, slots: 0, logs: 0, note: false, point: false, press: false }
+  const start: View = { frame: 'alone', fails: 0, lit: 0, slots: 0, logs: 0, step: 0, note: false, point: false, press: false }
   const [v, setV] = useState<View>(() => full('super'))
   const [motion, setMotion] = useState(false)
   const [onScreen, setOnScreen] = useState(false)
@@ -132,6 +138,10 @@ export function SuperAgent({ w }: { w: Words }) {
     for (let k = 0; k < w.log.super.length; k++) at(t0 + T.super.log + k * T.super.logGap, () => set({ logs: k + 1 }))
     at(t0 + T.super.note, () => set({ note: true }))
     t0 += T.super.len
+    at(t0, () => set({ frame: 'scale', note: false, step: 0 }))
+    for (let k = 0; k < w.scale.steps.length; k++) at(t0 + T.scale.step + k * T.scale.stepGap, () => set({ step: k + 1 }))
+    at(t0 + T.scale.note, () => set({ note: true }))
+    t0 += T.scale.len
     at(t0, () => setRun((n) => n + 1))
     return () => ts.forEach((x) => window.clearTimeout(x))
     // The words are fixed; the tour restarts when it is seen again or loops.
@@ -147,9 +157,11 @@ export function SuperAgent({ w }: { w: Words }) {
   const on = frame !== 'alone'
   const giver = (label: string) => w.pieces.findIndex((p) => p.name === label)
   const equipped = on && v.lit >= w.pieces.length
-  const charged = frame === 'super' ? v.slots : 0
+  const sup = frame === 'super' || frame === 'scale'
+  const charged = sup ? v.slots : 0
+  const rung = w.scale.steps[Math.max(0, v.step - 1)]
   const status = frame === 'alone' ? w.status.alone : frame === 'equipped' ? (equipped ? w.status.equipped : w.status.alone) : charged >= bps.length ? w.status.super : w.status.equipped
-  const tone = frame === 'super' && charged >= bps.length ? 'super' : equipped ? 'ok' : 'warn'
+  const tone = sup && charged >= bps.length ? 'super' : equipped ? 'ok' : 'warn'
   const note = w.frames.find((f) => f.id === frame)?.note ?? ''
   const touring = motion && !picked && onScreen
   const added = charged > 0
@@ -159,7 +171,7 @@ export function SuperAgent({ w }: { w: Words }) {
   const logRows = frame === 'alone' ? w.fails.map((f) => ({ at: '', name: '', text: f, fail: true })) : (frame === 'equipped' ? w.log.equipped : w.log.super).map((e) => ({ ...e, fail: false }))
 
   return (
-    <div ref={root} className={'sa' + (motion ? ' is-live' : '')} data-frame={frame} data-tone={tone}>
+    <div ref={root} className={'sa' + (motion ? ' is-live' : '')} data-frame={frame} data-tone={tone} style={ringStyle}>
       <div className="sa-rail" role="group" aria-label={w.label}>
         {w.frames.map((f, k) => (
           <button key={f.id} type="button" className="sa-tab" aria-pressed={frame === f.id} onClick={() => pick(f.id)}>
@@ -185,10 +197,10 @@ export function SuperAgent({ w }: { w: Words }) {
 
           <ul className="sa-pieces">
             {w.pieces.map((p, k) => (
-              <li key={p.piece} style={{ ['--x' as string]: `${POS[k].x}%`, ['--y' as string]: `${POS[k].y}%`, ['--i' as string]: k } as CSSProperties}>
+              <li key={p.name} style={{ ['--x' as string]: `${POS[k].x}%`, ['--y' as string]: `${POS[k].y}%`, ['--i' as string]: k } as CSSProperties}>
                 <Link className={'sa-piece' + (k < v.lit ? ' is-lit' : '')} to={p.to}>
                   <span className="sa-piece__ic" aria-hidden="true">
-                    <PersonaGlyph name={pieceChips[p.piece].icon} />
+                    <PersonaGlyph name={p.icon ?? (p.piece ? pieceChips[p.piece].icon : 'persona')} />
                   </span>
                   <span className="sa-piece__words">
                     <b>{p.name}</b>
@@ -199,7 +211,7 @@ export function SuperAgent({ w }: { w: Words }) {
             ))}
           </ul>
 
-          <article className="sa-core" aria-label={`${w.name}, ${w.role}`} style={ringStyle} data-charged={charged}>
+          <article className="sa-core" aria-label={`${w.name}, ${w.role}`} data-charged={charged}>
             <span className="sa-aura" aria-hidden="true" />
             <span className={'sa-av' + (on ? ' is-own' : '')} aria-hidden="true">
               <span className="sa-av__in">{on ? <Mark size={20} /> : w.name.charAt(0)}</span>
@@ -271,6 +283,29 @@ export function SuperAgent({ w }: { w: Words }) {
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* At scale: the same super agent as a fleet, each place lit in one of its blueprints' colours. */}
+        <div className="sa-fleet" aria-hidden={frame !== 'scale'}>
+          <div className="sa-fleet__words">
+            <p className="sa-label">{w.scale.label}</p>
+            <p className="sa-fleet__n">{rung.n}</p>
+            <p className="sa-fleet__who">{rung.who}</p>
+            <ol className="sa-ladder">
+              {w.scale.steps.map((x, k) => (
+                <li key={x.n} className={k < v.step ? 'is-in' : ''}>
+                  {x.n}
+                </li>
+              ))}
+            </ol>
+            <p className="sa-fleet__line">{w.scale.line}</p>
+            <p className="sa-fleet__built">{w.scale.built}</p>
+          </div>
+          <span className="sa-field" aria-hidden="true">
+            {Array.from({ length: CELLS }, (_, k) => (
+              <i key={k} data-reader={readerOf[bps[k % bps.length]?.slug ?? '']} className={(k < LIT[v.step] ? 'is-on' : '') + (k === 0 ? ' is-self' : '')} style={{ ['--c' as string]: k } as CSSProperties} />
+            ))}
+          </span>
         </div>
       </div>
 

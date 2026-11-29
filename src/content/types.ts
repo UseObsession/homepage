@@ -1285,7 +1285,7 @@ export type HomeProblem = {
   caption: string
   links: Cta[]
 }
-export type SuperAgentFrame = 'alone' | 'equipped' | 'super'
+export type SuperAgentFrame = 'alone' | 'equipped' | 'super' | 'scale'
 export type SuperAgentEvent = { at: string; name: string; text: string }
 export type SuperAgent = {
   /* The three frames: the tab the reader can press, and the hairline note when the frame lands (8 words or fewer). */
@@ -1302,13 +1302,18 @@ export type SuperAgent = {
   /* The job slots on its card: empty once equipped, filled by blueprints. */
   slots: { label: string; empty: string }
   piecesLabel: string
-  pieces: { piece: PieceIdLite; name: string; what: string; to: string }[]
+  /* `icon` draws a part that isn't one of the six pieces (Memory, 29 Nov 2026, Seun: "the ability for the agent to improve
+     itself and learn"). */
+  pieces: { piece?: PieceIdLite; icon?: PersonaIcon; name: string; what: string; to: string }[]
   blueprintsLabel: string
   add: string
   added: string
   /* Each blueprint by slug (its name comes from its own file), and what it does for this agent's company. */
   blueprints: { slug: string; result: string }[]
   log: { label: string; none: string; equipped: SuperAgentEvent[]; super: SuperAgentEvent[] }
+  /* The last frame (29 Nov 2026, Seun: "showing scale and power and up to 50"): the same super agent as a fleet, the ladder
+     from one to 100 million, and what every one of them has. */
+  scale: { label: string; steps: { n: string; who: string }[]; line: string; built: string }
 }
 export type PieceIdLite = 'email' | 'phone' | 'messaging' | 'browser' | 'sandbox' | 'personas'
 
