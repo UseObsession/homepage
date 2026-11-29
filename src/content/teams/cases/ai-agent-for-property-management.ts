@@ -84,31 +84,38 @@ export const useCase: TeamPage = {
     line: 'For property managers, apartment operators and leasing teams across every community, and the developers who build their agents.',
     items: [
       {
-        kit: 'talk',
+        kit: 'win',
+        name: 'Every rental enquiry followed up',
+        line: 'Lead follow-up answers each enquiry from your listings within a minute and follows up in the same thread until the prospect books a tour.',
+        blueprint: 'lead-follow-up',
+        pieces: ['email', 'personas'],
+      },
+      {
+        kit: 'win',
         name: 'Leasing calls answered',
         line: 'Your agent answers each community’s own number at night and at weekends, with a transcript of every call.',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'Tours booked and confirmed',
         line: 'It books the tour, texts the time and address, and sends a reminder the morning of the visit.',
         pieces: ['phone', 'messaging', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'Follow-up after the tour',
         line: 'It emails the application link from its own inbox and answers the questions that come back by text.',
         pieces: ['email', 'phone'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Residents’ requests after hours',
         line: 'Residents call or text the same agent at night, and each maintenance request reaches your team through the webhook.',
         pieces: ['phone', 'messaging'],
       },
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'A number for every community',
         line: 'Every community gets its own number and inbox under one agent, so each lead is tied to the property it called.',
         pieces: ['phone', 'email', 'personas'],

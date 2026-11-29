@@ -86,26 +86,26 @@ export const useCase: TeamPage = {
     line: 'For staffing agencies, high-volume hiring teams and recruiting platforms that place warehouse, care, retail and hospitality workers.',
     items: [
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Onboarding documents chased',
         line: 'Document chaser emails each new starter the documents you need, reminds them by email and text until every file arrives and checks each one against your list.',
         blueprint: 'document-chaser',
         pieces: ['email', 'phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Screening calls in minutes',
         line: 'Your AI recruiter calls each applicant from its own number, asks your screening questions and keeps the transcript.',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Shift offers by text',
         line: 'It texts open shifts to the workers on your books and books the first yes, with every reply in the event log.',
         pieces: ['phone', 'messaging'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Interview emails and reminders',
         line: 'Confirmations, addresses and day-before reminders go from the recruiter’s own inbox, and replies come back to it.',
         pieces: ['email', 'personas'],
@@ -158,7 +158,7 @@ export const useCase: TeamPage = {
       {
         q: 'Can an AI recruiter make phone calls?',
         a: 'Yes. Give it a US or UK number, and it calls applicants with your own voice agent or one Obsession connects. Each call’s start, end and transcript reach your ATS through one signed webhook.',
-        link: { label: 'Talk to customers', to: kitPathOf.talk },
+        link: { label: 'Win every lead', to: kitPathOf.win },
       },
       {
         q: 'Do we need candidates’ consent for AI calls and texts?',

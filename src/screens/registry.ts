@@ -35,6 +35,7 @@ import { InboxagentScreen } from './inboxagent'
 import { InvoicecollectScreen } from './invoicecollect'
 import { InvoicesScreen } from './invoices'
 import { KitScreen } from './kit'
+import { LeadfollowScreen } from './leadfollow'
 import { LeadsScreen } from './leads'
 import { LedgerScreen } from './ledger'
 import { ListingsScreen } from './listings'
@@ -46,12 +47,14 @@ import { OptoutScreen } from './optout'
 import { OutcheckScreen } from './outcheck'
 import { PackScreen } from './pack'
 import { PartnersScreen } from './partners'
+import { PaychaseScreen } from './paychase'
 import { PilotScreen } from './pilot'
 import { PricesScreen } from './prices'
 import { PriorauthScreen } from './priorauth'
 import { PromosScreen } from './promos'
 import { ProofmailScreen } from './proofmail'
 import { QaScreen } from './qa'
+import { QuotefollowScreen } from './quotefollow'
 import { QuotesScreen } from './quotes'
 import { RemindersScreen } from './reminders'
 import { RenewalScreen } from './renewal'
@@ -109,6 +112,7 @@ export const SCREENS: Readonly<Record<string, ComponentType<ScreenProps>>> = {
   invoicecollect: InvoicecollectScreen,
   invoices: InvoicesScreen,
   kit: KitScreen,
+  leadfollow: LeadfollowScreen,
   leads: LeadsScreen,
   ledger: LedgerScreen,
   listings: ListingsScreen,
@@ -120,12 +124,14 @@ export const SCREENS: Readonly<Record<string, ComponentType<ScreenProps>>> = {
   outcheck: OutcheckScreen,
   pack: PackScreen,
   partners: PartnersScreen,
+  paychase: PaychaseScreen,
   pilot: PilotScreen,
   prices: PricesScreen,
   priorauth: PriorauthScreen,
   promos: PromosScreen,
   proofmail: ProofmailScreen,
   qa: QaScreen,
+  quotefollow: QuotefollowScreen,
   quotes: QuotesScreen,
   reminders: RemindersScreen,
   renewal: RenewalScreen,

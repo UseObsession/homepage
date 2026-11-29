@@ -80,6 +80,13 @@ export const useCase: TeamPage = {
     line: 'For founders, product, QA, support, sales, growth, customer success and the engineers who ship agents to their own users.',
     items: [
       {
+        kit: 'win',
+        name: 'Every demo request followed up until it books',
+        line: 'Lead follow-up answers each demo request within a minute, follows up on day 2, 4 and 7 in the same thread, and hands warm leads to a named rep.',
+        blueprint: 'lead-follow-up',
+        pieces: ['email', 'personas'],
+      },
+      {
         kit: 'build',
         name: 'An inbox and number for every user’s agent',
         line: 'Each agent your users create inside your app gets its own address and number, so it can sign up, take codes and reply.',
@@ -107,14 +114,14 @@ export const useCase: TeamPage = {
         pieces: ['personas', 'messaging', 'email'],
       },
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'Every demo request called back in a minute',
         line: 'The agent rings the number on the form, qualifies the lead and books the call, then writes the result to your CRM.',
         blueprint: 'speed-to-lead-callback',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'An AI SDR with its own inbox',
         line: 'It emails from its own address to people who asked to hear from you, and every reply comes back to the same thread.',
         pieces: ['email', 'personas'],

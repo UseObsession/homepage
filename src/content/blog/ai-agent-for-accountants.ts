@@ -306,7 +306,7 @@ export const post: BlogPost = {
         {
           q: 'Can an AI agent do accounts receivable?',
           a: 'It can email a polite reminder with the payment link when an invoice is 3 days late, again at 14 and 30 days, and report who replied. In the UK, statutory interest on a late commercial payment is 8% plus the Bank of England base rate unless the contract sets another rate.',
-          link: { label: 'Vendor invoice downloads', to: '/blueprints/invoice-collector' },
+          link: { label: 'Payment chaser', to: '/blueprints/payment-chaser' },
         },
         {
           q: 'Is there an AI agent for bookkeepers?',
@@ -347,5 +347,5 @@ export const post: BlogPost = {
     { title: 'Declaratory Ruling on AI technologies and robocalls (FCC 24-17)', publisher: 'Federal Communications Commission', url: FCC, date: '2024-02-08' },
   ],
 
-  related: ['/use-cases/ai-agents-for-professional-services', '/no-code', 'recipe:document-chaser', 'recipe:invoice-collector', 'ai-agents-for-small-business', 'ai-agent-infrastructure-stack'],
+  related: ['/use-cases/ai-agents-for-professional-services', '/no-code', 'recipe:document-chaser', 'recipe:payment-chaser', 'recipe:invoice-collector', 'ai-agents-for-small-business', 'ai-agent-infrastructure-stack'],
 }

@@ -1,18 +1,20 @@
 import { kitLinks, type KitId } from '../kitPaths'
+import { answer } from './answer'
 import { build } from './build'
 import { buy } from './buy'
+import { chase } from './chase'
 import { portals } from './portals'
-import { talk } from './talk'
 import { test } from './test'
 import { train } from './train'
 import type { KitPage } from './types'
 import { watch } from './watch'
+import { win } from './win'
 
 /* Every type of blueprint's own page (22 Nov 2026), in kitLinks' order. pages/Kit.tsx draws one; the blueprints hub
    (pages/Recipes.tsx) groups every blueprint by type; App.tsx routes them and meta.ts, the sitemap and llms.txt read `kits`. */
 export type { KitPage } from './types'
 
-const byId: Record<KitId, KitPage> = { talk, test, build, portals, watch, train, buy }
+const byId: Record<KitId, KitPage> = { win, chase, answer, portals, watch, buy, build, test, train }
 
 export const kits: KitPage[] = kitLinks.map((k) => byId[k.id])
 

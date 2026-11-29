@@ -15,7 +15,7 @@ export const recipe: Recipe = {
   id: 'inbox-agent',
   slug: 'inbox-agent',
   name: 'Inbox agent',
-  group: 'Build agent products',
+  group: 'Answer every customer',
   line: 'An AI email agent on its own address that answers every email, and hands the rest to a person.',
   gets: 'Every email answered in its own thread, or handed to a person with a draft, and every thread in your event log.',
   kit: [
@@ -291,6 +291,6 @@ obsession.on('email.received', async (e) => {
       button: 'Start free',
       interest: 'inbox-agent',
     },
-    link: { label: 'More blueprints to build agent products', to: '/blueprints/build-agent-products' },
+    link: { label: 'More blueprints to answer every customer', to: '/blueprints/answer-every-customer' },
   },
 }

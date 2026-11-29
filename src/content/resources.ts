@@ -114,17 +114,16 @@ export const useCasesPage: UseCasesIndexPage = {
     ],
   },
   byKit: [
+    /* 29 Nov 2026: Talk to customers split into Win, Chase and Answer (content/kitPaths.ts); each page sits under the job
+       it leads with. */
+    { kit: 'win', paths: ['/sales', '/use-cases/ai-agent-for-insurance', '/use-cases/ai-agent-for-property-management'] },
     {
-      kit: 'talk',
-      paths: [
-        '/use-cases/ai-receptionist',
-        '/use-cases/ai-agent-for-insurance',
-        '/use-cases/ai-agent-for-dental-practices',
-        '/use-cases/ai-agent-for-property-management',
-        '/use-cases/ai-recruiter',
-        '/use-cases/ai-agent-for-customer-support',
-        '/sales',
-      ],
+      kit: 'chase',
+      paths: ['/use-cases/ai-recruiter', '/use-cases/ai-agents-for-financial-services', '/use-cases/ai-agents-for-professional-services'],
+    },
+    {
+      kit: 'answer',
+      paths: ['/use-cases/ai-receptionist', '/use-cases/ai-agent-for-dental-practices', '/use-cases/ai-agent-for-customer-support'],
     },
     {
       kit: 'test',
@@ -155,8 +154,8 @@ export const useCasesPage: UseCasesIndexPage = {
     { kit: 'buy', paths: ['/use-cases/agentic-commerce'] },
   ],
   orbit: {
-    label: 'Obsession in the middle, its six pieces around it, and the seven types of blueprints on the outer ring: every use case below belongs to one of them.',
-    caption: 'Every use case below belongs to one of the seven types of blueprints.',
+    label: 'Obsession in the middle, its six pieces around it, and the nine types of blueprints on the outer ring: every use case below belongs to one of them.',
+    caption: 'Every use case below belongs to one of the nine types of blueprints.',
   },
   group: {
     id: 'examples',

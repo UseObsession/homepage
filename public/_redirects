@@ -36,10 +36,10 @@
 /recipes/client-upsells/            /blueprints                        301
 /recipes/expansion-offers           /blueprints                        301
 /recipes/expansion-offers/          /blueprints                        301
-/recipes/get-paid                   /blueprints                        301
-/recipes/get-paid/                  /blueprints                        301
-/recipes/inbound-quotes             /blueprints                        301
-/recipes/inbound-quotes/            /blueprints                        301
+/recipes/get-paid                   /blueprints/payment-chaser         301
+/recipes/get-paid/                  /blueprints/payment-chaser         301
+/recipes/inbound-quotes             /blueprints/lead-follow-up         301
+/recipes/inbound-quotes/            /blueprints/lead-follow-up         301
 /recipes/renewal-negotiation        /blueprints                        301
 /recipes/renewal-negotiation/       /blueprints                        301
 /recipes/review-requests            /blueprints                        301
@@ -141,7 +141,18 @@
 # The kits became six types of blueprints (22 Nov 2026); the preview addresses go to their new homes.
 /kits /blueprints 301
 /kits/ /blueprints 301
-/kits/talk-to-customers /blueprints/talk-to-customers 301
+/kits/talk-to-customers /blueprints/answer-every-customer 301
+# 29 Nov 2026: Talk to customers split into Win every lead and Answer every customer (content/kitPaths.ts); its address
+# goes to Answer, which kept its customer-facing job.
+/blueprints/talk-to-customers /blueprints/answer-every-customer 301
+/blueprints/talk-to-customers/ /blueprints/answer-every-customer 301
+# The blueprints added on 29 Nov 2026 answer at their old-style address too, like every other blueprint.
+/recipes/lead-follow-up /blueprints/lead-follow-up 301
+/recipes/lead-follow-up/ /blueprints/lead-follow-up 301
+/recipes/quote-follow-up /blueprints/quote-follow-up 301
+/recipes/quote-follow-up/ /blueprints/quote-follow-up 301
+/recipes/payment-chaser /blueprints/payment-chaser 301
+/recipes/payment-chaser/ /blueprints/payment-chaser 301
 /kits/test-sign-up-and-agents /blueprints/test-sign-up-and-agents 301
 /kits/build-agent-products /blueprints/build-agent-products 301
 /kits/work-behind-logins /blueprints/work-behind-logins 301

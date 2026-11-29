@@ -90,26 +90,26 @@ export const useCase: TeamPage = {
     line: 'For plumbers, HVAC and electrical firms, roofers, cleaners and home services brands, and the developers who build for them.',
     items: [
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'Missed calls, texted back',
         line: 'The crew can’t pick up under a sink, so the customer gets a text in seconds and the booking starts there.',
         blueprint: 'missed-call-text-back',
         pieces: ['phone', 'messaging'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Emergency calls, answered and booked',
         line: 'An AI voice agent for home services answers at 6am on a Saturday, takes the address and sends the job to your board.',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Quotes, followed up',
         line: 'It emails the quote, texts a nudge three days later and brings the customer’s reply back to your inbox.',
         pieces: ['email', 'messaging', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Reminders and confirmations',
         line: 'A text the day before, a call to anyone who hasn’t confirmed, and a new time offered after a no-show.',
         blueprint: 'appointment-reminders',

@@ -140,7 +140,7 @@ export const team: TeamPage = {
         pieces: ['browser', 'email'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'WhatsApp and text support',
         line: 'Your support agent answers WhatsApp and texts from one number, with every reply in the event log.',
         pieces: ['phone', 'messaging', 'personas'],

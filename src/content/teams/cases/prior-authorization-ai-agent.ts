@@ -117,13 +117,13 @@ export const useCase: TeamPage = {
         pieces: ['browser', 'sandbox'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Status by phone',
         line: 'Where a payer has no portal, the agent calls the provider line, says it’s an AI and keeps the transcript.',
         pieces: ['phone'],
       },
       {
-        kit: 'test',
+        kit: 'train',
         name: 'Before you sign a vendor',
         line: 'A persona runs your hardest cases on each shortlisted vendor’s AI agent, and shows every answer side by side.',
         blueprint: 'vendor-agent-check',

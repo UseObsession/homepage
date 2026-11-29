@@ -83,26 +83,26 @@ export const useCase: TeamPage = {
     line: 'For contact centers, BPOs and telecoms running an AI voice agent for call center work, and the developers who build it.',
     items: [
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Voice agents at volume',
         line: 'Each agent answers and calls on its own number, so a team of 50 or a fleet of thousands never shares a line.',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'Missed callers texted back',
         line: 'Every caller who hangs up before an agent answers gets a text within seconds, and each reply lands in the event log.',
         blueprint: 'missed-call-text-back',
         pieces: ['phone', 'messaging', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Written confirmations',
         line: 'The agent emails the confirmation from its own inbox, and the customer’s reply comes back to the same thread.',
         pieces: ['email', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'After-call documents chased',
         line: 'It asks for the ID copy, the invoice or the signed form by email and text, until each one arrives.',
         blueprint: 'document-chaser',

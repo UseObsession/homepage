@@ -17,7 +17,7 @@ export const recipe: Recipe = {
   id: 'documents',
   slug: 'document-chaser',
   name: 'Document chaser',
-  group: 'Talk to customers',
+  group: 'Chase until it’s done',
   line: 'Chases each applicant by email and text until every document is in, and checks each file the minute it arrives.',
   gets: 'Every file complete with nobody chasing, each document checked, and a daily list of who still owes what.',
   kit: [
@@ -292,6 +292,6 @@ obsession.on("blueprint.result", async (e) => {
       button: 'Start free',
       interest: 'documents',
     },
-    link: { label: 'More blueprints to talk to customers', to: '/blueprints/talk-to-customers' },
+    link: { label: 'More blueprints to chase until it’s done', to: '/blueprints/chase-until-done' },
   },
 }

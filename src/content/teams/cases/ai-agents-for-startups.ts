@@ -82,7 +82,14 @@ export const useCase: TeamPage = {
     line: 'Each team’s first job, run by an agent with its own number, inbox and browser.',
     items: [
       {
-        kit: 'talk',
+        kit: 'win',
+        name: 'Every inbound lead followed up',
+        line: 'Lead follow-up answers each sign-up and demo request within a minute from its own address and follows up in the same thread until they book.',
+        blueprint: 'lead-follow-up',
+        pieces: ['email', 'personas'],
+      },
+      {
+        kit: 'win',
         name: 'Sales: every demo request called back',
         line: 'A form on your site gets a call from your number within a minute, and the meeting lands in the founder’s calendar.',
         blueprint: 'speed-to-lead-callback',

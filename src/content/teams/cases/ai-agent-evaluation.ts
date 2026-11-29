@@ -113,7 +113,7 @@ export const useCase: TeamPage = {
         pieces: ['personas', 'email'],
       },
       {
-        kit: 'test',
+        kit: 'train',
         name: 'Regressions after every model change',
         line: 'Your hardest tasks run again after each model or prompt change, with every answer that changed.',
         blueprint: 'drift-watch',

@@ -88,14 +88,14 @@ export const useCase: TeamPage = {
     line: 'For clinics, hospitals, care groups and payers running AI voice agents and portal agents, and the healthtech developers who build them.',
     items: [
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'Missed calls texted back',
         line: 'Every call nobody picked up gets a text in seconds, and the booking lands in your schedule.',
         blueprint: 'missed-call-text-back',
         pieces: ['phone', 'messaging'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Reminders and rebooking',
         line: 'Patients who gave their number get a text or call before the visit and can move it by reply.',
         blueprint: 'appointment-reminders',
@@ -109,7 +109,7 @@ export const useCase: TeamPage = {
         pieces: ['browser', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Referral and intake documents',
         line: 'It emails each missing form from its own inbox and keeps the reply in the same thread.',
         blueprint: 'document-chaser',

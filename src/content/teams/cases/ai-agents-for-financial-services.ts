@@ -90,21 +90,21 @@ export const useCase: TeamPage = {
     line: 'For banks, credit unions, fintechs, lenders, brokers, insurers and wealth managers running AI agents in banking, and the developers who build them.',
     items: [
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'Applications called back in a minute',
         line: 'Every loan or account enquiry gets a call within a minute, at any hour, with the call’s transcript kept.',
         blueprint: 'speed-to-lead-callback',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Documents chased until the file is complete',
         line: 'Payslips and statements are asked for by email and text until the last one arrives, and every reply lands on the file.',
         blueprint: 'document-chaser',
         pieces: ['email', 'phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Payment and renewal reminders',
         line: 'Customers who gave you their number get a text, and a call if they prefer, before a payment or renewal falls due.',
         pieces: ['phone', 'messaging'],

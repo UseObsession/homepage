@@ -112,7 +112,7 @@ export const team: TeamPage = {
         pieces: ['browser', 'email'],
       },
       {
-        kit: 'test',
+        kit: 'train',
         name: 'Answers after a model update',
         line: 'Your hardest cases asked again after every update, with what changed.',
         blueprint: 'drift-watch',

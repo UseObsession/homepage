@@ -93,21 +93,28 @@ export const useCase: TeamPage = {
     line: 'For freelancers, consultants, designers, developers, marketers and virtual assistants working alone, and the studios and networks around them.',
     items: [
       {
-        kit: 'talk',
+        kit: 'chase',
+        name: 'Invoices chased until they’re paid',
+        line: 'Payment chaser emails each client with an overdue invoice from your own address, friendly first and firmer later, and stops the minute the payment lands.',
+        blueprint: 'payment-chaser',
+        pieces: ['email', 'personas'],
+      },
+      {
+        kit: 'win',
         name: 'New enquiries, called back',
         line: 'Every call and form is answered by text within minutes, and the person is called back while you’re with a client.',
         blueprint: 'speed-to-lead-callback',
         pieces: ['phone', 'messaging', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'Missed calls, texted back',
         line: 'A call you can’t take gets a text from your number, and the reply lands in your event log.',
         blueprint: 'missed-call-text-back',
         pieces: ['phone', 'messaging'],
       },
       {
-        kit: 'build',
+        kit: 'answer',
         name: 'Inbox answered',
         line: 'An agent on its own address answers routine email and hands you the messages that need you.',
         blueprint: 'inbox-agent',
@@ -121,7 +128,7 @@ export const useCase: TeamPage = {
         pieces: ['email', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Client documents and approvals',
         line: 'It asks for the files and sign-offs by email or text, and tells you who still owes you one.',
         blueprint: 'document-chaser',

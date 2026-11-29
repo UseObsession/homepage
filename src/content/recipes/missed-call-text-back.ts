@@ -15,7 +15,7 @@ export const recipe: Recipe = {
   id: 'missed-call',
   slug: 'missed-call-text-back',
   name: 'Missed call text back',
-  group: 'Talk to customers',
+  group: 'Win every lead',
   line: 'Every caller you miss gets a text within seconds, their questions answered and a time booked.',
   gets: 'A text to every missed caller within seconds, each reply answered, and every booking in your calendar.',
   kit: [
@@ -279,6 +279,6 @@ obsession.on('sms.received', async (e) => {
       button: 'Start free',
       interest: 'missed-call',
     },
-    link: { label: 'More blueprints to talk to customers', to: '/blueprints/talk-to-customers' },
+    link: { label: 'More blueprints to win every lead', to: '/blueprints/win-every-lead' },
   },
 }

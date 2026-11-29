@@ -24,7 +24,7 @@ export const team: TeamPage = {
     ],
   },
 
-  hero: { pill: 'Sales and RevOps', headline: 'AI agents for sales: every new lead timed, every account known before the call.', sub },
+  hero: { pill: 'Sales and RevOps', headline: 'AI agents for sales: every new lead answered in a minute, every account known before the call.', sub },
 
   scene: {
     steps: [
@@ -80,17 +80,25 @@ export const team: TeamPage = {
     line: 'For revenue teams at insurers, freight brokers, dealer groups and software companies, and founders building AI SDRs.',
     items: [
       {
+        kit: 'win',
+        name: 'Every lead followed up until they book',
+        line: 'Lead follow-up answers each new lead from your forms and CRM within a minute, from its own address, and follows up in the same thread until they book or say no.',
+        blueprint: 'lead-follow-up',
+        pieces: ['email', 'personas'],
+      },
+      {
+        kit: 'win',
+        name: 'Every form called back in a minute',
+        line: 'Speed-to-lead callback rings each new lead from its own number within a minute and books the call, at any hour.',
+        blueprint: 'speed-to-lead-callback',
+        pieces: ['phone', 'messaging', 'personas'],
+      },
+      {
         kit: 'test',
         name: 'Speed to lead',
         line: 'A persona fills in every form, chat and sales line as a new lead, weekends included. It times the first email, text and call.',
         blueprint: 'lead-leaks',
         pieces: ['personas', 'email', 'phone', 'browser'],
-      },
-      {
-        kit: 'talk',
-        name: 'Follow-up in minutes',
-        line: 'Your follow-up agent calls, texts and emails each new lead from its own number and inbox, under one name.',
-        pieces: ['phone', 'messaging', 'email', 'personas'],
       },
       {
         kit: 'watch',
@@ -113,14 +121,14 @@ export const team: TeamPage = {
         pieces: ['email', 'phone', 'browser', 'personas'],
       },
       {
-        kit: 'test',
+        kit: 'build',
         name: 'Your AI SDR, read as a prospect',
         line: 'Personas join your AI SDR’s lists and keep every email, text and call it sends, with the time.',
         blueprint: 'outbound-agent-check',
         pieces: ['personas', 'email', 'phone'],
       },
       {
-        kit: 'test',
+        kit: 'build',
         name: 'Your AI sales agent',
         line: 'A persona shops with your AI sales agent and follows every answer up to payment.',
         blueprint: 'sales-agent-check',

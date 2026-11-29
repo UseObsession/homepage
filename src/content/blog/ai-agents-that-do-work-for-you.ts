@@ -204,7 +204,7 @@ export const post: BlogPost = {
           'Work that changes every week',
         ],
         [
-          'Obsession (ours): seven types of blueprints, from [Talk to customers](/blueprints/talk-to-customers) to [Buy, book and order](/blueprints/buy-book-and-order)',
+          'Obsession (ours): nine types of blueprints, from [Win every lead](/blueprints/win-every-lead) to [Train and test agents](/blueprints/train-and-test-agents)',
           'A phone number, inbox, browser and sandbox for each agent, or a blueprint that runs the job, with results in Slack, a sheet, a CRM or a report',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'Stops before payment unless you give it your card',
@@ -263,10 +263,12 @@ export const post: BlogPost = {
     },
     {
       kind: 'table',
-      caption: 'The seven types of blueprints, one for each family of jobs',
+      caption: 'The nine types of blueprints, one for each family of jobs',
       cols: ['Type', 'The job it runs'],
       rows: [
-        ['[Talk to customers](/blueprints/talk-to-customers)', 'Answer calls, texts and email, and follow up on every lead'],
+        ['[Win every lead](/blueprints/win-every-lead)', 'Answer every new lead in a minute and follow up until they book'],
+        ['[Chase until it’s done](/blueprints/chase-until-done)', 'Chase invoices, quotes and documents until they’re paid or in'],
+        ['[Answer every customer](/blueprints/answer-every-customer)', 'Answer every customer email, call and message'],
         ['[Test sign-up and agents](/blueprints/test-sign-up-and-agents)', 'Sign up after each release and check what arrives'],
         ['[Build agent products](/blueprints/build-agent-products)', 'Give each user of your app an agent with its own address and number'],
         ['[Work behind logins](/blueprints/work-behind-logins)', 'Check portals, download documents and track loads'],
@@ -347,7 +349,7 @@ export const post: BlogPost = {
         {
           q: 'Can I run the same job at many locations?',
           a: 'Yes. Each location gets an agent with its own number, inbox and identity, paid for by what it uses. The same blueprint runs at one clinic or at 20,000 locations, and the log shows every location’s results.',
-          link: { label: 'Talk to customers', to: '/blueprints/talk-to-customers' },
+          link: { label: 'Answer every customer', to: '/blueprints/answer-every-customer' },
         },
       ],
     },

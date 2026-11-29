@@ -144,7 +144,7 @@ export const useCase: TeamPage = {
         pieces: ['phone', 'email', 'personas'],
       },
       {
-        kit: 'build',
+        kit: 'answer',
         name: 'Blueprints your users start from',
         line: 'Start each user from a ready blueprint, such as an email agent on its own address, and let them change it to fit.',
         blueprint: 'inbox-agent',

@@ -80,31 +80,31 @@ export const useCase: TeamPage = {
     line: 'For general and specialist practices and dental groups running an AI voice agent for dental calls, and the developers who build it.',
     items: [
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'New patient calls',
         line: 'Your agent answers on the practice’s own number, at lunch, after hours and on Saturdays, and books the visit.',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Confirmations and reminders',
         line: 'It texts the time when the visit is booked and a reminder the day before, and each reply lands in your event log.',
         pieces: ['phone', 'messaging'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Recalls',
         line: 'Patients due a cleaning get a text and an email from the same name, with a link to book.',
         pieces: ['phone', 'email', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'New patient forms',
         line: 'It emails the forms from its own inbox, and the patient’s reply comes back to the same thread.',
         pieces: ['email', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'WhatsApp and iMessage',
         line: 'Patients who would rather message reach the same agent on WhatsApp or iMessage, under the practice’s name.',
         pieces: ['messaging', 'personas'],

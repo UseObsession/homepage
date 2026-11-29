@@ -148,8 +148,9 @@ export const page: Page = {
      types of blueprints and the two Home sections became this one (components/persona/HomeBlueprints). The heading keeps
      James's words from 22 Nov; blueprints serve developers too, so it no longer opens "For teams without engineers". */
   homeBlueprints: {
-    /* 26 Nov 2026: the problem section already says "Not building agents? Pick a blueprint.", so this one names the seven. */
-    heading: 'Seven types of blueprints, one for each job AI agents do.',
+    /* 26 Nov 2026: the problem section already says "Not building agents? Pick a blueprint.", so this one names the types
+       (nine since 29 Nov: Talk to customers split into Win, Chase and Answer). */
+    heading: 'Nine types of blueprints, one for each job AI agents do.',
     /* The one place Home defines a blueprint (26 Nov 2026, Seun: picture it as a package, the container idea). */
     line: 'Each blueprint packages one job with the agent that does it. Stack a few and one agent covers a whole role, from one location to 20,000.',
     unit: { one: 'blueprint', many: 'blueprints' },
@@ -159,21 +160,28 @@ export const page: Page = {
        reply within a minute and following up in the same thread until the person books, sold to sales teams and through
        agencies; then chasing what's owed (invoices, documents, portal updates); then prospects and competitors watched.
        Talking to customers is also what n8n's builders build most (4,614 templates, 8.9 million views). */
-    order: ['talk', 'portals', 'watch', 'test', 'build', 'train', 'buy'],
+    order: ['win', 'chase', 'answer', 'portals', 'watch', 'buy', 'build', 'test', 'train'],
     lead: {
-      talk: ['speed-to-lead-callback', 'missed-call-text-back', 'document-chaser'],
-      portals: ['invoice-collector', 'load-tracking', 'prior-authorization-status'],
-      watch: ['prospect-intelligence', 'competitor-tracking', 'ad-tracking'],
-      test: ['lead-leaks', 'mystery-shopper', 'delivery-monitoring'],
-      build: ['inbox-agent', 'imessage-assistant', 'outbound-agent-check'],
-      buy: ['supplier-reorder-agent', 'travel-booking-agent', 'agent-checkout-test'],
+      win: ['lead-follow-up', 'speed-to-lead-callback', 'missed-call-text-back'],
+      chase: ['payment-chaser', 'quote-follow-up', 'document-chaser'],
+      answer: ['inbox-agent', 'appointment-reminders'],
+      portals: ['prior-authorization-status', 'load-tracking', 'invoice-collector'],
+      watch: ['prospect-intelligence', 'competitor-tracking', 'price-watch'],
+      buy: ['supplier-reorder-agent', 'order-receipt-ledger', 'travel-booking-agent'],
+      build: ['imessage-assistant', 'outbound-agent-check', 'sales-agent-check'],
+      test: ['mystery-shopper', 'lead-leaks', 'support-bot-check'],
+      train: ['nightly-agent-evaluation', 'drift-watch', 'vendor-agent-check'],
     },
     lines: {
-      talk: 'Every lead and reply answered in a minute, then followed up until they book',
-      portals: 'Invoices filed, loads tracked and approvals checked in every portal, every day',
-      watch: 'Prospects and competitors watched, and what changed each morning',
-      test: 'Your own leads, sign-ups and emails tested the way customers meet them',
+      win: 'Every lead and reply answered in a minute, then followed up until they book',
+      chase: 'Invoices, quotes and documents chased until they’re paid, answered or in',
+      answer: 'Every customer email and message answered, with anything unsure sent to a person',
+      portals: 'Every portal you log into, read each morning: approvals, loads and invoices sent where you work',
+      watch: 'Competitors, prospects and accounts watched as a customer, and what changed each morning',
+      buy: 'Supplies reordered, trips booked, every receipt matched',
       build: 'An inbox, a number and an assistant for every user of your product',
+      test: 'Your own sign-up, emails and AI agent’s answers, tested the way a customer meets them',
+      train: 'Your AI agents scored on real tasks, every night and after every change',
     },
   },
 

@@ -11,7 +11,7 @@ const tie = (s: string) => s.replace(/(\d) /g, '$1\u00a0')
 const RECIPES = Object.fromEntries(catalog.recipes.map((r) => [r.id, r])) as Record<RecipeId, CatalogRecipe>
 
 /* The seven types of blueprints, in the order every page shows them (content/nav JOBS). */
-const JOBS: RecipeGroup[] = ['Talk to customers', 'Test sign-up and agents', 'Build agent products', 'Work behind logins', 'Watch the market', 'Train and test agents', 'Buy, book and order']
+const JOBS: RecipeGroup[] = ['Win every lead', 'Chase until it’s done', 'Answer every customer', 'Work behind logins', 'Watch the market', 'Buy, book and order', 'Build agent products', 'Test sign-up and agents', 'Train and test agents']
 
 type Props = {
   heading: string

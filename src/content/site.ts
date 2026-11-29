@@ -50,20 +50,22 @@ export const recipesPage: RecipesIndexPage = {
 
   hero: {
     headline: 'Pick a blueprint. Obsession runs the job.',
-    sub: 'Blueprints are ready-made AI agent templates: each packages one job with an agent that has its own phone number, inbox and browser, how often it runs and where results go. Several on one agent cover a whole role, like a front desk. They come in seven types, one for each job AI agents do. Pick one, set it up in plain language, and pay only for the pieces it uses.',
+    sub: 'Blueprints are ready-made AI agent templates: each packages one job with an agent that has its own phone number, inbox and browser, how often it runs and where results go. Several on one agent cover a whole role, like a front desk. They come in nine types, one for each job AI agents do. Pick one, set it up in plain language, and pay only for the pieces it uses.',
   },
 
   /* The recipes' own `group` field, kept for their data; since the 22 Nov call the hub groups by the six types below. */
   types: { label: 'Blueprints by job', more: 'See the pieces and prices', runsOn: 'Runs on' },
 
   groups: [
-    { group: 'Talk to customers', line: 'Calls, texts and messages answered, confirmed and followed up, on your own numbers.' },
-    { group: 'Test sign-up and agents', line: 'Your own sign-up, codes, emails and forms, checked as a new customer meets them.' },
-    { group: 'Build agent products', line: 'Starters for agents that answer their own inbox, texts and messages.' },
-    { group: 'Work behind logins', line: 'Portals signed in for weeks, statuses and documents collected every day.' },
+    { group: 'Win every lead', line: 'Every lead and reply answered in a minute, then followed up until they book.' },
+    { group: 'Chase until it’s done', line: 'Invoices, quotes and documents chased until they’re paid, answered or in.' },
+    { group: 'Answer every customer', line: 'Every customer email and message answered, with anything unsure sent to a person.' },
+    { group: 'Work behind logins', line: 'Portals signed in for weeks, approvals, loads and invoices brought back every day.' },
     { group: 'Watch the market', line: 'Competitors’ emails, prices, trials and ads, dated.' },
-    { group: 'Train and test agents', line: 'Your agent scored on real tasks, every night and after every update.' },
     { group: 'Buy, book and order', line: 'Supplies reordered, trips booked and every receipt kept, paid with the card you give it.' },
+    { group: 'Build agent products', line: 'Starters for agents that answer their own texts and messages.' },
+    { group: 'Test sign-up and agents', line: 'Your own sign-up, codes, emails and AI agent, checked as a new customer meets them.' },
+    { group: 'Train and test agents', line: 'Your agent scored on real tasks, every night and after every update.' },
   ],
 
   hub: {
@@ -79,7 +81,7 @@ export const recipesPage: RecipesIndexPage = {
      roles with a use case page link to it. Companies that build AI employees get one door to the API. */
   roles: {
     id: 'ai-employees',
-    /* It picks up from the seven types above (each blueprint is one job) and hands over to the describe section below,
+    /* It picks up from the nine types above (each blueprint is one job) and hands over to the describe section below,
        so the roles read as the next step of the page, never a block dropped in (Seun, 23 Nov 2026). */
     heading: 'Several blueprints on one agent make an AI employee.',
     line: 'Each blueprint above is one job. Obsession equips one agent with a phone, an inbox and a browser, working as one persona. That agent runs the jobs a role needs, or any other job you give it. These six roles are the ones people ask for first.',
@@ -102,10 +104,10 @@ export const recipesPage: RecipesIndexPage = {
       },
       {
         name: 'AI SDR',
-        line: 'Calls back every new lead within a minute and follows up from its own inbox.',
+        line: 'Answers every new lead within a minute, follows up from its own inbox until they book and calls back on request.',
         to: '/use-cases/ai-sdr',
-        pieces: ['phone', 'email', 'browser'],
-        blueprints: ['speed-to-lead-callback', 'prospect-intelligence'],
+        pieces: ['email', 'phone', 'browser'],
+        blueprints: ['lead-follow-up', 'speed-to-lead-callback', 'prospect-intelligence'],
       },
       {
         name: 'AI recruiter',
@@ -123,9 +125,9 @@ export const recipesPage: RecipesIndexPage = {
       },
       {
         name: 'AI operations assistant',
-        line: 'Signs in to the portals you give it, collects every invoice and reorders supplies within your limits.',
-        pieces: ['browser', 'email'],
-        blueprints: ['invoice-collector', 'supplier-reorder-agent'],
+        line: 'Chases every overdue invoice, downloads every bill from your vendors’ portals and reorders supplies within your limits.',
+        pieces: ['email', 'browser'],
+        blueprints: ['payment-chaser', 'invoice-collector', 'supplier-reorder-agent'],
       },
       {
         name: 'AI market analyst',
@@ -499,7 +501,7 @@ export const llms: Llms = {
     'Think of it as what a new employee gets on day one (an email address, a phone and logins that stay signed in), for every AI agent a company runs.',
     'A persona puts the pieces under one identity: an inbox, a number, its channels, a browser profile and a sandbox when needed. It lives on an actor runtime, so it costs nothing while it waits, answers a new message in about 50 ms without starting a machine, runs on a schedule, stops before payment unless you give it your own payment card, and every page, email, text and call it sees lands in your event log, each dated, with screenshots. It says it’s an AI when it talks to a person.',
     `Developers use the pieces through the API, SDKs and MCP, so their own agents call them as tools. Events reach webhooks, Clay, Zapier, HubSpot, Baserow and Supabase. Each piece is priced on its own (useobsession.com/pricing): an inbox costs ${prices.inbox.amount} a month (the Free plan includes ${plans.find((pl) => pl.id === 'free')?.allowances.inbox}), a US number ${prices.number.amount} a month, a browser ${prices.browser.amount} an hour and a sandbox ${prices.sandbox.amount} a vCPU hour, and an idle persona costs nothing. Every plan pays the same list rates, and a paid plan’s fee covers a set amount of that usage, from $${plans.find((pl) => pl.id === 'developer')?.monthly} a month, which covers $${plans.find((pl) => pl.id === 'developer')?.covers}, to $${plans.find((pl) => pl.id === 'scale')?.monthly}, which covers $${plans.find((pl) => pl.id === 'scale')?.covers}. Model tokens are priced per million like any piece, from ${prices.tokensIn.amount} per million input tokens on Auto, or nothing with your own key.`,
-    'Blueprints are jobs that run on Obsession beside the pieces: ours, ready to run for teams with no engineers, or your own task, with nothing to host. Try any blueprint on the Free plan. After that, its runs count toward what your plan covers at list rates, and each blueprint’s page shows what a typical month costs. Every result lands in the same event log developers subscribe to, and reaches Slack, email, a CRM, Clay, a spreadsheet, a PDF report or a Claude agent; for any other tool, Obsession builds the integration. Blueprints come in seven types. Talk to customers: missed call text back, appointment reminders, speed-to-lead callback, document chaser. Test sign-up and agents: mystery shopping for ecommerce brands and their agencies, QA on your own flows, sign-in code check, delivery monitoring, lead response checks, support bot check, voice agent check, AI disclosure check, ad landing check, partner checks. Build agent products: inbox agent, iMessage assistant, outbound agent check, sales agent check. Work behind logins: prior authorization status, load tracking, vendor invoice downloads. Watch the market: competitor tracking, email and SMS tracking, price watch, ad tracking, prospect intelligence, trial teardown, account watch, listings and AI answers. Train and test agents: nightly agent evaluation, drift watch, vendor agent check, resolution check. Buy, book and order: agent checkout test, travel booking agent, supplier reorder agent, order and receipt matching.',
+    'Blueprints are jobs that run on Obsession beside the pieces: ours, ready to run for teams with no engineers, or your own task, with nothing to host. Try any blueprint on the Free plan. After that, its runs count toward what your plan covers at list rates, and each blueprint’s page shows what a typical month costs. Every result lands in the same event log developers subscribe to, and reaches Slack, email, a CRM, Clay, a spreadsheet, a PDF report or a Claude agent; for any other tool, Obsession builds the integration. Blueprints come in nine types. Win every lead: lead follow-up, speed-to-lead callback, missed call text back. Chase until it’s done: payment chaser, quote follow-up, document chaser. Answer every customer: inbox agent, appointment reminders. Test sign-up and agents: mystery shopping for ecommerce brands and their agencies, QA on your own flows, sign-in code check, delivery monitoring, lead response checks, support bot check, voice agent check, AI disclosure check, ad landing check, partner checks. Build agent products: iMessage assistant, outbound agent check, sales agent check. Work behind logins: prior authorization status, load tracking, vendor invoice downloads. Watch the market: competitor tracking, email and SMS tracking, price watch, ad tracking, prospect intelligence, trial teardown, account watch, listings and AI answers. Train and test agents: nightly agent evaluation, drift watch, vendor agent check, resolution check. Buy, book and order: agent checkout test, travel booking agent, supplier reorder agent, order and receipt matching.',
     `Every persona says it’s an AI when it talks to a person, never uses fake payment details and never clicks paid ads at volume. Each agent signs in only with the logins you give it and works within a monthly spend limit you set on its key. Enterprise adds an account per team and SSO. Any company can write to ${CONTACT_EMAIL} to keep personas off its site.`,
     'The sample data at useobsession.com/sample-output is a real mystery shopping run at a UK skincare store in September 2026: every email, text, screen and price the run kept, in each format a result can land in.',
     'Teams start on the Free plan, with no credit card, and Obsession sets up their API key and MCP with them.',

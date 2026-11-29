@@ -127,7 +127,7 @@ export const team: TeamPage = {
         pieces: ['personas', 'browser', 'email'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'An agent for applicants',
         line: 'Your agent answers applicants on its own number, chases documents by text and email, and keeps every call.',
         pieces: ['phone', 'messaging', 'email', 'personas'],

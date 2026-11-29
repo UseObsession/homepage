@@ -98,21 +98,28 @@ export const useCase: TeamPage = {
     line: 'For law firms, accountancy and tax firms, consultancies, architecture and engineering practices, and recruitment and HR advisers, and the developers who build for them.',
     items: [
       {
-        kit: 'talk',
+        kit: 'chase',
+        name: 'Overdue fees chased until paid',
+        line: 'Payment chaser emails each client with an overdue invoice from the firm’s address on your schedule, logs every promise to pay and sends any dispute to a partner.',
+        blueprint: 'payment-chaser',
+        pieces: ['email', 'personas'],
+      },
+      {
+        kit: 'win',
         name: 'New client enquiries',
         line: 'Your agent calls back every web form and missed call within minutes, at any hour, and books the first meeting.',
         blueprint: 'speed-to-lead-callback',
         pieces: ['phone', 'email', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Documents chased until the file is complete',
         line: 'Year-end records or case papers are requested by email and text, and each reply is matched to the client’s file.',
         blueprint: 'document-chaser',
         pieces: ['email', 'messaging', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Deadlines and appointments',
         line: 'Clients get a reminder by email and text before a filing date or a meeting, and move it with one reply.',
         blueprint: 'appointment-reminders',
