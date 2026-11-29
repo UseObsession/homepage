@@ -703,14 +703,16 @@ export const page: Page = {
          customers. */
       scale: {
         label: 'Super agents',
+        /* Seun, 29 Nov 2026: "it's not one per user ... 1 person can whip up 100,000 super agents or a million or 10 million
+           for a task ... used by a platform or enterprise internally". */
         steps: [
-          { n: '1', who: 'A founder’s front desk' },
-          { n: '100', who: 'A sales team, one per rep' },
-          { n: '10,000', who: 'An agency, one per client store' },
-          { n: '1 million', who: 'An enterprise, one per supplier and site' },
-          { n: '100 million', who: 'A consumer app, one for each user' },
+          { n: '1', who: 'One super agent for one job' },
+          { n: '100', who: 'A hundred, started for one task' },
+          { n: '100,000', who: 'One person, a hundred thousand at once' },
+          { n: '10 million', who: 'One task, ten million agents, for as long as it runs' },
+          { n: '100 million', who: 'Platforms and enterprises, across every team and customer' },
         ],
-        line: 'Each one with its own inbox, phone number and browser, its blueprints and its event log, on one bill.',
+        line: 'Anyone can start one or millions for a task, each with its own inbox, phone number and browser, its blueprints and its event log, on one bill.',
         built: 'Built for millions of agents',
       },
       log: {
