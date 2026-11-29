@@ -12,7 +12,7 @@ export const recipe: Recipe = {
   id: 'prices',
   slug: 'price-watch',
   name: 'Price watch',
-  group: 'Work behind logins',
+  group: 'Watch the market',
   line: 'Every morning a persona signs in at each competitor and reads member prices and subscriber codes.',
   gets: 'Every price change and subscriber code, dated, with the screenshot before and after.',
   kit: [
@@ -233,6 +233,6 @@ export const recipe: Recipe = {
       button: 'Start free',
       interest: 'prices',
     },
-    link: { label: 'More blueprints to work behind logins', to: '/blueprints/work-behind-logins' },
+    link: { label: 'More blueprints to watch the market', to: '/blueprints/watch-the-market' },
   },
 }

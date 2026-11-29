@@ -108,7 +108,7 @@ export const useCase: TeamPage = {
         pieces: ['email', 'messaging', 'personas'],
       },
       {
-        kit: 'portals',
+        kit: 'watch',
         name: 'Rates and member prices, every morning',
         line: 'A browser signs in as a new member at 3 competing hotels and reads each room rate and member price before your team starts.',
         blueprint: 'price-watch',
@@ -122,7 +122,7 @@ export const useCase: TeamPage = {
         pieces: ['browser', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Your chatbot, asked as a guest',
         line: 'Personas ask your booking chatbot about parking, pets and cancellation, and keep each answer beside your policy.',
         blueprint: 'support-bot-check',

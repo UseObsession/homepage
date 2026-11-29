@@ -89,9 +89,9 @@ export const talk: KitPage = {
   },
 
   blueprints: {
-    heading: 'Answer every call, text and lead, and check what your agent says.',
-    line: 'Ready-made jobs that call back, remind and chase on your behalf, and checks that call, text and chat with your own agent as a customer would.',
-    slugs: ['missed-call-text-back', 'appointment-reminders', 'speed-to-lead-callback', 'document-chaser', 'voice-agent-check', 'support-bot-check', 'ai-disclosure-check'],
+    heading: 'Answer every call, text and lead.',
+    line: 'Ready-made jobs that call back, remind and chase on your behalf, from your own number and inbox.',
+    slugs: ['missed-call-text-back', 'appointment-reminders', 'speed-to-lead-callback', 'document-chaser'],
   },
 
   who: {

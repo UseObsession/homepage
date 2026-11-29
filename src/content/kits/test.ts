@@ -83,8 +83,8 @@ export const test: KitPage = {
 
   blueprints: {
     heading: 'Checks that run after every release.',
-    line: 'Obsession goes through your sign-up, checkout and forms as a new customer, and posts what it found to Slack, a sheet or your CI.',
-    slugs: ['website-audit', 'delivery-monitoring', 'sign-in-code-check', 'mystery-shopper', 'lead-leaks', 'ad-landing-check', 'partner-checks'],
+    line: 'Obsession goes through your sign-up, checkout and forms as a new customer, calls and chats with your own AI agent, and posts what it found to Slack, a sheet or your CI.',
+    slugs: ['website-audit', 'delivery-monitoring', 'sign-in-code-check', 'mystery-shopper', 'lead-leaks', 'support-bot-check', 'voice-agent-check', 'ai-disclosure-check', 'ad-landing-check', 'partner-checks'],
   },
 
   who: {
@@ -92,7 +92,7 @@ export const test: KitPage = {
     items: [
       { role: 'QA and engineering', gets: 'A pass or fail for every journey after each release, with the screenshot and the email.', watch: 'Escaped defects, time to detect' },
       { role: 'Growth and lifecycle', gets: 'Every welcome, reminder and day-7 email, timed, the week a release breaks one.', watch: 'Activation, conversion, flow revenue' },
-      { role: 'Support and AI operations', gets: 'What your support bot and voice agent told a customer this morning, word for word.', watch: 'Resolution rate, policy errors' },
+      { role: 'Customer service and AI operations', gets: 'What your support bot and voice agent told a customer this morning, word for word.', watch: 'Resolution rate, policy errors' },
     ],
   },
 

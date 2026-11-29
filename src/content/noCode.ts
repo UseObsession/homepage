@@ -169,7 +169,7 @@ export const noCodePage: NoCodePage = {
         name: 'Finance',
         reader: 'founders',
         icon: 'check',
-        blueprint: 'Invoice collector',
+        blueprint: 'Vendor invoice downloads',
         count: '62 invoices',
         format: 'sheet',
         rows: [
@@ -406,7 +406,7 @@ export const noCodePage: NoCodePage = {
         },
         {
           tab: 'Finance',
-          name: 'Invoice collector',
+          name: 'Vendor invoice downloads',
           fields: [
             ['When', 'Every Friday'],
             ['Do', 'Download every new invoice and receipt'],

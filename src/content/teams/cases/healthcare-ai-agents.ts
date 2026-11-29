@@ -123,14 +123,14 @@ export const useCase: TeamPage = {
         pieces: ['browser', 'email', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Your patient line, called as a new patient',
         line: 'Personas call and use your booking page every morning, and a missed callback reaches Slack.',
         blueprint: 'voice-agent-check',
         pieces: ['personas', 'phone', 'browser'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Your patient-facing agent, checked',
         line: 'It checks what your agent promises and that it says it is an AI, then keeps each answer.',
         blueprint: 'ai-disclosure-check',

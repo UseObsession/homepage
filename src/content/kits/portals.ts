@@ -99,8 +99,8 @@ export const portals: KitPage = {
 
   blueprints: {
     heading: 'Jobs that sign in for you, every morning.',
-    line: 'Obsession signs in, starts trials and reads what each company shows its signed-in customers.',
-    slugs: ['prior-authorization-status', 'load-tracking', 'invoice-collector', 'price-watch', 'trial-teardown', 'account-watch'],
+    line: 'Obsession signs in to the portals you work in each morning and brings back the approvals, loads and invoices waiting there.',
+    slugs: ['prior-authorization-status', 'load-tracking', 'invoice-collector'],
   },
 
   code: {

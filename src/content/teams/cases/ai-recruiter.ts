@@ -87,6 +87,13 @@ export const useCase: TeamPage = {
     items: [
       {
         kit: 'talk',
+        name: 'Onboarding documents chased',
+        line: 'Document chaser emails each new starter the documents you need, reminds them by email and text until every file arrives and checks each one against your list.',
+        blueprint: 'document-chaser',
+        pieces: ['email', 'phone', 'personas'],
+      },
+      {
+        kit: 'talk',
         name: 'Screening calls in minutes',
         line: 'Your AI recruiter calls each applicant from its own number, asks your screening questions and keeps the transcript.',
         pieces: ['phone', 'personas'],

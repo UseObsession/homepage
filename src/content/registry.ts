@@ -37,15 +37,15 @@ export const pages = Object.fromEntries(Object.entries(pageFiles).map(([file, p]
 const ORDER: RecipeId[] = [
   /* By type of blueprint (content/kitPaths order), the most pulled first in each. */
   /* Talk to customers */
-  'missed-call', 'reminders', 'callback', 'documents', 'voice-agent', 'support-bot', 'disclosure',
+  'missed-call', 'reminders', 'callback', 'documents',
   /* Test sign-up and agents */
-  'mystery', 'audit', 'codes', 'speed', 'delivery', 'adcheck', 'partners',
+  'mystery', 'audit', 'codes', 'speed', 'support-bot', 'voice-agent', 'disclosure', 'delivery', 'adcheck', 'partners',
   /* Build agent products */
   'inbox-agent', 'imessage', 'outbound-agent', 'sales-agent',
   /* Work behind logins */
-  'prior-auth', 'loads', 'invoices', 'prices', 'trial', 'account-watch',
+  'prior-auth', 'loads', 'invoices',
   /* Watch the market */
-  'competitor', 'email-sms', 'ads', 'prospect', 'listings',
+  'competitor', 'email-sms', 'prices', 'ads', 'prospect', 'trial', 'account-watch', 'listings',
   /* Train and test agents */
   'eval', 'drift', 'vendor-agent', 'resolution',
 ]

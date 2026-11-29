@@ -89,7 +89,7 @@ export const useCase: TeamPage = {
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Support: your bot asked what customers ask',
         line: 'Personas ask your support bot about refunds, plans and cancelling, and each answer is kept beside your policy.',
         blueprint: 'support-bot-check',
@@ -103,7 +103,7 @@ export const useCase: TeamPage = {
         pieces: ['personas', 'email', 'browser'],
       },
       {
-        kit: 'portals',
+        kit: 'watch',
         name: 'Growth: competitors’ trials tracked',
         line: 'A persona starts each competitor’s trial as a new user and keeps every email, prompt and offer it gets.',
         blueprint: 'trial-teardown',

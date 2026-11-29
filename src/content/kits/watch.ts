@@ -85,7 +85,7 @@ export const watch: KitPage = {
   blueprints: {
     heading: 'Every competitor, followed for you.',
     line: 'Obsession signs up at each competitor and keeps every email, text, price and offer, dated. Name them, choose how often, and say where results go.',
-    slugs: ['competitor-tracking', 'email-sms-tracking', 'ad-tracking', 'prospect-intelligence', 'listings-ai-answers'],
+    slugs: ['competitor-tracking', 'email-sms-tracking', 'price-watch', 'ad-tracking', 'prospect-intelligence', 'trial-teardown', 'account-watch', 'listings-ai-answers'],
   },
 
   who: {

@@ -129,14 +129,14 @@ export const useCase: TeamPage = {
         pieces: ['browser', 'personas', 'email'],
       },
       {
-        kit: 'portals',
+        kit: 'watch',
         name: 'Competitors’ prices, watched',
         line: 'Personas read nearby firms’ callout fees and offers each week and show what changed.',
         blueprint: 'price-watch',
         pieces: ['personas', 'browser', 'email'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Your voice agent, called every morning',
         line: 'If an AI voice agent answers your line, a persona calls it each morning as a new customer and keeps what it quotes and books.',
         blueprint: 'voice-agent-check',

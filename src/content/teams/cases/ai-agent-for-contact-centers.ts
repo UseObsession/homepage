@@ -109,14 +109,14 @@ export const useCase: TeamPage = {
         pieces: ['email', 'messaging', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Your IVR and voice agents, called every night',
         line: 'Personas call as customers, ask the questions that matter and keep each answer beside your policy.',
         blueprint: 'voice-agent-check',
         pieces: ['personas', 'phone', 'email'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Resolution and disclosure checks',
         line: 'Each persona checks the issue was resolved, the promise kept and the agent said it was an AI.',
         blueprint: 'ai-disclosure-check',

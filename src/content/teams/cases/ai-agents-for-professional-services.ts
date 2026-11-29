@@ -132,7 +132,7 @@ export const useCase: TeamPage = {
         pieces: ['email', 'browser', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Your own intake line, called as a new client',
         line: 'Personas call and fill in your website form as new clients, and time how long the answer and the callback take.',
         blueprint: 'voice-agent-check',

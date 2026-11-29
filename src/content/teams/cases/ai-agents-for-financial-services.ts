@@ -117,7 +117,7 @@ export const useCase: TeamPage = {
         pieces: ['personas', 'browser', 'email'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Your voice agent and chat, checked daily',
         line: 'Each morning a persona asks what your agent promises, whether it says it’s an AI and whether the problem got solved.',
         blueprint: 'voice-agent-check',

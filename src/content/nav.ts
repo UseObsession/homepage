@@ -49,7 +49,7 @@ export const recipeGroups: NavRecipeGroup[] = JOBS.map((name) => ({
    other jobs lead to their section of /recipes. */
 const JOB_MENU: Record<RecipeGroup, { line: string; examples: RecipeId[]; to?: string }> = {
   'Talk to customers': { line: 'Missed calls texted back, reminders sent, every lead called.', examples: ['missed-call', 'reminders'], to: '/blueprints/talk-to-customers' },
-  'Test sign-up and agents': { line: 'Your own sign-up, codes and emails, as a new user gets them.', examples: ['mystery', 'codes'], to: '/blueprints/test-sign-up-and-agents' },
+  'Test sign-up and agents': { line: 'Your own sign-up, emails and AI agent, as a customer meets them.', examples: ['mystery', 'codes'], to: '/blueprints/test-sign-up-and-agents' },
   'Build agent products': { line: 'Starters for agents with their own inbox and iMessage line.', examples: ['inbox-agent', 'imessage'], to: '/blueprints/build-agent-products' },
   'Work behind logins': { line: 'Portals checked every morning, documents collected.', examples: ['prior-auth', 'loads'], to: '/blueprints/work-behind-logins' },
   'Watch the market': { line: 'Competitors’ emails, prices, trials and ads, dated.', examples: ['competitor', 'prices'], to: '/blueprints/watch-the-market' },

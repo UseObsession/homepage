@@ -94,6 +94,13 @@ export const useCase: TeamPage = {
     line: 'For support and CX teams at consumer brands, subscription apps, utilities and marketplaces whose AI answers the phone, WhatsApp or email.',
     items: [
       {
+        kit: 'build',
+        name: 'Every support email answered in the thread',
+        line: 'Inbox agent answers each customer email from its own address, using your help pages and rules. Anything it shouldn’t answer goes to a person with a draft attached.',
+        blueprint: 'inbox-agent',
+        pieces: ['email', 'personas'],
+      },
+      {
         kit: 'talk',
         name: 'A support line on its own number',
         line: 'Your voice agent answers on its own US or UK number, with every call’s transcript in the event log.',
@@ -104,12 +111,6 @@ export const useCase: TeamPage = {
         name: 'WhatsApp and texts from the same agent',
         line: 'Customers continue on WhatsApp or by text with the agent they spoke to, under one name.',
         pieces: ['messaging', 'phone'],
-      },
-      {
-        kit: 'talk',
-        name: 'An inbox for tickets and replies',
-        line: 'The agent answers from its own address, attaches labels and photos, and routes refunds and complaints to your team.',
-        pieces: ['email', 'personas'],
       },
       {
         kit: 'test',

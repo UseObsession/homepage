@@ -19,7 +19,7 @@ export const recipe: Recipe = {
   id: 'voice-agent',
   slug: 'voice-agent-check',
   name: 'Voice agent check',
-  group: 'Talk to customers',
+  group: 'Test sign-up and agents',
   line: 'Personas call your voice agent, then wait days for the text, email and callback it promised.',
   gets: 'Every call recorded and transcribed, and every text, email and callback after it, or the silence.',
   kit: [
@@ -271,6 +271,6 @@ export const recipe: Recipe = {
       button: 'Start free',
       interest: 'voice-agent',
     },
-    link: { label: 'More blueprints to talk to customers', to: '/blueprints/talk-to-customers' },
+    link: { label: 'More ways to test what customers get', to: '/blueprints/test-sign-up-and-agents' },
   },
 }

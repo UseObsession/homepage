@@ -12,7 +12,7 @@ export const recipe: Recipe = {
   id: 'disclosure',
   slug: 'ai-disclosure-check',
   name: 'AI disclosure check',
-  group: 'Talk to customers',
+  group: 'Test sign-up and agents',
   line: 'A persona asks AI agents on chat, phone, email and text about being AI, every day.',
   gets: 'Every channel, every day: the first line, the answer when asked and the wait for a person.',
   kit: [
@@ -246,6 +246,6 @@ export const recipe: Recipe = {
       button: 'Start free',
       interest: 'disclosure',
     },
-    link: { label: 'More blueprints to talk to customers', to: '/blueprints/talk-to-customers' },
+    link: { label: 'More ways to test what customers get', to: '/blueprints/test-sign-up-and-agents' },
   },
 }
