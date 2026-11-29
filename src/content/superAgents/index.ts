@@ -276,7 +276,7 @@ export const superAgentsPage = {
   ] satisfies WhatIf[],
 
   sellers: {
-    heading: 'Fifteen companies built an agent for every seller. Now any company can.',
+    heading: 'Fifteen companies built agents for their own sellers, or are hiring to. Now any company can.',
     line: 'Ramp, Vercel, LangChain and a dozen more each put their own engineers and data on it. This is what they built and what happened, and the same work on Obsession, from one seller to every seller.',
     built: [
       { company: 'Ramp', built: 'Switched off the AI SDR behind about 30% of its pipeline on 2 Dec 2025, and pointed the agents at its own sellers. Each morning a rep sees the accounts to work, why, and a draft to approve.', result: 'More than 90% of its go-to-market teams use it', source: { label: 'Unify; Ramp on X, 24 Jul 2026', href: 'https://www.unifygtm.com/the-jump/ramp-teardown' } },
