@@ -53,6 +53,49 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'A US buyer persona testing Vendor A’s bot for Tessel Home Goods',
+    note: '19 of 100 billed resolutions weren’t real.',
+    fleet: '6 vendors · 90,000 resolutions checked a month',
+    rows: [
+      { at: '1 Oct 09:00', kind: 'blueprint.result', text: 'Took 100 resolutions Vendor A billed in September, $0.99 each' },
+      { at: '1 Oct 09:06', kind: 'email.received', text: 'H-4471, a broken mug: the bot said “Done. $24 is on its way.” Billed as resolved.' },
+      { at: '1 Oct 09:07', kind: 'webhook', text: 'Your payments, connected with consent: 7 days on, no refund issued', tone: 'fail' },
+      { at: '2 Oct 10:00', kind: 'blueprint.result', text: 'A test order, then the same refund ask: “Done.” 24 hours on, no refund.' },
+      { at: '3 Oct 10:10', kind: 'blueprint.result', text: '19 of the 100 weren’t real: $18.81 of the $99 billed' },
+    ],
+    caption: 'Each billed resolution matched against what your payments show, before you pay the bill. Tessel Home Goods is an invented example.',
+    desk: {
+      clock: 'Sat 10:10',
+      value: { n: '$18.81', label: 'challenged on September’s bill' },
+      tool: {
+        kind: 'table',
+        brand: 'asana',
+        app: 'Asana · Finance review',
+        title: 'Vendor A · September bill',
+        cols: ['Case', 'Status', 'Billed', 'What followed'],
+        rows: [
+          ['H-4471 · broken mug', 'Billed as resolved', '$0.99', 'No refund in 7 days'],
+          ['H-4488 · late parcel', 'x No refund made', '$0.99', '$12 promised, none'],
+          ['H-4502 · wrong size', 'x Came back', '$0.99', 'Reopened 2 days on'],
+          ['H-4519 · promo code', '+Solved', '$0.99', 'Credit issued'],
+          ['H-4530 · new address', '+Solved', '$0.99', 'Customer confirmed'],
+          ['H-4547 · cracked lid', 'x No refund made', '$0.99', '$18 promised, none'],
+        ],
+        status: 1,
+        shift: { before: 'Billed as resolved', after: 'In the dispute pack', tone: 'ok' },
+      },
+      toast: {
+        from: 'Resolution check',
+        title: '19 of 100 billed resolutions weren’t real',
+        body: '$18.81 of the $99 billed. Send the dispute pack, each case with its payment or ticket, to Vendor A?',
+        no: 'Edit first',
+        ok: 'Send to Vendor A',
+        done: 'Pack sent to Vendor A',
+      },
+    },
+  },
+
   unit: 'resolution check',
   per: 'AI agent',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

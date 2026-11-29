@@ -313,3 +313,6 @@
 
 /* Bring your own job: the button under the settings. */
 .s-rp-change__own { justify-self: start; margin-top: var(--ob-space-16); }
+
+/* The desk band under the hero (29 Nov 2026): the job as the reader's own day (components/stage/StageScene). */
+.s-rp-desk { padding-top: var(--ob-space-24); }

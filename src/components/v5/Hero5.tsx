@@ -34,7 +34,8 @@ export function Hero5({
   visual,
   reader,
   crumbs = true,
-  center = false,
+  /* 29 Nov 2026 (Seun: "make all heroes the format like the home heroes, two lines, not stacked"): centred by default. */
+  center = true,
 }: {
   hero: HeroWords
   visual: ReactNode

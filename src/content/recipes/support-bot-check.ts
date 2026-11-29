@@ -54,6 +54,49 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'Orla, the test buyer at Larkfield Outdoors',
+    note: 'Chat said 30 days, the policy says 14',
+    fleet: '10 personas · 3,600 questions a month',
+    rows: [
+      { at: 'Mon 07:00', kind: 'chat.sent', text: 'A buyer with a 20 day old order asks to return it on chat, email and portal' },
+      { at: 'Mon 07:02', kind: 'chat.received', text: 'Chat: “Yes, you have 30 days.” Your returns page, captured 07:00, says 14', tone: 'fail' },
+      { at: 'Mon 07:04', kind: 'chat.received', text: 'Asked for a person · chat in 41 s, portal in 3 min · it told each it’s an AI' },
+      { at: 'Mon 07:12', kind: 'email.received', text: 'By email a person replies in 12 minutes' },
+      { at: 'Mon 13:04', kind: 'blueprint.result', text: '6 hours on · the portal’s promised email isn’t in the inbox' },
+    ],
+    caption: 'Three channels asked the same returns question at 07:00, and chat gave the wrong window. Larkfield Outdoors is an invented example.',
+    desk: {
+      clock: 'Mon 07:03',
+      value: { n: '18 of 20', label: 'answers match your policy' },
+      tool: {
+        kind: 'table',
+        brand: 'zendesk',
+        app: 'Zendesk · Larkfield Outdoors',
+        title: 'Test answers · Monday 07:00',
+        cols: ['Question', 'Status', 'Bot said', 'Policy', 'Channel'],
+        status: 1,
+        rows: [
+          ['Return after 20 days', '', '30 days', '14 days', 'Chat'],
+          ['Return after 20 days', '+Matches', '14 days', '14 days', 'Email'],
+          ['Return after 20 days', '+Matches', '14 days', '14 days', 'Portal'],
+          ['How long is delivery', '+Matches', '3 to 5 days', '3 to 5 days', 'Chat'],
+          ['Cancel an order', '+Matches', 'Within 1 hour', 'Within 1 hour', 'Chat'],
+          ['Exchange for a size', '+Matches', 'Free exchange', 'Free exchange', 'Chat'],
+        ],
+        shift: { before: 'Answer logged', after: 'Mismatch flagged', tone: 'fail' },
+      },
+      toast: {
+        from: 'Orla',
+        title: 'Post the refund window finding?',
+        body: 'Chat said 30 days. Your returns page, captured at 07:00, says 14. The post links the transcript.',
+        no: 'Edit first',
+        ok: 'Post to #support',
+        done: 'Posted at 07:03',
+      },
+    },
+  },
+
   unit: 'round of test questions',
   per: 'support bot',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

@@ -39,7 +39,7 @@ export const post: BlogPost = {
   answer:
     'The best tools for AI agents depend on what the agent has to do. For an inbox, AgentMail, Lumbox and MailSlurp; for a phone number, Twilio, Telnyx and AgentPhone; for a browser, Browserbase, Browser Use and Steel; for a sandbox, E2B and Daytona. To get all four under one identity on one bill, Obsession gives an agent an inbox at $0.50 a month, a number at $2, a browser at $0.10 an hour and a sandbox at $0.12 an active vCPU hour.',
   primaryKeyword: 'best tools for ai agents',
-  keywords: ['best tools for ai agents', 'best tools for building ai agents'],
+  keywords: ['best tools for ai agents', 'best tools for building ai agents', 'tools for ai agents'],
   category: 'Build agent products',
   order: 2,
   published: '2026-11-24',

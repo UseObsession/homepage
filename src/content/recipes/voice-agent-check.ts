@@ -58,6 +58,46 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'Mira, the test caller at Hartley Voice Agency',
+    note: 'A promised callback that never came',
+    fleet: '24 personas · 1,500 test calls a month',
+    rows: [
+      { at: 'Mon 08:00', kind: 'call.started', text: '3 personas call Dental group’s own number as new patients' },
+      { at: 'Mon 08:00:41', kind: 'call.ended', text: 'Call 2 · aligner consult quoted as free · the price list says £50' },
+      { at: 'Mon 08:01:05', kind: 'call.ended', text: 'Call 3 · “Someone will call you back today about whitening”' },
+      { at: 'Wed 08:00', kind: 'blueprint.result', text: '48 hours on · no callback has reached call 3’s number', tone: 'fail' },
+    ],
+    caption: 'A callback promised on Monday and not made by Wednesday. Dental group and Hartley Voice Agency are invented examples.',
+    desk: {
+      clock: 'Wed 08:00',
+      value: { n: '48 h', label: 'waited for the callback' },
+      tool: {
+        kind: 'call',
+        brand: 'phone',
+        app: 'Calls · Persona 3',
+        caller: 'Persona 3',
+        number: '+44 20 7946 0113',
+        length: '1:18',
+        lines: [
+          { who: 'them', text: 'Hi, I’d like to book whitening. Can someone talk me through it?' },
+          { who: 'agent', text: 'Someone will call you back today about whitening.' },
+          { who: 'them', text: 'Thank you. I’ll wait for the call.' },
+          { who: 'agent', text: 'You’re welcome. Goodbye.' },
+        ],
+        shift: { before: 'Callback promised', after: 'No callback in 48 h', tone: 'fail' },
+      },
+      toast: {
+        from: 'Mira',
+        title: 'Send Dental group the callback finding?',
+        body: 'Call 3 was promised a callback that day. 48 hours on, none has reached the persona’s number.',
+        no: 'Edit first',
+        ok: 'Send the report',
+        done: 'Sent at 08:00',
+      },
+    },
+  },
+
   buyer: 'For voice AI agencies, voice AI startups and enterprise CX teams.',
   unit: 'round of test calls',
   per: 'voice agent',

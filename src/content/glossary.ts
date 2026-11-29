@@ -20,3 +20,16 @@ export const AI_CUSTOMER = {
      revamp no other guide mentions it: the term names one way the index is collected, never the category. */
   articles: ['ai-customers', 'how-ai-customers-work', 'ai-customer-service-agent-vs-ai-customer', 'customer-side-observability'],
 }
+
+/* The super agent (29 Nov 2026, Seun: "the seo for We turn AI agents into super agents"; plan in
+   _research/seo/super-agents-29nov/PLAN.md). Word for word on /glossary/super-agent (its DefinedTerm), in llms.txt and on
+   every page that defines the word: the general meaning first, then Obsession's. Home owns "ai super agent(s)" in search;
+   the term owns the definition ("what is a super agent in ai"). */
+export const SUPER_AGENT = {
+  term: 'super agent',
+  definition:
+    'A super agent is an AI agent that takes on a whole job, not a single task. It plans the steps, uses tools or other agents to do them, and keeps acting until the job is done.',
+  obsession:
+    'In Obsession, an agent becomes a super agent when it can act as itself and has a job to do. It gets its own inbox, phone number and browser, plus messaging and a sandbox, under one persona, and its jobs come as blueprints.',
+  path: '/glossary/super-agent',
+}

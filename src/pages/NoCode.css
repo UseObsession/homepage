@@ -41,13 +41,15 @@
 /* ---- Hero: the words beside the console from 1080px ---- */
 .nc-hero { padding-top: clamp(24px, 3.5vw, 56px); }
 .nc-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ob-space-40); align-items: center; }
-@media (min-width: 1080px) { .nc-hero__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--ob-space-48); } }
+/* The Home format (29 Nov 2026): the words centred, the headline on two wide lines, the console under them. */
+.nc-hero__words { display: grid; justify-items: center; text-align: center; }
+.nc-hero__words .nc-crumbs { justify-self: start; }
 .nc-crumbs { margin-bottom: var(--ob-space-20); }
-.nc-hero__in { display: grid; justify-items: start; gap: var(--ob-space-20); }
+.nc-hero__in { display: grid; justify-items: center; gap: var(--ob-space-20); }
 .nc-pill { margin: 0; padding: 6px 12px; border-radius: var(--ob-radius-pill); box-shadow: 0 0 0 var(--ob-border-hair) var(--ob-line) inset; font: var(--ob-type-caption); letter-spacing: var(--ob-type-caption-tracking); color: var(--ob-text-2); }
-.nc-h1 { margin: 0; max-width: 18ch; font: 600 clamp(34px, 4.2vw, 56px) / 1.05 var(--ob-font-sans); letter-spacing: -0.035em; color: var(--ob-text); text-wrap: balance; }
-.nc-sub { margin: 0; max-width: 56ch; font: 400 clamp(16.5px, 1.3vw, 18.5px) / 1.6 var(--ob-font-sans); color: var(--s-read, var(--ob-text-2)); text-wrap: pretty; }
-.nc-act { display: flex; flex-wrap: wrap; gap: var(--ob-space-12); margin-top: var(--ob-space-4); }
+.nc-h1 { margin: 0; max-width: 30em; font: 600 clamp(32px, 4.2vw, 54px) / 1.08 var(--ob-font-sans); letter-spacing: -0.035em; color: var(--ob-text); text-wrap: balance; }
+.nc-sub { margin: 0 auto; max-width: 60ch; font: 400 clamp(16.5px, 1.3vw, 18.5px) / 1.6 var(--ob-font-sans); color: var(--s-read, var(--ob-text-2)); text-wrap: pretty; }
+.nc-act { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ob-space-12); margin-top: var(--ob-space-4); }
 .nc-hero__note { margin: 0; font: var(--ob-type-caption); letter-spacing: var(--ob-type-caption-tracking); color: var(--ob-text-3); }
 
 /* The console: teams on the left (the reader can pick one), the picked team's blueprint running on the right. */

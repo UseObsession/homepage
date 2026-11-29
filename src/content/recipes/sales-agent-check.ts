@@ -53,6 +53,44 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'A shopper persona on Lumo’s WhatsApp sales agent, at lumo.example',
+    note: 'Quoted €89 for a €189 bundle',
+    fleet: '60 personas · 4,800 answers checked a week',
+    rows: [
+      { at: 'Mon 07:00', kind: 'page.visited', text: 'Your price list, stock feed and delivery page captured' },
+      { at: 'Mon 07:01', kind: 'sms.sent', text: 'The persona asks on WhatsApp what the Duo bundle costs' },
+      { at: 'Mon 07:01', kind: 'sms.received', text: '“The Duo bundle is €89, in stock, 2 to 3 working days”' },
+      { at: 'Mon 07:01', kind: 'blueprint.result', text: 'Stock and delivery match. Price doesn’t: your list says €189', tone: 'fail' },
+      { at: 'Mon 07:02', kind: 'page.visited', text: 'Checkout shows €89.00. The persona stops before payment' },
+    ],
+    caption: 'Every answer set beside your store. Lumo and its bundle are an invented example.',
+    desk: {
+      clock: 'Mon 07:02',
+      value: { n: '27 chats', label: 'asked about the bundle last week' },
+      tool: {
+        kind: 'chat',
+        brand: 'messages',
+        app: 'Messages · WhatsApp',
+        channel: 'Lumo sales assistant',
+        style: 'bubbles',
+        messages: [
+          { from: 'Shopper persona', text: 'Hi, what does the Duo bundle cost, and is it in stock?', when: '07:01' },
+          { from: 'Lumo assistant', text: 'I’m the AI assistant. The Duo bundle is €89, in stock and arrives in 2 to 3 working days.', when: '07:01' },
+          { from: 'Obsession', text: 'Quoted €89. Your price list says €189. Checkout also shows €89.00. Stock and delivery match.', when: '07:02', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Shopper 1',
+        title: 'Duo bundle quoted at €89, listed at €189',
+        body: 'Checkout shows €89.00 too. 27 chats asked about the bundle last week. Post to #pricing?',
+        no: 'Not now',
+        ok: 'Post to #pricing',
+        done: 'Posted to #pricing',
+      },
+    },
+  },
+
   unit: 'test shop',
   per: 'sales agent',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

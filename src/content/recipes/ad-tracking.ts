@@ -51,6 +51,44 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'An ad persona in the UK, following Competitor A’s ads for Oakhurst Gifts',
+    note: 'A competitor’s gift set is £2 under yours.',
+    fleet: '40 competitors · 6,400 ads followed a week',
+    rows: [
+      { at: 'Fri 07:00', kind: 'page.visited', text: 'Read the ads 3 competitors run in public. Competitor A started 9 overnight.' },
+      { at: 'Fri 07:04', kind: 'page.visited', text: 'Opened the page behind “Free gift over £40”, on phone and desktop' },
+      { at: 'Fri 07:06', kind: 'blueprint.result', text: 'Code GIFT40 and a gift set at £56, £2 under yours', tone: 'ok' },
+      { at: 'Fri 07:09', kind: 'email.received', text: 'Competitor B’s 15% sign up code arrived in 2 minutes' },
+      { at: 'Fri 07:12', kind: 'webhook', text: 'Posted to #pricing in Slack' },
+    ],
+    caption: 'An ad followed to the price and code behind it, before the weekend sales. Oakhurst Gifts is an invented example.',
+    desk: {
+      clock: 'Fri 07:06',
+      value: { n: '07:06', label: 'in #pricing before stand-up' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · Oakhurst Gifts',
+        channel: '# pricing',
+        style: 'channel',
+        messages: [
+          { from: 'Priya Nair', text: 'Competitor A’s ads say a free gift over £40. Are we about to lose the weekend?', when: 'Thu 17:30' },
+          { from: 'Tom Reyes', text: 'Their gift set looked about the same as ours last week.', when: 'Thu 17:44' },
+          { from: 'Obsession', text: 'Competitor A started 9 ads overnight. The free gift ad lands on code GIFT40 and a gift set at £56, £2 under your £58. Ad and page screenshots attached.', when: '07:06', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Ad persona',
+        title: 'Competitor A’s gift set is £2 under yours',
+        body: 'Found by following their new “Free gift over £40” ad to its page. Post it to #pricing with both screenshots?',
+        no: 'Not now',
+        ok: 'Post to #pricing',
+        done: 'Posted to #pricing',
+      },
+    },
+  },
+
   unit: 'ad check',
   per: 'competitor',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

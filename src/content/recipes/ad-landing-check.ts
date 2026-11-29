@@ -52,6 +52,45 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'A shopper persona for Hearthly, a homeware store at hearthly.example',
+    note: 'Paid clicks land on a sold-out lamp',
+    fleet: '60 personas · 2,100 landing pages checked a month',
+    rows: [
+      { at: 'Mon 07:00', kind: 'blueprint.result', text: '6 live ads read, each opened from its own link' },
+      { at: 'Mon 07:04', kind: 'page.visited', text: 'Ad 4 → /table-lamp · loads, price matches, sold out', tone: 'fail' },
+      { at: 'Mon 07:05', kind: 'webhook', text: 'Posted to #ads with the screenshot and $410 a day' },
+      { at: 'Mon 07:06', kind: 'blueprint.result', text: 'The other 5 pages load in 1.2 s or less and match their ads' },
+      { at: 'Mon 07:40', kind: 'blueprint.result', text: 'Ad 4 paused by your ads lead, 36 minutes after the flag' },
+    ],
+    caption: 'The costliest ad page, flagged before the morning’s spend. Hearthly is an invented example.',
+    desk: {
+      clock: 'Mon 07:05',
+      value: { n: '36 min', label: 'from flag to ad paused' },
+      tool: {
+        kind: 'page',
+        brand: 'browser',
+        url: 'hearthly.example/table-lamp',
+        title: 'Oak table lamp · Hearthly',
+        lines: [
+          { label: 'Ad', value: 'Ad 4 · social · $410 a day' },
+          { label: 'Page', value: 'Loads in 1.1 s · price matches' },
+          { label: 'Stock', value: 'Sold out' },
+          { label: 'Opened as', value: 'Shopper persona · phone' },
+        ],
+        shift: { before: 'Sold out · $410 a day', after: 'Flagged in #ads at 07:05', tone: 'ok' },
+      },
+      toast: {
+        from: 'Shopper 1',
+        title: 'Ad 4 sends clicks to a sold out lamp',
+        body: '$410 a day goes to /table-lamp. The page loads and the price matches. Post it to #ads?',
+        no: 'Not now',
+        ok: 'Post to #ads',
+        done: 'Posted to #ads',
+      },
+    },
+  },
+
   unit: 'landing page check',
   per: 'site',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

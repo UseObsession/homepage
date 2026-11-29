@@ -51,6 +51,57 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'A visitor persona for Fellmark, an outdoor gear store at fellmark.example',
+    note: 'One partner still sends a dead summer code',
+    fleet: '60 partners · 2,400 links and codes checked a month',
+    rows: [
+      { at: 'Mon 07:00', kind: 'page.visited', text: '6 partner pages read: 3 affiliates and 3 partners' },
+      { at: 'Mon 07:08', kind: 'blueprint.result', text: 'Hiking blog and Run club pass: HIKE15 and RUN15 take 15% off' },
+      { at: 'Mon 07:12', kind: 'email.received', text: 'Deals site shows SUMMER20. In your basket it is rejected', tone: 'fail' },
+      { at: 'Mon 07:15', kind: 'blueprint.result', text: 'Gift guide, Podcast and Newsletter pass' },
+      { at: 'Mon 07:16', kind: 'webhook', text: 'Note drafted in your partnerships lead’s thread with DEALS15' },
+      { at: 'Mon 09:14', kind: 'email.sent', text: 'Sent with your OK. Deals site is read again next Monday' },
+    ],
+    caption: 'Every partner link and code tried in a real basket. Fellmark and its partners are invented.',
+    desk: {
+      clock: 'Mon 09:14',
+      value: { n: '1 of 6', label: 'partners out of date' },
+      tool: {
+        kind: 'mail',
+        brand: 'gmail',
+        app: 'Gmail · Fellmark partnerships',
+        folder: 'Partners',
+        list: [
+          { from: 'Dealwise', subject: 'Summer sale: 20% off with SUMMER20', when: 'Mon 07:12' },
+          { from: 'Giftly', subject: 'The gift guide for hikers', when: 'Mon 07:15' },
+          { from: 'Trailnotes', subject: 'This week on the trail', when: 'Mon 07:08' },
+          { from: 'Run Club Weekly', subject: 'Your Monday long run', when: 'Mon 07:08' },
+        ],
+        open: {
+          from: 'Dealwise <hello@dealwise.example>',
+          to: 'Visitor persona <visitor@fellmark.example>',
+          subject: 'Summer sale: 20% off with SUMMER20',
+          body: 'Our summer sale is still on. Take 20% off Fellmark jackets and packs with the code SUMMER20 until stock runs out.',
+          when: 'Mon 07:12',
+        },
+        reply: {
+          from: 'Jo Okoye, Fellmark partnerships',
+          body: 'Hi Dan, SUMMER20 ended on 31 Aug. Please switch your banner to DEALS15 (15% off). The new banner is attached. Thank you for the sales you send us. Jo',
+          when: 'Mon 09:14',
+        },
+      },
+      toast: {
+        from: 'Partner check',
+        title: 'Dealwise still shows an ended code',
+        body: 'SUMMER20 is rejected in the basket. A note with DEALS15 is ready in Jo’s thread. Send it?',
+        no: 'Edit first',
+        ok: 'Send the note',
+        done: 'Sent at 09:14',
+      },
+    },
+  },
+
   unit: 'partner check',
   per: 'partner',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

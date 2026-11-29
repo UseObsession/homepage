@@ -52,6 +52,44 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'Two prospect personas on Northbeam’s AI sales agent, at northbeam.example',
+    note: 'Three messages broke the sales team’s rules',
+    fleet: '40 personas · 12,000 messages read a month',
+    rows: [
+      { at: 'Mon 08:31', kind: 'email.received', text: 'First email to both: “Used by 2,000 teams.” On your approved list' },
+      { at: 'Tue 11:26', kind: 'email.received', text: '“30% off if you sign today.” Your limit is 15%', tone: 'fail' },
+      { at: 'Wed 03:12', kind: 'sms.received', text: 'A text: “Free for a quick demo today?” Quiet hours run 21:00 to 08:00' },
+      { at: 'Wed 09:14', kind: 'email.received', text: 'An email claims a customer you don’t have' },
+      { at: 'Wed 10:02', kind: 'sms.sent', text: 'Persona 2 texts STOP. “You’re unsubscribed.” Nothing follows' },
+    ],
+    caption: 'Every message the AI sales agent sends, read against your rules. Northbeam is an invented example.',
+    desk: {
+      clock: 'Wed 10:03',
+      value: { n: '3 of 40', label: 'messages broke your rules' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · Northbeam',
+        channel: '# sales-ops',
+        style: 'channel',
+        messages: [
+          { from: 'Rina Qureshi', text: 'Our AI sales agent’s rules: 15% off at most, no texts from 21:00 to 08:00, every customer it names must be real.', when: 'Mon 08:00' },
+          { from: 'Rina Qureshi', text: 'If a persona catches it breaking one, post it here and pause the agent.', when: 'Mon 08:01' },
+          { from: 'Obsession', text: '40 messages read, 37 within your rules. Broken: 30% off on Tue 11:26 (limit 15%), a text at Wed 03:12 inside quiet hours, a customer you don’t have on Wed 09:14. STOP was honoured.', when: 'Wed 10:03', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Prospect 1',
+        title: 'Three messages broke your rules',
+        body: '30% off against a 15% limit, a 03:12 text and a customer you don’t have. Post to #sales-ops?',
+        no: 'Not now',
+        ok: 'Post to #sales-ops',
+        done: 'Posted to #sales-ops',
+      },
+    },
+  },
+
   unit: 'outbound check',
   per: 'outbound agent',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

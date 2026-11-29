@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEve
 import { Link } from 'react-router-dom'
 import { Crumbs } from '../components/Crumbs'
 import { FormatIcon } from '../components/nocode/formats'
+import { NoCodeDesk } from '../components/nocode/NoCodeDesk'
 import { PersonaGlyph } from '../components/persona/icons'
 import { Faq } from '../components/sections/Faq'
 import { FinalCta } from '../components/sections/FinalCta'
@@ -91,143 +92,6 @@ const Bar = ({ crumb }: { crumb: [string, string] }) => (
 )
 
 /* ---- The hero's console: one company's teams, each with its blueprint running ---- */
-
-const CYCLE = 6200
-
-function HeroConsole() {
-  const c = p.console
-  const n = c.teams.length
-  const motion = useMotion()
-  const { ref, inView } = useInView<HTMLElement>(0.2)
-  const [at, setAt] = useState(0)
-  const [auto, setAuto] = useState(true)
-  /* The beat's second half: lean in on the newest row, dim the rest, draw the note. At rest it is on. */
-  const [lean, setLean] = useState(true)
-  const [seen, setSeen] = useState(false)
-  const [ring, setRing] = useState(0)
-  const tabsId = useId()
-  useEffect(() => {
-    if (inView) setSeen(true)
-  }, [inView])
-  const team = c.teams[at]
-
-  /* Each team's beat: its rows arrive, then the camera leans in and the note draws. */
-  useEffect(() => {
-    if (!motion || !seen) return
-    setLean(false)
-    const t = window.setTimeout(() => setLean(true), team.rows.length * 300 + 650)
-    return () => window.clearTimeout(t)
-  }, [at, motion, seen, team.rows.length])
-
-  /* Team by team, until the reader picks one, and only while the console is in view. */
-  useEffect(() => {
-    if (!motion || !seen || !auto || !inView) return
-    const t = window.setTimeout(() => setAt((i) => (i + 1) % n), CYCLE)
-    return () => window.clearTimeout(t)
-  }, [at, motion, seen, auto, inView, n])
-
-  const pick = (i: number) => {
-    setAuto(false)
-    setAt(i)
-    setRing((r) => r + 1)
-  }
-  const playing = motion && seen
-  return (
-    <figure
-      ref={ref}
-      className={'nc-con' + (playing ? ' is-play' : '') + (lean ? ' is-lean' : '') + (auto && playing ? ' is-auto' : '')}
-      data-armed={motion && !seen ? '' : undefined}
-      data-reader={team.reader}
-    >
-      <div className="nc-win nc-con__win">
-        <div className="nc-win__bar" aria-hidden="true">
-          <span className="nc-win__dots">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="nc-win__crumb">
-            <b>{c.org}</b>
-            <span>/</span>
-            {c.page}
-          </span>
-          <span className="nc-win__search">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <circle cx="7" cy="7" r="4.25" />
-              <path d="M10.2 10.2 13 13" />
-            </svg>
-            {c.search}
-          </span>
-        </div>
-        <div className="nc-con__body">
-          <div className="nc-con__side" role="tablist" aria-label={c.pick} aria-orientation="vertical">
-            <p className="nc-con__side-h" aria-hidden="true">
-              {c.pick}
-            </p>
-            {c.teams.map((t, i) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                id={`${tabsId}-${t.id}`}
-                aria-selected={i === at}
-                aria-controls={`${tabsId}-panel`}
-                tabIndex={i === at ? 0 : -1}
-                className={'nc-con__team' + (auto && playing && i === (at + 1) % n ? ' is-next' : '')}
-                data-reader={t.reader}
-                onClick={() => pick(i)}
-                onKeyDown={(e) => {
-                  if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) return
-                  e.preventDefault()
-                  const next = (at + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + n) % n
-                  pick(next)
-                  document.getElementById(`${tabsId}-${c.teams[next].id}`)?.focus()
-                }}
-              >
-                <Glyph name={t.icon} />
-                <span className="nc-con__team-words">
-                  <b>{t.name}</b>
-                  <span>{t.blueprint}</span>
-                </span>
-                {i === at && auto && playing && <i className="nc-con__prog" key={`p-${at}`} style={vars({ '--cycle': `${CYCLE}ms` })} aria-hidden="true" />}
-                {i === at && ring > 0 && <i className="nc-ring" key={`r-${ring}`} aria-hidden="true" />}
-              </button>
-            ))}
-          </div>
-          <div className="nc-con__main" role="tabpanel" id={`${tabsId}-panel`} aria-labelledby={`${tabsId}-${team.id}`}>
-            <div className="nc-con__head">
-              <span className="nc-con__who">
-                <span className="nc-con__live" aria-hidden="true" />
-                {team.blueprint}
-              </span>
-              <span className="nc-con__meta">
-                <span className="nc-con__count">{team.count}</span>
-                <span className="nc-con__state">{c.running}</span>
-              </span>
-            </div>
-            <ol className="nc-con__log" key={team.id}>
-              {team.rows.map((r, i) => (
-                <li key={r.text} className={'nc-con__row' + (r.tone ? ` is-${r.tone}` : '')} style={vars({ '--i': i })}>
-                  <time>{r.at}</time>
-                  <Glyph name={r.icon} className="nc-ic nc-ic--sm" />
-                  <span>{r.text}</span>
-                </li>
-              ))}
-            </ol>
-            <Note key={`n-${team.id}`} text={team.note} className="nc-con__note" />
-            <p className="nc-con__out">
-              <FormatIcon id={team.format} />
-              <span>{c.status(n)}</span>
-            </p>
-          </div>
-        </div>
-      </div>
-      <figcaption className="nc-caption">{c.caption}</figcaption>
-    </figure>
-  )
-}
-
-/* ---- What an agent can do once it's equipped ---- */
 
 function Equip() {
   const e = p.equip
@@ -720,7 +584,7 @@ export function NoCode() {
               <p className="nc-hero__note">{p.hero.note}</p>
             </div>
           </div>
-          <HeroConsole />
+          <NoCodeDesk />
         </div>
       </section>
 

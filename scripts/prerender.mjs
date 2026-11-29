@@ -366,6 +366,8 @@ const ofKind = (...kinds) => entries.filter((e) => kinds.includes(e.kind)).map(l
 /* Pages by address, in the order given (26 Nov 2026: the For companies section). */
 const byPath = (...paths) => paths.map((p) => entries.find((e) => e.meta.path === p)).filter(Boolean).map(link)
 const llmsSections = [
+  /* 29 Nov 2026: what a super agent is and how Obsession makes one (llms.superAgents), first, with site paths made absolute. */
+  ['Super agents', llms.superAgents.map((l) => `- ${l.replace(/\]\((\/[^)\s]*)\)/g, (_, p) => `](${SITE}${p})`)}`)],
   ['Pages', ofKind('home', 'audience', 'developers', 'no-code', 'pricing', 'verify', 'recipes', 'sample', 'lookup', 'resources')],
   /* 26 Nov 2026: companies running agents across teams, platforms with many users, agencies that resell, and the trust pages they read first. */
   ['For companies', byPath('/use-cases/ai-agents-for-enterprise', '/use-cases/ai-agent-platforms', '/agencies', '/security', '/pricing')],
@@ -465,8 +467,11 @@ const decode = (s) =>
     .replace(/&amp;/g, '&')
 const attr = (attrs, name) => attrs.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]
 /* A hidden element is not the page's words, unless it's a panel the reader opens by picking a tab or a chip (Use cases,
-   Who it's for, Every kind of): those carry data-llms="keep" and are read like the rest. */
-const hiddenFromWords = (attrs) => /\shidden(=|\s|$)/.test(attrs) && !/\sdata-llms="keep"/.test(attrs)
+   Who it's for, Every kind of): those carry data-llms="keep" and are read like the rest. A picture's invented example
+   rows (the scene desks: an inbox, a log, a dock) carry data-llms="skip": the page reads as the picture's caption, not
+   as log lines (the SEO council, 29 Nov 2026). */
+const hiddenFromWords = (attrs) =>
+  (/\shidden(=|\s|$)/.test(attrs) && !/\sdata-llms="keep"/.test(attrs)) || /\sdata-llms="skip"/.test(attrs)
 
 function textOf(html) {
   const main = html.match(/<main\b[^>]*>([\s\S]*)<\/main>/)?.[1] ?? html

@@ -71,6 +71,57 @@ obsession.on('email.received', async (e) => {
     },
   },
 
+  scene: {
+    who: 'Ivy, the support agent at Northpine',
+    note: '£240 refund sent once a person approved',
+    fleet: '25 agents · 31,000 emails a month',
+    rows: [
+      { at: '09:14:02', kind: 'email.received', text: 'Dana asks where order 4471 is · due Tuesday' },
+      { at: '09:14:41', kind: 'email.sent', text: 'Answered in 39 s · shipped Monday, arrives Thursday, tracking link' },
+      { at: '09:31:10', kind: 'email.received', text: 'Sam asks for £240 back on a damaged sofa · sent to #support with a draft' },
+      { at: '09:33:52', kind: 'email.sent', text: 'Priya said “Send it” · the reply went out in Sam’s own thread', tone: 'ok' },
+      { at: '18:00', kind: 'blueprint.result', text: '38 emails answered, 4 handed to a person · every thread kept' },
+    ],
+    caption: 'Dana answered in 39 seconds, and Sam’s refund waited for one yes. Northpine is an invented example.',
+    desk: {
+      clock: 'Tue 09:33',
+      value: { n: '38 of 42', label: 'answered with no person' },
+      tool: {
+        kind: 'mail',
+        brand: 'outlook',
+        app: 'Outlook · support@northpine.example',
+        folder: 'Inbox',
+        list: [
+          { from: 'Sam Okafor', subject: 'Damaged sofa, refund please', when: '09:31' },
+          { from: 'Dana Whitlock', subject: 'Where’s my order 4471?', when: '09:14' },
+          { from: 'Imran Qureshi', subject: 'Change my delivery address', when: '09:02' },
+          { from: 'Chloe Martin', subject: 'Do you ship to Ireland?', when: '08:47' },
+          { from: 'Nadia Petrova', subject: 'Re: Your order is on its way', when: '08:21' },
+        ],
+        open: {
+          from: 'Sam Okafor',
+          to: 'support@northpine.example',
+          subject: 'Damaged sofa, refund please',
+          body: 'The sofa arrived with a torn arm. I would like a refund of £240. Photos attached. Thanks, Sam',
+          when: '09:31',
+        },
+        reply: {
+          from: 'Northpine’s AI assistant',
+          body: 'Hi Sam, I’m sorry about the sofa. Your £240 refund is approved and goes back to your card today. I’m Northpine’s AI assistant, and my colleague Priya approved this.',
+          when: '09:33',
+        },
+      },
+      toast: {
+        from: 'Ivy',
+        title: 'Send Sam’s £240 refund reply?',
+        body: 'Refunds wait for a person. The draft confirms £240 for the damaged sofa and goes out in Sam’s own thread.',
+        no: 'Edit first',
+        ok: 'Send the reply',
+        done: 'Sent at 09:33',
+      },
+    },
+  },
+
   buyer: 'For developers shipping an AI agent that answers email, and the support and sales teams who run one.',
   unit: 'email answered',
   per: 'inbox',

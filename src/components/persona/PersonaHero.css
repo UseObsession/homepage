@@ -56,13 +56,16 @@
 /* The headline: each sentence on its own line, both in full ink. */
 .s-ph-h {
   margin: 0;
-  max-width: 21ch;
-  font: 600 clamp(36px, 5vw, 66px) / 1.04 var(--ob-font-sans);
+  /* Two wide lines, never a stacked pyramid (29 Nov 2026, Seun: "maybe two, not feel centered ... and stacked ... not
+     premium"): each sentence or clause is its own line and keeps to one row from tablet up. */
+  max-width: none;
+  font: 600 clamp(34px, 4.5vw, 62px) / 1.06 var(--ob-font-sans);
   letter-spacing: -0.045em;
   color: var(--ob-text);
   text-wrap: balance;
 }
 .s-ph-h-line { display: block; text-wrap: balance; }
+@media (min-width: 900px) { .s-ph-h-line { white-space: nowrap; } }
 
 .s-ph-sub {
   margin: 0;
