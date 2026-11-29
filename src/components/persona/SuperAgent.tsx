@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { pieceChips } from '../../content/blueprint-ui'
 import { catalog } from '../../content/catalog'
@@ -34,6 +34,8 @@ import './SuperAgent.css'
    Words: content/pages/home.ts (homeProblem.agent). */
 
 const REDUCE = '(prefers-reduced-motion: reduce)'
+/* Where the stage stacks (SuperAgent.css). */
+const PHONE = '(max-width: 960px)'
 const ORDER: SuperAgentFrame[] = ['alone', 'equipped', 'super', 'scale']
 const T = {
   alone: { fail: 400, failGap: 450, note: 1800, len: 4800 },
@@ -139,8 +141,80 @@ export function SuperAgent({ w }: { w: Words }) {
   const [from, setFrom] = useState<SuperAgentFrame>('alone')
   const [run, setRun] = useState(0)
   const root = useRef<HTMLDivElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
   const add = useRef<HTMLButtonElement>(null)
   const [aim, setAim] = useState<{ x: number; y: number } | null>(null)
+
+  /* Phones (the SEO council, 29 Nov 2026: the frames moved the page under the reader, a layout shift of 0.13 against
+     Google's 0.1). There the stage stacks the agent, its parts and the blueprints, so each frame is a different height.
+     There the parts and then the blueprints take turns in the space under the agent, and the stage holds the height of
+     the taller of the two, measured once per width on hidden copies (every part docked, every blueprint in); the fleet
+     sits over it, as on a desktop. */
+  /* The frames before a super agent are shorter than that held height, so on a phone their agent sits in the middle of
+     the stage, moved there with a transform, which never moves the page. */
+  const centre = () => {
+    const st = stage.current
+    if (!st) return
+    if (!window.matchMedia(PHONE).matches) return void st.style.removeProperty('--sa-y')
+    const cs = getComputedStyle(st)
+    let bottom = parseFloat(cs.paddingTop)
+    for (const c of Array.from(st.children) as HTMLElement[]) {
+      const s = getComputedStyle(c)
+      if (s.position === 'absolute' || s.display === 'none') continue
+      bottom = Math.max(bottom, c.offsetTop + c.offsetHeight)
+    }
+    const free = st.clientHeight - parseFloat(cs.paddingBottom) - bottom
+    st.style.setProperty('--sa-y', `${Math.max(0, Math.round(free / 2))}px`)
+  }
+  const chosenKey = v.chosen.join('')
+  useLayoutEffect(centre, [v.frame, v.lit, chosenKey])
+
+  useLayoutEffect(() => {
+    const st = stage.current
+    const box = root.current
+    if (!st || !box || !box.parentElement) return
+    const phone = window.matchMedia(PHONE)
+    let width = -1
+    const fit = () => {
+      if (!phone.matches) {
+        st.style.minHeight = ''
+        width = -1
+        return
+      }
+      if (box.clientWidth === width) return
+      width = box.clientWidth
+      const tall = (frame: SuperAgentFrame) => {
+        const ghost = document.createElement('div')
+        ghost.className = 'sa'
+        ghost.dataset.frame = frame
+        ghost.setAttribute('aria-hidden', 'true')
+        ghost.style.cssText = `position:absolute;top:0;left:0;width:${width}px;visibility:hidden;pointer-events:none`
+        const copy = st.cloneNode(true) as HTMLElement
+        copy.style.minHeight = ''
+        copy.querySelectorAll('.sa-piece').forEach((p) => p.classList.add('is-lit'))
+        copy.querySelectorAll('.sa-bp').forEach((p) => p.classList.add('is-in'))
+        ghost.appendChild(copy)
+        box.parentElement!.appendChild(ghost)
+        const h = copy.getBoundingClientRect().height
+        ghost.remove()
+        return h
+      }
+      st.style.minHeight = `${Math.ceil(Math.max(tall('equipped'), tall('super')))}px`
+      centre()
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(box)
+    phone.addEventListener('change', fit)
+    document.fonts?.ready.then(() => {
+      width = -1
+      fit()
+    })
+    return () => {
+      ro.disconnect()
+      phone.removeEventListener('change', fit)
+    }
+  }, [])
 
   useEffect(() => {
     const ok = !window.matchMedia(REDUCE).matches
@@ -323,7 +397,7 @@ export function SuperAgent({ w }: { w: Words }) {
         )}
       </div>
 
-      <div className="sa-stage">
+      <div ref={stage} className="sa-stage">
         {/* The agent, with its parts in orbit around it. */}
         <div className="sa-orbit">
           <svg className="sa-spokes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -428,7 +502,8 @@ export function SuperAgent({ w }: { w: Words }) {
                       </span>
                       <span className="sr-only">{w.toggle}</span>
                     </button>
-                    <Link className="sa-bp__open" to={`/blueprints/${b.slug}`} aria-label={`${w.open}: ${name}`} title={w.open}>
+                    <Link className="sa-bp__open" to={`/blueprints/${b.slug}`} title={w.open}>
+                      <span className="sr-only">{`${w.open}: ${name}`}</span>
                       <Chev />
                     </Link>
                   </div>
@@ -437,6 +512,9 @@ export function SuperAgent({ w }: { w: Words }) {
             })}
           </ul>
         </div>
+
+        {/* The ladder in words, outside the fleet, which is hidden from screen readers until its frame. */}
+        <p className="sr-only">{w.scale.steps.map((x) => `${x.n}: ${x.who}`).join('. ')}</p>
 
         {/* At scale: the same super agent as a fleet. */}
         <div className="sa-fleet" aria-hidden={frame !== 'scale'}>
@@ -455,7 +533,6 @@ export function SuperAgent({ w }: { w: Words }) {
             </ol>
             <p className="sa-fleet__line">{w.scale.line}</p>
             <p className="sa-fleet__built">{w.scale.built}</p>
-            <span className="sr-only">{w.scale.steps.map((x) => `${x.n}: ${x.who}`).join('. ')}</span>
           </div>
           <span className="sa-field" aria-hidden="true">
             {Array.from({ length: CELLS }, (_, k) => (

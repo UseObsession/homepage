@@ -316,11 +316,6 @@
   .tm-stab:not([aria-pressed='true']) .tm-stab__t { display: none; }
   .tm-rail__steps { flex-wrap: nowrap; gap: 2px; }
   .tm-nav:not(.tm-nav--next) { display: none; }
-  /* On a phone each screen keeps its own height: the others leave the flow instead of holding space. */
-  .tm-desk[data-step='0'] > .tm-win:not([data-k='0']),
-  .tm-desk[data-step='1'] > .tm-win:not([data-k='1']),
-  .tm-desk[data-step='2'] > .tm-win:not([data-k='2']),
-  .tm-desk[data-step='3'] > .tm-win:not([data-k='3']) { display: none; }
   .tm-nav--next { padding: 0 var(--ob-space-8); font-size: 0; gap: 0; }
   .tm-nav--next .tm-chev { width: 16px; height: 16px; }
   .tm-tab { grid-template-columns: 8px auto; min-height: 40px; padding: var(--ob-space-6) var(--ob-space-12); border-radius: var(--ob-radius-pill); }

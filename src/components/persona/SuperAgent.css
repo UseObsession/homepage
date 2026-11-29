@@ -345,15 +345,18 @@
   .sa-orbit { min-height: 0; display: grid; gap: var(--ob-space-16); }
   .sa-spokes { display: none; }
   .sa:is([data-frame='alone'], [data-frame='equipped']) .sa-shelf { display: none; }
-  .sa:is([data-frame='alone'], [data-frame='equipped']) .sa-orbit { translate: none; }
+  .sa-stage { align-content: start; }
+  .sa:is([data-frame='alone'], [data-frame='equipped']) .sa-orbit { translate: 0 var(--sa-y, 0px); }
   .sa-core { order: -1; position: relative; left: auto; top: auto; translate: none; justify-self: center; width: min(100%, 320px); }
   .sa-pieces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ob-space-8); }
   .sa-pieces li { position: static; width: auto; max-width: none; translate: none; }
   .sa-piece { max-width: none; border-radius: var(--ob-radius-lg); }
   .sa-pieces li:has(.sa-piece:not(.is-lit)) { display: none; }
-  .sa-fleet { position: static; display: none; grid-template-columns: minmax(0, 1fr); gap: var(--ob-space-24); padding: var(--ob-space-8) 0; background: none; }
-  .sa[data-frame='scale'] .sa-fleet { display: grid; }
-  .sa[data-frame='scale'] :is(.sa-orbit, .sa-shelf) { display: none; }
+  /* The fleet lies over the stage, which holds its tallest frame's height (SuperAgent.tsx), so no frame moves the page. */
+  .sa-fleet { grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--ob-space-24); padding: var(--ob-space-24) var(--ob-space-16); overflow: hidden; }
+  .sa[data-frame='scale'] :is(.sa-orbit, .sa-shelf) { visibility: hidden; }
+  /* Under the agent, its parts, then its blueprints in their place: the agent card already shows its own address and number. */
+  .sa:is([data-frame='super'], [data-frame='scale']) .sa-pieces { display: none; }
   .sa-field { gap: 6px; }
 }
 @media (max-width: 560px) {
