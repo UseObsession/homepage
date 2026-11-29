@@ -155,12 +155,20 @@ export const page: Page = {
   homeBlueprints: {
     /* 26 Nov 2026: the problem section already says "Not building agents? Pick a blueprint.", so this one names the types
        (nine since 29 Nov: Talk to customers split into Win, Chase and Answer). */
-    heading: 'Nine types of blueprints, one for each job AI agents do.',
+    /* 30 Nov 2026 (Seun: "the blueprint and this section combine ... no need for use case but add they can create their
+       own blueprint"): the teams section's heading and line lead the one blueprints section. */
+    heading: 'Your team defines the job. Obsession runs it, every day.',
     /* The one place Home defines a blueprint (26 Nov 2026, Seun: picture it as a package, the container idea). */
-    line: 'Each blueprint packages one job with the agent that does it, from one location to a million.',
+    line: 'Pick a blueprint or describe your own job, and results land where you already work.',
     unit: { one: 'blueprint', many: 'blueprints' },
     more: 'more',
     all: { label: 'Browse blueprints', to: '/blueprints' },
+    /* 30 Nov 2026 (James, on the nine-card grid: "if we need to highlight the high leverage variant, we can reduce/redo
+       this to link to those pages"): the three types that pay back first lead as cards; the other six are one row of
+       links to their pages. */
+    feature: 3,
+    others: 'Six more types',
+    own: { name: 'Your own blueprint', line: 'Describe any job in your own words, and we set it up as a blueprint that runs for you.', to: '/blueprints#your-own' },
     /* The clean n8n read (Obsession Clean Room, 27 to 28 Nov 2026): the job that pays first is answering every lead or
        reply within a minute and following up in the same thread until the person books, sold to sales teams and through
        agencies; then chasing what's owed (invoices, documents, portal updates); then prospects and competitors watched.

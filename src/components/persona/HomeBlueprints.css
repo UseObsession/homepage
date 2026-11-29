@@ -35,7 +35,7 @@
   margin: var(--ob-space-40) 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--ob-space-16);
 }
 .h-bp__card {
@@ -128,16 +128,7 @@
   .h-bp__item--more:hover { color: var(--ob-text); }
 }
 
-/* A last card alone on its row (the seventh type, 23 Nov 2026) runs the full width: its head and line on the left, its
-   blueprints in a row on the right, so the grid closes without a gap. */
-@media (min-width: 961px) {
-  .h-bp__card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto 1fr; column-gap: var(--ob-space-32, var(--ob-space-24)); }
-  .h-bp__card:last-child:nth-child(3n + 1) .h-bp__type,
-  .h-bp__card:last-child:nth-child(3n + 1) .h-bp__line { grid-column: 1; }
-  .h-bp__card:last-child:nth-child(3n + 1) .h-bp__list { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ob-space-24); border-top: 0; }
-  .h-bp__card:last-child:nth-child(3n + 1) .h-bp__item { border-bottom: var(--ob-border-hair) solid var(--ob-line-subtle, var(--ob-line)); }
-}
-@media (max-width: 960px) { .h-bp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .h-bp__card:last-child:nth-child(2n + 1) { grid-column: 1 / -1; } }
+@media (max-width: 1099px) { .h-bp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .h-bp__card:last-child:nth-child(2n + 1) { grid-column: 1 / -1; } }
 @media (max-width: 600px) {
   .h-bp__grid { grid-template-columns: minmax(0, 1fr); }
   .h-bp__head { align-items: flex-start; }
@@ -151,4 +142,29 @@
 @media (prefers-reduced-motion: no-preference) {
   .h-bp__grid[data-armed] > li { opacity: 0; }
   .h-bp__grid.is-in > li { animation: h-bp-rise 520ms var(--ob-ease-out) both calc(var(--i) * 100ms); }
+}
+
+/* 30 Nov 2026: three featured types, the reader's own blueprint, then the other six as one row of links. The whole card
+   links its type's page (the head link stretches over it); its first blueprints are named under the line. */
+.h-bp__grid .h-bp__card { grid-column: auto; grid-template-columns: none; grid-template-rows: auto auto 1fr; }
+.h-bp__type::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.h-bp__names { margin: 0; align-self: end; padding-top: var(--ob-space-12); border-top: var(--ob-border-hair) solid var(--ob-line-subtle, var(--ob-line)); font: var(--ob-type-caption); letter-spacing: var(--ob-type-caption-tracking); color: var(--ob-text-3); }
+.h-bp__card--own { border-style: dashed; border-color: var(--ob-line-strong); background: transparent; }
+.h-bp__card--own .h-bp__ic svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.h-bp__others { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ob-space-12) var(--ob-space-16); margin-top: var(--ob-space-24); }
+.h-bp__olbl { font: var(--ob-type-small); color: var(--ob-text-3); }
+.h-bp__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ob-space-8); }
+.h-bp__chip {
+  display: inline-flex; align-items: center; gap: var(--ob-space-8); min-height: 40px; padding: 0 var(--ob-space-12) 0 var(--ob-space-8);
+  border: var(--ob-border-hair) solid var(--ob-line); border-radius: var(--ob-radius-pill); background: var(--ob-surface);
+  font: var(--ob-type-small); color: var(--ob-text); text-decoration: none;
+  transition: border-color var(--ob-dur-base) var(--ob-ease-out), background-color var(--ob-dur-base) var(--ob-ease-out);
+}
+.h-bp__cic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--ob-radius-sm); background: rgba(var(--ob-tint-rgb), 0.06); color: var(--s-accent, var(--ob-text)); }
+.h-bp__cic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.h-bp__chip .h-bp__chev { color: var(--ob-text-3); }
+.h-bp__chip:focus-visible { outline: var(--ob-focus-width) solid var(--ob-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .h-bp__chip:hover { border-color: var(--ob-line-strong); background: rgba(var(--ob-tint-rgb), 0.05); }
+  .h-bp__chip:hover .h-bp__chev { translate: 3px 0; color: var(--ob-text); }
 }
