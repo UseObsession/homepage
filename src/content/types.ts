@@ -1423,10 +1423,11 @@ export type HomeBlueprints = {
   order: KitId[]
   lead: Partial<Record<KitId, string[]>>
   lines: Partial<Record<KitId, string>>
-  /* 30 Nov 2026 (James: "reduce/redo this to link to those pages"): how many types lead as cards; the rest sit as one row
-     of links under `others`. */
-  feature?: number
-  others?: string
-  /* The card for the reader's own job, after the featured types. */
-  own?: { name: string; line: string; to: string }
+  /* 30 Nov 2026 (Seun: "simplify ... the title is abstract ... make it interactive but smaller ... progressive
+     disclosure"): the section is one job picker. Each type is a job in plain words: its label in the list, then in its
+     panel the sentence, how far it scales, its first blueprints and the link to all of them (`allOf`, {n} is the count).
+     The last item is the reader's own job. */
+  jobs?: Partial<Record<KitId, { label: string; title: string; scale: string }>>
+  allOf?: string
+  own?: { label: string; title: string; line: string; cta: { label: string; to: string } }
 }
