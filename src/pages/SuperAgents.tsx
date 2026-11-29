@@ -14,6 +14,7 @@ import { prices } from '../content/prices'
 import { superAgentsPage as p, type Door, type Source, type WhatIf } from '../content/superAgents'
 import { scenesA } from '../content/superAgents/scenes-a'
 import { scenesB } from '../content/superAgents/scenes-b'
+import { sellerScene } from '../content/superAgents/scene-seller'
 import { signature } from '../content/superAgents/signature'
 import './SuperAgents.css'
 
@@ -250,6 +251,64 @@ function AtWork({ hid }: { hid: string }) {
   )
 }
 
+function Sellers() {
+  const s = p.sellers
+  return (
+    <div className="th-sell">
+      <ol className="th-built">
+        {s.built.map((b) => (
+          <li key={b.company}>
+            <b className="th-built__co">{b.company}</b>
+            <span className="th-built__what">{b.built}</span>
+            <span className="th-built__res">
+              {b.result} <Src s={b.source} />
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="th-built__note">{s.builtNote}</p>
+      <StageScene scene={sellerScene} ui={kitUi} place="Calder" />
+      <div className="th-org">
+        <header>
+          <h3 className="th-h3">{s.further.heading}</h3>
+          <p>{s.further.line}</p>
+        </header>
+        <ul className="th-roles">
+          {s.further.roles.map((r) => (
+            <li key={r.role} onPointerMove={glow}>
+              <b>{r.role}</b>
+              <span>{r.does}</span>
+              <span className="th-roles__kpi">{r.kpi}</span>
+            </li>
+          ))}
+        </ul>
+        <ul className="th-across">
+          {s.further.across.map((x) => (
+            <li key={x.name}>
+              <b>{x.name}</b>
+              <span>{x.line}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="th-further__side">
+          <p>{s.further.data}</p>
+          <p className="th-further__rules">{s.further.rules}</p>
+        </div>
+      </div>
+      <ol className="th-sell__scale">
+        {s.scale.map((x) => (
+          <li key={x.n}>
+            <b>{x.n}</b>
+            <span>{x.who}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="th-prose">{s.north}</p>
+      <p className="th-when">{s.when}</p>
+    </div>
+  )
+}
+
 function Ladder() {
   const l = p.ladder
   const bp = signature.persona.blueprints
@@ -471,7 +530,14 @@ export function SuperAgents() {
         </div>
       </section>
 
-      <section className="s-section th-sec" data-tone="alt" id="ladder" aria-labelledby={`${hid}-7`}>
+      <section className="s-section th-sec" data-tone="alt" id="sellers" aria-labelledby={`${hid}-s`}>
+        <div className="s-wrap s-wrap--wide">
+          <Head id={`${hid}-s`} heading={p.sellers.heading} line={p.sellers.line} />
+          <Sellers />
+        </div>
+      </section>
+
+      <section className="s-section th-sec" id="ladder" aria-labelledby={`${hid}-7`}>
         <div className="s-wrap">
           <Head id={`${hid}-7`} heading={p.ladder.heading} line={p.ladder.line} />
           <Ladder />

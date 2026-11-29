@@ -19,7 +19,7 @@ export type ArtSpec =
   | { kind: 'sides'; title: string; rows: { name: string; who: string; nodes: string[]; links: string[]; lit?: number; ours?: boolean }[]; foot?: string }
 
 /* The thesis's real-world pictures an article can place (components/blog/DeskBlock.tsx): the signature, or a what if desk. */
-export type DeskId = 'signature' | 'ashby' | 'ramp' | 'toast' | 'lemonade' | 'duolingo' | 'andela' | 'waystar' | 'gorgias'
+export type DeskId = 'signature' | 'seller' | 'ashby' | 'ramp' | 'toast' | 'lemonade' | 'duolingo' | 'andela' | 'waystar' | 'gorgias'
 
 export type BlogBlock =
   | { kind: 'p'; text: string }

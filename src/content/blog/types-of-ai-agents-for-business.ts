@@ -276,6 +276,8 @@ export const post: BlogPost = {
 
     { kind: 'desk', desk: 'signature', caption: 'An illustration. One super agent with its own inbox, number, browser and sandbox, under one persona, doing one job over two days. Larkfield and Northwind are examples.' },
 
+    { kind: 'p', text: 'The role growing fastest is the agent beside each seller. Ramp switched off its AI SDR in December 2025 and gave its own reps agents instead ([Unify’s Ramp teardown](https://www.unifygtm.com/the-jump/ramp-teardown)), and Vercel, LangChain, Deel, SafetyCulture and Zapier built their own ([a study of 11 growth-stage companies](https://www.thesignal.club/p/9-lessons-from-11-growth-stage-companies)). On one agent, Win every lead answers each new lead, Answer every customer catches every reply to the rep’s campaigns, and Chase until it’s done keeps each thread going until the buyer books or says no. It writes the recap after the call and keeps the CRM current, and the rep approves what goes to a buyer.' },
+
     { kind: 'h2', id: 'firm', text: 'A whole firm on blueprints: one owner, many specialist agents' },
     {
       kind: 'p',
@@ -362,6 +364,8 @@ export const post: BlogPost = {
   ],
 
   sources: [
+    { title: 'Ramp teardown', publisher: 'Unify', url: 'https://www.unifygtm.com/the-jump/ramp-teardown' },
+    { title: '9 lessons from 11 growth-stage companies', publisher: 'The Signal', url: 'https://www.thesignal.club/p/9-lessons-from-11-growth-stage-companies', date: '2026-03-19' },
     {
       title: 'Artificial Intelligence: A Modern Approach, 4th US edition',
       publisher: 'Stuart Russell and Peter Norvig',

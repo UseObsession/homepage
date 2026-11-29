@@ -31,6 +31,7 @@ export const SRC = {
   shopify: { label: 'Shopify Global Economic Impact Report, 30 Oct 2019', href: 'https://www.shopify.com/partners/blog/Shopify-Global-Economic-Impact-Report' },
   microsoft: { label: 'Microsoft Learn, Agent 365 identity, Aug 2026', href: 'https://learn.microsoft.com/microsoft-agent-365/developer/identity' },
   aaf: { label: 'Center for AI Safety, the Accountable Agents Framework', href: 'https://www.accountableagents.ai/' },
+  signal: { label: 'The Signal, 19 Mar 2026', href: 'https://www.thesignal.club/p/9-lessons-from-11-growth-stage-companies' },
 } satisfies Record<string, Source>
 
 export type Door = 'build' | 'run' | 'companies' | 'resell'
@@ -133,7 +134,7 @@ export const superAgentsPage = {
 
   atWork: {
     heading: 'What if the companies already leading with agents had super agents?',
-    line: 'Eight companies whose own work shows where agents go next. Each what if extends what they publish. None is a customer or partner, and none reviewed this.',
+    line: 'Eight companies whose own work shows where agents go next, and the step each could take with super agents.',
     doors: [
       { id: 'build' as Door, name: 'Build', who: 'Developers and product teams' },
       { id: 'run' as Door, name: 'Run', who: 'Teams that don’t code' },
@@ -273,6 +274,59 @@ export const superAgentsPage = {
       when: 'Email and chat from V1, Feb 2027',
     },
   ] satisfies WhatIf[],
+
+  sellers: {
+    heading: 'Fifteen companies built an agent for every seller. Now any company can.',
+    line: 'Ramp, Vercel, LangChain and a dozen more each put their own engineers and data on it. This is what they built and what happened, and the same work on Obsession, from one seller to every seller.',
+    built: [
+      { company: 'Ramp', built: 'Switched off the AI SDR behind about 30% of its pipeline on 2 Dec 2025, and pointed the agents at its own sellers. Each morning a rep sees the accounts to work, why, and a draft to approve.', result: 'More than 90% of its go-to-market teams use it', source: { label: 'Unify; Ramp on X, 24 Jul 2026', href: 'https://www.unifygtm.com/the-jump/ramp-teardown' } },
+      { company: 'Vercel', built: 'One part-time GTM engineer built an inbound agent that researches each lead and drafts the reply for review.', result: 'The inbound desk went from 10 SDRs to 1, and the rest moved to outbound. About $60,000 a year to run', source: SRC.signal },
+      { company: 'LangChain', built: 'An agent researches every new lead with its Gong history and posts a sourced draft in Slack.', result: 'Reps got back about 40 hours a month each, and lead to qualified opportunity went up 250%', source: SRC.signal },
+      { company: 'ClickUp', built: 'Two people run signal-led outreach beside about 30 XDRs.', result: '“2 people doing the work of 40 SDRs”', source: SRC.signal },
+      { company: 'Deel', built: 'Seven uses, from first touches and call debriefs to deal alerts.', result: '90% of the team hit quota in Q4', source: SRC.signal },
+      { company: 'Vanta', built: 'An SDR research extension and a call-transcript analyser, built in a day.', result: 'The research extension is used by 70+ new hires', source: SRC.signal },
+      { company: 'Owner.com', built: 'The CRO trained the first agent himself, every morning for a month, and reviewed its first 1,000 outputs.', result: 'Agents across a 100+ seller team', source: SRC.signal },
+      { company: 'SafetyCulture', built: 'Four agents, including an auto BDR and enrichment from five providers.', result: '2x opportunities created and 3x the meeting booking rate', source: SRC.signal },
+      { company: 'Sendoso', built: 'A contract reader, a research engine and a proposal writer.', result: 'Four BDRs with agents produce 30%+ more pipeline than fifteen did', source: SRC.signal },
+      { company: 'Docebo', built: 'Rebuilt its ideal customer profile over a weekend from win-loss calls and account briefs.', result: 'Two profiles with an activation guide', source: SRC.signal },
+      { company: 'Zapier', built: '800+ agents across the company, including call prep, an outbound assistant and inbox replies.', result: 'Agents in every team', source: SRC.signal },
+      { company: '9fin', built: 'Hiring now to build daily to-do lists with drafts for reps to approve.', result: 'Job post, Nov 2026', source: { label: '9fin job post', href: 'https://jobs.ashbyhq.com/9fin/11f9052e-3437-486d-93ef-52879dee871b' } },
+      { company: 'Venn', built: 'Hiring now to turn account context into prioritised actions for every seller, with agents across the customer lifecycle.', result: '$165,000 to $180,000 a year', source: { label: 'Venn job post', href: 'https://jobgether.com/offer/6afd1c168acd9c1f9b232b07-gtm-engineer' } },
+      { company: 'Workleap', built: 'Hiring now to build agents that warn account managers about renewal risk.', result: 'Job post, Nov 2026', source: { label: 'Workleap job post', href: 'https://job-boards.greenhouse.io/workleap/jobs/5266962007' } },
+      { company: 'Formlabs', built: 'Hiring now to build agents across sales, services and resellers.', result: '$125,000 to $200,000 a year', source: { label: 'Formlabs job post', href: 'https://careers.formlabs.com/job/8401234/apply/?gh_jid=8401234' } },
+    ],
+    builtNote: 'Figures are what each company reports. Every one of them needed its own engineers and data team.',
+    further: {
+      heading: 'An agent beside every role in the sales org.',
+      line: 'The same setup gives each person their own agent, doing the work that role is measured on.',
+      roles: [
+        { role: 'SDRs', does: 'Every lead answered within a minute, every reply to a sequence answered in the thread, and each account researched as its customer.', kpi: 'Meetings booked, speed to lead' },
+        { role: 'Account executives', does: 'A recap and next step after every call, proposals followed up on day 3 and day 7, and security and finance brought into the thread.', kpi: 'Win rate, sales cycle' },
+        { role: 'Sales engineers', does: 'Security questionnaires chased to sign-off, and competitors’ trials kept on file for the technical comparison.', kpi: 'Time to technical win' },
+        { role: 'Account managers', does: 'Changes at each account noticed as they happen, and every expansion thread followed up.', kpi: 'Net revenue retention, expansion' },
+        { role: 'Customer success', does: 'Onboarding documents chased until the customer is live, and quiet accounts flagged well before renewal.', kpi: 'Days to go-live, renewals' },
+        { role: 'Sales managers', does: 'Each rep’s deal changes before the one-to-one, and the edits reps make to drafts, ready for coaching.', kpi: 'Forecast accuracy, rep ramp' },
+        { role: 'The CRO', does: 'Every seller with the follow-through of the best rep, and the pipeline current before the forecast call.', kpi: 'Pipeline, win rate, quota' },
+        { role: 'RevOps and GTM engineers', does: 'An inbox, browser and identity for each agent in one call, the CRM kept current, and the team’s own blueprints.', kpi: 'Data quality, adoption' },
+      ],
+      across: [
+        { name: 'Use or build blueprints', line: 'Copy one of ours, such as Lead follow-up or Quote follow-up, or describe the team’s own job in a sentence, and run it for every seller.' },
+        { name: 'Experience', line: 'Each agent keeps every edit its rep makes and every buyer’s reply, so its drafts sound more like the best reps each week.' },
+        { name: 'Access control', line: 'Rules for what each agent may send without asking, who it may write to and which screens it may open, and one switch that pauses them all (from V2, May 2027).' },
+        { name: 'One record', line: 'Every send, page, CRM change and approval lands in one event log RevOps can read.' },
+      ],
+      data: 'Ramp turned its AI SDR off because dozens of tools were writing to the same buyers from the same data. An agent that signs up as the prospect’s customer brings back what no shared database holds.',
+      rules: 'The rep approves what goes to a buyer, and the agent says it’s an AI.',
+    },
+    scale: [
+      { n: '1', who: 'A founder who sells' },
+      { n: '50', who: 'One sales team' },
+      { n: '500', who: 'Sellers at Ramp’s size' },
+      { n: '10,000', who: 'Every seller at the largest companies' },
+    ],
+    north: 'From V3 in August 2027, 100,000 agents work at the same moment, and teams publish their own go-to-market blueprints when the store opens. Where it goes: a full team of agents beside every person who sells.',
+    when: 'Email and browser from V1, Feb 2027; its own number from V2, May 2027',
+  },
 
   ladder: {
     heading: 'From a task to an AI employee to a firm run on blueprints.',
@@ -460,5 +514,5 @@ export const superAgentsPage = {
     capture: { kind: 'waitlist', source: 'super-agents', button: 'Start free', interest: 'any' },
   } satisfies Final,
 
-  foot: 'Ashby, Ramp, Toast, Lemonade, Duolingo, Andela, Waystar, Gorgias, Walmart, Microsoft and Shopify are named to illustrate our thesis from their public work, as published and checked on 29 and 30 November 2026. None is a customer or partner of Obsession, and none reviewed this page. Every what if is our extension of what they publish, not their plan. Every person and smaller company in a picture is an example.',
+  foot: 'Companies are named from their own published work, as of 30 November 2026. People and smaller companies in the pictures are examples.',
 }

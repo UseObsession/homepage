@@ -143,6 +143,9 @@ export const post: BlogPost = {
       text: 'At a million locations the same design is a million small teams, each costing nothing while it sleeps. We think this is where the ladder ends: every business, from one kitchen to a company running millions of agents, with a team of its own.',
     },
     { kind: 'desk', desk: 'ramp', caption: 'What if · illustration. Ramp is named from its public work; every person, company and number inside is invented. Nothing here is a Ramp screen, and Ramp is not a customer or partner.' },
+    { kind: 'p', text: 'Ramp went the other way first. It ran an AI SDR that brought in about 30% of its pipeline for years, then [switched it off on 2 December 2025](https://www.unifygtm.com/the-jump/ramp-teardown), because dozens of tools were writing to the same buyers from the same data. It kept the agents and pointed them at its own sellers. Over 90% of its go-to-market teams now use them, [they report](https://x.com/ParthGujare_/status/2080716441041465427). Vercel, LangChain, ClickUp, Deel, Vanta, Owner.com, SafetyCulture, Sendoso, Docebo and Zapier built the same thing for their own teams ([a study of 11 growth-stage companies](https://www.thesignal.club/p/9-lessons-from-11-growth-stage-companies)). Vercel’s inbound desk went from 10 SDRs to 1, and LangChain’s reps got back about 40 hours a month each. The task became a role: one agent working beside each person who sells.' },
+    { kind: 'p', text: 'Every one of them needed its own engineers and data. With [Obsession](/super-agents), any company gives every seller an agent with its own inbox and browser, and its own number from V2 in May 2027. It catches every reply, brings the CFO into the thread, writes the recap after the call, keeps the CRM current and learns from every edit the rep makes. The rep approves what goes to a buyer. The same setup runs beside one founder who sells or 10,000 sellers.' },
+    { kind: 'desk', desk: 'seller', caption: 'An agent beside every seller.' },
     { kind: 'h2', id: 'services', text: 'The bigger prize is services, not software' },
     {
       kind: 'p',
@@ -294,6 +297,9 @@ export const post: BlogPost = {
     },
   ],
   sources: [
+    { title: 'Ramp teardown', publisher: 'Unify', url: 'https://www.unifygtm.com/the-jump/ramp-teardown' },
+    { title: 'Ramp Revenue', publisher: 'Parth Gujare on X', url: 'https://x.com/ParthGujare_/status/2080716441041465427', date: '2026-07-24' },
+    { title: '9 lessons from 11 growth-stage companies', publisher: 'The Signal', url: 'https://www.thesignal.club/p/9-lessons-from-11-growth-stage-companies', date: '2026-03-19' },
     { title: 'Agent adoption: the IT industry’s next great inflection point', publisher: 'IDC', url: IDC, date: '2025-12-10' },
     { title: 'All in on Agents', publisher: 'Walmart Global Tech', url: WALMART, date: '2025-07-24' },
     { title: 'Ramp launches AP agents', publisher: 'Ramp', url: RAMP, date: '2025-10-07' },

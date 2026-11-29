@@ -322,6 +322,8 @@ export const post: BlogPost = {
         '), against Shopify’s own revenue of just over $1.5 billion. The people who built on Shopify earned several times what Shopify did, and blueprints open the same chance to anyone who knows a job well.',
     },
 
+    { kind: 'p', text: 'The one sales teams ask about most is an agent beside every seller. Ramp, Vercel, LangChain, Deel and Zapier each built one for their own reps, with their own engineers ([Unify’s Ramp teardown](https://www.unifygtm.com/the-jump/ramp-teardown); [a study of 11 growth-stage companies](https://www.thesignal.club/p/9-lessons-from-11-growth-stage-companies)). Built on Obsession, each seller’s agent has its own inbox and browser, catches every reply, brings the rest of the buying group into the thread and keeps the CRM current, and the rep approves each send. One founder who sells or 10,000 sellers, on the same setup.' },
+
     {
       kind: 'cta',
       text: 'Give the agent you have its own inbox, phone number and browser under one identity. Free plan, no credit card.',
@@ -388,6 +390,8 @@ export const post: BlogPost = {
   ],
 
   sources: [
+    { title: 'Ramp teardown', publisher: 'Unify', url: 'https://www.unifygtm.com/the-jump/ramp-teardown' },
+    { title: '9 lessons from 11 growth-stage companies', publisher: 'The Signal', url: 'https://www.thesignal.club/p/9-lessons-from-11-growth-stage-companies', date: '2026-03-19' },
     { title: 'Membership plans', publisher: 'Genspark', url: GENSPARK_PLANS, date: '2026-11-30' },
     { title: 'Call For Me', publisher: 'Genspark', url: GENSPARK_CALL, date: '2026-11-30' },
     { title: 'Pricing', publisher: 'ClickUp', url: CLICKUP_PRICING, date: '2026-11-30' },
