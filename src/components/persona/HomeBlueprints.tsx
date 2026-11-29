@@ -19,7 +19,8 @@ import './HomeBlueprints.css'
    each leads with and the card lines follow the clean n8n read (what builders build most and buyers pay for first).
    30 Nov 2026 (James: "reduce/redo this to link to those pages"; Seun: combine it with the teams section, and add that
    readers can make their own blueprint): the three types that pay back first lead as cards, each naming its first
-   blueprints; a card for the reader's own blueprint follows; the other six types are one row of links to their pages. */
+   blueprints; a card for the reader's own blueprint follows; the other six types are one row of links to their pages. Later the same day (Seun: the names alone read abstract) each
+   of the six is the job it does, with how far it scales, and its type's name under it. */
 
 const SHOW = 3
 const nameOf = Object.fromEntries(catalog.recipes.map((r) => [r.slug, r.name]))
@@ -102,19 +103,25 @@ export function HomeBlueprints({ words, id, tone }: { words: Words; id?: string;
 
         {rest.length > 0 && (
           <nav className="h-bp__others" aria-label={words.others}>
-            <span className="h-bp__olbl">{words.others}</span>
-            <ul className="h-bp__chips">
-              {rest.map((k) => (
-                <li key={k.id} data-reader={k.reader}>
-                  <Link className="h-bp__chip" to={k.path}>
-                    <span className="h-bp__cic" aria-hidden="true">
-                      <PersonaGlyph name={k.icon} />
-                    </span>
-                    {k.name}
-                    <Chev className="h-bp__chev" />
-                  </Link>
-                </li>
-              ))}
+            <p className="h-bp__olbl">{words.others}</p>
+            <ul className="h-bp__jobs">
+              {rest.map((k) => {
+                const j = words.jobs?.[k.id]
+                return (
+                  <li key={k.id} data-reader={k.reader}>
+                    <Link className="h-bp__job" to={k.path}>
+                      <span className="h-bp__cic" aria-hidden="true">
+                        <PersonaGlyph name={k.icon} />
+                      </span>
+                      <span className="h-bp__jw">
+                        <span className="h-bp__jt">{j?.title ?? k.name}</span>
+                        <span className="h-bp__jm">{j ? `${k.name} · ${j.scale}` : (words.lines[k.id] ?? k.line)}</span>
+                      </span>
+                      <Chev className="h-bp__chev" />
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
         )}

@@ -1427,6 +1427,9 @@ export type HomeBlueprints = {
      of links under `others`. */
   feature?: number
   others?: string
+  /* 30 Nov 2026 (Seun: the type names alone read abstract): each of the other types as the job it does, in the buyer's
+     words, with how far it scales. The type's name stays under it as the link's label. */
+  jobs?: Partial<Record<KitId, { title: string; scale: string }>>
   /* The card for the reader's own job, after the featured types. */
   own?: { name: string; line: string; to: string }
 }

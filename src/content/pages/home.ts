@@ -167,7 +167,17 @@ export const page: Page = {
        this to link to those pages"): the three types that pay back first lead as cards; the other six are one row of
        links to their pages. */
     feature: 3,
-    others: 'Six more types',
+    /* 30 Nov 2026 (Seun: "its confusing ... those names we chose seem abstract ... show scale ... how it flows with the
+       rest of the copy"): the other six types as the jobs they do, each with how far it scales. */
+    others: 'Six more jobs Obsession runs, at any scale',
+    jobs: {
+      portals: { title: 'Every portal you log into, checked before 9am', scale: '1 portal or 1,000' },
+      watch: { title: 'Competitors’ prices, offers and emails, watched every morning', scale: '5 competitors or 5,000' },
+      buy: { title: 'Supplies reordered, trips booked and every receipt matched', scale: '10 orders a month or 10,000' },
+      build: { title: 'An inbox, a number and a browser for every user of your app', scale: '1 user or 100 million' },
+      test: { title: 'Your sign-up and AI agent tested as a new customer, after every release', scale: '1 site or 10,000' },
+      train: { title: 'Your AI agents scored on real tasks, every night', scale: '1 agent or 100,000' },
+    },
     own: { name: 'Your own blueprint', line: 'Describe any job in your own words, and we set it up as a blueprint that runs for you.', to: '/blueprints#your-own' },
     /* The clean n8n read (Obsession Clean Room, 27 to 28 Nov 2026): the job that pays first is answering every lead or
        reply within a minute and following up in the same thread until the person books, sold to sales teams and through
