@@ -333,7 +333,7 @@ export const page: Page = {
        job." The title and description keep the searched words (api for ai agents, mcp). */
     headline: 'The toolkit for AI agents. One API, one bill.',
     /* 26 Nov 2026 (the copy plan): the engineering buyer's win first, in the home page's own count of vendors. */
-    sub: 'Every agent gets its own inbox, phone number, messaging, browser and sandbox under one identity. One key replaces five vendors. Call it from code, or from your agent over MCP.',
+    sub: 'One API for AI agents gives every agent its own inbox, phone number, messaging, browser and sandbox under one identity. One key replaces five vendors. Call it from code, or from your agent over MCP.',
     capture: { ...access, source: 'developers-hero' },
     secondary: { label: 'See pricing', to: '/pricing' },
     /* The small line under the form, from content/prices.ts. */

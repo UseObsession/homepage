@@ -85,15 +85,16 @@ export const page: Page = {
     /* 29 Nov 2026 (Seun: "the seo for We turn AI agents into super agents"): "ai super agent", "ai super agents" and "super ai
        agent" are searched (Google suggestions, US and UK, _research/seo/super-agents-29nov/), so the title carries them with the
        pieces people type. The H1 is the brand line. */
-    title: 'Obsession: AI super agents with an inbox, phone and browser',
+    title: 'AI super agents: inbox, phone number and browser · Obsession',
     description:
-      'We turn AI agents into super agents: each gets its own inbox, phone number and browser on one API and one bill, and blueprints for any job.',
+      'We turn AI agents into super agents: each gets its own inbox, phone number and browser on one API and one bill. Build with the API or pick a blueprint.',
     /* The sentence AI assistants quote. Its first sentence opens the first answer below (scripts/prerender.mjs). */
     /* Its first sentence must be on the page (scripts/prerender.mjs): since Home's questions went (23 Nov 2026), it opens
        with the headline's first line. */
     answer:
-      'We turn AI agents into super agents, equipped for any job. Obsession gives every agent its own inbox, phone number and browser, plus messaging and a sandbox, through one API and one bill. Developers build on the pieces; every other team picks a blueprint, and Obsession runs the job. Every email, text, call and page lands in your event log.',
-    ogLine: 'We turn AI agents into super agents, equipped for any job.',
+      'We turn AI agents into super agents, equipped for any job. Obsession is the toolkit for AI agents: every agent gets its own inbox, phone number and browser, plus messaging and a sandbox, through one API and one bill. Developers build on the pieces; every other team picks a blueprint, and Obsession runs the job. Every email, text, call and page lands in your event log.',
+    /* The share card's second line, under the headline, so the two never repeat. */
+    ogLine: 'An inbox, a phone number and a browser for every agent.',
     ogImage: '/og/home.png',
   },
 
