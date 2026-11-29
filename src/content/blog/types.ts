@@ -18,6 +18,9 @@ export type ArtSpec =
      it faces (links name each step). `lit` fills the node the post is about; `ours` raises its row. */
   | { kind: 'sides'; title: string; rows: { name: string; who: string; nodes: string[]; links: string[]; lit?: number; ours?: boolean }[]; foot?: string }
 
+/* The thesis's real-world pictures an article can place (components/blog/DeskBlock.tsx): the signature, or a what if desk. */
+export type DeskId = 'signature' | 'seller' | 'ashby' | 'ramp' | 'toast' | 'lemonade' | 'duolingo' | 'andela' | 'waystar' | 'gorgias'
+
 export type BlogBlock =
   | { kind: 'p'; text: string }
   /* A section. Its text is also its name in the article's side contents, so it stays short and plain. `compare` marks
@@ -43,6 +46,8 @@ export type BlogBlock =
   /* The quiet link back to the product: a recipe or page that does what the post describes. */
   | { kind: 'cta'; text: string; to: string; label: string }
   /* An illustration (ArtSpec), on the article's wide measure, with its caption. */
+  /* A real-world picture from the super agent thesis, on the article's wide measure (DeskBlock.tsx). */
+  | { kind: 'desk'; desk: DeskId; caption: string }
   | { kind: 'art'; art: ArtSpec; caption: string; real?: boolean } // real: the figures are real (sourced or from the index), so the tag reads Real data, not Example
 
 export type BlogPost = {

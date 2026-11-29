@@ -7,6 +7,7 @@ import { blogPage, resourcesPage, useCasesPage } from './resources'
 import { SITE, absolute, cleanPath } from './paths'
 import { lookupPage } from './pages/lookup'
 import { noCodePage } from './noCode'
+import { superAgentsPage } from './superAgents'
 import { pieces } from './pieces'
 import { kits } from './kits'
 import { cases, teams } from './teams'
@@ -24,6 +25,7 @@ export type PageKind =
   | 'audience'
   | 'developers'
   | 'no-code'
+  | 'thesis'
   | 'compare'
   | 'verify'
   | 'recipes'
@@ -182,6 +184,16 @@ export const entries: Entry[] = [
     line: firstSentence(noCodePage.hero.sub),
     faq: noCodePage.faq,
     source: 'src/content/noCode.ts',
+  },
+  /* The super agent thesis (content/superAgents/index.ts, 30 Nov 2026): the whole argument, from the term to the north star. */
+  {
+    kind: 'thesis',
+    meta: ogFor(superAgentsPage.meta),
+    name: crumbName(superAgentsPage.meta, 'Super agents'),
+    headline: superAgentsPage.hero.headline,
+    line: firstSentence(superAgentsPage.hero.sub),
+    faq: superAgentsPage.faq,
+    source: 'src/content/superAgents/index.ts',
   },
   /* What each piece costs (content/pricing.ts): its own words, not a Page, like the lookup. Its share card's line is
      its own `line`, and its questions are FAQPage. */

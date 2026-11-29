@@ -379,6 +379,7 @@ export const post: BlogPost = {
   ],
 
   related: [
+    '/super-agents',
     '/email',
     '/phone',
     '/browser',

@@ -35,6 +35,7 @@ const Sales = page('Sales')
 const Marketing = page('Marketing')
 const Developers = page('Developers')
 const NoCode = page('NoCode')
+const SuperAgents = page('SuperAgents')
 const Verify = page('Verify')
 const Recipes = page('Recipes')
 const Recipe = page<{ slug: string }>('Recipe')
@@ -85,6 +86,7 @@ const PAGES: Record<string, LazyPage> = {
   '/marketing': Marketing,
   '/developers': Developers,
   '/no-code': NoCode,
+  '/super-agents': SuperAgents,
   '/verify': Verify,
   '/blueprints': Recipes,
   '/resources': Resources,
@@ -408,6 +410,7 @@ export function AppRoutes() {
         <Route path="glossary/:slug" element={<ReferenceRoute base="glossary" />} />
         <Route path="developers" element={<Developers />} />
         <Route path="no-code" element={<NoCode />} />
+        <Route path="super-agents" element={<SuperAgents />} />
         <Route path="blueprints" element={<Recipes />} />
         <Route path="blueprints/:slug" element={<RecipeRoute />} />
         {/* Recipes were renamed blueprints (21 Nov 2026); the host answers the old addresses with a 301 first. */}

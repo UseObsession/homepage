@@ -45,6 +45,8 @@ export const blogTopics: BlogTopic[] = [
     reader: 'developers',
     picks: ['ai-agent-infrastructure-stack', 'best-tools-for-ai-agents', 'best-mcp-servers'],
     slugs: [
+      'types-of-ai-agents-for-business',
+      'best-ai-super-agents',
       'ai-agent-infrastructure-stack',
       'best-tools-for-ai-agents',
       'best-mcp-servers',
@@ -160,6 +162,8 @@ export const blogTopics: BlogTopic[] = [
     reader: 'founders',
     picks: ['ai-agent-business-ideas', 'best-ai-agent-builders', 'how-to-make-money-with-ai-agents'],
     slugs: [
+      'future-of-ai-agents',
+      'service-as-software',
       'ai-agent-business-ideas',
       'best-ai-agent-builders',
       'how-to-make-money-with-ai-agents',

@@ -205,6 +205,7 @@ const menus = {
     label: 'Resources',
     button: 'Resources menu',
     items: [
+      { label: 'Super agents', line: 'Our thesis: equip an agent, then give it the job', to: '/super-agents' },
       { label: 'Sample data', line: 'One real store run, every event end to end', to: '/sample-output' },
       { label: 'Use cases', line: 'Every job by industry and size, from one agent to ten million', to: '/use-cases' },
       ...(catalog.blogLive ? [{ label: 'Blog', line: 'Guides and research', to: '/blog' }] : []),

@@ -3,6 +3,7 @@ import type { BlogBlock } from '../../content/blog/types'
 import { blogUi } from '../../content/resources'
 import { AppScreen } from '../AppScreen'
 import { Art } from './Art'
+import { DeskBlock } from './DeskBlock'
 import { FaqList } from '../sections/Faq'
 import { drawnFor } from '../workspace'
 import { Inline } from './Inline'
@@ -207,6 +208,8 @@ function Block({ b }: { b: BlogBlock }) {
           </p>
         </aside>
       )
+    case 'desk':
+      return <DeskBlock desk={b.desk} />
     case 'art':
       return (
         <figure className="s-art-ill s-art-wide">

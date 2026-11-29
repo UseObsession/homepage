@@ -164,6 +164,7 @@ export const ref: ReferencePage = {
     { title: 'Super agent', publisher: 'Yellow.ai docs', url: 'https://docs.yellow.ai/docs/platform_concepts/AIAgent/super-agent', date: '2026-11-26' },
   ],
   related: [
+    '/super-agents',
     '/',
     '/personas',
     '/blueprints',

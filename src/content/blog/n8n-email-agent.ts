@@ -206,6 +206,7 @@ export const post: BlogPost = {
   ],
 
   related: [
+    '/super-agents',
     '/email',
     'best-email-api-for-ai-agents',
     'mcp-server-email',

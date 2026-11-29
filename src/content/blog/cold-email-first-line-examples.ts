@@ -501,7 +501,7 @@ export const post: BlogPost = {
     { title: 'Pricing', publisher: 'Exa', url: EXA_PRICING },
   ],
 
-  related: ['/use-cases/ai-sdr', 
+  related: ['/use-cases/ai-sdr', '/use-cases/ai-agents-for-sales-teams', 
     'buying-signals-examples',
     'sales-business-case-template',
     'clay-custom-signals',

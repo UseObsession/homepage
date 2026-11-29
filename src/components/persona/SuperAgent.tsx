@@ -19,7 +19,7 @@ import './SuperAgent.css'
    One agent, Juno, in four frames:
    1. On its own: it can plan, write and decide; nothing else is there, and the event log shows the work it can't do.
    2. Equipped by Obsession: seven parts dock around it one by one (email, phone, messaging, browser, sandbox, event log,
-      memory), each joined to it by a spoke; its own address and number fill in.
+      experience), each joined to it by a spoke; its own address and number fill in.
    3. A super agent: a pointer presses "Add all to Juno" and three blueprints from three types light in their colours and
       charge its ring. Each card is also a switch: the reader adds one, two or all three, and the ring, the glow, the
       status and the event log follow the choice, with a boost each time a job is added.

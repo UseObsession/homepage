@@ -704,7 +704,7 @@ export const page: Page = {
         { piece: 'browser', name: 'Browser', what: 'Stays signed in to portals', to: '/browser' },
         { piece: 'sandbox', name: 'Sandbox', what: 'Runs the code it writes', to: '/sandbox' },
         { piece: 'personas', name: 'Event log', what: 'Every action, with the original', to: '/personas' },
-        { icon: 'retry', name: 'Memory', what: 'Learns from every job and improves itself', to: '/blog/long-running-ai-agents' },
+        { icon: 'retry', name: 'Experience', what: 'Learns from every job and improves itself', to: '/blog/long-running-ai-agents' },
       ],
       blueprintsLabel: 'Blueprints',
       add: 'Add all to Juno',
