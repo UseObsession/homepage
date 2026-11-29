@@ -666,7 +666,7 @@ export const page: Page = {
       ],
       name: 'Juno',
       role: 'AI agent · Larkfield',
-      status: { alone: 'Can’t act on its own', equipped: 'Ready for work', super: 'Super agent · 3 jobs running' },
+      status: { alone: 'Can’t act on its own', equipped: 'Equipped · ready for work', super: 'Super agent · 3 jobs running' },
       think: { label: 'Thinks', items: ['Plans', 'Writes', 'Decides'] },
       ids: [
         { label: 'Email', none: 'None', value: 'juno@larkfield.example' },
@@ -691,10 +691,11 @@ export const page: Page = {
       blueprintsLabel: 'Blueprints',
       add: 'Add to Juno',
       added: 'Added to Juno',
+      /* Three types of blueprint, each in its type's colour (Talk, Watch, Test), so one agent visibly takes any job. */
       blueprints: [
-        { slug: 'missed-call-text-back', result: '1,240 missed calls texted back this month' },
         { slug: 'speed-to-lead-callback', result: 'Every new lead called within a minute' },
-        { slug: 'document-chaser', result: '340 clients chased for their year-end records' },
+        { slug: 'competitor-tracking', result: '40 competitors’ emails and prices, read every morning' },
+        { slug: 'mystery-shopper', result: 'Your store shopped as a new customer, every week' },
       ],
       log: {
         label: 'Event log',
@@ -704,9 +705,9 @@ export const page: Page = {
           { at: '09:41:07', name: 'sms.sent', text: 'Priya moved to Friday at 10:00' },
         ],
         super: [
-          { at: '18:52:04', name: 'sms.sent', text: 'Missed call texted back in 8 seconds' },
+          { at: '06:00:12', name: 'email.received', text: 'Kestrel Home: members-only 20% off, saved' },
+          { at: '09:12:30', name: 'blueprint.result', text: 'Store check: no basket reminder after 48 hours' },
           { at: '18:53:41', name: 'call.ended', text: 'New lead called in 41 seconds, meeting booked' },
-          { at: '18:55:12', name: 'email.received', text: 'Marlow Bakery: 2 files in, both checked' },
         ],
       },
     },
