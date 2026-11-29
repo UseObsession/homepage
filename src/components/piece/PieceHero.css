@@ -53,8 +53,9 @@
 /* The headline: the searched phrase in full ink, the claim after it in the second ink, on 1 flow of text. */
 .s-pk-hero__h {
   margin: 0;
-  max-width: 22ch;
-  font: 600 clamp(34px, 4.8vw, 62px) / 1.06 var(--ob-font-sans);
+  /* Two wide lines, never a stack (29 Nov 2026, Seun: "make all heroes the format like the home heroes"). */
+  max-width: 30em;
+  font: 600 clamp(32px, 4.2vw, 54px) / 1.08 var(--ob-font-sans);
   letter-spacing: -0.04em;
   color: var(--ob-text);
   text-wrap: balance;
