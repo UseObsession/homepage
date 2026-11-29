@@ -1,14 +1,15 @@
 import { useId } from 'react'
 import { Link } from 'react-router-dom'
 import type { HomeProblem as Words } from '../../content/types'
-import { SuperAgent } from './SuperAgent'
+import { HeroFilm } from '../herofilm/HeroFilm'
 import './HomeProblem.css'
 
 /* Home's problem and answer (#act), right after the hero. 29 Nov 2026 (Seun: the hero is "We turn AI agents into super
    agents, equipped for any job"; under it, "illustration of agents without obsession and with obsession, the pieces what
    they are, the blueprints, embodying super agents"): the heading says it, and one figure shows it frame by frame
-   (components/persona/SuperAgent): an agent on its own, equipped by Obsession, then given blueprints. Then the links to
-   every piece and every blueprint. Words: content/pages/home.ts (homeProblem). */
+   (components/persona/SuperAgent): an agent on its own, equipped by Obsession, then given blueprints. 30 Nov 2026: the
+   figure is now the hero film (components/herofilm, generated from the mockup in _research/illus/home-hero-30nov): six
+   example stories in four acts each. Then the links to every piece and every blueprint. Words: content/pages/home.ts (homeProblem). */
 
 const Arrow = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -49,7 +50,7 @@ export function HomeProblem({ problem, id, tone }: { problem: Words; id?: string
         </div>
 
         <figure className="h-pr__fig">
-          <SuperAgent w={p.agent} />
+          <HeroFilm label={p.caption} />
           <figcaption className="h-pr__cap">{p.caption}</figcaption>
         </figure>
 

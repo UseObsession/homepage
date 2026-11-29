@@ -745,7 +745,7 @@ export const page: Page = {
         pick: 'Pick a blueprint to give Juno a job',
       },
     },
-    caption: 'One example AI agent: on its own, then equipped by Obsession, then given three blueprints. Larkfield and its people are invented.',
+    caption: 'Six example AI agents: each on its own, then equipped by Obsession, given blueprints for a real job, and run at scale. Every company and person is invented; real tools keep their logos.',
     links: [
       { label: 'See every piece', to: '#pieces' },
       { label: 'Browse blueprints', to: '/blueprints' },
