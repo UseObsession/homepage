@@ -17,8 +17,9 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | whatsapp api for ai agents, imessage api | `/messaging` | Title, description, 2 questions |
 | browser for ai agents, headless browser for ai agents | `/browser` | Title, H1, description, a question |
 | sandbox for ai agents, code sandbox for ai agents | `/sandbox` | Title, H1, a question |
-| api for ai agents, api for ai agents mcp, sdk for ai agents | `/developers` | Title, H1, description, the MCP H2, a question |
-| ai agent toolkit, tools for ai agents | `/` | The H1 (locked brand line), description, the entity line |
+| api for ai agents, api for ai agents mcp, sdk for ai agents | `/developers` | Title, description, the MCP H2, a question |
+| ai agent toolkit, toolkit for ai agents, tools for ai agents | `/developers` | The H1 (James's line, moved from Home 29 Nov 2026), description, answer |
+| ai super agent, ai super agents, super ai agent, what is a super agent in ai | `/` | Title, H1 ("We turn AI agents into super agents, equipped for any job.", 29 Nov 2026), description, the #act section that shows one (Google suggestions, US and UK, 29 Nov: Genspark, ClickUp, Walmart, Perplexity and OpenAI use the term) |
 | ai agent templates | `/blueprints` | Title, description, first sentence, the questions H2 |
 | mystery shopping software, mystery shopper software | `/blueprints/mystery-shopper` | Title, description, a question; `/blog/best-ai-mystery-shopping-tools` dropped both and links here |
 | ai agent inbox | `/blog/ai-customers-for-developers` | Retitled 21 Nov; it hands "email api for ai agents" to `/email` and links it |

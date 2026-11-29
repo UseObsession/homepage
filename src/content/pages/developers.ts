@@ -316,9 +316,9 @@ export const page: Page = {
     path: '/developers',
     title: 'API for AI agents, with MCP: inbox, phone, browser, sandbox',
     description:
-      'The API for AI agents, with an SDK and an MCP server. Give your agent inboxes, phone numbers, messaging, browsers and sandboxes on one key and one bill.',
+      'The toolkit for AI agents: an API, an SDK and an MCP server that give your agent inboxes, phone numbers, messaging, browsers and sandboxes on one bill.',
     answer:
-      'Obsession replaces five vendors with one API. Every agent gets its own inbox, phone number, messaging, browser and sandbox under one identity, on one key and one bill. Use one piece, such as the email, or put them all under one persona, with every event in your event log. Call it from code, or from your agent over MCP.',
+      'The toolkit for AI agents. One API, one bill. Every agent gets its own inbox, phone number, messaging, browser and sandbox under one identity, and one key replaces five vendors. Use one piece, such as the email, or put them all under one persona, with every event in your event log. Call it from code, or from your agent over MCP.',
     ogImage: '/og/developers.png',
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -329,9 +329,11 @@ export const page: Page = {
   hero: {
     pill: 'Free plan, no credit card',
     pillTo: '#join',
-    headline: 'The API for AI agents: inboxes, phone numbers and browsers.',
+    /* 29 Nov 2026 (Seun): James's Home line moved here when Home took "We turn AI agents into super agents, equipped for any
+       job." The title and description keep the searched words (api for ai agents, mcp). */
+    headline: 'The toolkit for AI agents. One API, one bill.',
     /* 26 Nov 2026 (the copy plan): the engineering buyer's win first, in the home page's own count of vendors. */
-    sub: 'Obsession replaces five vendors with one API. Every agent gets its own inbox, phone number, messaging, browser and sandbox under one identity, on one key and one bill.',
+    sub: 'Every agent gets its own inbox, phone number, messaging, browser and sandbox under one identity. One key replaces five vendors. Call it from code, or from your agent over MCP.',
     capture: { ...access, source: 'developers-hero' },
     secondary: { label: 'See pricing', to: '/pricing' },
     /* The small line under the form, from content/prices.ts. */
