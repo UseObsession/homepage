@@ -1,16 +1,17 @@
 import { useId } from 'react'
 import { Link } from 'react-router-dom'
 import type { HomeProblem as Words } from '../../content/types'
-import { HeroFilm } from '../herofilm/HeroFilm'
+import { SuperAgent } from './SuperAgent'
 import './HomeProblem.css'
 
 /* Home's problem and answer (#act), right after the hero. 29 Nov 2026 (Seun: the hero is "We turn AI agents into super
    agents, equipped for any job"; under it, "illustration of agents without obsession and with obsession, the pieces what
    they are, the blueprints, embodying super agents"): the heading says it, and one figure shows it frame by frame
-   (components/persona/SuperAgent): an agent on its own, equipped by Obsession, then given blueprints. 30 Nov 2026: the
-   figure is now the hero film (components/herofilm, generated from the mockup in _research/illus/home-hero-30nov): six
-   example stories in four acts each, with sound. 30 Nov 2026, later: the links under the film and its act rail are gone
-   (James and Seun: not needed, and the links sat off-centre from the film); the caption is for screen readers. Words: content/pages/home.ts (homeProblem). */
+   (components/persona/SuperAgent): an agent on its own, equipped by Obsession, then given blueprints. Then the links to
+   every piece and every blueprint. 30 Nov 2026 (James: "keep the existing simple one with the tree illustration under the
+   hero"): the four-frame picture is back here, heading on the left like every section; the hero film moved down the page
+   (components/herofilm/HomeFilm); the links under the picture stay off (Seun: not needed). Words: content/pages/home.ts
+   (homeProblem). */
 
 /* The line under the heading may hold one link to a page of the site, written [text](/path). */
 function withLink(text: string) {
@@ -45,9 +46,10 @@ export function HomeProblem({ problem, id, tone }: { problem: Words; id?: string
         </div>
 
         <figure className="h-pr__fig">
-          <HeroFilm label={p.caption} />
-          <figcaption className="sr-only">{p.caption}</figcaption>
+          <SuperAgent w={p.agent} />
+          <figcaption className="h-pr__cap">{p.caption}</figcaption>
         </figure>
+
       </div>
     </section>
   )

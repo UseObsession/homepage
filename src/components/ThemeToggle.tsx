@@ -22,7 +22,7 @@ function setTheme(next: Theme) {
   const root = document.documentElement
   const apply = () => {
     root.dataset.theme = next
-    /* Paper is the design system's hybrid page: product objects (.ob-object) stay glossy black on it. */
+    /* Paper is the design system's hybrid page; its pictures follow the page (styles/tones.css "Light"). */
     root.classList.toggle('ob-theme-hybrid', next === 'light')
   }
   try {
