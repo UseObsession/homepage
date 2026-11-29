@@ -14,7 +14,7 @@ import type { Recipe } from '../types'
 export const recipe: Recipe = {
   id: 'invoices',
   slug: 'invoice-collector',
-  name: 'Invoice collector',
+  name: 'Vendor invoice downloads',
   group: 'Work behind logins',
   line: 'Downloads every new invoice and receipt from your vendor portals each week and files it, with nothing missed.',
   gets: 'Every invoice and receipt in one folder and one sheet each week, with missing invoices and big changes first.',
@@ -48,20 +48,20 @@ obsession.on('blueprint.result', async (e) => {
     path: '/blueprints/invoice-collector',
     title: 'Download invoices from every vendor portal, each week',
     description:
-      'Invoice collector downloads invoices from every vendor portal each week with the logins you give it, files each PDF and logs its amount and due date.',
+      'The agent downloads invoices from every vendor portal each week with the logins you give it, files each PDF and logs its amount and due date.',
     answer:
-      'Invoice collector signs in to each vendor portal with the logins you give it every week and downloads every new invoice and receipt. It files each PDF and adds its vendor, number, amount and due date to a sheet or your accounting system.',
+      'The agent signs in to each vendor portal with the logins you give it every week and downloads every new invoice and receipt. It files each PDF and adds its vendor, number, amount and due date to a sheet or your accounting system.',
     ogImage: '/og/invoice-collector.png',
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Blueprints', path: '/blueprints' },
-      { name: 'Invoice collector', path: '/blueprints/invoice-collector' },
+      { name: 'Vendor invoice downloads', path: '/blueprints/invoice-collector' },
     ],
   },
 
   hero: {
     headline: 'Download every invoice from your vendor portals, without logging in to one.',
-    sub: 'Invoice collector signs in to each vendor portal with the logins you give it every week and downloads every new invoice and receipt. It files each PDF and adds its vendor, number, amount and due date to a sheet or your accounting system.',
+    sub: 'The agent signs in to each vendor portal with the logins you give it every week and downloads every new invoice and receipt. It files each PDF and adds its vendor, number, amount and due date to a sheet or your accounting system.',
     screen: 'invoicecollect',
     capture: {
       kind: 'waitlist',
@@ -71,7 +71,7 @@ obsession.on('blueprint.result', async (e) => {
     },
   },
   scene: {
-    who: 'Calder Foods’ invoice collector, signed in with its own vendor logins',
+    who: 'Calder Foods’ invoice agent, signed in with its own vendor logins',
     note: 'Three bills to check, found before month end.',
     fleet: '640 browsers · 90,000 invoices a month',
     rows: [
@@ -104,7 +104,7 @@ obsession.on('blueprint.result', async (e) => {
         shift: { before: 'Filed', after: '2.5x October', tone: 'fail' },
       },
       toast: {
-        from: 'Invoice collector',
+        from: 'Invoice agent',
         title: 'Telecoms bill is 2.5 times October’s',
         body: '62 invoices are filed. This one, and 2 vendors yet to post, need a look. Send all 3 to #finance?',
         no: 'Not now',
@@ -208,7 +208,7 @@ obsession.on('blueprint.result', async (e) => {
 
   table: {
     heading: 'Every vendor portal checked before anyone opens the accounts.',
-    cols: ['By hand', 'With Invoice collector'],
+    cols: ['By hand', 'With Vendor invoice downloads'],
     rows: [
       { label: 'Getting invoices', values: ['A login per vendor, a download per bill', 'Every portal checked each Monday'] },
       { label: 'Login codes', values: ['Sent to whoever set up the account', 'Caught at the persona’s own inbox or number'] },
@@ -224,7 +224,7 @@ obsession.on('blueprint.result', async (e) => {
     items: [
       {
         q: 'How do we download invoices from every vendor portal without logging in to each one?',
-        a: 'Invoice collector signs in to each portal with the logins you give it every week and downloads every new invoice and receipt. It files each PDF and adds each one to a sheet or your accounting system, so nobody on your team has to log in.',
+        a: 'The agent signs in to each portal with the logins you give it every week and downloads every new invoice and receipt. It files each PDF and adds each one to a sheet or your accounting system, so nobody on your team has to log in.',
       },
       {
         q: 'Which vendors does it work with?',
@@ -257,7 +257,7 @@ obsession.on('blueprint.result', async (e) => {
         a: 'Days to close, missed invoices and late fees. The sheet dates every invoice the week it was collected, so you can see what it does to each.',
       },
       {
-        q: 'What does Invoice collector cost?',
+        q: 'What does Vendor invoice downloads cost?',
         a: 'It’s billed on the pieces it uses, at list rates: browser time for each portal check, plus one inbox and one number for login codes and emailed bills. The days between checks cost nothing.',
         link: { label: 'See browsers for AI agents', to: '/browser' },
       },

@@ -83,32 +83,32 @@ export const useCase: TeamPage = {
     line: 'For independent hotels, groups and chains running an AI agent for hotel booking, guest messages and rate checks, and the developers who build for them.',
     items: [
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Booking calls at any hour',
         line: 'Your agent answers on the hotel’s own number at 2am and during the breakfast rush, and books the room.',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Pre-arrival texts and upsells',
         line: 'Guests get arrival details and a late check-out offer by text, WhatsApp or iMessage, and each reply lands in your event log.',
         pieces: ['messaging', 'phone', 'personas'],
       },
       {
-        kit: 'build',
+        kit: 'answer',
         name: 'Group and event enquiries',
         line: 'It answers a wedding or conference enquiry from its own inbox, asks the dates and head count, and hands over a ready brief.',
         blueprint: 'inbox-agent',
         pieces: ['email', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Reviews and guest requests',
         line: 'A towel request, a noisy-room message or a review reply goes to the right desk, with the guest’s thread attached.',
         pieces: ['email', 'messaging', 'personas'],
       },
       {
-        kit: 'portals',
+        kit: 'watch',
         name: 'Rates and member prices, every morning',
         line: 'A browser signs in as a new member at 3 competing hotels and reads each room rate and member price before your team starts.',
         blueprint: 'price-watch',
@@ -122,7 +122,7 @@ export const useCase: TeamPage = {
         pieces: ['browser', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Your chatbot, asked as a guest',
         line: 'Personas ask your booking chatbot about parking, pets and cancellation, and keep each answer beside your policy.',
         blueprint: 'support-bot-check',

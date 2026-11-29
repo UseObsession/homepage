@@ -212,7 +212,7 @@ export const post: BlogPost = {
     {
       kind: 'cta',
       text: 'Not building agents? Ready-made blueprints call back, remind and chase on a number Obsession runs for you, with every call and text in your event log.',
-      to: '/blueprints/talk-to-customers',
+      to: '/blueprints/answer-every-customer',
       label: 'Browse blueprints',
     },
 
@@ -270,6 +270,6 @@ export const post: BlogPost = {
     'recipe:voice-agent-check',
     '/phone',
     '/compare/agentmail-twilio-browserbase-e2b',
-    '/blueprints/talk-to-customers',
+    '/blueprints/answer-every-customer',
   ],
 }

@@ -18,7 +18,7 @@ export const recipe: Recipe = {
   id: 'reminders',
   slug: 'appointment-reminders',
   name: 'Appointment reminders',
-  group: 'Talk to customers',
+  group: 'Answer every customer',
   line: 'Texts everyone booked the day before, calls anyone who hasn’t confirmed and offers every no-show a new time.',
   gets: 'Every appointment confirmed, moved or rebooked by text and call, your calendar updated and a daily no-show count.',
   kit: [
@@ -292,6 +292,6 @@ obsession.on('blueprint.result', async (e) => {
       button: 'Start free',
       interest: 'reminders',
     },
-    link: { label: 'More blueprints to talk to customers', to: '/blueprints/talk-to-customers' },
+    link: { label: 'More blueprints to answer every customer', to: '/blueprints/answer-every-customer' },
   },
 }

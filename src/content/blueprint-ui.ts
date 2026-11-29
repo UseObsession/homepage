@@ -22,8 +22,9 @@ export const blueprintUi = {
   },
 }
 
-/* A blueprint listed by 2 kits sits in the first of these (the lead's rule, 22 Nov 2026: test, then watch, then talk). */
-export const kitOrder: KitId[] = ['test', 'watch', 'talk', 'build', 'portals', 'train']
+/* A blueprint listed by 2 kits sits in the first of these (the lead's rule, 22 Nov 2026: test, then watch, then the work
+   that pays, since 29 Nov split into win, chase and answer). */
+export const kitOrder: KitId[] = ['test', 'watch', 'win', 'chase', 'answer', 'build', 'portals', 'train', 'buy']
 
 /* Each piece as the nav's Products menu names and draws it (content/nav.ts). Its address is content/piecePaths.ts. */
 export const pieceChips: Record<PieceId, { name: string; icon: PersonaIcon }> = {
@@ -67,6 +68,9 @@ export const blueprintPieces: Record<string, PieceId[]> = {
   'appointment-reminders': ['phone', 'messaging', 'email'],
   'speed-to-lead-callback': ['phone', 'messaging', 'email'],
   'document-chaser': ['email', 'phone', 'messaging'],
+  'lead-follow-up': ['email', 'phone'],
+  'quote-follow-up': ['email'],
+  'payment-chaser': ['email'],
   'sign-in-code-check': ['email', 'phone', 'browser'],
   'inbox-agent': ['email'],
   'imessage-assistant': ['messaging', 'phone'],

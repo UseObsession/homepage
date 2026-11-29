@@ -104,7 +104,7 @@ export const useCase: TeamPage = {
     line: 'For operations, customer experience, finance, procurement and IT teams, and the AI platform team that builds for all of them.',
     items: [
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Customer calls and texts',
         line: 'Your voice and text agents answer on their own numbers, and every call and reply lands in the event log.',
         pieces: ['phone', 'messaging', 'personas'],

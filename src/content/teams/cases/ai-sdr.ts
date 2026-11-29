@@ -89,6 +89,13 @@ export const useCase: TeamPage = {
     line: 'For founders and engineers building AI SDRs, and sales teams giving their own AI reps an identity.',
     items: [
       {
+        kit: 'win',
+        name: 'Inbound leads answered in a minute',
+        line: 'Lead follow-up answers every new lead from your forms and CRM by email within a minute and follows up until they book, a reply away from a person.',
+        blueprint: 'lead-follow-up',
+        pieces: ['email', 'personas'],
+      },
+      {
         kit: 'build',
         name: 'An inbox per rep',
         line: 'Each AI rep sends and receives from its own address on your domain, with threads and attachments.',
@@ -113,7 +120,7 @@ export const useCase: TeamPage = {
         pieces: ['email', 'phone', 'personas'],
       },
       {
-        kit: 'test',
+        kit: 'build',
         name: 'What your AI SDR sends, read as a prospect',
         line: 'Personas, test prospects with their own inboxes and numbers, join your rep’s lists and keep every message it sends, with any that break your rules flagged.',
         blueprint: 'outbound-agent-check',

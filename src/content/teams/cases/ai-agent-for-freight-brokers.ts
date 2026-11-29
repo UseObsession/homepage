@@ -91,13 +91,13 @@ export const useCase: TeamPage = {
     line: 'Every piece runs on one API and one bill, so the number, the inbox, the browser and the sandbox share one key and one event log.',
     items: [
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Carrier calls',
         line: 'The agent calls carriers on a lane from its own number, says it’s an AI and keeps every word.',
         pieces: ['phone'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Check calls by text',
         line: 'Pickup times and ETAs by text from the same number, with every driver’s reply dated.',
         pieces: ['phone'],

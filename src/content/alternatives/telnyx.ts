@@ -281,7 +281,7 @@ export const ref: ReferencePage = {
     '/phone',
     '/messaging',
     '/personas',
-    '/blueprints/talk-to-customers',
+    '/blueprints/answer-every-customer',
     '/developers',
     '/agents',
   ],

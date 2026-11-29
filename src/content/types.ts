@@ -26,6 +26,8 @@ export type RecipeId =
   | 'invoices' | 'eval'
   /* Buy, book and order (23 Nov 2026, _research/seo/agentic-commerce-23nov/PLAN.md). */
   | 'agent-checkout' | 'travel' | 'reorder' | 'ledger'
+  /* The blueprints from the n8n read (29 Nov 2026, _research/blueprints-n8n-29nov/PLAN.md), first wave. */
+  | 'lead-follow' | 'quote-follow' | 'pay-chase'
 export type AudienceId = 'agencies' | 'founders' | 'sales' | 'marketing'
 /* The 5 readers, each with its own hue (styles/accents.css: [data-reader] sets --s-accent and --s-accent-glow). */
 export type ReaderId = AudienceId | 'developers'
@@ -569,7 +571,7 @@ export type PersonaStart = {
 }
 /* The line drawings of Home's sections (components/persona/icons), on a 16px grid in the nav's style. */
 export type PersonaIcon =
-  | 'mail' | 'phone' | 'chat' | 'browser' | 'sandbox' | 'persona'
+  | 'mail' | 'phone' | 'chat' | 'browser' | 'sandbox' | 'persona' | 'target'
   | 'sleep' | 'home' | 'person' | 'users' | 'cap' | 'stop' | 'webhook' | 'record' | 'clock' | 'code' | 'retry' | 'domain'
   | 'check' | 'key' | 'flask' | 'cart'
 /* The pieces as 1 ruled sheet (HomePieces): each its icon, name, 1 line, the call that starts it, and `to`, its page
@@ -655,7 +657,7 @@ export type HomeHow = {
     play: string
     examples: {
       who: string
-      kit: 'talk' | 'test' | 'build' | 'portals' | 'watch' | 'train' | 'buy'
+      kit: KitId
       reader: 'sales' | 'agencies' | 'developers' | 'founders' | 'marketing'
       org: string
       scale: string
@@ -754,7 +756,9 @@ export type Page = {
 /* Since the 22 Nov call a blueprint's group is its type: the six jobs AI agents do (content/kitPaths), so the hub, the
    form's chips, the footer and every grid sort by the same six names. */
 export type RecipeGroup =
-  | 'Talk to customers'
+  | 'Win every lead'
+  | 'Chase until it’s done'
+  | 'Answer every customer'
   | 'Test sign-up and agents'
   | 'Build agent products'
   | 'Work behind logins'
@@ -1095,7 +1099,7 @@ export type UseCasesIndexPage = {
   meta: Meta
   hero: IndexHero
   /* Since 22 Nov: every use case and team page under the kit whose job it does (pages/UseCases.tsx), in kitLinks' order. */
-  byKit: { kit: 'talk' | 'test' | 'build' | 'portals' | 'watch' | 'train' | 'buy'; paths: string[] }[]
+  byKit: { kit: KitId; paths: string[] }[]
   /* Since 23 Nov: the range pages above the types, by industry and by size, from one person to an enterprise. */
   byWho: { id: string; heading: string; line: string; groups: { label: string; paths: string[] }[] }
   orbit: { label: string; caption: string }

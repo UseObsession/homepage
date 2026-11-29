@@ -105,7 +105,7 @@ export const build: KitPage = {
   blueprints: {
     heading: 'Start an agent product, then check it as a customer would.',
     line: 'Starters for an inbox agent and an iMessage assistant, and checks that join your AI SDR’s lists and shop with your sales agent, keeping every message it sends.',
-    slugs: ['inbox-agent', 'imessage-assistant', 'outbound-agent-check', 'sales-agent-check'],
+    slugs: ['imessage-assistant', 'outbound-agent-check', 'sales-agent-check'],
   },
 
   code: {

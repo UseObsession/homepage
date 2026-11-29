@@ -320,6 +320,7 @@ export const post: BlogPost = {
 
   related: [
     '/no-code',
+    'recipe:lead-follow-up',
     'recipe:speed-to-lead-callback',
     'recipe:missed-call-text-back',
     'recipe:appointment-reminders',

@@ -77,6 +77,13 @@ export const team: TeamPage = {
     line: 'For insurers, freight brokers, dealer groups, admissions teams and contact centres whose AI answers the phone or the chat.',
     items: [
       {
+        kit: 'answer',
+        name: 'Every customer email answered in the thread',
+        line: 'Inbox agent answers each customer email from its own address, using your help pages and rules, and sends anything it shouldn’t answer to a person with a draft attached.',
+        blueprint: 'inbox-agent',
+        pieces: ['email', 'personas'],
+      },
+      {
         kit: 'test',
         name: 'Support bot check',
         line: 'A persona asks your support bot what your team hears most and keeps every answer beside your policy.',
@@ -91,14 +98,14 @@ export const team: TeamPage = {
         pieces: ['personas', 'phone', 'email'],
       },
       {
-        kit: 'test',
+        kit: 'build',
         name: 'Sales agent check',
         line: 'A persona shops with your AI sales agent and follows every answer up to payment.',
         blueprint: 'sales-agent-check',
         pieces: ['personas', 'browser'],
       },
       {
-        kit: 'test',
+        kit: 'train',
         name: 'Resolution check',
         line: 'Every resolution your AI vendor bills, matched to what followed: the refund, the changed order or the repeat contact.',
         blueprint: 'resolution-check',
@@ -112,21 +119,21 @@ export const team: TeamPage = {
         pieces: ['personas', 'phone', 'email'],
       },
       {
-        kit: 'test',
+        kit: 'train',
         name: 'Drift watch',
         line: 'Your hardest cases asked daily and after every update, with what changed since yesterday.',
         blueprint: 'drift-watch',
         pieces: ['personas', 'browser'],
       },
       {
-        kit: 'test',
+        kit: 'train',
         name: 'Vendor agent check',
         line: 'Your cases run on every shortlisted vendor’s agent before you sign, with each vendor’s agreement.',
         blueprint: 'vendor-agent-check',
         pieces: ['personas', 'phone', 'browser'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Your agent’s own number and inbox',
         line: 'Give the agent that answers customers a number, an inbox and WhatsApp, with every reply in one event log.',
         pieces: ['phone', 'email', 'messaging'],

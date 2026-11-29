@@ -82,14 +82,21 @@ export const useCase: TeamPage = {
     line: 'Each team’s first job, run by an agent with its own number, inbox and browser.',
     items: [
       {
-        kit: 'talk',
+        kit: 'win',
+        name: 'Every inbound lead followed up',
+        line: 'Lead follow-up answers each sign-up and demo request within a minute from its own address and follows up in the same thread until they book.',
+        blueprint: 'lead-follow-up',
+        pieces: ['email', 'personas'],
+      },
+      {
+        kit: 'win',
         name: 'Sales: every demo request called back',
         line: 'A form on your site gets a call from your number within a minute, and the meeting lands in the founder’s calendar.',
         blueprint: 'speed-to-lead-callback',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Support: your bot asked what customers ask',
         line: 'Personas ask your support bot about refunds, plans and cancelling, and each answer is kept beside your policy.',
         blueprint: 'support-bot-check',
@@ -103,7 +110,7 @@ export const useCase: TeamPage = {
         pieces: ['personas', 'email', 'browser'],
       },
       {
-        kit: 'portals',
+        kit: 'watch',
         name: 'Growth: competitors’ trials tracked',
         line: 'A persona starts each competitor’s trial as a new user and keeps every email, prompt and offer it gets.',
         blueprint: 'trial-teardown',

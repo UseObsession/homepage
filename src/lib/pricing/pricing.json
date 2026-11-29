@@ -381,7 +381,7 @@
       "id": "account-watch",
       "siteId": "account-watch",
       "name": "Account watch",
-      "job": "Work behind logins",
+      "job": "Watch the market",
       "unit": "account check",
       "per": "account",
       "noun": ["account", "accounts"],
@@ -470,7 +470,7 @@
       "id": "price-watch",
       "siteId": "prices",
       "name": "Price watch",
-      "job": "Work behind logins",
+      "job": "Watch the market",
       "unit": "price check",
       "per": "competitor",
       "noun": ["competitor", "competitors"],
@@ -511,7 +511,7 @@
       "id": "trial-teardown",
       "siteId": "trial",
       "name": "Trial teardown",
-      "job": "Work behind logins",
+      "job": "Watch the market",
       "unit": "trial teardown",
       "per": "competitor",
       "noun": ["teardown", "teardowns"],
@@ -531,7 +531,7 @@
       "id": "ai-disclosure-check",
       "siteId": "disclosure",
       "name": "AI disclosure check",
-      "job": "Talk to customers",
+      "job": "Test sign-up and agents",
       "unit": "disclosure check",
       "per": "AI agent",
       "noun": ["AI agent", "AI agents"],
@@ -633,7 +633,7 @@
       "id": "support-bot-check",
       "siteId": "support-bot",
       "name": "Support bot check",
-      "job": "Talk to customers",
+      "job": "Test sign-up and agents",
       "unit": "round of test questions",
       "per": "support bot",
       "noun": ["channel", "channels"],
@@ -674,7 +674,7 @@
       "id": "voice-agent-check",
       "siteId": "voice-agent",
       "name": "Voice agent check",
-      "job": "Talk to customers",
+      "job": "Test sign-up and agents",
       "buyer": "For voice AI agencies, voice AI startups and enterprise CX teams.",
       "unit": "round of test calls",
       "per": "voice agent",
@@ -696,7 +696,7 @@
       "id": "missed-call-text-back",
       "siteId": "missed-call",
       "name": "Missed call text back",
-      "job": "Talk to customers",
+      "job": "Win every lead",
       "buyer": "For home services companies, clinics, salons and multi-location businesses, and the agencies that run their phones.",
       "unit": "missed call",
       "per": "phone line",
@@ -719,7 +719,7 @@
       "id": "appointment-reminders",
       "siteId": "reminders",
       "name": "Appointment reminders",
-      "job": "Talk to customers",
+      "job": "Answer every customer",
       "buyer": "For clinic and dental groups, service departments, salons and gyms, and the agencies that run their bookings.",
       "unit": "appointment",
       "per": "location",
@@ -742,7 +742,7 @@
       "id": "speed-to-lead-callback",
       "siteId": "callback",
       "name": "Speed-to-lead callback",
-      "job": "Talk to customers",
+      "job": "Win every lead",
       "buyer": "For sales and contact centre teams that buy or generate leads, in insurance, home services, solar, mortgages and real estate.",
       "unit": "new lead called",
       "per": "location",
@@ -764,7 +764,7 @@
       "id": "document-chaser",
       "siteId": "documents",
       "name": "Document chaser",
-      "job": "Talk to customers",
+      "job": "Chase until it’s done",
       "buyer": "For lenders, mortgage brokers, insurers, accountants and onboarding teams that wait on documents from applicants and clients.",
       "unit": "applicant chased to a complete file",
       "per": "team",
@@ -808,7 +808,7 @@
       "id": "inbox-agent",
       "siteId": "inbox-agent",
       "name": "Inbox agent",
-      "job": "Build agent products",
+      "job": "Answer every customer",
       "buyer": "For developers shipping an AI agent that answers email, and the support and sales teams who run one.",
       "unit": "email answered",
       "per": "inbox",
@@ -897,7 +897,7 @@
     {
       "id": "invoice-collector",
       "siteId": "invoices",
-      "name": "Invoice collector",
+      "name": "Vendor invoice downloads",
       "job": "Work behind logins",
       "buyer": "For finance and accounts payable teams, and the bookkeeping firms that close the books for clients.",
       "unit": "portal check",
@@ -1028,6 +1028,72 @@
         { "name": "Team", "q": 5, "runsPerMonth": 8, "covers": "{q} {noun}, {runs} reorders each a month", "for": "The suppliers one site orders from most." },
         { "name": "Business", "q": 20, "runsPerMonth": 10, "featured": true, "covers": "{q} {noun}, {runs} reorders each a month", "for": "Every supplier a group of sites orders from." },
         { "name": "Scale", "q": 40, "runsPerMonth": 22, "covers": "{q} {noun}, {runs} reorders each a month", "for": "About 900 reorders a month for a multi-site group." }
+      ]
+    },
+    {
+      "id": "lead-follow-up",
+      "siteId": "lead-follow",
+      "name": "Lead follow-up",
+      "job": "Win every lead",
+      "buyer": "For sales teams, real estate teams and the agencies that run lead follow-up for clients.",
+      "unit": "lead followed up",
+      "per": "team",
+      "noun": ["team", "teams"],
+      "itemNoun": ["lead", "leads"],
+      "run": "One lead followed up: answered within a minute from your own domain, followed up in the same thread on your rhythm (day 2, 4 and 7 assumed), stopped on a reply, booking, bounce or opt-out, and handed to a named person with every touch logged. Built from inbox-agent's per-email use, with 5 wakes like document-chaser.",
+      "usage": {
+        "run": {"emailsOut": 4, "emailsIn": 1.5, "wakes": 5, "analysis": {"inputTokens": 60000, "outputTokens": 2500}, "events": 14},
+        "monthly": {"inboxes": 1, "note": "One inbox on your own domain per team, which every lead and reply reaches."}
+      },
+      "tiers": [
+        { "name": "Free", "free": true, "q": 1, "items": 25, "every": "once", "days": 14, "covers": "{items} {itemNoun} answered and followed up", "for": "Watch your next 25 leads hear back in a minute." },
+        { "name": "Starter", "q": 1, "runsPerMonth": 300, "covers": "{runs} leads a month for {q} {noun}", "for": "Every enquiry answered, day and night." },
+        { "name": "Team", "q": 1, "runsPerMonth": 1500, "featured": true, "covers": "{runs} leads a month for {q} {noun}", "for": "Every lead and every reply, followed up until they book." },
+        { "name": "Agency", "q": 10, "runsPerMonth": 500, "covers": "{runs} leads a month for each of {q} client {noun}", "for": "One blueprint, a persona per client, a report per client." }
+      ]
+    },
+    {
+      "id": "quote-follow-up",
+      "siteId": "quote-follow",
+      "name": "Quote follow-up",
+      "job": "Chase until it’s done",
+      "buyer": "For B2B service firms, contractors and sales teams that send quotes and proposals.",
+      "unit": "quote followed to an answer",
+      "per": "team",
+      "noun": ["team", "teams"],
+      "itemNoun": ["quote", "quotes"],
+      "run": "One quote followed to an answer: a check-in from the sender's own address on your schedule, the client's questions answered in the same thread or passed to the person who quoted, stopped on yes, no or a question, and the result written to your CRM or sheet. Built like the lead follow-up, with fewer touches (R06 in the clean study's revenue use cases).",
+      "usage": {
+        "run": {"emailsOut": 3, "emailsIn": 1, "wakes": 4, "analysis": {"inputTokens": 40000, "outputTokens": 1500}, "events": 10},
+        "monthly": {"inboxes": 1, "note": "One inbox on your domain per team; quotes picked up from your CRM, a sheet or the sent folder."}
+      },
+      "tiers": [
+        { "name": "Free", "free": true, "q": 1, "items": 10, "every": "once", "days": 14, "covers": "{items} {itemNoun} followed up", "for": "Watch your next 10 quotes get an answer." },
+        { "name": "Starter", "q": 1, "runsPerMonth": 100, "covers": "{runs} quotes a month for {q} {noun}", "for": "No quote left waiting on a reply." },
+        { "name": "Team", "q": 1, "runsPerMonth": 400, "featured": true, "covers": "{runs} quotes a month for {q} {noun}", "for": "Every quote chased to a yes, a no or a question." },
+        { "name": "Agency", "q": 10, "runsPerMonth": 150, "covers": "{runs} quotes a month for each of {q} client {noun}", "for": "Quote follow-up for every client, from each client's own address." }
+      ]
+    },
+    {
+      "id": "payment-chaser",
+      "siteId": "pay-chase",
+      "name": "Payment chaser",
+      "job": "Chase until it’s done",
+      "buyer": "For small businesses, finance teams and the bookkeeping firms that chase clients' overdue invoices.",
+      "unit": "overdue invoice chased to paid",
+      "per": "business",
+      "noun": ["business", "businesses"],
+      "itemNoun": ["invoice", "invoices"],
+      "run": "One overdue invoice chased to paid: a friendly reminder from your own address, firmer ones on your schedule (days 1-7, 8-21, 22+ in forum:330208), questions answered in the thread, stopped the moment the payment lands, with a person named for disputes. Built like document-chaser, email only.",
+      "usage": {
+        "run": {"emailsOut": 4, "emailsIn": 1, "wakes": 5, "analysis": {"inputTokens": 40000, "outputTokens": 1500}, "events": 12},
+        "monthly": {"inboxes": 1, "note": "One inbox on your domain per business; payments read from your billing tool or a sheet."}
+      },
+      "tiers": [
+        { "name": "Free", "free": true, "q": 1, "items": 10, "every": "once", "days": 14, "covers": "{items} overdue {itemNoun} chased", "for": "Watch 10 overdue invoices get paid without a single chasing email from you." },
+        { "name": "Starter", "q": 1, "runsPerMonth": 100, "covers": "{runs} overdue invoices a month for {q} {noun}", "for": "Stop chasing late payers by hand." },
+        { "name": "Business", "q": 1, "runsPerMonth": 400, "featured": true, "covers": "{runs} overdue invoices a month for {q} {noun}", "for": "Every invoice chased on time, firmer each week, until it's paid." },
+        { "name": "Bookkeeping firm", "q": 20, "runsPerMonth": 100, "covers": "{runs} overdue invoices a month for each of {q} client {noun}", "for": "Chase for every client, from each client's own address." }
       ]
     }
   ]

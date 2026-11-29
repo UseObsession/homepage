@@ -94,22 +94,23 @@ export const useCase: TeamPage = {
     line: 'For support and CX teams at consumer brands, subscription apps, utilities and marketplaces whose AI answers the phone, WhatsApp or email.',
     items: [
       {
-        kit: 'talk',
+        kit: 'answer',
+        name: 'Every support email answered in the thread',
+        line: 'Inbox agent answers each customer email from its own address, using your help pages and rules. Anything it shouldn’t answer goes to a person with a draft attached.',
+        blueprint: 'inbox-agent',
+        pieces: ['email', 'personas'],
+      },
+      {
+        kit: 'answer',
         name: 'A support line on its own number',
         line: 'Your voice agent answers on its own US or UK number, with every call’s transcript in the event log.',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'WhatsApp and texts from the same agent',
         line: 'Customers continue on WhatsApp or by text with the agent they spoke to, under one name.',
         pieces: ['messaging', 'phone'],
-      },
-      {
-        kit: 'talk',
-        name: 'An inbox for tickets and replies',
-        line: 'The agent answers from its own address, attaches labels and photos, and routes refunds and complaints to your team.',
-        pieces: ['email', 'personas'],
       },
       {
         kit: 'test',
@@ -126,7 +127,7 @@ export const useCase: TeamPage = {
         pieces: ['personas', 'browser'],
       },
       {
-        kit: 'test',
+        kit: 'train',
         name: 'What followed each resolution',
         line: 'Each resolution your AI vendor bills, matched to the refund, replacement or repeat contact that followed.',
         blueprint: 'resolution-check',
@@ -160,7 +161,7 @@ export const useCase: TeamPage = {
       {
         q: 'What does an AI agent for customer support need from Obsession?',
         a: 'A number for calls and texts, an inbox for tickets and WhatsApp, under one name. Your own voice agent and helpdesk connect through one signed webhook, so every event reaches them.',
-        link: { label: 'Talk to customers', to: kitPathOf.talk },
+        link: { label: 'Answer every customer', to: kitPathOf.answer },
       },
       {
         q: 'What happens when the agent gets an answer wrong?',

@@ -22,7 +22,7 @@ export type NavCard = NavPage & { line: string; kicker: string }
 
 /* The six types of blueprints (22 Nov call: the kits became these), in the order the menu, the phone sheet, the footer,
    the hub and the form's chips list them: content/kitPaths' order. A blueprint's group is its type. */
-export const JOBS: RecipeGroup[] = ['Talk to customers', 'Test sign-up and agents', 'Build agent products', 'Work behind logins', 'Watch the market', 'Train and test agents', 'Buy, book and order']
+export const JOBS: RecipeGroup[] = ['Win every lead', 'Chase until it’s done', 'Answer every customer', 'Work behind logins', 'Watch the market', 'Buy, book and order', 'Build agent products', 'Test sign-up and agents', 'Train and test agents']
 
 /* Each job's anchor on /recipes (pages/Recipes gives each job's section this id). */
 export const jobAnchor = (g: RecipeGroup) => g.toLowerCase().replace(/[^a-z]+/g, '-')
@@ -48,8 +48,10 @@ export const recipeGroups: NavRecipeGroup[] = JOBS.map((name) => ({
    featured card is the sample data. Check your AI agents leads to its own page, /verify, which lists its recipes; the
    other jobs lead to their section of /recipes. */
 const JOB_MENU: Record<RecipeGroup, { line: string; examples: RecipeId[]; to?: string }> = {
-  'Talk to customers': { line: 'Missed calls texted back, reminders sent, every lead called.', examples: ['missed-call', 'reminders'], to: '/blueprints/talk-to-customers' },
-  'Test sign-up and agents': { line: 'Your own sign-up, codes and emails, as a new user gets them.', examples: ['mystery', 'codes'], to: '/blueprints/test-sign-up-and-agents' },
+  'Win every lead': { line: 'Every new lead answered in a minute and followed up.', examples: ['lead-follow', 'callback'], to: '/blueprints/win-every-lead' },
+  'Chase until it’s done': { line: 'Invoices, quotes and documents chased until they’re in.', examples: ['pay-chase', 'quote-follow'], to: '/blueprints/chase-until-done' },
+  'Answer every customer': { line: 'Every email and message answered, reminders sent.', examples: ['inbox-agent', 'reminders'], to: '/blueprints/answer-every-customer' },
+  'Test sign-up and agents': { line: 'Your own sign-up, emails and AI agent, as a customer meets them.', examples: ['mystery', 'codes'], to: '/blueprints/test-sign-up-and-agents' },
   'Build agent products': { line: 'Starters for agents with their own inbox and iMessage line.', examples: ['inbox-agent', 'imessage'], to: '/blueprints/build-agent-products' },
   'Work behind logins': { line: 'Portals checked every morning, documents collected.', examples: ['prior-auth', 'loads'], to: '/blueprints/work-behind-logins' },
   'Watch the market': { line: 'Competitors’ emails, prices, trials and ads, dated.', examples: ['competitor', 'prices'], to: '/blueprints/watch-the-market' },
@@ -113,7 +115,7 @@ export type NavTool = NavPage & { line: string; icon: NavIcon }
 export type NavColumn = { label: string; items: NavTool[] }
 
 /* Each kit's icon in the menus (components/Nav ICONS). */
-const KIT_ICONS: Record<KitId, NavIcon> = { talk: 'chat', test: 'check', build: 'api', portals: 'key', watch: 'watch', train: 'flask', buy: 'cart' }
+const KIT_ICONS: Record<KitId, NavIcon> = { win: 'target', chase: 'clock', answer: 'chat', portals: 'key', watch: 'watch', buy: 'cart', build: 'api', test: 'check', train: 'flask' }
 
 /* The bar's menus, rebuilt 22 Nov 2026 (Seun: "cleaner ... right now it feels like a dump"): Products holds the 6 pieces
    with a short line each, then the 2 ways in beside them (Blueprints for teams who don't code, the API and MCP for

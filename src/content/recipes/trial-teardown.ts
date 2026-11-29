@@ -13,7 +13,7 @@ export const recipe: Recipe = {
   id: 'trial',
   slug: 'trial-teardown',
   name: 'Trial teardown',
-  group: 'Work behind logins',
+  group: 'Watch the market',
   line: 'A persona starts a competitor’s trial as a new user and keeps every email, prompt and offer.',
   gets: 'The whole trial on 1 page, from what sign up asks to the offer on the last day.',
   kit: [
@@ -238,6 +238,6 @@ export const recipe: Recipe = {
       button: 'Start free',
       interest: 'trial',
     },
-    link: { label: 'More blueprints to work behind logins', to: '/blueprints/work-behind-logins' },
+    link: { label: 'More blueprints to watch the market', to: '/blueprints/watch-the-market' },
   },
 }

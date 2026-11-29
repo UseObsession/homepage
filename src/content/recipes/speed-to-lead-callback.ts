@@ -17,7 +17,7 @@ export const recipe: Recipe = {
   id: 'callback',
   slug: 'speed-to-lead-callback',
   name: 'Speed-to-lead callback',
-  group: 'Talk to customers',
+  group: 'Win every lead',
   line: 'Your AI agent calls every new form lead within a minute, texts the ones who miss it, and puts each call in your CRM.',
   gets: 'Every lead called in the first minute, booked or passed to your team, with the transcript on their CRM contact.',
   kit: [
@@ -287,6 +287,6 @@ obsession.on("call.ended", async (e) => {
       button: 'Start free',
       interest: 'callback',
     },
-    link: { label: 'More blueprints to talk to customers', to: '/blueprints/talk-to-customers' },
+    link: { label: 'More blueprints to win every lead', to: '/blueprints/win-every-lead' },
   },
 }

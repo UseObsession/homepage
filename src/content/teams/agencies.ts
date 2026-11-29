@@ -159,7 +159,7 @@ export const team: TeamPage = {
         pieces: ['personas', 'email', 'phone'],
       },
       {
-        kit: 'portals',
+        kit: 'watch',
         name: 'Price watch for clients',
         line: 'Every morning, the member prices and subscriber codes a client’s competitors show signed-in customers.',
         blueprint: 'price-watch',
@@ -173,7 +173,7 @@ export const team: TeamPage = {
         pieces: ['personas', 'email', 'phone'],
       },
       {
-        kit: 'talk',
+        kit: 'test',
         name: 'Checks on the agents you build',
         line: 'Call the voice agents and receptionists you launch every morning, and a prospect’s line before the sale.',
         blueprint: 'voice-agent-check',

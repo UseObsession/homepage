@@ -84,25 +84,25 @@ export const useCase: TeamPage = {
     line: 'For plumbers, salons, clinics, law firms and any small business that loses work to a missed call.',
     items: [
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Every call answered',
         line: 'Your AI receptionist answers on its own US or UK number, nights and weekends included, with a transcript of every call.',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'A text back after a hang-up',
         line: 'When a caller hangs up before booking, the receptionist texts them from the same number to finish it.',
         pieces: ['phone', 'messaging'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'Bookings confirmed by text and email',
         line: 'It texts the time, emails the details from its own inbox and sends a reminder the day before.',
         pieces: ['phone', 'email', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'answer',
         name: 'WhatsApp and iMessage',
         line: 'Customers who would rather message reach the same receptionist on WhatsApp or iMessage, under the same name.',
         pieces: ['messaging', 'personas'],

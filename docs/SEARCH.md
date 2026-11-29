@@ -25,7 +25,9 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | mystery shopping software, mystery shopper software | `/blueprints/mystery-shopper` | Title, description, a question; `/blog/best-ai-mystery-shopping-tools` dropped both and links here |
 | ai agent inbox | `/blog/ai-customers-for-developers` | Retitled 21 Nov; it hands "email api for ai agents" to `/email` and links it |
 | ai agent blueprints by job, types of ai agent blueprints | `/blueprints` | The hub groups every blueprint into six types (22 Nov call: the kits became types of blueprints; `/kits` 301s here) |
-| ai agents that talk to customers, ai receptionist phone number | `/blueprints/talk-to-customers` | Title, H1, description (a type of blueprint; was `/kits/talk-to-customers`) |
+| ai agents that answer customers, ai receptionist phone number, ai customer service agent | `/blueprints/answer-every-customer` | Title, H1, description (a type of blueprint since 29 Nov; `/blueprints/talk-to-customers` and `/kits/talk-to-customers` 301 here) |
+| ai lead follow up agent, ai agents that follow up leads | `/blueprints/win-every-lead` | Title, H1, description (a type of blueprint, 29 Nov) |
+| ai agents that chase invoices, document chasing automation | `/blueprints/chase-until-done` | Title, H1, description (a type of blueprint, 29 Nov; document collection automation stays with `/blueprints/document-chaser`) |
 | test sign-up flow, test your sign-up as a new customer | `/blueprints/test-sign-up-and-agents` | Title, H1, description |
 | build ai agent products | `/blueprints/build-agent-products` | Title, H1, description |
 | ai agents for portals | `/blueprints/work-behind-logins` | Title, H1, description |
@@ -72,6 +74,9 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | missed call text back, missed call text back software, missed call text back automation | `/blueprints/missed-call-text-back` | Title, H1, first sentence, a question (wave 2, 23 Nov) |
 | appointment reminder text, appointment reminder service, appointment reminder app, automated appointment reminders, appointment confirmation text | `/blueprints/appointment-reminders` | Title, H1, first sentence, a question (wave 2, 23 Nov) |
 | speed to lead automation | `/blueprints/speed-to-lead-callback` | Title, H1, first sentence (wave 2, 23 Nov; speed to lead AI stays with `/blog/ai-customers-for-b2b-sales-teams`) |
+| ai lead follow up, lead follow up automation, ai lead response | `/blueprints/lead-follow-up` | Title, H1, first sentence (29 Nov, blueprints from n8n; speed to lead automation stays with `/blueprints/speed-to-lead-callback`) |
+| quote follow up automation, quote follow up email, rfq follow up | `/blueprints/quote-follow-up` | Title, H1, first sentence (29 Nov, blueprints from n8n) |
+| invoice chasing, ai invoice chasing, ai accounts receivable, overdue invoice reminders | `/blueprints/payment-chaser` | Title, H1, first sentence (29 Nov, blueprints from n8n; replaces `/recipes/get-paid`, which 301s here) |
 | document collection automation, document collection software | `/blueprints/document-chaser` | Title, H1, first sentence, a question (wave 2, 23 Nov) |
 | test 2fa codes, test 2fa sms, 2fa automation testing | `/blueprints/sign-in-code-check` | Title, H1, first sentence (wave 2, 23 Nov; otp testing stays with `/use-cases/otp-testing`) |
 | ai email agent, email inbox ai agent, ai email responder | `/blueprints/inbox-agent` | Title, H1, first sentence (wave 2, 23 Nov; email for ai agents stays with `/email`, ai agent inbox with `/blog/ai-customers-for-developers`) |

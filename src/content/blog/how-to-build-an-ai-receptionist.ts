@@ -4,7 +4,7 @@ import type { BlogPost } from './types'
    receptionist"; secondaries from Google suggestions (US and UK, 23 Nov 2026, autocomplete_23nov.json): how to make an
    ai receptionist, how to set up an ai receptionist, how to make an ai receptionist for free, how to build an ai voice
    receptionist, how to build an ai dental receptionist. Never bare "ai receptionist" (/use-cases/ai-receptionist) or
-   "ai receptionist phone number" (/blueprints/talk-to-customers). Readers: small-business owners and office managers,
+   "ai receptionist phone number" (/blueprints/answer-every-customer). Readers: small-business owners and office managers,
    and the developers and agencies who build receptionists for them. Spine: the how-to guide, five steps in build order
    with a pass for each, the blueprints as the second door, costs, the rules, testing, the dental build, FAQ, note and
    sources. Facts with their URLs: _research/seo/wave2-pull-23nov/research/how-to-build-an-ai-receptionist.json.

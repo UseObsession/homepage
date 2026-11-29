@@ -82,25 +82,25 @@ export const useCase: TeamPage = {
     line: 'For independent agencies, brokers and carriers running an AI voice agent for insurance quotes, renewals and service calls.',
     items: [
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'Quote calls answered',
         line: 'Your agent answers on its own number, asks the questions a quote needs and keeps a transcript of every call.',
         pieces: ['phone', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'The quote by text, the documents by email',
         line: 'It texts the quote from the same number and emails the documents from its own inbox, under one name.',
         pieces: ['phone', 'email', 'personas'],
       },
       {
-        kit: 'talk',
+        kit: 'win',
         name: 'Every new lead followed up',
         line: 'Leads from your website and comparison sites get a call, a text and an email in minutes, from one identity.',
         pieces: ['phone', 'messaging', 'email'],
       },
       {
-        kit: 'talk',
+        kit: 'chase',
         name: 'Renewals and missing documents',
         line: 'It texts and emails customers before renewal, chases a missing signature or photo, and keeps every reply.',
         pieces: ['phone', 'messaging', 'email'],

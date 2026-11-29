@@ -293,9 +293,11 @@ export const post: BlogPost = {
       caption: 'Each group of jobs, its type of blueprint and one to start with',
       cols: ['Job', 'Type of blueprint', 'A blueprint to start with', 'What the blueprint does'],
       rows: [
-        ['Talk to customers', '[Talk to customers](/blueprints/talk-to-customers)', '[Voice agent check](/blueprints/voice-agent-check)', 'Calls your voice agent as a customer, then waits for the text and email it promised'],
+        ['Win every lead', '[Win every lead](/blueprints/win-every-lead)', '[Lead follow-up](/blueprints/lead-follow-up)', 'Answers every new lead within a minute and follows up in the same thread until they book'],
+        ['Chase what’s owed', '[Chase until it’s done](/blueprints/chase-until-done)', '[Payment chaser](/blueprints/payment-chaser)', 'Chases every overdue invoice from your address and stops the minute it’s paid'],
+        ['Talk to customers', '[Answer every customer](/blueprints/answer-every-customer)', '[Inbox agent](/blueprints/inbox-agent)', 'Answers each customer email in the thread and sends anything unsure to a person'],
         ['Test your sign-up and AI agents', '[Test sign-up and agents](/blueprints/test-sign-up-and-agents)', '[QA on your own flows](/blueprints/website-audit)', 'Signs up to your product after every release and finds the step that breaks'],
-        ['Work behind logins', '[Work behind logins](/blueprints/work-behind-logins)', '[Price watch](/blueprints/price-watch)', 'Signs in at each competitor every morning and reads member prices'],
+        ['Work behind logins', '[Work behind logins](/blueprints/work-behind-logins)', '[Prior authorization status](/blueprints/prior-authorization-status)', 'Signs in to each payer portal every morning and brings back what changed'],
         ['Watch the market', '[Watch the market](/blueprints/watch-the-market)', '[Competitor tracking](/blueprints/competitor-tracking)', 'Signs up at each competitor and keeps every email, text, offer and price'],
         ['Build agent products', '[Build agent products](/blueprints/build-agent-products)', '[Outbound agent check](/blueprints/outbound-agent-check)', 'Joins your AI sales rep’s lists as a prospect and keeps every message it sends'],
         ['Train and test agents', '[Train and test agents](/blueprints/train-and-test-agents)', '[Drift watch](/blueprints/drift-watch)', 'Asks your agent your hardest cases daily and after every update, and shows what changed'],
@@ -350,7 +352,7 @@ export const post: BlogPost = {
           'Companies on Microsoft 365',
         ],
         [
-          'Obsession (ours): seven types of blueprints, from [Talk to customers](/blueprints/talk-to-customers) to [Buy, book and order](/blueprints/buy-book-and-order)',
+          'Obsession (ours): nine types of blueprints, from [Win every lead](/blueprints/win-every-lead) to [Train and test agents](/blueprints/train-and-test-agents)',
           'An inbox, number, browser and sandbox per agent, or a blueprint that runs the job',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'Stops before payment unless given your card',
@@ -424,7 +426,7 @@ export const post: BlogPost = {
   ],
 
   related: [
-    '/blueprints/talk-to-customers',
+    '/blueprints/answer-every-customer',
     'recipe:voice-agent-check',
     'recipe:competitor-tracking',
     'ai-agent-use-cases-for-business',

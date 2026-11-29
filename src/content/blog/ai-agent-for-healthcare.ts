@@ -339,7 +339,7 @@ export const post: BlogPost = {
     {
       kind: 'cta',
       text: 'Give a front desk agent its own number, inbox and browser, on one bill. Start free to receive calls and texts; sending starts on a paid plan from $20 a month.',
-      to: '/blueprints/talk-to-customers#join',
+      to: '/blueprints/answer-every-customer#join',
       label: 'Start free',
     },
   ],

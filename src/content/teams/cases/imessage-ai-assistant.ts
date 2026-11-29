@@ -115,7 +115,7 @@ export const useCase: TeamPage = {
         pieces: ['messaging', 'sandbox'],
       },
       {
-        kit: 'test',
+        kit: 'train',
         name: 'Answers checked after every model update',
         line: 'Your hardest questions asked again after each update, with every answer that changed.',
         blueprint: 'drift-watch',

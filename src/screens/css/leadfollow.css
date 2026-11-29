@@ -1,0 +1,101 @@
+/* app-leadfollow: Your company / Blueprints / Lead follow-up. Sunmere Solar (invented) answers every new form lead
+   from its AI assistant's own address, follows up in the same thread, and hands the warm lead to Maya.
+   Left: Maria's thread (3 touches). Right: a rail of the same moments, and her CRM card.
+   The 1 thing: answered 48 seconds after the form, followed up in the same thread, booked Thursday, held for Maya.
+   Story (4.9 s): the thread's head lands; her first answer lands and rail 1 lights; the day 2 follow-up lands and rail 2
+   lights; her reply lands, the CRM stage turns from New lead to Booked and rail 3 lights; the toast asks Maya.
+   Rest state (no .play) = the finished scene. */
+
+.app-leadfollow .ax-main{padding:14px;gap:10px}
+.app-leadfollow .ax-clients a.on{color:var(--fg);background:rgb(var(--fg-rgb) / .07)}
+.app-leadfollow .ax-clients a.on i{background:var(--fg-2)}
+.app-leadfollow .ax-clients a{white-space:nowrap}
+
+/* ---------- head ---------- */
+.app-leadfollow .lf-h{display:flex;align-items:center;gap:8px;height:24px;min-width:0}
+.app-leadfollow .lf-h h2{font:600 16px/1.2 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.app-leadfollow .lf-meta{padding-top:2px;font-size:11.5px;color:var(--fg-3);white-space:nowrap}
+.app-leadfollow .lf-id{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 10px 0 4px;border-radius:8px;white-space:nowrap;
+  font:400 11px/1 var(--mono);color:var(--fg-2);background:rgb(var(--fg-rgb) / .035);box-shadow:0 0 0 1px var(--line-2) inset}
+.app-leadfollow .lf-av{display:grid;place-items:center;flex:none;width:16px;height:16px;border-radius:5px;background:var(--fg)}
+.ilwrap .app-leadfollow .lf-av svg.sig{width:10px;height:10px;color:var(--bg)}
+.app-leadfollow .lf-mk{display:grid;place-items:center;width:12px;height:12px;flex:none}
+.ilwrap .app-leadfollow .lf-mk svg.sig{width:12px;height:12px;color:var(--fg)}
+.ilwrap .app-leadfollow .ax-side-f svg.sig{width:13px;height:13px;color:var(--fg)}
+
+.app-leadfollow .lf-grid{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:10px;height:262px}
+
+/* ---------- the thread ---------- */
+.app-leadfollow .lf-th{display:grid;grid-template-rows:26px repeat(3,minmax(0,1fr));border-radius:10px;overflow:hidden;background:var(--panel-2);box-shadow:0 0 0 1px var(--line-2) inset}
+.app-leadfollow .lf-thh{display:flex;align-items:center;gap:8px;padding:0 12px;white-space:nowrap;box-shadow:0 -1px 0 var(--line-2) inset}
+.app-leadfollow .lf-thh b{font:500 11.5px/1 var(--sans);color:var(--fg)}
+.app-leadfollow .lf-thh em{font:400 10.5px/1 var(--mono);font-style:normal;color:var(--fg-3)}
+.app-leadfollow .lf-thk{margin-left:auto;font:400 10.5px/1 var(--sans);color:var(--fg-3)}
+.app-leadfollow .lf-thk i{font:500 11px/1 var(--mono);font-style:normal;color:var(--fg);font-variant-numeric:tabular-nums}
+.app-leadfollow .lf-m{display:grid;align-content:center;gap:5px;padding:0 12px;box-shadow:0 -1px 0 var(--line) inset;white-space:nowrap}
+.app-leadfollow .lf-m3{box-shadow:none;background:rgb(var(--fg-rgb) / .04)}
+.app-leadfollow .lf-sp{display:flex;align-items:center;gap:8px;font:400 10.5px/1 var(--sans);color:var(--fg-3)}
+.app-leadfollow .lf-sp time{font:400 10.5px/1 var(--mono);color:var(--fg-3);font-variant-numeric:tabular-nums}
+.app-leadfollow .lf-tx{font:400 10.5px/1.2 var(--mono);color:var(--fg)}
+.app-leadfollow .lf-bk{display:flex;align-items:center;gap:6px;font:500 11.5px/1 var(--sans);color:var(--fg)}
+
+/* ---------- rail and CRM card ---------- */
+.app-leadfollow .lf-side{display:grid;grid-template-rows:116px minmax(0,1fr);gap:10px;min-width:0}
+.app-leadfollow .lf-rail{position:relative;display:grid;grid-template-rows:repeat(3,1fr);padding:0 10px;border-radius:10px;background:var(--panel-2);box-shadow:0 0 0 1px var(--line-2) inset}
+.app-leadfollow .lf-rail::before{content:"";position:absolute;left:15.5px;top:19px;bottom:19px;width:1px;background:var(--line-2)}
+.app-leadfollow .lf-n{position:relative;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.app-leadfollow .lf-nt{display:grid;gap:4px;min-width:0}
+.app-leadfollow .lf-nt b{font:500 11px/1 var(--sans);color:var(--fg)}
+.app-leadfollow .lf-nt em{font:400 9.5px/1 var(--sans);font-style:normal;color:var(--fg-3);overflow:hidden;text-overflow:ellipsis}
+.app-leadfollow .lf-crm{display:grid;grid-template-rows:24px repeat(4,minmax(0,1fr));border-radius:10px;overflow:hidden;background:var(--panel-2);box-shadow:0 0 0 1px var(--line-2) inset}
+.app-leadfollow .lf-crm header{display:flex;align-items:center;gap:7px;padding:0 10px;white-space:nowrap;box-shadow:0 -1px 0 var(--line-2) inset}
+.app-leadfollow .lf-crm header b{font:500 11px/1 var(--sans);color:var(--fg)}
+.app-leadfollow .lf-crm header em{font:400 10px/1 var(--sans);font-style:normal;color:var(--fg-3)}
+.app-leadfollow .lf-f{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 10px;box-shadow:0 -1px 0 var(--line) inset;white-space:nowrap}
+.app-leadfollow .lf-f:last-child{box-shadow:none}
+.app-leadfollow .lf-f>span:first-child{font:400 10px/1 var(--sans);color:var(--fg-3)}
+.app-leadfollow .lf-f b{font:500 10.5px/1 var(--sans);color:var(--fg)}
+.app-leadfollow .lf-sg{display:inline-grid}
+.app-leadfollow .lf-sg i{grid-area:1/1;justify-self:end;font:400 10.5px/1 var(--mono);font-style:normal;color:var(--fg)}
+.app-leadfollow .lf-sg i:first-child{opacity:0;color:var(--fg-3)}
+.app-leadfollow .lf-ow{display:inline-flex;align-items:center;gap:5px}
+.app-leadfollow .lf-ow i{display:grid;place-items:center;width:14px;height:14px;border-radius:4px;font:500 7.5px/1 var(--mono);font-style:normal;color:var(--bg);background:var(--fg)}
+
+/* ---------- foot ---------- */
+.app-leadfollow .lf-note{position:absolute;left:14px;bottom:14px;height:40px;display:grid;grid-template-columns:12px auto;align-content:center;column-gap:7px;row-gap:3px;
+  font-size:10.5px;line-height:1;color:var(--fg-3);white-space:nowrap}
+.ilwrap .app-leadfollow .lf-note svg{grid-row:1/3;align-self:center;width:12px;height:12px;color:var(--fg-3)}
+.app-leadfollow .lf-note span{grid-column:2}
+.app-leadfollow .lf-toast{gap:10px;padding:8px 8px 8px 12px}
+.app-leadfollow .lf-toast p{display:flex;align-items:baseline;gap:8px;font-size:11.5px;white-space:nowrap}
+.app-leadfollow .lf-toast b{font-weight:500;color:var(--fg)}
+.app-leadfollow .lf-toast p span{color:var(--fg-3)}
+
+/* ---------- motion (only with .play, and only when the reader allows motion) ---------- */
+@media (prefers-reduced-motion: no-preference){
+  @keyframes lf-land{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @keyframes lf-show{from{opacity:0}to{opacity:1}}
+  @keyframes lf-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-4px)}}
+  @keyframes lf-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @keyframes lf-on{from{opacity:1}to{opacity:1}}
+  @keyframes lf-home{from{transform:none}to{transform:translate(-24.6965px,24.6965px) scale(.8)}}
+  @keyframes lf-glow{0%{background-color:rgb(var(--fg-rgb) / 0)}30%{background-color:rgb(var(--fg-rgb) / .1)}100%{background-color:rgb(var(--fg-rgb) / .04)}}
+  @keyframes lf-toast{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* 1. her answer lands 48 s after the form, and its rail point lights */
+  .appx-il.play.app-leadfollow .lf-m1{animation:lf-land .4s var(--ease) .9s both}
+  .appx-il.play.app-leadfollow .lf-n1{animation:lf-land .4s var(--ease) 1.1s both}
+  .appx-il.play.app-leadfollow .lf-thk{animation:lf-show .3s var(--ease) 1.3s both}
+  .appx-il.play.app-leadfollow .lf-m1 .sig-sq,.appx-il.play.app-leadfollow .lf-n1 .sig-sq{animation:lf-home .5s var(--snap) 1.3s both}
+  /* 2. the day 2 follow-up goes in the same thread */
+  .appx-il.play.app-leadfollow .lf-m2{animation:lf-land .4s var(--ease) 2.2s both}
+  .appx-il.play.app-leadfollow .lf-n2{animation:lf-land .4s var(--ease) 2.4s both}
+  .appx-il.play.app-leadfollow .lf-n2 .sig-sq{animation:lf-home .5s var(--snap) 2.6s both}
+  /* 3. she books Thursday; the card turns from New lead to Booked; Maya is asked */
+  .appx-il.play.app-leadfollow .lf-m3{animation:lf-land .4s var(--ease) 3.3s both,lf-glow 1.4s var(--ease) 3.4s both}
+  .appx-il.play.app-leadfollow .lf-n3{animation:lf-land .4s var(--ease) 3.5s both}
+  .appx-il.play.app-leadfollow .lf-m3 .sig-sq{animation:lf-home .5s var(--snap) 3.6s both}
+  .appx-il.play.app-leadfollow .lf-sg i:first-child{animation:lf-on .01s linear both,lf-out .25s var(--ob-ease-in) 3.55s forwards}
+  .appx-il.play.app-leadfollow .lf-sg i:last-child{animation:lf-in .3s var(--ease) 3.6s both}
+  .appx-il.play.app-leadfollow .lf-toast{animation:lf-toast .45s var(--ease) 4.5s both}
+}

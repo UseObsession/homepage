@@ -15,7 +15,7 @@ export const recipe: Recipe = {
   id: 'support-bot',
   slug: 'support-bot-check',
   name: 'Support bot check',
-  group: 'Talk to customers',
+  group: 'Test sign-up and agents',
   line: 'A persona asks your support bot, and competitors’, what your team hears most, keeping every answer.',
   gets: 'Every answer and wait, word for word, beside your policy page as it read that minute.',
   kit: [
@@ -266,6 +266,6 @@ export const recipe: Recipe = {
       button: 'Start free',
       interest: 'support-bot',
     },
-    link: { label: 'More blueprints to talk to customers', to: '/blueprints/talk-to-customers' },
+    link: { label: 'More ways to test what customers get', to: '/blueprints/test-sign-up-and-agents' },
   },
 }

@@ -63,7 +63,7 @@ export function offerOf(capture: Capture, path: string): { offer: OfferId; free:
   if (path.startsWith('/developers')) return { offer: 'api', free: false }
   const group = catalog.recipes.find((r) => r.id === capture.interest)?.group
   /* The type of blueprint the page's job belongs to (content/kitPaths). */
-  if (group === 'Talk to customers' || group === 'Train and test agents') return { offer: 'agents', free: false }
+  if (group === 'Win every lead' || group === 'Chase until it’s done' || group === 'Answer every customer' || group === 'Train and test agents') return { offer: 'agents', free: false }
   if (group === 'Test sign-up and agents' || group === 'Work behind logins') return { offer: 'own', free: false }
   if (group === 'Watch the market') return { offer: 'companies', free: false }
   if (group === 'Buy, book and order') return { offer: 'agents', free: false }

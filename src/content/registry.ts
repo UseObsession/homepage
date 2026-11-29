@@ -36,16 +36,22 @@ export const pages = Object.fromEntries(Object.entries(pageFiles).map(([file, p]
    so every surface names and groups a recipe the same way. */
 const ORDER: RecipeId[] = [
   /* By type of blueprint (content/kitPaths order), the most pulled first in each. */
-  /* Talk to customers */
-  'missed-call', 'reminders', 'callback', 'documents', 'voice-agent', 'support-bot', 'disclosure',
-  /* Test sign-up and agents */
-  'mystery', 'audit', 'codes', 'speed', 'delivery', 'adcheck', 'partners',
-  /* Build agent products */
-  'inbox-agent', 'imessage', 'outbound-agent', 'sales-agent',
+  /* Win every lead */
+  'lead-follow', 'callback', 'missed-call',
+  /* Chase until it's done */
+  'pay-chase', 'quote-follow', 'documents',
+  /* Answer every customer */
+  'inbox-agent', 'reminders',
   /* Work behind logins */
-  'prior-auth', 'loads', 'invoices', 'prices', 'trial', 'account-watch',
+  'prior-auth', 'loads', 'invoices',
   /* Watch the market */
-  'competitor', 'email-sms', 'ads', 'prospect', 'listings',
+  'competitor', 'email-sms', 'prices', 'ads', 'prospect', 'trial', 'account-watch', 'listings',
+  /* Buy, book and order */
+  'reorder', 'ledger', 'travel', 'agent-checkout',
+  /* Build agent products */
+  'imessage', 'outbound-agent', 'sales-agent',
+  /* Test sign-up and agents */
+  'mystery', 'audit', 'codes', 'speed', 'support-bot', 'voice-agent', 'disclosure', 'delivery', 'adcheck', 'partners',
   /* Train and test agents */
   'eval', 'drift', 'vendor-agent', 'resolution',
 ]

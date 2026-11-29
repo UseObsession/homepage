@@ -377,6 +377,18 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
       const edge = 16
       const vw = document.documentElement.clientWidth
       const r = item.getBoundingClientRect()
+      /* Solutions (29 Nov 2026) spans the bar: its edges line up with the lockup and the call to action, the content
+         box of .s-nav__in, at every width the bar shows its menus. */
+      const bar = panel.classList.contains('s-menu--span') ? panel.closest<HTMLElement>('.s-nav__in') : null
+      if (bar) {
+        const b = bar.getBoundingClientRect()
+        const cs = getComputedStyle(bar)
+        const from = b.left + parseFloat(cs.paddingLeft)
+        const to = b.right - parseFloat(cs.paddingRight)
+        panel.style.setProperty('--s-menu-w', `${Math.round(to - from)}px`)
+        panel.style.setProperty('--s-menu-x', `${Math.round(from - r.left)}px`)
+        return
+      }
       const w = panel.offsetWidth
       const left = Math.max(edge, Math.min(r.left + r.width / 2 - w / 2, vw - edge - w))
       panel.style.setProperty('--s-menu-x', `${Math.round(left - r.left)}px`)
@@ -702,53 +714,62 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
               {trigger('solutions', { label: solutions.label, name: solutions.button })}
               {panel(
                 'solutions',
-                's-menu--solutions',
+                's-menu--solutions s-menu--span',
+                /* 29 Nov 2026 (Seun: "rebuild this to fit the current header ... premium and clean"): the nine types of
+                   blueprints as a 3 by 3 grid, the money jobs on the top row as on Home; teams and use cases under it on
+                   a sunken band, 2 short columns each, so no name wraps. Each group is a [data-col] for the arrow keys. */
                 <div className="s-sm">
-                  <div className="s-sm__col" data-col>
-                    <p className="s-menu__label s-menu__label--caps" id={`${ids.solutions}-kits`}>
+                  {/* "Every blueprint" sits top right but comes after the nine in reading order, so the arrow keys and a
+                      screen reader meet the types first. */}
+                  <div className="s-sm__types" data-col>
+                    <p className="s-menu__label s-menu__label--caps s-sm__label" id={`${ids.solutions}-kits`}>
                       {solutions.kitsLabel}
                     </p>
-                    <ul className="s-menu__list" aria-labelledby={`${ids.solutions}-kits`}>
+                    <ul className="s-sm__grid" aria-labelledby={`${ids.solutions}-kits`}>
                       {solutions.kits.map((t) => (
-                        <li key={t.to}>{toolRow(t, ' s-tool--compact')}</li>
+                        <li key={t.to}>{toolRow(t, ' s-tool--compact s-tool--tile')}</li>
                       ))}
                     </ul>
                     {go(
                       solutions.kitsAll.to,
-                      'ob-menu__item s-menu__all',
+                      'ob-menu__item s-menu__all s-sm__all',
                       <>
                         {solutions.kitsAll.label}
                         <Arrow />
                       </>,
                     )}
                   </div>
-                  <div className="s-sm__col s-sm__col--teams" data-col>
-                    <p className="s-menu__label s-menu__label--caps" id={`${ids.solutions}-teams`}>
-                      {solutions.teamsLabel}
-                    </p>
-                    <ul className="s-menu__list" aria-labelledby={`${ids.solutions}-teams`}>
-                      {solutions.teams.map((p) => (
-                        <li key={p.to}>{pageRow(p, ' s-xm__link')}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="s-sm__col s-sm__col--teams" data-col>
-                    <p className="s-menu__label s-menu__label--caps" id={`${ids.solutions}-cases`}>
-                      {solutions.useCasesLabel}
-                    </p>
-                    <ul className="s-menu__list" aria-labelledby={`${ids.solutions}-cases`}>
-                      {solutions.useCases.map((p) => (
-                        <li key={p.to}>{pageRow(p, ' s-xm__link')}</li>
-                      ))}
-                    </ul>
-                    {go(
-                      solutions.useCasesAll.to,
-                      'ob-menu__item s-menu__all',
-                      <>
-                        {solutions.useCasesAll.label}
-                        <Arrow />
-                      </>,
-                    )}
+                  <div className="s-sm__band">
+                    <div className="s-sm__group" data-col>
+                      <p className="s-menu__label s-menu__label--caps" id={`${ids.solutions}-teams`}>
+                        {solutions.teamsLabel}
+                      </p>
+                      <ul className="s-sm__pair" aria-labelledby={`${ids.solutions}-teams`}>
+                        {solutions.teams.map((p) => (
+                          <li key={p.to}>{pageRow(p, ' s-xm__link')}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="s-sm__group" data-col>
+                      <p className="s-menu__label s-menu__label--caps" id={`${ids.solutions}-cases`}>
+                        {solutions.useCasesLabel}
+                      </p>
+                      <ul className="s-sm__pair" aria-labelledby={`${ids.solutions}-cases`}>
+                        {solutions.useCases.map((p) => (
+                          <li key={p.to}>{pageRow(p, ' s-xm__link')}</li>
+                        ))}
+                        <li>
+                          {go(
+                            solutions.useCasesAll.to,
+                            'ob-menu__item s-menu__all s-sm__more',
+                            <>
+                              {solutions.useCasesAll.label}
+                              <Arrow />
+                            </>,
+                          )}
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                 </div>,
               )}

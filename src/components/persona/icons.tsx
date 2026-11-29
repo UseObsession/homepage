@@ -75,6 +75,13 @@ const PATHS: Record<PersonaIcon, ReactNode> = {
       <circle cx="8" cy="8" r="2.5" />
     </>
   ),
+  target: (
+    <>
+      <circle cx="8" cy="8" r="5.5" />
+      <circle cx="8" cy="8" r="2.5" />
+      <path d="M8 1v2.4M8 12.6V15M1 8h2.4M12.6 8H15" />
+    </>
+  ),
   clock: (
     <>
       <circle cx="8" cy="8" r="5.5" />

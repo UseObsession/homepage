@@ -259,7 +259,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'cta',
-      text: 'Fetching and collecting runs the same way: Invoice collector signs in to supplier portals with your logins, downloads each invoice and logs it.',
+      text: 'Fetching and collecting runs the same way: Vendor invoice downloads signs in to supplier portals with your logins, downloads each invoice and logs it.',
       to: '/blueprints/invoice-collector',
       label: 'See the blueprint',
     },
@@ -301,12 +301,12 @@ export const post: BlogPost = {
         {
           q: 'Can an AI agent do accounts payable?',
           a: 'It can collect each supplier invoice from an inbox or a portal, read the vendor, amount and due date into a sheet and flag a bill far above the last one. It does not approve or pay unless you give it your card, and a person approves. Payment workflows suit a tool such as Bill.',
-          link: { label: 'Invoice collector', to: '/blueprints/invoice-collector' },
+          link: { label: 'Vendor invoice downloads', to: '/blueprints/invoice-collector' },
         },
         {
           q: 'Can an AI agent do accounts receivable?',
           a: 'It can email a polite reminder with the payment link when an invoice is 3 days late, again at 14 and 30 days, and report who replied. In the UK, statutory interest on a late commercial payment is 8% plus the Bank of England base rate unless the contract sets another rate.',
-          link: { label: 'Invoice collector', to: '/blueprints/invoice-collector' },
+          link: { label: 'Payment chaser', to: '/blueprints/payment-chaser' },
         },
         {
           q: 'Is there an AI agent for bookkeepers?',
@@ -347,5 +347,5 @@ export const post: BlogPost = {
     { title: 'Declaratory Ruling on AI technologies and robocalls (FCC 24-17)', publisher: 'Federal Communications Commission', url: FCC, date: '2024-02-08' },
   ],
 
-  related: ['/use-cases/ai-agents-for-professional-services', '/no-code', 'recipe:document-chaser', 'recipe:invoice-collector', 'ai-agents-for-small-business', 'ai-agent-infrastructure-stack'],
+  related: ['/use-cases/ai-agents-for-professional-services', '/no-code', 'recipe:document-chaser', 'recipe:payment-chaser', 'recipe:invoice-collector', 'ai-agents-for-small-business', 'ai-agent-infrastructure-stack'],
 }

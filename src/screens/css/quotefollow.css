@@ -1,0 +1,113 @@
+/* app-quotefollow: Your company / Blueprints / Quote follow-up. Hartwell Heating (invented) follows up every quote marked
+   "Quote sent" from the address of the person who sent it. Left: the Quote sent column, one card per open quote with what
+   it is waiting on, the day's numbers in its head. Right: Nadia's card opened, each event with its real event name and what
+   the assistant made of it. The 1 thing: her question about the loft is answered in the thread and the deal moves to Won
+   on Friday with nobody chasing.
+   Story (4.4 s): the cards land; her events land one by one; her card's stage turns from Quote sent to Won and
+   Answered this week turns from 18 to 19; the toast.
+   Rest state (no .play) = the finished scene. */
+
+.app-quotefollow .ax-main{padding:14px;gap:10px}
+.app-quotefollow .ax-clients a.on{color:var(--fg);background:rgb(var(--fg-rgb) / .07)}
+.app-quotefollow .ax-clients a.on i{background:var(--fg-2)}
+.app-quotefollow .ax-clients a{white-space:nowrap}
+
+/* ---------- head: the blueprint, the stage, the address the check-ins go from ---------- */
+.app-quotefollow .qf-h{display:flex;align-items:center;gap:8px;height:24px;min-width:0}
+.app-quotefollow .qf-h h2{font:600 16px/1.2 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.app-quotefollow .qf-meta{padding-top:2px;font-size:11.5px;color:var(--fg-3);white-space:nowrap}
+.app-quotefollow .qf-id{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 10px 0 4px;border-radius:8px;white-space:nowrap;
+  font:400 11px/1 var(--mono);color:var(--fg-2);background:rgb(var(--fg-rgb) / .035);box-shadow:0 0 0 1px var(--line-2) inset}
+.app-quotefollow .qf-av{display:grid;place-items:center;flex:none;width:16px;height:16px;border-radius:5px;background:var(--fg)}
+.ilwrap .app-quotefollow .qf-av svg.sig{width:10px;height:10px;color:var(--bg)}
+
+.app-quotefollow .qf-mk{display:grid;place-items:center;width:12px;height:12px;flex:none}
+.ilwrap .app-quotefollow .qf-mk svg.sig{width:12px;height:12px;color:var(--fg)}
+.ilwrap .app-quotefollow .ax-side-f svg.sig{width:13px;height:13px;color:var(--fg)}
+
+.app-quotefollow .qf-grid{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:10px;align-items:start}
+
+/* ---------- the Quote sent column ---------- */
+.app-quotefollow .qf-col{display:grid;grid-template-rows:26px repeat(5,42px);border-radius:10px;overflow:hidden;background:var(--panel-2);box-shadow:0 0 0 1px var(--line-2) inset}
+.app-quotefollow .qf-kp{display:flex;align-items:center;gap:14px;padding:0 12px;box-shadow:0 -1px 0 var(--line-2) inset;white-space:nowrap}
+.app-quotefollow .qf-k{display:inline-flex;align-items:baseline;gap:6px;font-size:10.5px;color:var(--fg-3)}
+.app-quotefollow .qf-k b{font:500 12px/1 var(--mono);color:var(--fg);font-variant-numeric:tabular-nums}
+.app-quotefollow .qf-nb{display:inline-grid}
+.app-quotefollow .qf-nb i{grid-area:1/1;font-style:normal}
+.app-quotefollow .qf-nb i:first-child{opacity:0}
+.app-quotefollow .qf-cd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr 1fr;align-items:center;column-gap:8px;padding:0 12px;white-space:nowrap;box-shadow:0 -1px 0 var(--line) inset}
+.app-quotefollow .qf-c6{box-shadow:none}
+.app-quotefollow .qf-who{display:flex;align-items:baseline;gap:7px;min-width:0;align-self:end;padding-bottom:2px}
+.app-quotefollow .qf-who b{font:500 11.5px/1 var(--sans);color:var(--fg)}
+.app-quotefollow .qf-who em{font:400 10.5px/1 var(--mono);font-style:normal;color:var(--fg-3)}
+.app-quotefollow .qf-wh{grid-column:1;align-self:start;padding-top:2px;font:400 10.5px/1 var(--sans);color:var(--fg-3)}
+.app-quotefollow .qf-c{display:flex;align-items:center;gap:6px;min-width:0;font:400 10.5px/1 var(--sans);color:var(--fg-2)}
+.app-quotefollow .qf-cd>.qf-c,.app-quotefollow .qf-cd>.qf-sw{grid-column:2;grid-row:1/3}
+.app-quotefollow .qf-done{font-weight:500;color:var(--fg)}
+/* the stage that changes in the story: its states stacked, only the last shows at rest */
+.app-quotefollow .qf-sw{display:grid}
+.app-quotefollow .qf-sw>span{grid-area:1/1;justify-self:end}
+.app-quotefollow .qf-sw .v0{opacity:0}
+/* Nadia's card is the one opened on the right */
+.app-quotefollow .qf-c1{background:rgb(var(--fg-rgb) / .045)}
+.app-quotefollow .qf-c1::before{content:"";position:absolute;left:0;top:11px;width:2px;height:20px;border-radius:0 2px 2px 0;background:var(--fg)}
+
+/* ---------- Nadia's card, event by event ---------- */
+.app-quotefollow .qf-tl{border-radius:10px;overflow:hidden;background:var(--panel-2);box-shadow:0 0 0 1px var(--line-2) inset}
+.app-quotefollow .qf-th{display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;white-space:nowrap;box-shadow:0 -1px 0 var(--line-2) inset}
+.app-quotefollow .qf-th b{font:500 11.5px/1 var(--sans);color:var(--fg)}
+.app-quotefollow .qf-th em{font:400 10.5px/1 var(--sans);font-style:normal;color:var(--fg-3)}
+.app-quotefollow .qf-r{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:1fr 1fr;align-items:center;height:48px;padding:0 12px;white-space:nowrap;box-shadow:0 -1px 0 var(--line) inset}
+.app-quotefollow .qf-r time{grid-row:1;align-self:end;padding-bottom:2px;font:400 10.5px/1 var(--mono);color:var(--fg-3);font-variant-numeric:tabular-nums}
+.app-quotefollow .qf-r code{grid-row:2;align-self:start;padding-top:2px;font:400 9.5px/1 var(--mono);color:var(--fg-3)}
+.app-quotefollow .qf-tx{grid-column:2;grid-row:1;align-self:end;padding-bottom:2px;font:400 11px/1 var(--sans);color:var(--fg)}
+.app-quotefollow .qf-rs{grid-column:2;grid-row:2;align-self:start;display:flex;align-items:center;gap:6px;padding-top:2px;font:500 10.5px/1 var(--sans);color:var(--fg)}
+/* the question answered in the thread: the moment the picture is about */
+.app-quotefollow .qf-r2{background:rgb(var(--fg-rgb) / .05)}
+.app-quotefollow .qf-rule{display:flex;align-items:center;gap:12px;height:26px;padding:0 12px;white-space:nowrap;font:400 10px/1 var(--sans);color:var(--fg-3)}
+
+/* ---------- foot: the sender line, the toast ---------- */
+.app-quotefollow .qf-note{position:absolute;left:14px;bottom:14px;height:40px;display:grid;grid-template-columns:12px auto;align-content:center;column-gap:7px;row-gap:3px;
+  font-size:10.5px;line-height:1;color:var(--fg-3);white-space:nowrap}
+.ilwrap .app-quotefollow .qf-note svg{grid-row:1/3;align-self:center;width:12px;height:12px;color:var(--fg-3)}
+.app-quotefollow .qf-note span{grid-column:2}
+.app-quotefollow .qf-toast{gap:10px;padding:8px 8px 8px 12px}
+.app-quotefollow .qf-toast p{display:flex;align-items:baseline;gap:8px;font-size:11.5px;white-space:nowrap}
+.app-quotefollow .qf-toast b{font-weight:500;color:var(--fg)}
+.app-quotefollow .qf-toast p span{color:var(--fg-3)}
+
+/* ---------- motion (only with .play, and only when the reader allows motion) ---------- */
+@media (prefers-reduced-motion: no-preference){
+  @keyframes qf-land{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @keyframes qf-on{from{opacity:1}to{opacity:1}}
+  @keyframes qf-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-3px)}}
+  @keyframes qf-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  @keyframes qf-glow{0%{background-color:rgb(var(--fg-rgb) / 0)}30%{background-color:rgb(var(--fg-rgb) / .11)}100%{background-color:rgb(var(--fg-rgb) / .05)}}
+  @keyframes qf-home{from{transform:none}to{transform:translate(-24.6965px,24.6965px) scale(.8)}}
+  @keyframes qf-toast{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* 1. the open quotes land, Nadia's first */
+  .appx-il.play.app-quotefollow .qf-cd{animation:qf-land .4s var(--ease) var(--qf-t) both}
+  .app-quotefollow .qf-c1{--qf-t:.25s}
+  .app-quotefollow .qf-c2{--qf-t:.37s}
+  .app-quotefollow .qf-c3{--qf-t:.49s}
+  .app-quotefollow .qf-c4{--qf-t:.61s}
+  .app-quotefollow .qf-c5{--qf-t:.73s}
+
+  /* 2. her events land in the order they happened */
+  .appx-il.play.app-quotefollow .qf-r1{animation:qf-land .4s var(--ease) 1s both}
+  .appx-il.play.app-quotefollow .qf-r2{animation:qf-land .4s var(--ease) 1.75s both,qf-glow 1.4s var(--ease) 1.9s both}
+  .appx-il.play.app-quotefollow .qf-r3{animation:qf-land .4s var(--ease) 2.7s both}
+  .appx-il.play.app-quotefollow .qf-r1 .sig-sq{animation:qf-home .5s var(--snap) 1.2s both}
+  .appx-il.play.app-quotefollow .qf-r2 .sig-sq{animation:qf-home .5s var(--snap) 1.95s both}
+  .appx-il.play.app-quotefollow .qf-r3 .sig-sq{animation:qf-home .5s var(--snap) 2.9s both}
+
+  /* 3. her card's stage turns with the signed quote, held on Won */
+  .appx-il.play.app-quotefollow .qf-c1 .qf-sw .v0{animation:qf-on .01s linear both,qf-out .25s var(--ob-ease-in) 2.75s forwards}
+  .appx-il.play.app-quotefollow .qf-c1 .qf-sw .v2{animation:qf-in .35s var(--ease) 2.95s both}
+  .appx-il.play.app-quotefollow .qf-nb i:first-child{animation:qf-on .01s linear both,qf-out .25s var(--ob-ease-in) 3.2s forwards}
+  .appx-il.play.app-quotefollow .qf-nb i:last-child{animation:qf-in .3s var(--ease) 3.25s both}
+
+  /* 4. the toast */
+  .appx-il.play.app-quotefollow .qf-toast{animation:qf-toast .45s var(--ease) 3.8s both}
+}
