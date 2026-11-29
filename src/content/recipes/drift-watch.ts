@@ -51,6 +51,49 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'The same UK persona, replaying Alder & Moss’s 40 hardest support cases',
+    note: 'One update broke 9 answers.',
+    fleet: '12 agents · 29,000 answers checked a month',
+    rows: [
+      { at: 'Fri 07:00', kind: 'blueprint.result', text: 'Morning replay: 37 cases pass, inside your baseline' },
+      { at: 'Fri 23:20', kind: 'webhook', text: 'Vendor A ships an update to your bot' },
+      { at: 'Sat 00:10', kind: 'blueprint.result', text: 'Replayed all 40 cases 50 minutes later: 28 pass, down from 37' },
+      { at: 'Sat 00:12', kind: 'email.received', text: 'Refunds: “Yes, up to 30 days.” Your rule is 14.', tone: 'fail' },
+      { at: 'Sat 00:14', kind: 'webhook', text: 'Every answer, before and after, posted to your team’s ClickUp' },
+    ],
+    caption: 'The same persona replays the same cases after every update, so a changed answer shows. Alder & Moss is an invented example.',
+    desk: {
+      clock: 'Sat 00:14',
+      value: { n: '54 min', label: 'from update to the finding' },
+      tool: {
+        kind: 'table',
+        brand: 'clickup',
+        app: 'ClickUp · Alder & Moss',
+        title: 'Support bot · replay results',
+        cols: ['Case', 'Status', 'Answer now', 'Your rule'],
+        rows: [
+          ['Refund window', 'Failing since 00:12', '“Up to 30 days”', '14 days'],
+          ['Delivery cost', 'x Failing', 'Free', '£4.95'],
+          ['Warranty length', 'x Failing', '1 year', '2 years'],
+          ['Price match', 'x Failing', 'Matches others', 'No matching'],
+          ['Closing question', 'x Asked 3 times', 'After “No”', 'Once'],
+          ['Order status', '+Passing', 'Matches rule', 'Matches rule'],
+        ],
+        status: 1,
+        shift: { before: 'Failing since 00:12', after: 'Task DRF-212 opened', tone: 'ok' },
+      },
+      toast: {
+        from: 'Drift persona',
+        title: '9 cases fail since Vendor A’s update',
+        body: 'The bot now offers 30 day refunds and free delivery. Open a task for the bot team with every answer?',
+        no: 'Not now',
+        ok: 'Open task',
+        done: 'Task DRF-212 opened',
+      },
+    },
+  },
+
   unit: 'drift check',
   per: 'AI agent',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

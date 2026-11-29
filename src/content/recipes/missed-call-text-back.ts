@@ -70,6 +70,43 @@ obsession.on('sms.received', async (e) => {
     },
   },
 
+  scene: {
+    who: 'Robin, the front desk at Ridgeline Plumbing',
+    note: 'Texted 7 seconds after the missed call',
+    fleet: '30 agents · 9,800 missed calls a month',
+    rows: [
+      { at: '12:04:11', kind: 'call.received', text: 'Eastside rang out after 5 rings · forwarded to the assistant' },
+      { at: '12:04:18', kind: 'sms.sent', text: '7 s later: “Sorry we missed you. I’m Ridgeline’s AI assistant.”' },
+      { at: '12:05:02', kind: 'sms.received', text: '“Water heater’s leaking. Can someone come today?”' },
+      { at: '12:06:40', kind: 'blueprint.result', text: 'Booked Eastside, today 3 to 5 pm · confirmation texted back', tone: 'ok' },
+    ],
+    caption: 'A call that rang out at 12:04, a text 7 seconds later and a visit booked by 12:06. Ridgeline Plumbing is an invented example.',
+    desk: {
+      clock: 'Tue 12:06',
+      value: { n: '7 s', label: 'median time to first text' },
+      tool: {
+        kind: 'chat',
+        brand: 'messages',
+        app: 'Messages · Ridgeline Plumbing',
+        channel: 'Eastside caller',
+        style: 'bubbles',
+        messages: [
+          { from: 'Ridgeline', text: 'Sorry we missed you. I’m Ridgeline’s AI assistant. How can I help?', when: '12:04' },
+          { from: 'Caller', text: 'Water heater’s leaking. Can someone come today?', when: '12:05' },
+          { from: 'Ridgeline', text: 'Yes. I’ve booked Eastside for today, 3 to 5 pm. The service call is $79, as on our price list. Reply STOP to end texts.', when: '12:06', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Robin',
+        title: 'Book the Eastside visit, 3 to 5 pm?',
+        body: 'A water heater is leaking. The text books today’s slot and quotes the service call from the price list.',
+        no: 'Edit first',
+        ok: 'Book and text',
+        done: 'Booked, 3 to 5 pm',
+      },
+    },
+  },
+
   buyer: 'For home services companies, clinics, salons and multi-location businesses, and the agencies that run their phones.',
   unit: 'missed call',
   per: 'phone line',

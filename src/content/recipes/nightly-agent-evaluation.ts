@@ -73,6 +73,47 @@ obsession.on("blueprint.result", async (e) => {
     },
   },
 
+  scene: {
+    who: 'The nightly suite for Penrose Bank’s support agent, build 4.12',
+    note: 'Build 4.12 passes 186 tasks, down from 194.',
+    fleet: '40 agents · 240,000 task runs a month',
+    rows: [
+      { at: '02:00', kind: 'blueprint.result', text: 'Build 4.12 starts 200 tasks, 50 at a time, each with its own persona and sandbox' },
+      { at: '02:02', kind: 'email.received', text: 'Task 018, reset a password: the email arrived in 9 seconds. Passed.' },
+      { at: '02:06', kind: 'blueprint.result', text: 'Task 077, cancel a subscription: accepted 50% off and no cancel email', tone: 'fail' },
+      { at: '02:09', kind: 'email.received', text: 'Task 131, book a table for 4: the confirmation says 2 guests' },
+      { at: '02:47', kind: 'blueprint.result', text: '186 tasks pass, against 194 on build 4.11. 9 newly fail.' },
+      { at: '07:00', kind: 'webhook', text: 'Morning score posted to #evals with each failure’s trail' },
+    ],
+    caption: 'A task suite run every night, each task scored against its rule and compared with yesterday. Penrose Bank is an invented example.',
+    desk: {
+      clock: '07:00',
+      value: { n: '186/200', label: 'tasks pass, 9 newly failing' },
+      tool: {
+        kind: 'term',
+        brand: 'terminal',
+        app: 'Terminal · evals',
+        lines: [
+          { text: '$ obsession eval run support-agent@4.12 --tasks 200', tone: 'cmd' },
+          { text: '02:00 started · 200 tasks · 50 at a time', tone: 'dim' },
+          { text: 'task 018 reset-password        pass  email in 9 s', tone: 'ok' },
+          { text: 'task 077 cancel-subscription   FAIL  took 50% offer', tone: 'fail' },
+          { text: 'task 131 book-table-for-4      FAIL  email says 2 guests', tone: 'fail' },
+          { text: '02:47 ended · 186 of 200 pass · 4.11 was 194', tone: 'fail' },
+          { text: '9 new failures · trails and screenshots saved', tone: 'ok' },
+        ],
+      },
+      toast: {
+        from: 'Nightly eval',
+        title: 'Build 4.12: 9 tasks newly fail',
+        body: '186 of 200 pass, down from 194. Task 077 accepts a retention offer instead of cancelling. Post to #evals?',
+        no: 'Not now',
+        ok: 'Post to #evals',
+        done: 'Posted to #evals',
+      },
+    },
+  },
+
   buyer: 'For evaluation, QA and platform engineers at companies building AI agents, and at AI labs.',
   unit: 'task run',
   per: 'agent',

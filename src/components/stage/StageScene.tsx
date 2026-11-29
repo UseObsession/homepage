@@ -23,7 +23,7 @@ import './StageScene.css'
    The prerender, reduced motion and no-script readers get the finished picture: the result landed, every row in the log,
    the finding lit, the dock full, the note drawn. Words are HTML; nothing hides until the script arms the figure. */
 
-type Scene = KitPage['scene'] & { desk: SceneDesk }
+type Scene = Pick<KitPage['scene'], 'who' | 'note' | 'fleet' | 'rows' | 'caption' | 'real'> & { desk: SceneDesk }
 type Ui = { log: string; example: string; real: string; replay: string; built: string }
 
 const REDUCE = '(prefers-reduced-motion: reduce)'
@@ -178,7 +178,9 @@ export function StageScene({ scene, ui, place }: { scene: Scene; ui: Ui; place: 
       data-tone={tone}
       data-armed={motion && !seen ? '' : undefined}
     >
-      <div className="rs-screen">
+      {/* Invented example rows: out of search snippets (as the consoles are) and out of llms-full.txt, which reads the
+          caption instead (scripts/prerender.mjs). */}
+      <div className="rs-screen" data-nosnippet="" data-llms="skip">
         <div className="rs-bar" aria-hidden="true">
           <span className="rs-bar__mark">
             <Mark size={13} />
@@ -379,7 +381,7 @@ function Tool({ tool, arrived, landed, done }: { tool: DeskTool; arrived: boolea
             <ul className="rs-mail__list">
               <li className="rs-mail__folder">{tool.folder}</li>
               {tool.list.map((r, i) => (
-                <li className={i === 0 ? cls('rs-mail__row is-on rs-arrive', arrived) : 'rs-mail__row'} key={r.subject}>
+                <li className={i === 0 ? cls('rs-mail__row is-on rs-arrive', arrived) : 'rs-mail__row'} key={`${i}-${r.subject}`}>
                   <span className="rs-mail__from">
                     {i === 0 && !landed && <i className="rs-unread" aria-hidden="true" />}
                     {r.from}
@@ -390,7 +392,7 @@ function Tool({ tool, arrived, landed, done }: { tool: DeskTool; arrived: boolea
               ))}
             </ul>
             <article className={cls('rs-mail__open rs-arrive', arrived)}>
-              <h3 className="rs-mail__h">{tool.open.subject}</h3>
+              <p className="rs-mail__h">{tool.open.subject}</p>
               <div className="rs-msg">
                 <span className="rs-av" aria-hidden="true">
                   {tool.open.from.charAt(0)}

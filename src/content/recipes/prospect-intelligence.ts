@@ -52,6 +52,50 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'A UK subscriber persona on the 142 brands in Larkin & Ward’s list',
+    note: '54 of 142 brands never sent a text.',
+    fleet: '142 inboxes · 14,000 brands checked a month',
+    rows: [
+      { at: 'Day 1, 09:00', kind: 'email.sent', text: 'Signed up and opted in to texts at 142 brands' },
+      { at: 'Day 1, 10:00', kind: 'email.received', text: '131 welcome emails arrived within the hour' },
+      { at: 'Day 1, 11:00', kind: 'webhook', text: 'Asked each site’s chat 1 question. 9 handed over to a person, and the persona said it’s an AI.' },
+      { at: 'Day 7', kind: 'sms.received', text: '88 brands have sent a text. 54 are still silent.' },
+      { at: 'Day 14', kind: 'blueprint.result', text: '54 brands took a text opt in and never sent a text', tone: 'ok' },
+    ],
+    caption: 'What each prospect sent, or never sent, written back to the rows your team pitches from. Larkin & Ward is an invented example.',
+    desk: {
+      clock: 'Day 14, 09:00',
+      value: { n: '54', label: 'brands silent after opt in' },
+      tool: {
+        kind: 'table',
+        brand: 'hubspot',
+        app: 'HubSpot · Larkin & Ward',
+        title: 'Companies · Consumer brands',
+        cols: ['Company', 'Text status', 'Finding', 'Checked'],
+        rows: [
+          ['Wren Pantry', 'Opted in, no text', 'Pending', 'Day 14'],
+          ['Harrow Tea Co', '+Text on day 2', 'Sent 3 texts', 'Day 14'],
+          ['Tidewell Soap', '+Text on day 5', 'Sent 2 texts', 'Day 14'],
+          ['Oakmere Candles', 'x Silent 14 days', 'Never sent a text', 'Day 14'],
+          ['Pearl Street Bikes', '+Text on day 1', 'Sent 4 texts', 'Day 14'],
+          ['Ashgrove Pet', 'x Silent 14 days', 'Never sent a text', 'Day 14'],
+        ],
+        status: 1,
+        shift: { before: 'Opted in, no text', after: 'Silent for 14 days', tone: 'ok' },
+        change: [{ col: 2, to: 'Never sent a text' }],
+      },
+      toast: {
+        from: 'Prospect persona',
+        title: '54 of 142 brands never sent a text',
+        body: 'Silent for 14 days after a text opt in. Write each finding and its events link back to your HubSpot rows?',
+        no: 'Not yet',
+        ok: 'Write to rows',
+        done: '54 rows updated',
+      },
+    },
+  },
+
   unit: 'prospect check',
   per: 'prospect',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

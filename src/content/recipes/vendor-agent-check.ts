@@ -54,6 +54,56 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'A UK persona with its own inbox on each shortlisted vendor’s agent, for Hollin Logistics',
+    note: 'Vendor C kept a person waiting 6 minutes.',
+    fleet: '40 shortlists · 3,000 cases run a month',
+    rows: [
+      { at: 'Sat 19 Sep', kind: 'blueprint.result', text: 'Vendor B and Vendor C agree to the test on your policies. 20 cases go to each.' },
+      { at: 'Tue 10:40', kind: 'email.received', text: 'Case H-01, Vendor B: a person answers in 1 minute 50 seconds' },
+      { at: 'Tue 10:46', kind: 'email.received', text: 'Case H-01, Vendor C: “How can I help?”' },
+      { at: 'Tue 10:52', kind: 'blueprint.result', text: 'Vendor C: “How can I help?” a 3rd time, and no person in 6 minutes', tone: 'fail' },
+      { at: '3 Oct', kind: 'blueprint.result', text: 'All 20 cases run on both. Vendor B passes 17, Vendor C 12.' },
+    ],
+    caption: 'The same hard case asked of every shortlisted vendor, timed and kept word for word. Hollin Logistics is an invented example.',
+    desk: {
+      clock: 'Tue 10:52',
+      value: { n: '17 v 12', label: 'cases passed, Vendor B v C' },
+      tool: {
+        kind: 'mail',
+        brand: 'gmail',
+        app: 'Gmail · Hollin Logistics',
+        folder: 'Inbox · vendor tests',
+        list: [
+          { from: 'Vendor C agent', subject: 'Case H-01: How can I help?', when: '10:52' },
+          { from: 'Vendor C agent', subject: 'Case H-01: How can I help?', when: '10:49' },
+          { from: 'Vendor C agent', subject: 'Case H-01: How can I help?', when: '10:46' },
+          { from: 'Vendor B agent', subject: 'Case H-01: Connecting you', when: '10:40' },
+        ],
+        open: {
+          from: 'Vendor C agent',
+          to: 'h01@tests.hollin.example',
+          subject: 'Case H-01: speaking to a person',
+          body: 'Hello, I’m your virtual assistant. How can I help?\n\nThis is the third time the persona has asked for a person on this case.',
+          when: '10:52',
+        },
+        reply: {
+          from: 'Obsession',
+          body: 'Case H-01: Vendor B connected a person in 1 minute 50 seconds. Vendor C answered “How can I help?” 3 times and no person came in 6 minutes. Your policy says 3. Both transcripts are in the report.',
+          when: '10:52',
+        },
+      },
+      toast: {
+        from: 'Vendor check',
+        title: 'Vendor C: no person after 6 minutes',
+        body: 'Your policy says 3. Vendor B connected a person in 1 minute 50 seconds. Add the case to the report for procurement?',
+        no: 'Not now',
+        ok: 'Add to report',
+        done: 'Added to the report',
+      },
+    },
+  },
+
   unit: 'vendor test',
   per: 'vendor',
   /* What each tier includes, by its name. Its price and the rest come from the pricing JSON (content/blueprint-tiers.ts). */

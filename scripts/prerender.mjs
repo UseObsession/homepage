@@ -463,8 +463,11 @@ const decode = (s) =>
     .replace(/&amp;/g, '&')
 const attr = (attrs, name) => attrs.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]
 /* A hidden element is not the page's words, unless it's a panel the reader opens by picking a tab or a chip (Use cases,
-   Who it's for, Every kind of): those carry data-llms="keep" and are read like the rest. */
-const hiddenFromWords = (attrs) => /\shidden(=|\s|$)/.test(attrs) && !/\sdata-llms="keep"/.test(attrs)
+   Who it's for, Every kind of): those carry data-llms="keep" and are read like the rest. A picture's invented example
+   rows (the scene desks: an inbox, a log, a dock) carry data-llms="skip": the page reads as the picture's caption, not
+   as log lines (the SEO council, 29 Nov 2026). */
+const hiddenFromWords = (attrs) =>
+  (/\shidden(=|\s|$)/.test(attrs) && !/\sdata-llms="keep"/.test(attrs)) || /\sdata-llms="skip"/.test(attrs)
 
 function textOf(html) {
   const main = html.match(/<main\b[^>]*>([\s\S]*)<\/main>/)?.[1] ?? html

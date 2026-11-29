@@ -1,4 +1,5 @@
 import type { KitId } from './kitPaths'
+import type { SceneDesk } from './stage'
 /* The content contract. Every page's words live in src/content as data of these types; components never hold copy.
    Copy rules: docs/REBUILD.md, "Copy". Screens are names of src/screens/NAME.tsx (see components/AppScreen). */
 
@@ -760,6 +761,18 @@ export type RecipeGroup =
   | 'Watch the market'
   | 'Train and test agents'
   | 'Buy, book and order'
+/* A blueprint's desk: who the run is for, the point in a few words, the fleet behind it, the agent's event log and the
+   desk itself. `rows` is 4 to 6 events; the one the scene is about carries a tone. */
+export type BlueprintScene = {
+  who: string
+  note: string
+  fleet: string
+  rows: { at: string; kind: string; text: string; tone?: 'ok' | 'fail' }[]
+  caption: string
+  real?: boolean
+  desk: SceneDesk
+}
+
 export type Recipe = {
   id: RecipeId
   slug: string
@@ -776,6 +789,11 @@ export type Recipe = {
   build?: { line: string; code: string; events: { kind: string; text: string }[] }
   meta: Meta
   hero: { headline: string; sub: string; screen: ScreenName; capture: Capture }
+  /* The job drawn as the reader's own day (29 Nov 2026, Seun: "the blueprints need to use similar illustration feel to the
+     use cases ... all the blueprint pages"): their real tool with the work arriving, the one decision a person makes, the
+     result landing and the fleet behind it (components/stage/StageScene), in a band under the hero's console. The same
+     company, person and times as the console's run, never a contradiction. */
+  scene?: BlueprintScene
   /* The recipe's 1 buyer (21 Nov 2026: the buyer study sold each recipe to its 1 buyer, and James approved each), named
      in their own words under the hero's headline. A recipe without one renders as before. */
   buyer?: string

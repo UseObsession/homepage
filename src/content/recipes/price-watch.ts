@@ -50,6 +50,43 @@ export const recipe: Recipe = {
       interest: 'prices',
     },
   },
+  scene: {
+    who: 'A UK member persona at 3 competitors of Wickwell Candles',
+    note: 'Four days out, £5 under us, shipping free.',
+    fleet: '300 personas · 41,000 prices read a week',
+    rows: [
+      { at: 'Mon 06:00', kind: 'page.visited', text: 'Morning read: 6 products at 3 competitors, as a UK member' },
+      { at: 'Mon 06:04', kind: 'page.visited', text: 'Competitor B soy candle £19 with free delivery, was £24 plus £3.95', tone: 'ok' },
+      { at: 'Mon 06:05', kind: 'page.visited', text: 'Competitor B diffuser £28, wax melts £9. A and C unchanged' },
+      { at: 'Mon 06:06', kind: 'webhook', text: 'Posted to #pricing with before and after screenshots' },
+      { at: 'Mon 09:30', kind: 'email.received', text: 'Competitor A emails 20% off candles. Its site shows no code' },
+    ],
+    caption: 'A competitor’s price cut found before the working day starts. Wickwell Candles and the competitors are invented.',
+    desk: {
+      clock: 'Mon 06:06',
+      value: { n: '06:06', label: 'in #pricing before stand-up' },
+      tool: {
+        kind: 'chat',
+        brand: 'slack',
+        app: 'Slack · Wickwell Candles',
+        channel: '# pricing',
+        style: 'channel',
+        messages: [
+          { from: 'Ines Duarte', text: 'Black Friday is Friday. Has anyone checked what Competitor B charges for the soy candle?', when: 'Sun 18:20' },
+          { from: 'Tobias Meyer', text: 'Yesterday it was £24 plus £3.95 delivery, same as ours.', when: 'Sun 18:31' },
+          { from: 'Obsession', text: 'Competitor B’s soy candle is now £19 and ships free. Sunday: £24 plus £3.95 delivery. Its reed diffuser is £28 and its wax melts £9. Before and after screenshots attached.', when: '06:06', agent: true },
+        ],
+      },
+      toast: {
+        from: 'Price watch',
+        title: 'Competitor B cut its soy candle to £19',
+        body: 'It was £24 plus £3.95 delivery on Sunday and ships free now. Post it to #pricing with both screenshots?',
+        no: 'Not now',
+        ok: 'Post to #pricing',
+        done: 'Posted to #pricing',
+      },
+    },
+  },
 
   unit: 'price check',
   per: 'competitor',

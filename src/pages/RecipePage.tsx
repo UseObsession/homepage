@@ -14,6 +14,8 @@ import { describe } from '../content/describe'
 import { RecipeKit } from '../components/sections/RecipeKit'
 import { KitBadge, KitCards, KitLinkAction, kitOfBlueprint, type BlueprintKitOf } from '../components/blueprint/BlueprintKit'
 import { RunsOn } from '../components/blueprint/RunsOn'
+import { StageScene } from '../components/stage/StageScene'
+import { kitUi } from '../content/kits'
 import { BlueprintDoors } from '../components/blueprint/BlueprintDoors'
 import { drawnFor, type Workspace } from '../components/workspace'
 import { blueprintUi } from '../content/blueprint-ui'
@@ -254,6 +256,15 @@ export function RecipePage({ recipe: r }: { recipe: Recipe }) {
   return (
     <>
       <Hero r={r} workspace={workspace} kit={kit} />
+
+      {/* The job as the reader's own day (29 Nov 2026): their tool, the one decision a person makes, the result and the fleet. */}
+      {r.scene && (
+        <section className="s-section s-rp-desk" aria-label={`${r.name}: ${r.scene.note}`}>
+          <div className="s-wrap">
+            <StageScene scene={r.scene} ui={kitUi} place={r.name} />
+          </div>
+        </section>
+      )}
 
       <Section id="steps" heading={ui.kit.heading} line={ui.kit.line} action={<RunsOn slug={r.slug} />} className="s-rp-how">
         <div className="s-rp-how__grid">

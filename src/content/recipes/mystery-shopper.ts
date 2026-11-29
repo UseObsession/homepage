@@ -64,6 +64,48 @@ export const recipe: Recipe = {
     },
   },
 
+  scene: {
+    who: 'Four personas at Brand G, a skincare store',
+    note: 'No reminder reached either basket in 48 hours',
+    fleet: '60 personas · 1,800 store journeys a month',
+    real: true,
+    rows: [
+      { at: '22 Sep, 02:57', kind: 'page.visited', text: 'A £40 Body Care Gift Set left in the basket' },
+      { at: '22 Sep, 03:11', kind: 'page.visited', text: 'A £21 deodorant left at checkout, before payment' },
+      { at: '22 to 24 Sep', kind: 'email.received', text: 'Browse: 3 messages arrive. Welcome: 2, too few to call' },
+      { at: '24 Sep, 02:57', kind: 'blueprint.result', text: '48 hours on. No reminder for the £40 basket', tone: 'fail' },
+      { at: '24 Sep, 03:11', kind: 'blueprint.result', text: '48 hours on. No reminder for the £21 checkout' },
+    ],
+    caption: 'The real run on Brand G in September 2026, with the store’s name hidden.',
+    desk: {
+      clock: 'Thu 02:57',
+      value: { n: '0 of 2', label: 'reminders in 48 hours' },
+      tool: {
+        kind: 'table',
+        brand: 'airtable',
+        app: 'Airtable · Store shops',
+        title: 'Brand G · 22 to 24 Sep',
+        cols: ['Journey', 'Result', 'Left behind', 'Messages'],
+        rows: [
+          ['Basket', '! Watching, 48 h', '£40 gift set', '0 reminders'],
+          ['Checkout', 'x No reminder', '£21 deodorant', '0 reminders'],
+          ['Browse', 'Messages arrived', 'Nothing bought', '3 messages'],
+          ['Welcome', 'Too few to call', 'Signed up', '2 messages'],
+        ],
+        status: 1,
+        shift: { before: '! Watching, 48 h', after: 'x No reminder', tone: 'fail' },
+      },
+      toast: {
+        from: 'Basket persona',
+        title: 'No reminder for the £40 basket',
+        body: '48 hours on from 22 Sep, 02:57. The checkout persona got none either. Add both to the report?',
+        no: 'Edit first',
+        ok: 'Add to report',
+        done: 'Added to report',
+      },
+    },
+  },
+
   buyer: 'For ecommerce brands, and the agencies that look after their stores.',
   unit: 'mystery shop',
   per: 'client store',
