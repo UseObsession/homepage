@@ -11,7 +11,11 @@ import type { BlogPost } from './types'
    src/content/prices.ts as it stood on 23 Nov 2026 (inbox $0.50, emails $0.40 per 1,000, US number $2, text $0.015;
    plans Free, $20, $99, $499); update them here if that file changes.
    The worked month uses example inputs (20 or 1,000 inboxes) and each vendor's listed plan. larkfield.example and every
-   row in its picture are invented. No dashes. */
+   row in its picture are invented. No dashes.
+   2 Dec 2026: Postfleet added under Inboxes built for agents (link swap with its founder, agreed 26 Nov and 1 Dec;
+   _research/seo/inbound-26nov/). Its lines come from postfleet.ai, /pricing and /docs/mcp as listed on 2 Dec 2026, and
+   the description is the one sent to Postfleet on 26 Nov, kept word for word. Its link is followed (an exception agreed
+   for the swap), so postfleet.ai stays out of src/lib/competitors.ts. */
 
 const AGENTMAIL = 'https://www.agentmail.to/'
 const AGENTMAIL_PRICING = 'https://www.agentmail.to/pricing'
@@ -27,23 +31,26 @@ const SES_PRICING = 'https://aws.amazon.com/ses/pricing/'
 const SES_RECEIVING = 'https://docs.aws.amazon.com/ses/latest/dg/receiving-email.html'
 const MAILSLURP = 'https://www.mailslurp.com/'
 const MAILSLURP_PRICING = 'https://app.mailslurp.com/pricing/'
+const POSTFLEET = 'https://postfleet.ai/'
+const POSTFLEET_PRICING = 'https://postfleet.ai/pricing'
+const POSTFLEET_MCP = 'https://postfleet.ai/docs/mcp'
 
 export const post: BlogPost = {
   slug: 'best-email-api-for-ai-agents',
-  title: 'The best email API for AI agents: 7 compared on inboxes, receiving and price',
-  dek: '7 email APIs compared on what an AI agent needs from email: its own inbox, mail that arrives as an event, threads, your own domain and the price per inbox. Prices as listed on 23 November 2026.',
-  metaTitle: 'The best email API for AI agents: 7 priced for developers',
+  title: 'The best email API for AI agents: 8 compared on inboxes, receiving and price',
+  dek: '8 email APIs compared on what an AI agent needs from email: its own inbox, mail that arrives as an event, threads, your own domain and the price per inbox. Prices as listed on 23 November and 2 December 2026.',
+  metaTitle: 'The best email API for AI agents: 8 priced for developers',
   description:
-    'The best email API for AI agents, compared: AgentMail, Resend, Nylas, Postmark, Mailgun, Amazon SES and MailSlurp on inboxes, receiving and price.',
+    'The best email API for AI agents, compared: AgentMail, Resend, Nylas, Postfleet, Postmark, Mailgun, Amazon SES and MailSlurp on inboxes and price.',
   answer:
-    'The best email API for AI agents depends on what the agent does with mail. AgentMail, Resend Inboxes and Nylas Agent Accounts give each agent its own inbox, while Postmark, Mailgun and Amazon SES send at volume and pass incoming mail to your code. When the agent also needs a phone number for text codes and a browser that stays signed in, Obsession puts all three under one identity, with inboxes at $0.50 a month.',
+    'The best email API for AI agents depends on what the agent does with mail. AgentMail, Resend Inboxes, Nylas Agent Accounts and Postfleet give each agent its own inbox, while Postmark, Mailgun and Amazon SES send at volume and pass incoming mail to your code. When the agent also needs a phone number for text codes and a browser that stays signed in, Obsession puts all three under one identity, with inboxes at $0.50 a month.',
   primaryKeyword: 'best email api for ai agents',
   keywords: ['best email api for ai agents', 'best email service for ai agents', 'email apis for ai agents compared'],
   category: 'Build agent products',
   order: 1,
   published: '2026-11-23',
-  updated: '2026-11-23',
-  readingMinutes: 12,
+  updated: '2026-12-02',
+  readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
     { name: 'James Akinniranye', role: 'Cofounder' },
@@ -55,7 +62,7 @@ export const post: BlogPost = {
       rows: [
         {
           name: 'Inboxes for agents',
-          who: 'AgentMail, Resend Inboxes, Nylas',
+          who: 'AgentMail, Resend, Nylas, Postfleet',
           nodes: ['Your agent', 'Its own inbox', 'Anyone who emails it'],
           links: ['owns', 'receives from'],
         },
@@ -89,11 +96,11 @@ export const post: BlogPost = {
       kind: 'p',
       text: 'An email API for AI agents gives an agent an address it can send from and receive at, through code. A support agent answers customers from it and a sales agent reads the reply to its follow-up. A buying agent signs up to a supplier portal and opens the confirmation link. For developers choosing one, the useful split is how each service treats incoming mail, because an agent that can send but can’t read the reply only does half of its job.',
     },
-    { kind: 'p', text: 'These 7 services fall into 3 kinds:' },
+    { kind: 'p', text: 'These 8 services fall into 3 kinds:' },
     {
       kind: 'list',
       items: [
-        '**Inboxes built for agents:** AgentMail, Resend Inboxes and Nylas Agent Accounts, where one API call creates a new address with its own mailbox and threads.',
+        '**Inboxes built for agents:** AgentMail, Resend Inboxes, Nylas Agent Accounts and Postfleet, where one API call creates a new address with its own mailbox and threads.',
         '**Sending APIs that also receive:** Postmark, Mailgun and Amazon SES, built to send transactional mail at volume, which parse mail sent to your domain and hand it to your code.',
         '**Test inboxes:** MailSlurp, which creates inboxes and phone numbers for automated tests of sign-up and password reset flows.',
       ],
@@ -117,7 +124,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Every service is described from its own pricing, product and documentation pages as listed on 23 November 2026, with prices in US dollars per month. Some also run an MCP server (Model Context Protocol, the standard way AI agents such as Claude call tools), so an assistant can read and send mail without code.',
+      text: 'Every service is described from its own pricing, product and documentation pages as listed on 23 November 2026 (Postfleet’s on 2 December 2026), with prices in US dollars per month. Some also run an MCP server (Model Context Protocol, the standard way AI agents such as Claude call tools), so an assistant can read and send mail without code.',
     },
 
     { kind: 'h2', id: 'agent-inboxes', text: 'Inboxes built for agents' },
@@ -178,6 +185,27 @@ export const post: BlogPost = {
           '), Free includes 3 agent accounts and 3,000 emails a month. Essentials is $15 for 10 accounts and 10,000 emails. Pro is $49 a month for 50 accounts and 50,000 emails, then $0.40 for each extra account and $0.80 per extra 1,000 emails.',
         '**Where it stops:** IMAP and SMTP access starts on Essentials, and the page lists no overage prices for Free or Essentials.',
         '**Best for:** scheduling agents, and products that work in users’ own mailboxes as well as the agent’s.',
+      ],
+    },
+
+    { kind: 'h3', id: 'postfleet', text: 'Postfleet' },
+    {
+      kind: 'p',
+      text: '[Postfleet](' +
+        POSTFLEET +
+        ') gives each agent its own mailbox over REST or MCP, hosted or run locally with npx. Inbound mail is cleaned, screened for prompt injection and turned into JSON before the agent reads it, with each message’s SPF, DKIM and DMARC results.',
+    },
+    {
+      kind: 'list',
+      items: [
+        '**What it does well:** mail from strangers checked before the model sees it. Prompt injection is text hidden in an email, such as white-on-white instructions, written to make an agent do what its owner didn’t ask. Postfleet strips hidden text and logs each removal, and [its MCP server](' +
+          POSTFLEET_MCP +
+          ') never returns the raw email to the agent.',
+        '**Price as listed:** on [its pricing page](' +
+          POSTFLEET_PRICING +
+          '), free with 3 mailboxes and no card, then $7 a month for 5, $20 for 10 and $200 for 150. Free includes 3,000 sends a month, up to 100 a day.',
+        '**Where it stops:** its pages describe email. Each plan caps the messages a month that go through the model scan and become JSON, from 100 on Free to 1,500 on Pro, and its rule-based checks stay on after that.',
+        '**Best for:** agents that read mail from strangers.',
       ],
     },
 
@@ -254,20 +282,20 @@ export const post: BlogPost = {
     { kind: 'h2', id: 'compared', text: 'Email APIs for AI agents compared', compare: true },
     {
       kind: 'p',
-      text: 'We make Obsession, so every other option is described from its provider’s own pages as of 23 November 2026.',
+      text: 'We make Obsession, so every other option is described from its provider’s own pages as of 23 November 2026 (Postfleet’s as of 2 December 2026).',
     },
     {
       kind: 'table',
       compare: true,
-      caption: 'Email APIs for AI agents. Prices in US dollars a month from each provider’s own pages, as listed on 23 November 2026',
+      caption: 'Email APIs for AI agents. Prices in US dollars a month from each provider’s own pages, as listed on 23 November 2026 (Postfleet on 2 December 2026)',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         ['By hand: a shared mailbox a person checks', 'Judgement on every reply', 'Your team’s hours', 'Falls behind an agent’s speed and volume', 'A few emails a day'],
         [
-          'Inboxes for agents: AgentMail, Resend Inboxes, Nylas',
+          'Inboxes for agents: AgentMail, Resend Inboxes, Nylas, Postfleet',
           'An inbox per agent in one call, with threads',
-          'AgentMail: free for 3, $20 for 10, $2 each after\nResend: 3 included, $1 each after\nNylas: free for 3, $49 for 50',
-          'AgentMail: email only\nResend: received mail uses send quota\nNylas: IMAP from $15',
+          'AgentMail: free for 3, $20 for 10, $2 each after\nResend: 3 included, $1 each after\nNylas: free for 3, $49 for 50\nPostfleet: free for 3, $7 for 5, $20 for 10',
+          'AgentMail: email only\nResend: received mail uses send quota\nNylas: IMAP from $15\nPostfleet: JSON conversion capped per plan',
           'Agents that live in email',
         ],
         [
@@ -312,7 +340,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'At 10,000 inboxes, before email volume, the same listed prices come to $19,900 a month on AgentMail, $10,017 on Resend, $4,029 on Nylas and $4,911 on Obsession’s Scale plan. At that size AgentMail’s bill is about $239,000 a year, before any agent needs a phone number. Postmark, Mailgun and SES price sending and receiving, with no inbox to buy, so they sit outside this table.',
+      text: 'At 10,000 inboxes, before email volume, the same listed prices come to $19,900 a month on AgentMail, $10,017 on Resend, $4,029 on Nylas and $4,911 on Obsession’s Scale plan. At that size AgentMail’s bill is about $239,000 a year, before any agent needs a phone number. Postmark, Mailgun and SES price sending and receiving, with no inbox to buy, so they sit outside this table. Postfleet’s largest listed plan is Scale, $200 a month for 150 mailboxes, so the 20-inbox fleet sits on it. Its pages list no plan for the 1,000-inbox fleet.',
     },
 
     { kind: 'h2', id: 'second-code', text: 'When the code comes by text' },
@@ -375,6 +403,7 @@ export const post: BlogPost = {
         '**An inbox per agent, email only:** AgentMail, with an SMTP relay and an MCP server on every plan.',
         '**The lowest price per extra inbox:** Resend, at $1 a month once a team is on a paid plan.',
         '**Agents that book meetings:** Nylas, with a calendar beside each agent’s inbox.',
+        '**Agents that read mail from strangers:** Postfleet, which screens each email for prompt injection and turns it into JSON before the agent reads it.',
         '**A reply agent on one domain:** Postmark, for its clean reply text, or Mailgun for routing rules.',
         '**The lowest price per email, with engineers to build the rest:** Amazon SES.',
         '**QA on your own sign-up and password reset flows:** MailSlurp.',
@@ -391,11 +420,11 @@ export const post: BlogPost = {
       items: [
         {
           q: 'What is the best email API for AI agents?',
-          a: 'It depends on the job. AgentMail, Resend Inboxes and Nylas Agent Accounts give each agent its own inbox. Postmark, Mailgun and Amazon SES send at volume and pass incoming mail to your code, and MailSlurp is built for testing sign-ups. When the agent also needs a phone number for text codes and a browser that stays signed in, Obsession puts all three under one identity.',
+          a: 'It depends on the job. AgentMail, Resend Inboxes, Nylas Agent Accounts and Postfleet give each agent its own inbox. Postmark, Mailgun and Amazon SES send at volume and pass incoming mail to your code, and MailSlurp is built for testing sign-ups. When the agent also needs a phone number for text codes and a browser that stays signed in, Obsession puts all three under one identity.',
         },
         {
           q: 'What is the best email service for AI agents that need their own inbox?',
-          a: 'One that creates an inbox per agent in one call and posts each new email to a webhook. As listed on 23 November 2026, AgentMail charges $20 a month for 10 inboxes and Nylas $49 for 50. Resend charges $1 for each extra inbox on a paid plan, and Obsession $0.50 an inbox a month.',
+          a: 'One that creates an inbox per agent in one call and posts each new email to a webhook. As listed on 23 November 2026, AgentMail charges $20 a month for 10 inboxes and Nylas $49 for 50. Resend charges $1 for each extra inbox on a paid plan, and Obsession $0.50 an inbox a month. As listed on 2 December 2026, Postfleet charges $7 a month for 5 mailboxes and $20 for 10.',
           link: { label: 'Email API for AI agents', to: '/email' },
         },
         {
@@ -408,7 +437,7 @@ export const post: BlogPost = {
         },
         {
           q: 'Is there a free email API for AI agents?',
-          a: 'Several have free plans. As listed on 23 November 2026, AgentMail, Resend and Nylas each include 3 inboxes and 3,000 emails a month. Obsession’s Free plan includes 3 inboxes, 3,000 emails, 1 phone number and 10 browser hours, with no credit card.',
+          a: 'Several have free plans. As listed on 23 November 2026, AgentMail, Resend and Nylas each include 3 inboxes and 3,000 emails a month. On 2 December 2026, Postfleet’s Free plan included 3 mailboxes and 3,000 sends. Obsession’s Free plan includes 3 inboxes, 3,000 emails, 1 phone number and 10 browser hours, with no credit card.',
         },
         {
           q: 'Can an email API receive verification codes for an AI agent?',
@@ -419,7 +448,7 @@ export const post: BlogPost = {
     {
       kind: 'note',
       title: 'How we checked this',
-      text: 'Every line about another service comes from that service’s own pricing, product and documentation pages as listed on 23 November 2026, with prices in US dollars as shown that day. We did not run the services. The fleet costs apply each provider’s listed plans to example inputs. Larkfield and every row in its picture are invented.',
+      text: 'Every line about another service comes from that service’s own pricing, product and documentation pages as listed on 23 November 2026 (Postfleet’s on 2 December 2026). Prices are in US dollars as shown on those days. We did not run the services. The fleet costs apply each provider’s listed plans to example inputs. Larkfield and every row in its picture are invented.',
     },
   ],
 
@@ -431,6 +460,9 @@ export const post: BlogPost = {
     { title: 'Pricing', publisher: 'Resend', url: RESEND_PRICING },
     { title: 'Agent Accounts', publisher: 'Nylas', url: NYLAS_AGENTS },
     { title: 'Pricing', publisher: 'Nylas', url: NYLAS_PRICING },
+    { title: 'Postfleet home page', publisher: 'Postfleet', url: POSTFLEET },
+    { title: 'MCP setup', publisher: 'Postfleet documentation', url: POSTFLEET_MCP },
+    { title: 'Pricing', publisher: 'Postfleet', url: POSTFLEET_PRICING },
     { title: 'Inbound email', publisher: 'Postmark', url: POSTMARK_INBOUND },
     { title: 'Pricing', publisher: 'Postmark', url: POSTMARK_PRICING },
     { title: 'Pricing', publisher: 'Mailgun', url: MAILGUN_PRICING },
