@@ -26,7 +26,7 @@ export const post: BlogPost = {
   description:
     'How an AI agent signs up as a customer: its own inbox and number, a browser that keeps the session, the code by text, and every email the company sends.',
   answer:
-    'An AI agent signs up as a customer with an inbox, a phone number and a browser of its own, and enters the code the company sends like any new customer. It then waits for free, and every email that follows lands in one event log, dated. It stops before payment unless given your own card.',
+    'An AI agent signs up as a customer when it has an inbox, a phone number and a browser of its own, and it enters the code the company sends like any new customer. On Obsession a persona does this, waits for free, and every email that follows lands in one event log, dated. It stops before payment unless given your own card.',
   primaryKeyword: 'ai agent sign up',
   keywords: [
     'can ai agents sign up',
@@ -38,7 +38,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 8,
   order: 3,
   authors: [

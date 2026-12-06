@@ -86,18 +86,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'AgentMail: Inbox API, SDKs, MCP, Pods',
-          'Email inboxes for agents, with custom domains, IMAP and inboxes for each of a platform’s users',
-          'Free: 3 inboxes\nDeveloper $20 a month\nStartup $200 a month\nExtra inbox $2 a month',
-          'No phone number, browser or sandbox on its pages',
-          'Agents that work only by email',
-        ],
-        [
           'Obsession (ours): Email, Phone, Messaging, Browser, Sandbox, Personas',
           'Inboxes, plus a number, messaging, a browser and a sandbox under one identity',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'Stops before payment unless given your own payment card',
           'Agents that email, text, browse and run code',
+        ],
+        [
+          'AgentMail: Inbox API, SDKs, MCP, Pods',
+          'Email inboxes for agents, with custom domains, IMAP and inboxes for each of a platform’s users',
+          'Free: 3 inboxes\nDeveloper $20 a month\nStartup $200 a month\nExtra inbox $2 a month',
+          'No phone number, browser or sandbox on its pages',
+          'Agents that work only by email',
         ],
       ],
     },

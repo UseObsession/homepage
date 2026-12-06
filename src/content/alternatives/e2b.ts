@@ -107,6 +107,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Sandbox, Email, Phone, Browser, Personas',
+          'A sandbox per task, billed only while the CPU works, beside the agent’s inbox, number and browser',
+          `Free: ${freeHours} sandbox hours\n${prices.sandbox.amount} an active vCPU hour\n${prices.memory.amount} a GiB hour\nPlans ${PAID}`,
+          'Stops before payment unless given your own payment card',
+          'Agents whose code runs on what they receive by email, text and browser',
+        ],
+        [
           'Daytona: sandboxes billed per second',
           'Creation in under 90 ms by its own figure, with Windows and macOS rates listed',
           '$200 of free compute\nvCPU $0.0504 an hour\nMemory $0.0162 a GiB hour',
@@ -147,13 +154,6 @@ export const ref: ReferencePage = {
           'Free to run',
           'You run the machines and their isolation yourself',
           'Teams with their own servers',
-        ],
-        [
-          'Obsession (ours): Sandbox, Email, Phone, Browser, Personas',
-          'A sandbox per task, billed only while the CPU works, beside the agent’s inbox, number and browser',
-          `Free: ${freeHours} sandbox hours\n${prices.sandbox.amount} an active vCPU hour\n${prices.memory.amount} a GiB hour\nPlans ${PAID}`,
-          'Stops before payment unless given your own payment card',
-          'Agents whose code runs on what they receive by email, text and browser',
         ],
       ],
     },

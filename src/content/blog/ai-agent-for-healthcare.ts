@@ -31,7 +31,7 @@ export const post: BlogPost = {
   description:
     'An AI agent for healthcare takes the admin: calls, bookings, reminders and payer portal checks, never clinical work. Jobs, costs and data questions.',
   answer:
-    'An AI agent for healthcare takes administrative work in clinics and practices: answering calls and texts, booking and reminding, chasing forms and checking prior authorization and claim status in payer portals with the logins the practice gives it. It never gives medical advice, and it says it is an AI. Before patient data flows, ask any vendor in writing whether it will sign a business associate agreement under HIPAA in the US, or meet UK GDPR in the UK.',
+    'An AI agent for healthcare takes administrative work in clinics and practices: answering calls and texts, booking and reminding, chasing forms and checking prior authorization and claim status in payer portals. Obsession gives that agent its own number, inbox and browser, with blueprints for prior authorization status, missed call text back and appointment reminders; it never gives medical advice and says it is an AI. Before patient data flows, ask any vendor, Obsession included, in writing for a business associate agreement under HIPAA in the US.',
   primaryKeyword: 'ai agent for healthcare',
   keywords: [
     'ai phone agent for healthcare',
@@ -42,7 +42,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -68,7 +68,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI agent for healthcare does the administrative work around care: it answers the phone and texts, books and reminds, chases forms and checks the status of prior authorizations and claims. It does not diagnose, triage symptoms or give medical advice, and it tells every caller it is an AI. The work is in the front desk and the billing office, where most of a practice’s hours go before a patient is seen.',
+      text: 'An AI agent for healthcare does the administrative work around care: it answers the phone and texts, books and reminds, chases forms and checks the status of prior authorizations and claims. It does not diagnose, triage symptoms or give medical advice, and it tells every caller it is an AI. The work is in the front desk and the billing office, where most of a practice’s hours go before a patient is seen. Obsession gives the agent its own phone number, inbox and browser for that work.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agents for healthcare, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for front desk and payer portal work, from one clinic to every location in a group:** Obsession’s [prior authorization status](/blueprints/prior-authorization-status), [missed call text back](/blueprints/missed-call-text-back) and [appointment reminders](/blueprints/appointment-reminders) blueprints, because the agent has its own number, inbox and browser and logs every step.',
+        '**Best for a healthcare-specific front desk:** Hyro or Assort Health, because each is built for answering calls and booking in healthcare.',
+        '**Best for a team with its own developer:** Retell AI, because it supplies the parts to build a voice agent and lists HIPAA and BAA terms.',
+        '**Best for a practice replacing its phone system:** Weave, because it puts phones, two-way texting and appointment reminders in one product.',
+        '**Best for calls that need care:** a person, because sensitive calls and clinical questions need a human voice.',
+      ],
     },
 
     { kind: 'h2', id: 'admin-burden', text: 'The admin an agent can take, and what it costs a practice' },
@@ -172,6 +184,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Prior authorization status](/blueprints/prior-authorization-status), [Missed call text back](/blueprints/missed-call-text-back) and [Appointment reminders](/blueprints/appointment-reminders)',
+          'A phone number, inbox and browser for each agent, running the calls, texts and portal checks, with every step in one log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Never gives medical advice, and runs patient jobs only once a business associate agreement is in place',
+          'Front desk and portal work, for one clinic or every location in a group',
+        ],
+        [
           '[Hyro](' + HYRO + ') and [Assort Health](' + ASSORT + '): healthcare front-desk AI',
           'Front-desk AI built for healthcare: answering calls and booking; check each vendor’s site for what it covers',
           'No price found in the pages and listings we could read',
@@ -205,13 +224,6 @@ export const post: BlogPost = {
           'Your payroll cost for each hour',
           'Hours rise with each call, portal and location, and nobody answers at 03:00',
           'Calls that need care, and every clinical question',
-        ],
-        [
-          'Obsession (ours): [Prior authorization status](/blueprints/prior-authorization-status), [Missed call text back](/blueprints/missed-call-text-back) and [Appointment reminders](/blueprints/appointment-reminders)',
-          'A phone number, inbox and browser for each agent, running the calls, texts and portal checks, with every step in one log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Never gives medical advice, and runs patient jobs only once a business associate agreement is in place',
-          'Front desk and portal work, for one clinic or every location in a group',
         ],
       ],
     },

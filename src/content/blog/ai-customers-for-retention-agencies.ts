@@ -62,7 +62,7 @@ export const post: BlogPost = {
   description:
     'Klaviyo agency AI for proof: what each client’s customers received, from the welcome email to the basket reminder, dated, with competitors and prospects.',
   answer:
-    'The most useful AI for a Klaviyo agency shows each client what its customers received, from the welcome email to the basket reminder, kept exactly as it arrived. Klaviyo, Postscript and Attentive report what was sent, and a client keeps paying for what it can see. On Obsession the mystery shopping blueprint signs up to each client, competitor and prospect store as a new customer and keeps every email and text in one event log, dated.',
+    'The most useful AI for a Klaviyo agency shows each client what its customers received, from the welcome email to the basket reminder, kept exactly as it arrived. Obsession’s Mystery shopping blueprint signs up to each client, competitor and prospect store as a new customer and keeps every email and text in one event log, dated. Klaviyo, Postscript and Attentive report what was sent.',
   primaryKeyword: 'klaviyo agency ai',
   keywords: [
     'klaviyo agency ai',
@@ -75,7 +75,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 13,
   authors: [
@@ -106,7 +106,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A retention agency runs email and SMS for ecommerce brands, usually on Klaviyo, Postscript or Attentive, and is paid a monthly retainer to keep each client’s programme earning. An AI agent that signs up as a customer shows the agency each client’s programme as a new customer receives it, checked every week, with every message kept. [AI agents as customers](/blog/ai-customers) explains the idea, and [the case for every company](/blog/why-ai-customers-matter) sets out why it matters beyond agencies.',
+      text: 'A retention agency runs email and SMS for ecommerce brands, usually on Klaviyo, Postscript or Attentive, and is paid a monthly retainer to keep each client’s programme earning. An AI agent that signs up as a customer shows the agency each client’s programme as a new customer receives it, checked every week, with every message kept. Obsession’s Mystery shopping blueprint runs that check at every client, competitor and prospect store. [AI agents as customers](/blog/ai-customers) explains the idea, and [the case for every company](/blog/why-ai-customers-matter) sets out why it matters beyond agencies.',
     },
     {
       kind: 'p',
@@ -120,6 +120,18 @@ export const post: BlogPost = {
       label: 'of the agencies with the shortest client relationships provide reporting services, against 48% overall',
       source: 'CallRail, 2026 marketing agency playbook',
       href: CALLRAIL,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI for Klaviyo agencies, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for showing every client what its customers received, beside competitors:** [Obsession’s Mystery shopping](/blueprints/mystery-shopper), because it keeps every email and text dated at every client, competitor and prospect store.',
+        '**Best for revenue reporting:** Klaviyo flow analytics, because it reports what each flow earned.',
+        '**Best for deliverability before a big send:** GlockApps, because it tests inbox placement.',
+        '**Best for competitor research and creative ideas:** Panoramata or MailCharts, because they hold competitors’ emails.',
+        '**Best for up to about 5 clients:** a sheet and a new address by hand, because it needs no tool.',
+      ],
     },
 
     { kind: 'h2', id: 'their-world', text: 'How a retention marketing agency makes money' },
@@ -340,6 +352,13 @@ export const post: BlogPost = {
       caption: 'Ways a retention agency can see what each client’s customers receive. Prices from each provider’s own page, 24 October 2026. GlockApps’ free plan includes 2 test credits',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Email and SMS tracking](/blueprints/email-sms-tracking), [Competitor tracking](/blueprints/competitor-tracking), [Prospect intelligence](/blueprints/prospect-intelligence)',
+          'What clients, competitors and prospects send a new customer, every email and text kept as it arrived',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'What customers get at every client, competitor and prospect, every week',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'The client finds a break first', 'Clients whose flows rarely change'],
         ['By hand: a new address, a phone and a sheet', 'Any store, with the team’s judgement', 'Your team’s hours', 'Hours grow with every client and competitor', 'Up to about 5 clients'],
         [
@@ -376,13 +395,6 @@ export const post: BlogPost = {
           'Paid ChatGPT plans',
           '1 task per request, no inbox described',
           'One off checks of a form',
-        ],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Email and SMS tracking](/blueprints/email-sms-tracking), [Competitor tracking](/blueprints/competitor-tracking), [Prospect intelligence](/blueprints/prospect-intelligence)',
-          'What clients, competitors and prospects send a new customer, every email and text kept as it arrived',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'What customers get at every client, competitor and prospect, every week',
         ],
       ],
     },

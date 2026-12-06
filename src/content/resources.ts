@@ -216,6 +216,7 @@ export const blogUi = {
   sources: 'Sources',
   compareJump: 'Go straight to the comparison',
   compareTag: 'Compared',
+  disclose: 'We make Obsession. Every other tool named here is described from its own pages, on the dates shown.',
   oursTag: 'Ours',
   sourcesNote: (checked: string) => `In the order the article cites them. Every link was checked on ${checked}.`,
   related: 'Read next',

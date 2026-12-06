@@ -50,7 +50,7 @@ export const post: BlogPost = {
   description:
     'AI agent observability tools compared: Langfuse, LangSmith, Phoenix, Datadog, Helicone and Braintrust, with prices, and what only a customer sees.',
   answer:
-    'AI agent observability records the prompt, each model call and each tool call an AI agent makes, with its cost and speed, so a team can see why an answer went wrong. Langfuse, LangSmith, Arize Phoenix, Datadog, Helicone and Braintrust collect these traces, and most also score the answers. Obsession checks the other side, sending an AI agent with its own inbox and phone number to ask the live chat, email and voice line, and keeping each answer and what followed in one event log.',
+    'AI agent observability records the prompt, each model call and each tool call an AI agent makes, with its cost and speed, so a team can see why an answer went wrong. Obsession checks the customer’s side, sending an AI agent with its own inbox and phone number to ask the live chat, email and voice line and keeping each answer and what followed in one event log. Langfuse, LangSmith, Arize Phoenix, Datadog, Helicone and Braintrust collect the traces from inside, and most also score the answers.',
   primaryKeyword: 'ai agent observability',
   keywords: [
     'ai agent observability tools',
@@ -61,7 +61,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-11-01',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 16,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -94,7 +94,19 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'AI agent observability is that record, kept for every run: the prompt, each model call, each tool call and the answer. Engineering and AI teams use it to debug failures and control cost, and CX teams use it to review what the agent told customers. The tools differ in where they run, how they charge and whether they are open source, and all of them watch the agent from the inside.',
+      text: 'AI agent observability is that record, kept for every run: the prompt, each model call, each tool call and the answer. Engineering and AI teams use it to debug failures and control cost, and CX teams use it to review what the agent told customers. The tools differ in where they run, how they charge and whether they are open source, and all of them watch the agent from the inside. Obsession checks the other side: what customers are told and get on the live chat, email and phone.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agent observability tools, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what customers were told and got on the live chat, email and phone:** Obsession’s [support bot check](/blueprints/support-bot-check), because it asks every day and after every update and keeps each answer with its time and channel.',
+        '**Best for open source and self-hosted tracing:** Langfuse for MIT-licensed tracing, evals and prompts, or Arize Phoenix on OpenTelemetry.',
+        '**Best for teams already on Datadog:** Datadog LLM Observability, because it adds agent traces, cost dashboards and prompt injection checks to what the team already runs.',
+        '**Best for teams building with LangChain or LangGraph:** LangSmith, because it traces any framework and suits teams on LangChain or LangGraph.',
+        '**Best for evals and production traces in one place:** Braintrust, because it combines experiments, evals and live traces.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-records', text: 'What AI agent observability records' },
@@ -376,6 +388,13 @@ export const post: BlogPost = {
       caption: 'AI agent observability tools by what each does well, price and best fit, from each provider’s own pages on 1 November 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Support bot check](/blueprints/support-bot-check), [Drift watch](/blueprints/drift-watch), [Resolution check](/blueprints/resolution-check), [Phone](/phone)',
+          'The live agent’s answers on chat, email and phone, each dated, and whether what it promised arrived',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'The cause sits in the agent’s traces',
+          'What customers were told and got, every day',
+        ],
         ['Doing nothing: the app’s own logs', 'Errors and requests at no cost', 'Free', 'No prompts, tool calls or scores', 'A prototype with no users'],
         ['By hand: reading transcripts', 'A person’s judgement on each answer', 'Staff hours', 'Hours grow with every conversation', 'A few conversations a week'],
         [
@@ -419,13 +438,6 @@ export const post: BlogPost = {
           'Developer: $0 a seat\nPlus: $39 a seat a month\nExtra traces: $0.005 each',
           'Self-hosting on Enterprise',
           'Teams on LangChain or LangGraph',
-        ],
-        [
-          'Obsession (ours): [Support bot check](/blueprints/support-bot-check), [Drift watch](/blueprints/drift-watch), [Resolution check](/blueprints/resolution-check), [Phone](/phone)',
-          'The live agent’s answers on chat, email and phone, each dated, and whether what it promised arrived',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'The cause sits in the agent’s traces',
-          'What customers were told and got, every day',
         ],
       ],
     },

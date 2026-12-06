@@ -19,7 +19,12 @@ import type { BlogPost } from './types'
    Desk's Articles 50 and 113 (consolidated text as at 27 Jul 2026); PECR regulation 19 (legislation.gov.uk).
    California's code site answered with a bot check, so Washington is the state example. Obsession is described in the
    words of the voice agent check and AI disclosure check pages, /verify and /agents. Texts are left out of every claim
-   about Obsession. kestrelway.example is invented. No dashes. Rewritten 22 Nov 2026 for the toolkit position. */
+   about Obsession. kestrelway.example is invented. No dashes. Rewritten 22 Nov 2026 for the toolkit position.
+   Updated 7 Dec 2026 (_research/seo/gsc-trends-6dec/PLAN.md, item 12): the FCC 26-67 final rule (91 FR 67214, FR Doc
+   2026-21821) and its Further Notice of Proposed Rulemaking (91 FR 67239, FR Doc 2026-21820), both read on 6 Dec 2026 in
+   the Federal Register on govinfo. The rule is in force since 25 Nov 2026; the revised 64.1200(a)(10) text names the 3
+   methods a caller may make exclusive and the disclosure on the call or in the text. The further notice's comments were
+   due 25 Nov 2026 and reply comments are due 28 Dec 2026. Vendor and law firm summaries were not used for any fact. */
 
 const LET_GOOGLE_CALL = 'https://blog.google/products-and-platforms/products/shopping/agentic-checkout-holiday-ai-shopping/'
 const GOOGLE_IO = 'https://blog.google/products-and-platforms/products/search/search-io-2026/'
@@ -34,6 +39,7 @@ const FCC_24_17 = 'https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf'
 const CFR_64_1200 = 'https://www.law.cornell.edu/cfr/text/47/64.1200'
 const FCC_26_67 = 'https://docs.fcc.gov/public/attachments/FCC-26-67A1.pdf'
 const FED_REG = 'https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls'
+const FNPRM = 'https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21820.htm'
 const USC_2511 = 'https://www.law.cornell.edu/uscode/text/18/2511'
 const WA_RCW = 'https://app.leg.wa.gov/RCW/default.aspx?cite=9.73.030'
 const AI_ACT_50 = 'https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50'
@@ -48,7 +54,7 @@ export const post: BlogPost = {
   description:
     'Yes, AI can make phone calls: Google and Gemini call businesses for people, and Meta is rolling out Muse calls. What US, EU and UK rules ask of AI calls.',
   answer:
-    'Yes, AI can make phone calls: Google’s AI calls businesses for people, Meta is rolling out calls from its Muse agent, and companies run voice agents that make and take calls. In the US, the FCC’s February 2024 ruling treats an AI voice as an artificial voice, so calls that use one to mobiles and home lines need the called person’s prior express consent, with some exceptions. Obsession gives AI agents their own phone numbers for texts and calls, and its voice agent check calls the AI that answers your company’s line and keeps every call recorded and dated.',
+    'Yes, AI can make phone calls: Google’s AI calls businesses for people, and companies run voice agents that make and take calls. Obsession gives AI agents their own phone numbers for texts and calls, and its voice agent check calls the AI that answers your company’s line and keeps every call recorded and dated. In the US, the FCC’s February 2024 ruling treats an AI voice as an artificial voice, so calls that use one need the called person’s prior express consent, with some exceptions.',
   primaryKeyword: 'can ai make phone calls',
   keywords: [
     'can ai make phone calls for you',
@@ -62,8 +68,8 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-11-01',
-  updated: '2026-11-23',
-  readingMinutes: 13,
+  updated: '2026-12-07',
+  readingMinutes: 15,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
     { name: 'James Akinniranye', role: 'Cofounder' },
@@ -101,7 +107,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Yes, AI can make phone calls: Google’s AI calls businesses for people, Meta is rolling out calls from its Muse agent, and companies run voice agents that make and take calls.',
+      text: 'Yes, AI can make phone calls: Google’s AI calls businesses for people, Meta is rolling out calls from its Muse agent, and companies run voice agents that make and take calls. Obsession gives AI agents their own phone numbers for texts and calls.',
     },
     {
       kind: 'p',
@@ -243,15 +249,33 @@ export const post: BlogPost = {
     { kind: 'h3', id: 'us-stop', text: 'US: stopping the calls' },
     {
       kind: 'p',
-      text: 'Consent to these calls can be withdrawn. In an order released on 1 October 2026, the FCC let callers name one or more of 3 automated ways as the only ways for consumers to withdraw consent ([FCC 26-67](' +
+      text: 'Consent to these calls can be withdrawn. In an order released on 1 October 2026 ([FCC 26-67](' +
         FCC_26_67 +
-        ')). One of the ways allowed is “an automated, interactive voice or key press-activated opt-out mechanism on a call”. A caller that sets one must disclose it clearly on the call. The order counts any call made with an artificial or prerecorded voice as a robocall.',
+        ')), the FCC let a caller name one or more of 3 methods as the only ways for consumers to withdraw consent. The order counts any call made with an artificial or prerecorded voice as a robocall, so a call placed with an AI voice is covered. The [revised rule](' +
+        FED_REG +
+        ') lists the 3 methods:',
+    },
+    {
+      kind: 'list',
+      items: [
+        '**On the call:** “an automated, interactive voice or key press-activated opt-out mechanism”, which a voice agent can offer by voice or keypad.',
+        '**By text:** a reply with any one of 7 words, “stop”, “quit”, “end”, “revoke”, “opt out”, “cancel” or “unsubscribe”.',
+        '**By website or phone number:** one the caller designates to process opt-out requests.',
+      ],
     },
     {
       kind: 'p',
-      text: 'The changes take effect on 25 November 2026 ([Federal Register](' +
-        FED_REG +
-        ')). From then, a caller may treat a stop in response to an informational call, such as an appointment reminder, as covering only that type of call. A stop in response to telemarketing still covers all of that caller’s future telemarketing calls. A caller that names its ways need not process a stop made any other way, and each stop made a named way must still be honoured “within a reasonable time not to exceed ten business days”, as the rules already required.',
+      text: 'The rule says the caller “must clearly and conspicuously disclose the designated method to revoke consent on the call or in the text”. A caller that names its methods need not process a stop made any other way. Each stop made a named way must still be honoured “within a reasonable time not to exceed ten business days”, as the rules already required.',
+    },
+    {
+      kind: 'p',
+      text: 'The changes took effect on 25 November 2026. Since then, a caller may treat a stop in response to an informational call, such as an appointment reminder, as covering only that type of call. A stop in response to telemarketing still covers all of that caller’s future telemarketing calls.',
+    },
+    {
+      kind: 'p',
+      text: 'In the same document the FCC asked whether to go further ([Federal Register](' +
+        FNPRM +
+        ')). It asked about cutting the 10 business days, for example to 7, as a joint letter from the American Bankers Association, the National Consumer Law Center and ACA International suggests. It also asked about requiring two-way texting so a reply text can always withdraw consent, requiring a “revoke all” method, and how a stop applies to a caller’s affiliates. Comments were due on 25 November 2026, and reply comments are due on 28 December 2026.',
     },
     { kind: 'h3', id: 'us-recording', text: 'US: recording the call' },
     {
@@ -293,7 +317,7 @@ export const post: BlogPost = {
       rows: [
         ['US federal', 'TCPA and FCC 24-17', 'Consent before calling mobiles and homes'],
         ['US federal', '47 CFR §64.1200(b)', 'Say at the start who is calling'],
-        ['US federal', '§64.1200(a)(10), as revised from 25 Nov 2026', 'Honour stops made the named way within 10 business days'],
+        ['US federal', '§64.1200(a)(10), in force since 25 Nov 2026', 'State the opt-out method, honour stops within 10 business days'],
         ['Washington', 'RCW 9.73.030', 'Consent of everyone on a recorded call'],
         ['EU', 'AI Act, Article 50(1)', 'Tell people it’s an AI'],
         ['UK', 'PECR, regulation 19', 'Consent for automated marketing calls'],
@@ -378,6 +402,10 @@ export const post: BlogPost = {
           a: 'In the US, an AI voice counts as an artificial voice under the TCPA, so a call to your mobile or home line that uses one needs your prior express consent, absent an emergency purpose or an exemption. Telemarketing needs prior express written consent, and the call must say at the start who is responsible for it.',
         },
         {
+          q: 'How do people stop AI calls under the FCC’s new rule?',
+          a: 'Since 25 November 2026, a US caller may name one or more of 3 methods as the only ways to withdraw consent. They are a voice or keypad opt-out on the call, a reply text such as “stop”, or a website or phone number the caller sets. The caller must disclose the method clearly on the call or in the text, and must honour each stop within 10 business days. The FCC is taking reply comments until 28 December 2026 on shortening that time and other changes.',
+        },
+        {
           q: 'Do AI callers have to say they’re AI?',
           a: 'In the EU, from 2 August 2026, AI systems that talk to people must be designed so the people are told it’s an AI, unless that is obvious. In the US, the FCC’s rules ask an artificial voice call to name the business or person responsible at the start. Gemini says it’s an AI assistant from Google at the start of every call.',
         },
@@ -386,7 +414,7 @@ export const post: BlogPost = {
     {
       kind: 'note',
       title: 'General information, not legal advice',
-      text: 'Each legal point names the place it applies and links to the law, the regulator’s own text or the official register, as they stood on 1 November 2026. It’s general information, not legal advice. For a specific plan, ask a lawyer where your company makes or receives the calls. Kestrelway is an invented company.',
+      text: 'Each legal point names the place it applies and links to the law, the regulator’s own text or the official register, as they stood on 1 November 2026. The FCC’s November 2026 rule and its further notice were read again in the Federal Register on 6 December 2026. It’s general information, not legal advice. For a specific plan, ask a lawyer where your company makes or receives the calls. Kestrelway is an invented company.',
     },
   ],
 
@@ -419,6 +447,7 @@ export const post: BlogPost = {
       date: '2026-10-01',
     },
     { title: 'Enhancing the Ability of Consumers To Control the Robocalls (91 FR 67214)', publisher: 'Federal Register', url: FED_REG, date: '2026-10-26' },
+    { title: 'Modernizing the Ability of Consumers To Control Robocalls, proposed rule (91 FR 67239)', publisher: 'Federal Register, via govinfo', url: FNPRM, date: '2026-10-26' },
     { title: '18 U.S.C. §2511, interception of communications', publisher: 'Legal Information Institute, Cornell Law School', url: USC_2511, date: '1986' },
     { title: 'RCW 9.73.030: intercepting, recording, or divulging private communication', publisher: 'Washington State Legislature', url: WA_RCW, date: '2021' },
     { title: 'AI Act, Article 50: transparency obligations', publisher: 'European Commission, AI Act Service Desk', url: AI_ACT_50, date: '2026-07-27' },

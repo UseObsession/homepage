@@ -31,7 +31,7 @@ export const post: BlogPost = {
   description:
     'Welcome email series best practices for ecommerce brands: what to send on days 0, 3, 5 and 7, the code each email carries, and how to test the week.',
   answer:
-    'Welcome email series best practices cover an online store’s first 7 days with a new subscriber, starting with a welcome and its code within minutes. Send emails on days 3 and 7, remind subscribers who haven’t ordered before the code ends, and check at checkout whether it stacks with your basket reminder’s code. Obsession’s mystery shopping blueprint signs up with a persona that waits the whole week and keeps every email and code that arrives, dated.',
+    'Welcome email series best practices cover an online store’s first 7 days with a new subscriber: a welcome and its code within minutes, emails on days 3 and 7, and a reminder before the code ends for subscribers who haven’t ordered. Check at checkout whether the code stacks with your basket reminder’s. Obsession’s mystery shopping blueprint signs up with a persona that waits the whole week and keeps every email and code that arrives, dated.',
   primaryKeyword: 'welcome email series best practices',
   keywords: [
     'welcome email series best practices',
@@ -42,7 +42,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-11-14',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 11,
   order: 5,
   authors: [
@@ -69,7 +69,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A welcome email series is the set of emails an online store sends a new subscriber in the days after they sign up through a pop-up or a footer form. It is run by an ecommerce brand’s founder, head of ecommerce or CRM lead, or by an agency that does email and retention work for brands. Plan it as 7 days. Send a welcome within minutes with the code the sign-up form promised, a second email around day 3 and a third around day 7. Then send a code reminder to subscribers who haven’t ordered.',
+      text: 'A welcome email series is the set of emails an online store sends a new subscriber in the days after they sign up through a pop-up or a footer form. It is run by an ecommerce brand’s founder, head of ecommerce or CRM lead, or by an agency that does email and retention work for brands. Plan it as 7 days. Send a welcome within minutes with the code the sign-up form promised, a second email around day 3 and a third around day 7. Then send a code reminder to subscribers who haven’t ordered. Obsession’s [mystery shopping blueprint](/blueprints/mystery-shopper) signs up with a persona that waits the week and keeps every email.',
     },
     {
       kind: 'p',

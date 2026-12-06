@@ -30,7 +30,7 @@ export const post: BlogPost = {
   description:
     'An AI agent for real estate agents answers every portal enquiry in a minute, books viewings and follows up for weeks. See the jobs, the cost and the rules.',
   answer:
-    'An AI agent for real estate agents answers every portal and website enquiry within a minute, texts and calls the lead back, books the viewing and keeps following up for weeks. It does this from its own phone number, inbox and browser. At list rates, one agent’s usage comes to about $40 a month, and a 50-agent brokerage’s to about $1,100 on Scale.',
+    'An AI agent for real estate agents answers every portal and website enquiry within a minute, texts and calls the lead back, books the viewing and keeps following up for weeks. Obsession gives it a phone number, inbox and browser of its own under one identity, with a speed-to-lead callback blueprint. At list rates, one agent’s usage comes to about $40 a month, and a 50-agent brokerage’s to about $1,100 on Scale.',
   primaryKeyword: 'ai agent for real estate agents',
   keywords: [
     'ai agent for real estate lead generation',
@@ -40,7 +40,7 @@ export const post: BlogPost = {
   ],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 9,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -66,7 +66,18 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI agent for real estate agents answers each new enquiry from a portal, your website or a missed call within a minute, books the viewing, confirms it and keeps following up long after a person would have stopped. It works from its own phone number and inbox, so the lead hears from one name on every channel. Solo agents, teams and brokers can all use one, and none of them need to write code.',
+      text: 'An AI agent for real estate agents answers each new enquiry from a portal, your website or a missed call within a minute, books the viewing, confirms it and keeps following up long after a person would have stopped. It works from its own phone number and inbox, so the lead hears from one name on every channel. Obsession gives each agent that phone number and inbox, plus a browser, under one identity. Solo agents, teams and brokers can all use one, and none of them need to write code.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agents for real estate agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for every channel in one place, from a solo agent to a brokerage:** Obsession’s [speed-to-lead callback](/blueprints/speed-to-lead-callback) blueprint, because one identity answers by text, call and email, books and follows up, with every step in one log.',
+        '**Best for one shared record of every lead:** Follow Up Boss, because it holds every lead with smart messages, suggested tasks and lead prioritisation.',
+        '**Best for agents whose main loss is missed calls:** RingCentral AI Receptionist, because it answers your calls with an AI voice.',
+        '**Best for a hard conversation:** an ISA or virtual assistant, because judgement and warmth need a person.',
+      ],
     },
 
     { kind: 'h2', id: 'week', text: 'Where leads die in a real estate week' },
@@ -191,6 +202,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): an agent with its own number, inbox and browser, run as blueprints',
+          'One identity answers by text, call and email, books, reminds and follows up, with every step in one log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'It follows the rules you give it and hands a hard conversation to you',
+          'Solo agents to brokerages that want every channel in one place',
+        ],
+        [
           `[Follow Up Boss](${FUB}): CRM with AI summaries and messages`,
           'Holds every lead in one place, with calling add-on, smart messages, suggested tasks and lead prioritisation',
           'Monthly: Grow $69 a user, Pro $499 for 10 users, Platform $1,000 for 30 users\nYearly is cheaper: $58, $416 and $833\nCalling add-on on Grow $39 a user',
@@ -210,13 +228,6 @@ export const post: BlogPost = {
           'A wage you set, by the hour or the year',
           'Works set hours, so the 19:42 enquiry waits until morning',
           'Qualifying and nurturing leads that need a person',
-        ],
-        [
-          'Obsession (ours): an agent with its own number, inbox and browser, run as blueprints',
-          'One identity answers by text, call and email, books, reminds and follows up, with every step in one log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'It follows the rules you give it and hands a hard conversation to you',
-          'Solo agents to brokerages that want every channel in one place',
         ],
       ],
     },

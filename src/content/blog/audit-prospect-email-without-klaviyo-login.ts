@@ -43,7 +43,7 @@ export const post: BlogPost = {
   description:
     'Run a Klaviyo flow audit on a prospect without their login: sign up as a new customer, record 48 hours of email and SMS, and send the owner the result.',
   answer:
-    'To run a Klaviyo flow audit on a prospect without their login, sign up to their store as a new customer and record every email and text for 48 hours. Send the owner the emails as they arrived, with their times, and leave the audit inside their Klaviyo account until they agree to work with you. Obsession’s Prospect intelligence blueprint signs up to any store you name as a persona, and every email lands dated as it arrived, on a link the prospect can open.',
+    'To run a Klaviyo flow audit on a prospect without their login, sign up to their store as a new customer and record every email and text for 48 hours. Obsession’s Prospect intelligence blueprint does the sign-up as a persona for any store you name and keeps every email dated as it arrived, on a link the prospect can open. Send the owner the emails with their times, and leave the audit inside their Klaviyo account until they agree to work with you.',
   primaryKeyword: 'klaviyo flow audit',
   keywords: [
     'email flow audit',
@@ -54,7 +54,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 10,
   order: 6,
   authors: [
@@ -87,7 +87,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Retention, email, CRO and Shopify build agencies can audit a prospect’s welcome, basket and checkout messages without a Klaviyo login. Sign up to the prospect’s store as a new customer, record every email and text that arrives over 48 hours, and send the owner the result before the first call.',
+      text: 'Retention, email, CRO and Shopify build agencies can audit a prospect’s welcome, basket and checkout messages without a Klaviyo login. Sign up to the prospect’s store as a new customer, record every email and text that arrives over 48 hours, and send the owner the result before the first call. Obsession’s [Prospect intelligence](/blueprints/prospect-intelligence) blueprint runs that sign-up for any store you name.',
     },
     {
       kind: 'p',

@@ -39,7 +39,7 @@ export const ref: ReferencePage = {
     'what are super agents in ai',
     'ai agent vs super agent',
   ],
-  checked: '2026-11-29',
+  checked: '2026-12-07',
   readingMinutes: 4,
   reader: 'founders',
   term: {
@@ -117,6 +117,19 @@ export const ref: ReferencePage = {
         '**A record of every step,** dated, with the original email, text, call or page, so a person can see what it did.',
         '**Limits set by its owner:** a monthly spend limit on its key, and only the logins it is given.',
       ],
+    },
+    { kind: 'h2', id: 'kinds', text: 'The kinds of super agent a business runs' },
+    {
+      kind: 'list',
+      items: [
+        '**By its job:** the nine types of [blueprints](/blueprints), from winning every lead and answering every customer to chasing what’s owed and watching the market, plus a job a team describes in its own words.',
+        '**By what it works through:** an inbox agent that [answers email](/blog/ai-that-answers-emails), a phone agent such as an [AI receptionist](/use-cases/ai-receptionist), a [browser agent](/blog/best-browser-for-ai-agents) that stays signed in to portals, and a coding agent with a [sandbox](/sandbox). Most real jobs use two or three.',
+        '**By its scale:** one super agent; an [AI employee](/blog/ai-employees), several blueprints on one agent; then a [team of agents](/blog/team-of-ai-agents) for every desk in a business, and a fleet running the same job for thousands of customers.',
+      ],
+    },
+    {
+      kind: 'p',
+      text: 'Every type, with examples, is in [types of AI agents for business](/blog/types-of-ai-agents-for-business).',
     },
     { kind: 'h2', id: 'how-obsession-makes-one', text: 'How Obsession turns an AI agent into a super agent' },
     {

@@ -13,7 +13,12 @@ import type { BlogPost } from './types'
    isn't linked. Obsession appears in the answer's last sentence, the disclosure and its recommendation, the full view line
    and 2 recipe lines in the live pages' words (28 Oct, _research/seo/recommend/STANDARD.md), the comparison's last row
    and 2 cta blocks (11 Nov 2026: Request early access to /verify and the store page). harbourline.example is invented.
-   Rewritten 22 Nov 2026 for the toolkit position. */
+   Rewritten 22 Nov 2026 for the toolkit position.
+   Updated 7 Dec 2026 (_research/seo/gsc-trends-6dec/PLAN.md, item 14), each on its own company's or regulator's page,
+   read on 6 Dec 2026: OpenAI's 'Bringing dots to more people in ChatGPT' (2 Dec 2026); Claude's changelog entry for the
+   Claude Duet research preview (21 Oct 2026) and its help page; Meta's 'Introducing Muse in the UK' (dated 23 Nov,
+   updated 24 Nov 2026); the CMA's statement on the UK launch of Meta Muse (24 Nov 2026). Black Friday has passed, so the
+   lines that pointed to it now point to each sale. */
 
 const MUSE = 'https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/'
 const ADOBE = 'https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record'
@@ -50,16 +55,21 @@ const OTTERLY = 'https://www.cmswire.com/the-wire/otterlyai-launches-agent-analy
 const MGROUP = 'https://mgroupweb.com/services/agentic-commerce-shopify/'
 const CRASMAN = 'https://www.crasman.fi/en/palvelut/agentic-commerce'
 const WEBTOFFEE = 'https://www.webtoffee.com/services/agentic-commerce/'
+const META_UK = 'https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/'
+const CMA_MUSE = 'https://competitionandmarkets.blog.gov.uk/2026/11/24/cma-statement-on-uk-launch-of-meta-muse/'
+const DOTS = 'https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/'
+const DUET = 'https://claude.com/changelog/claude-duet-research-preview'
+const DUET_HELP = 'https://support.claude.com/en/articles/17631495-get-started-with-claude-duet'
 
 export const post: BlogPost = {
   slug: 'agent-ready-website',
   title: 'Agent ready website: 10 checks for the AI agents that shop for your customers',
-  dek: 'Customers’ AI agents now shop, book and call companies for them. Ten checks show what one gets on a company’s website, phone line and chat, each with a pass mark and an owner, and what to block or allow before Black Friday.',
+  dek: 'Customers’ AI agents now shop, book and call companies for them. Ten checks show what one gets on a company’s website, phone line and chat, each with a pass mark and an owner, and what to block or allow.',
   metaTitle: 'Agent ready website: 10 checks for your customers’ AI agents',
   description:
     'An agent ready website works for the AI agents that shop, book and call for your customers. 10 checks for the site, phone line and chat, and what to block.',
   answer:
-    'An agent ready website is one a customer’s AI agent can use: it can find the company, read the right price and reach checkout. Ten checks show what a customer’s agent gets on the website, the phone line and the support chat, so a company can decide which agents to block, allow or check first. Obsession’s blueprints run those checks as a customer on a schedule and keep what the site, chat and voice line tell each one, word for word and dated.',
+    'An agent ready website is one a customer’s AI agent can use: it can find the company, read the right price and reach checkout. Obsession’s blueprints run ten checks as a customer on a schedule and keep what the website, support chat and phone line tell each agent, word for word and dated. Those answers show a company which agents to block, allow or check first.',
   primaryKeyword: 'agent ready website',
   keywords: [
     'block ai agents',
@@ -71,8 +81,8 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-27',
-  updated: '2026-11-22',
-  readingMinutes: 16,
+  updated: '2026-12-07',
+  readingMinutes: 18,
   order: 0,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -114,9 +124,21 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Meta launched its Muse agent on 8 September 2026, and Google began testing Gemini’s Call for Me, which phones businesses, on 24 September. Black Friday, on Friday 27 November, is the next big sale. From its own analytics data, [Adobe forecasts](' +
+      text: 'Meta launched its Muse agent on 8 September 2026, and Google began testing Gemini’s Call for Me, which phones businesses, on 24 September. Muse opened to UK adults in November, and on 2 December OpenAI brought its dots agents to ChatGPT Plus worldwide. From its own analytics data, [Adobe forecast in September](' +
         ADOBE +
-        ') that clicks from AI services to US retail sites will rise 130% year on year over the 2026 holiday season, and 95% on Black Friday. That counts people following an AI’s link, not agents shopping for them.',
+        ') that clicks from AI services to US retail sites would rise 130% year on year over the 2026 holiday season, and 95% on Black Friday. That counts people following an AI’s link, not agents shopping for them.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Best ways to check, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for a first look:** the 10 checks, run by hand, because they show exactly what one agent gets on the website, phone line and chat for staff time alone.',
+        '**Best for the same checks on a schedule, every answer kept:** Obsession, because its [blueprints](/blueprints/website-audit) run the website, phone and chat checks as a customer and keep each answer word for word and dated.',
+        '**Best for deciding which agents get in:** a bot and fraud dashboard such as Cloudflare, HUMAN or Forter, because it sets rules by bot category and shows which agents visit or transact.',
+        '**Best for tracking how AI assistants describe the company:** an AI visibility tool such as Profound, because it tracks answers across AI search tools.',
+        '**Best for a one-off fix list:** an agency readiness audit such as Mgroup’s or Crasman’s, because it ends in a written list of changes.',
+      ],
     },
 
     { kind: 'h2', id: 'who-is-arriving', text: 'Meta’s Muse AI agent and the others arriving now' },
@@ -144,6 +166,20 @@ export const post: BlogPost = {
         '**Walmart’s Agent Gateway.** [TechCrunch reported](' +
           WALMART +
           ') on 21 October 2026 that Walmart had announced a gateway through which approved agents can search and buy. The same announcement added Agent Profiles in a customer’s account, with approval for each purchase or a spending limit. Walmart said agents that don’t comply will be blocked.',
+        '**Muse in the UK.** [Meta’s announcement](' +
+          META_UK +
+          '), dated 23 November 2026, opened Muse to anyone 18 or over in the UK on iOS, Android, muse.ai and WhatsApp. It names British partners including Marks & Spencer, Debenhams Group, ASOS, Currys, easyJet and Jet2. Muse checks out with Onelink, built by Stripe, or with Shop Pay at supported stores, and asks for the person’s go-ahead before a purchase.',
+        '**The UK regulator’s statement.** On 24 November 2026 the UK’s Competition and Markets Authority [said](' +
+          CMA_MUSE +
+          ') that UK consumer protection law applies to AI products. It added that Meta had changed Muse’s terms to make them fairer after talks with the regulator. It is “closely reviewing how Muse is presented and functions in practice” and expects similar products in the UK “in the coming months”.',
+        '**OpenAI’s dots.** On 2 December 2026 [OpenAI brought dots](' +
+          DOTS +
+          '), its always-on personal agents, to ChatGPT Plus worldwide and widened them across plans in the EEA, the UK and Switzerland. A dot works on its own cloud computer and signs in to websites. Plus and Pro users in the US can let it check out with ChatGPT Wallet, approving every purchase, and OpenAI says each dot will soon have its own email address.',
+        '**Anthropic’s Claude Duet.** Anthropic opened a [research preview of Claude Duet](' +
+          DUET +
+          ') on 21 October 2026, an app in which Claude works as a proactive agent on a virtual machine with its own browser. Its [help page](' +
+          DUET_HELP +
+          ') lists Pro, Max and Ultra plans in the US, India, Indonesia, Brazil and Japan. It asks before it sends a message or makes a payment, and it doesn’t call or text other people.',
       ],
     },
     {
@@ -345,7 +381,7 @@ export const post: BlogPost = {
     { kind: 'h3', id: 'owner', text: '10. Owner: someone reads the results' },
     {
       kind: 'p',
-      text: 'Give each check an owner. The website, price and basket checks go to the ecommerce lead, the bot settings to security, the phone check to the contact centre lead and the chat to the support lead. **A pass:** every fail has a named owner and a fix date. Run the checks before your code freeze, the date after which your team stops changing the site for the sale, and again on the morning of Black Friday, Friday 27 November 2026.',
+      text: 'Give each check an owner. The website, price and basket checks go to the ecommerce lead, the bot settings to security, the phone check to the contact centre lead and the chat to the support lead. **A pass:** every fail has a named owner and a fix date. Run the checks before each code freeze, the date after which your team stops changing the site for a sale, and again on the morning the sale starts.',
     },
     {
       kind: 'table',
@@ -367,11 +403,22 @@ export const post: BlogPost = {
 
     { kind: 'h2', id: 'options', text: 'Bot dashboards, AI visibility tools and audits compared', compare: true },
     {
+      kind: 'p',
+      text: 'We make Obsession, so every other option is described from its provider’s own pages as of 27 October 2026.',
+    },
+    {
       kind: 'table',
       compare: true,
       caption: 'Ways to check what AI agents meet on a company’s website, phone line and chat. Prices from each provider’s own pages, 27 October 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [QA on your own flows](/blueprints/website-audit), [Support bot check](/blueprints/support-bot-check), [Voice agent check](/blueprints/voice-agent-check), [Listings and AI answers](/blueprints/listings-ai-answers)',
+          'QA on your own flows: what the site shows and sends a new customer, after every release\nSupport bot check: your support bot’s answers on every channel, dated\nVoice agent check: calls to your AI receptionist, recorded and dated\nListings and AI answers: what AI assistants tell buyers, every Monday',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment\nBot and fraud settings stay with the security team',
+          'What a customer gets on the site, phone and chat, every answer kept and dated',
+        ],
         [
           'Doing nothing',
           'No time spent, and allowed agents keep arriving',
@@ -384,7 +431,7 @@ export const post: BlogPost = {
           'Shows exactly what 1 agent gets on the site, phone and chat',
           'Free, plus staff time',
           '1 agent, 1 country, 1 day',
-          'A first look before Black Friday',
+          'A first look at what one agent gets',
         ],
         [
           'Bot and fraud dashboards: Cloudflare, HUMAN, Forter',
@@ -407,18 +454,11 @@ export const post: BlogPost = {
           'No live agent run to checkout described',
           'A one off fix list',
         ],
-        [
-          'Obsession (ours): [QA on your own flows](/blueprints/website-audit), [Support bot check](/blueprints/support-bot-check), [Voice agent check](/blueprints/voice-agent-check), [Listings and AI answers](/blueprints/listings-ai-answers)',
-          'QA on your own flows: what the site shows and sends a new customer, after every release\nSupport bot check: your support bot’s answers on every channel, dated\nVoice agent check: calls to your AI receptionist, recorded and dated\nListings and AI answers: what AI assistants tell buyers, every Monday',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment\nBot and fraud settings stay with the security team',
-          'What a customer gets on the site, phone and chat, every answer kept and dated',
-        ],
       ],
     },
     {
       kind: 'p',
-      text: 'We make Obsession, so every other option is described from its provider’s own pages as of 27 October 2026. If your company needs the website, phone and chat checks repeated on a schedule as a customer, with every answer kept, use Obsession. For a first look before Black Friday, the 10 checks by hand are enough.',
+      text: 'If your company needs the website, phone and chat checks repeated on a schedule as a customer, with every answer kept, use Obsession. For a first look, the 10 checks by hand are enough.',
     },
     {
       kind: 'p',
@@ -501,7 +541,7 @@ export const post: BlogPost = {
         },
         {
           q: 'What is Meta’s Muse AI agent?',
-          a: 'Muse is Meta’s personal AI agent, launched in the US on 8 September 2026. Meta says it sends emails, books travel, opens a browser, fills out forms and negotiates for its user. It keeps working after the app is closed and checks with the person before a purchase.',
+          a: 'Muse is Meta’s personal AI agent, launched in the US on 8 September 2026 and opened to adults in the UK in November 2026. Meta says it sends emails, books travel, opens a browser, fills out forms and negotiates for its user. It keeps working after the app is closed and checks with the person before a purchase.',
         },
         {
           q: 'How does a website verify an AI shopping agent?',
@@ -547,9 +587,15 @@ export const post: BlogPost = {
     { title: 'Agentic commerce for Shopify', publisher: 'Mgroup', url: MGROUP },
     { title: 'Agentic commerce', publisher: 'Crasman', url: CRASMAN },
     { title: 'Agentic commerce services', publisher: 'WebToffee', url: WEBTOFFEE, date: '2026-07-15' },
+    { title: 'Introducing Muse in the UK: a personal AI agent you control', publisher: 'Meta', url: META_UK, date: '2026-11-23' },
+    { title: 'CMA statement on UK launch of Meta Muse', publisher: 'UK Competition and Markets Authority', url: CMA_MUSE, date: '2026-11-24' },
+    { title: 'Bringing dots to more people in ChatGPT', publisher: 'OpenAI', url: DOTS, date: '2026-12-02' },
+    { title: 'Claude Duet research preview', publisher: 'Claude changelog (Anthropic)', url: DUET, date: '2026-10-21' },
+    { title: 'Get started with Claude Duet', publisher: 'Claude Help Center (Anthropic)', url: DUET_HELP },
   ],
 
   related: [
+    'ai-agents-own-email-phone-browser',
     'agentic-commerce-for-merchants',
     'future-of-ai-customers',
     'what-chatgpt-says-about-your-store',

@@ -98,6 +98,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Competitor tracking and Trial teardown blueprints',
+          'A persona at each competitor: trials, emails, prices, offers',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless given your card',
+          'Evidence of what competitors show new customers',
+        ],
+        [
           'Klue: Compete Agent, battlecards, win-loss',
           'CI and win-loss interviews in one tool',
           'Not listed\nDemo only',
@@ -131,13 +138,6 @@ export const ref: ReferencePage = {
           'Not listed\nGet started for free',
           'Public and licensed content',
           'Strategy and research teams',
-        ],
-        [
-          'Obsession (ours): Competitor tracking and Trial teardown blueprints',
-          'A persona at each competitor: trials, emails, prices, offers',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Evidence of what competitors show new customers',
         ],
       ],
     },

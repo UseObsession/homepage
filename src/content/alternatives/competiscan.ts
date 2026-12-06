@@ -95,6 +95,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Competitor tracking and Email and SMS tracking blueprints',
+          'Application steps, rates, quotes, offer emails and texts',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless given your card',
+          'Any bank or insurer you name, by profile',
+        ],
+        [
           'Mintel Comperemedia: Comperemedia Omni',
           'Marketing data with expert analysis, trended over time',
           'Not listed\nGet in touch',
@@ -121,13 +128,6 @@ export const ref: ReferencePage = {
           'Not listed\nContact us to get started',
           'Ecommerce brands on its index',
           'Retail email benchmarks',
-        ],
-        [
-          'Obsession (ours): Competitor tracking and Email and SMS tracking blueprints',
-          'Application steps, rates, quotes, offer emails and texts',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Any bank or insurer you name, by profile',
         ],
       ],
     },

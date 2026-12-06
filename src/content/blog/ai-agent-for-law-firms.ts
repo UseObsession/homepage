@@ -27,7 +27,7 @@ export const post: BlogPost = {
   description:
     'An AI agent for law firms answers every enquiry, books the consultation and chases documents. Jobs, ethics rules and costs for 5 and 100 lawyers.',
   answer:
-    'An AI agent for law firms runs the front office. It answers every enquiry by phone, form and email within minutes, books the consultation, chases documents and signatures and checks portals, and a lawyer decides anything needing judgement. At list rates it costs about $96 a month in usage for 5 lawyers and $1,601 for 100.',
+    'An AI agent for law firms runs the front office: it answers every enquiry by phone, form and email within minutes, books the consultation and chases documents and signatures, and a lawyer decides anything needing judgement. Obsession gives that agent its own number, inbox and browser under one identity. At list rates it costs about $96 a month in usage for 5 lawyers and $1,601 for 100.',
   primaryKeyword: 'ai agent for law firms',
   keywords: [
     'best ai agents for law firms',
@@ -37,7 +37,7 @@ export const post: BlogPost = {
   ],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -63,7 +63,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI agent for law firms takes over the front office, the part of a firm that answers the phone, replies to web forms, books consultations and chases clients for paperwork. Small and mid-size firms run it on a few people, so enquiries go to voicemail during hearings and documents sit unchased for weeks. An agent with its own phone number, inbox and browser answers each enquiry as it arrives and keeps working through the follow-up. A lawyer decides everything that needs legal judgement.',
+      text: 'An AI agent for law firms takes over the front office, the part of a firm that answers the phone, replies to web forms, books consultations and chases clients for paperwork. Small and mid-size firms run it on a few people, so enquiries go to voicemail during hearings and documents sit unchased for weeks. An agent with its own phone number, inbox and browser answers each enquiry as it arrives and keeps working through the follow-up. Obsession gives an agent all three under one identity. A lawyer decides everything that needs legal judgement.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agents for law firms, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for the whole front office on one agent:** Obsession, because the agent answers calls and texts, replies to email, chases documents and reads portals from one identity, with every step in an event log.',
+        '**Best for one system for intake forms, marketing and follow-up:** Lawmatics, because it combines custom intake forms, e-signatures, conflict checking and automations.',
+        '**Best for intake handled by the vendor:** Intaker, because it covers chat and phone with human intake agents and AI.',
+        '**Best for a live person on every call:** Smith.ai, because people answer in your firm’s name with free transfers to your team.',
+        '**Best for small firms with predictable call volume:** Ruby, because people answer by the minute with no setup fees.',
+      ],
     },
 
     { kind: 'h2', id: 'front-office', text: 'What a law firm’s front office does all day' },
@@ -201,6 +213,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): an agent with its own number, inbox and browser',
+          'Answers calls and texts, replies to email, chases documents and reads portals from one identity; every step lands in an event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'You write the script and the hand-off rules; no legal advice or conflict decisions, which stay with lawyers',
+          'Firms that want the whole front office on one agent',
+        ],
+        [
           'Lawmatics: legal CRM and intake automation',
           'Custom intake forms, e-signatures, conflict checking and automations; two-way text on its Premium plan; Merlin AI add-ons for qualifying and engaging leads',
           'No public price; a quote for each plan, with a 3-user minimum on Essential and Premium and 5 on Enterprise',
@@ -227,13 +246,6 @@ export const post: BlogPost = {
           '$250 for 50 minutes, $395 for 100, $720 for 200, $1,725 for 500; no extra-minute rate listed',
           'Phone only; no texting follow-up, document chasing or portals on its pricing page',
           'Small firms with predictable call volume',
-        ],
-        [
-          'Obsession (ours): an agent with its own number, inbox and browser',
-          'Answers calls and texts, replies to email, chases documents and reads portals from one identity; every step lands in an event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'You write the script and the hand-off rules; no legal advice or conflict decisions, which stay with lawyers',
-          'Firms that want the whole front office on one agent',
         ],
       ],
     },

@@ -23,7 +23,7 @@ export const post: BlogPost = {
   description:
     'AI that answers emails for you comes in 3 kinds: drafts in your inbox, a help desk agent, or an agent on its own address. What each does, setup, and cost.',
   answer:
-    'AI that answers emails for you comes in 3 kinds: inbox assistants such as Gemini in Gmail and Copilot in Outlook that draft replies for you to send, help desk agents such as Fin and Zendesk that answer inside the help desk, and an agent on its own address such as support@ that replies and hands the hard emails to a person. On 23 November 2026, 1,000 emails a month on its own address came to about $6 at Obsession’s list rates, against $990 for 1,000 Fin outcomes.',
+    'AI that answers emails for you comes in 3 kinds: inbox assistants such as Gemini in Gmail that draft replies for you to send, help desk agents such as Fin and Zendesk, and an agent on its own address such as support@ that replies and hands the hard emails to a person. Obsession’s Inbox agent blueprint runs that third kind. On 23 November 2026, 1,000 emails a month came to about $6 at its list rates, against $990 for 1,000 Fin outcomes.',
   primaryKeyword: 'ai that answers emails for you',
   keywords: [
     'ai agent that responds to emails',
@@ -32,7 +32,7 @@ export const post: BlogPost = {
   ],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 9,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -55,7 +55,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'AI that answers emails for you comes in 3 kinds, and they differ in who is on the other end. An assistant inside your own inbox drafts replies that you read and send. A help desk’s AI agent answers customers inside that help desk, on its rules. An agent with its own address, such as support@ or bookings@, reads each email, replies in the same thread, follows up and hands the hard ones to a person. Most owners start with the first kind, then find the second or third when the volume grows.',
+      text: 'AI that answers emails for you comes in 3 kinds, and they differ in who is on the other end. An assistant inside your own inbox drafts replies that you read and send. A help desk’s AI agent answers customers inside that help desk, on its rules. An agent with its own address, such as support@ or bookings@, reads each email, replies in the same thread, follows up and hands the hard ones to a person. Obsession’s [Inbox agent](/blueprints/inbox-agent) blueprint runs the third kind. Most owners start with the first kind, then find the second or third when the volume grows.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI that answers emails, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for owners with no help desk, and one address per location or client:** [Obsession’s Inbox agent](/blueprints/inbox-agent), because it runs an agent on its own address that answers, follows up and hands over to a person.',
+        '**Best for one person with a busy inbox:** Gemini in Gmail, because it summarises threads and drafts replies for you to send.',
+        '**Best for teams on Microsoft 365:** Copilot in Outlook, because it drafts emails and summarises threads inside Outlook.',
+        '**Best for support teams with a help desk:** Intercom Fin or Zendesk AI agents, because they answer customers inside the help desk.',
+        '**Best for founders who answer their own email:** Superhuman, because Instant Reply drafts each reply in your voice.',
+      ],
     },
 
     { kind: 'h2', id: 'three-ways', text: 'Drafts, help desk agents and agents on their own address', compare: true },
@@ -64,6 +76,13 @@ export const post: BlogPost = {
       caption: 'As listed on 23 November 2026, in US dollars. Prices change, so check each page before you buy',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): the Inbox agent blueprint',
+          'An agent on its own address and domain that answers, sends, follows up and hands over to a person, with every thread in one event log.',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'You write the help pages and rules it answers from, and choose what it hands to a person.',
+          'Owners with no help desk, and one address per location or client',
+        ],
         [
           'Gemini in Gmail',
           'Summarises threads, finds key details and drafts emails inside your own Gmail.',
@@ -98,13 +117,6 @@ export const post: BlogPost = {
           '$1.50 a resolution committed, $2.00 pay as you go, plus Suite from $55 an agent a month yearly',
           'Needs Zendesk. Priced by resolution on top of seats.',
           'Teams already on Zendesk',
-        ],
-        [
-          'Obsession (ours): the Inbox agent blueprint',
-          'An agent on its own address and domain that answers, sends, follows up and hands over to a person, with every thread in one event log.',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'You write the help pages and rules it answers from, and choose what it hands to a person.',
-          'Owners with no help desk, and one address per location or client',
         ],
       ],
       compare: true,

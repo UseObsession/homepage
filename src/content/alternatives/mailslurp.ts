@@ -29,7 +29,7 @@ export const ref: ReferencePage = {
     path: '/alternatives/mailslurp',
     title: 'MailSlurp alternatives (2026): free and paid options',
     description: `MailSlurp alternatives by job: Mailosaur, Mailtrap, Testmail, Lumbox and AgentMail, each with its price as listed, and Obsession’s inbox at ${prices.inbox.amount} a month.`,
-    answer: `The main MailSlurp alternatives are Mailosaur for email and SMS testing, Mailtrap and Testmail for test inboxes, and Lumbox or AgentMail for inboxes that AI agents use. MailSlurp's Free plan is $0 and Pro is $69 a month. Free choices are Mailtrap's Free plan and Testmail's free tier. For an inbox and a phone number for each test persona, with every code in one event log, Obsession's inbox is ${prices.inbox.amount} a month.`,
+    answer: `The main MailSlurp alternatives are Mailosaur for email and SMS testing, Mailtrap and Testmail for test inboxes, and Lumbox or AgentMail for inboxes that AI agents use. For an inbox and a phone number for each test persona, with every code in one event log, Obsession's inbox is ${prices.inbox.amount} a month. MailSlurp's Free plan is $0 and Pro is $69 a month; free choices are Mailtrap's Free plan and Testmail's free tier.`,
     ogImage: '/og/alternatives-mailslurp.png',
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -101,6 +101,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Email, Phone, Messaging, Browser, Sandbox, Personas',
+          'An inbox and a phone number for each test persona, with every code in one event log',
+          PLANS,
+          'Stops before payment unless given your own payment card',
+          'Tests and agents that email, text and sign in',
+        ],
+        [
           'Mailosaur: email and SMS testing',
           'Email and SMS testing with inboxes, retention and, from its SMS plan, up to 15 phone numbers',
           'Personal from $20 a month\nCore from $50\nSMS and authentication from $87.50\n(billed annually)',
@@ -134,13 +141,6 @@ export const ref: ReferencePage = {
           'Free: 3 inboxes\nDeveloper $20 a month\nStartup $200\nExtra inbox $2 a month',
           'Its pages describe email only',
           'Agents that work only by email',
-        ],
-        [
-          'Obsession (ours): Email, Phone, Messaging, Browser, Sandbox, Personas',
-          'An inbox and a phone number for each test persona, with every code in one event log',
-          PLANS,
-          'Stops before payment unless given your own payment card',
-          'Tests and agents that email, text and sign in',
         ],
       ],
     },

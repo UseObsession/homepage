@@ -77,18 +77,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'AgenticMail: CLI, Enterprise platform, host plugins',
-          'Open source email, phone and SMS for agents, plus a self-hosted platform with governance and 145 integrations',
-          'No prices listed; free to self-host',
-          'You run and maintain it; its page describes sandboxed shell commands, not a sandbox to run code',
-          'Teams who want to self-host and own the code',
-        ],
-        [
           'Obsession (ours): Email, Phone, Messaging, Browser, Sandbox, Personas',
           'Hosted pieces under one persona, with one event log, webhooks and blueprints',
           'Free to start, then by plan; usage per piece',
           'Stops before payment unless given your own payment card',
           'Teams who want nothing to host',
+        ],
+        [
+          'AgenticMail: CLI, Enterprise platform, host plugins',
+          'Open source email, phone and SMS for agents, plus a self-hosted platform with governance and 145 integrations',
+          'No prices listed; free to self-host',
+          'You run and maintain it; its page describes sandboxed shell commands, not a sandbox to run code',
+          'Teams who want to self-host and own the code',
         ],
       ],
     },

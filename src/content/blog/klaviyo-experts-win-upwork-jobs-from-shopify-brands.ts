@@ -43,7 +43,7 @@ export const post: BlogPost = {
   description:
     'Klaviyo experts on Upwork: sign up to the Shopify brand’s store as a new customer, see what its emails miss, and open your proposal with it.',
   answer:
-    'To win Upwork Klaviyo jobs from Shopify brands, become the brand’s customer before you bid: within the hour of the job post, sign up to its store, leave a basket and start a checkout. Open the proposal with what its emails got wrong and when, such as a welcome email that came without the code the pop-up promised. For hundreds of prospects a month, Obsession’s Prospect intelligence blueprint signs up to each brand as a persona and returns what it sends a new customer, dated with the email itself.',
+    'To win Upwork Klaviyo jobs from Shopify brands, become the brand’s customer before you bid: within the hour of the job post, sign up to its store, leave a basket and start a checkout. For hundreds of prospects a month, Obsession’s Prospect intelligence blueprint signs up to each brand as a persona and returns what it sends a new customer, dated with the email itself, so the proposal opens with what its emails got wrong and when.',
   primaryKeyword: 'upwork klaviyo jobs',
   keywords: [
     'klaviyo expert upwork',
@@ -57,7 +57,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-29',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   order: 1,
   authors: [
@@ -85,7 +85,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Email and retention freelancers, and small agencies that bid on Klaviyo jobs on Upwork, can open each proposal with what the brand’s own store sent them that day. Sign up to the store as a new customer, leave a basket, start a checkout and read the inbox at 1 hour and at 4 hours. The first lines of the proposal then carry a finding the brand can check, with the time it arrived.',
+      text: 'Email and retention freelancers, and small agencies that bid on Klaviyo jobs on Upwork, can open each proposal with what the brand’s own store sent them that day. Sign up to the store as a new customer, leave a basket, start a checkout and read the inbox at 1 hour and at 4 hours. The first lines of the proposal then carry a finding the brand can check, with the time it arrived. Obsession’s Prospect intelligence blueprint does the sign-ups when the list grows past a few a week.',
     },
     {
       kind: 'p',
@@ -99,6 +99,17 @@ export const post: BlogPost = {
       label: 'of 362 ecommerce brands never sent a new subscriber a welcome email',
       source: 'Joy Joya, test of 362 ecommerce brands',
       href: JOYJOYA,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Klaviyo experts winning Upwork jobs, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for hundreds of prospects a month:** Obsession’s [Prospect intelligence blueprint](/blueprints/prospect-intelligence), because it signs up to each brand and keeps each email as it arrived.',
+        '**Best for 1 to 5 prospects a week:** a new address per prospect and a sheet, by hand, because it costs only your hours.',
+        '**Best for bidding on several jobs a day:** a VA or a team member, because they run your written steps while you write proposals.',
+        '**Best for a one-off sign-up you can watch:** ChatGPT’s cloud browser, because it fills in forms and keeps working after you leave.',
+      ],
     },
 
     { kind: 'h2', id: 'why-the-first-hours', text: 'Why the first hours decide an Upwork Klaviyo job' },
@@ -274,6 +285,13 @@ export const post: BlogPost = {
       caption: 'Ways to check a prospect’s store before a proposal, as of 29 October 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Mystery shopping](/blueprints/mystery-shopper)',
+          'What any store you name sends a new customer at each step, from the US or the UK, each email kept as it arrived',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Why a flow didn’t send sits inside the brand’s account',
+          'Hundreds or thousands of prospects a month, then weekly and monthly client checks',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'The proposal carries no finding from the brand’s store', 'Jobs that hand you the account at the start'],
         [
           'By hand: a new address per prospect and a sheet',
@@ -295,13 +313,6 @@ export const post: BlogPost = {
           'Paid ChatGPT plans in supported regions, excluding Free and Go',
           'Pauses for sign-ins and confirmations',
           'A one-off sign-up you can watch',
-        ],
-        [
-          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Mystery shopping](/blueprints/mystery-shopper)',
-          'What any store you name sends a new customer at each step, from the US or the UK, each email kept as it arrived',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Why a flow didn’t send sits inside the brand’s account',
-          'Hundreds or thousands of prospects a month, then weekly and monthly client checks',
         ],
       ],
     },

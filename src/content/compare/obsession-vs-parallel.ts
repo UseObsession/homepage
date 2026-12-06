@@ -80,18 +80,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'Parallel: Task, Monitor, FindAll, Search, Extract',
-          'Research tasks, search and alerts on public pages, from an index of billions',
-          'Search from $1 per 1,000\nTask from $5 per 1,000\nScale $1,000 a month',
-          'Extract reads public URLs; no inbox or number on its pages',
-          'Deep research and monitoring of public pages',
-        ],
-        [
           'Obsession (ours): Browser, Email, Phone, Messaging, Sandbox, Personas',
           'A browser that stays signed in, an inbox and a number, with every event on one webhook',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'No web index of its own',
           'Agents that sign in, reply and act',
+        ],
+        [
+          'Parallel: Task, Monitor, FindAll, Search, Extract',
+          'Research tasks, search and alerts on public pages, from an index of billions',
+          'Search from $1 per 1,000\nTask from $5 per 1,000\nScale $1,000 a month',
+          'Extract reads public URLs; no inbox or number on its pages',
+          'Deep research and monitoring of public pages',
         ],
       ],
     },

@@ -38,12 +38,12 @@ export const post: BlogPost = {
   description:
     'Best AI super agents compared: Genspark, ClickUp, Salesforce, Manus and ChatGPT Work, with free plans, prices and limits, plus how to build your own.',
   answer:
-    'The best AI super agent depends on where the work lives. Genspark and Manus suit one person who wants finished documents and research, ClickUp Super Agents suit a team already in ClickUp, Salesforce suits companies on Salesforce, and ChatGPT Work suits people already in ChatGPT. If you want an agent that works under its own inbox, phone number and browser, you build one: equip any agent with those pieces under one persona on Obsession and give it a blueprint.',
+    'The best AI super agent depends on where the work lives. Obsession equips any super agent with an inbox, a phone number and a browser under one persona, with blueprints for ready jobs, so it can deal with customers and suppliers under its own name. Genspark and Manus suit one person who wants finished documents and research, ClickUp Super Agents suit a team in ClickUp, Salesforce suits companies on Salesforce, and ChatGPT Work suits people already in ChatGPT.',
   primaryKeyword: 'best ai super agents',
   keywords: ['best ai super agents', 'ai super agents free'],
   category: 'Build agent products',
   published: '2026-11-30',
-  updated: '2026-11-30',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -67,12 +67,24 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Genspark, ClickUp, Salesforce, Manus and ChatGPT all sell what they call a super agent: an agent that plans a whole job and uses tools or other agents to finish it. All five are real products you can use today. A planner still needs equipment to act outside its own app: an inbox that gets replies, a phone number, a browser that stays signed in, and a record.',
+      text: 'Genspark, ClickUp, Salesforce, Manus and ChatGPT all sell what they call a super agent: an agent that plans a whole job and uses tools or other agents to finish it. All five are real products you can use today. A planner still needs equipment to act outside its own app: an inbox that gets replies, a phone number, a browser that stays signed in, and a record. Obsession supplies that equipment: an inbox, a number and a browser under one persona.',
     },
     {
       kind: 'p',
       text: 'The definition we use is the general one: ' +
         'a [super agent](/glossary/super-agent) is an AI agent that takes on a whole job, not a single task. It plans the steps, uses tools or other agents to do them, and keeps acting until the job is done. Here are the products people call super agents, compared, and then what it takes to build one of your own. [The whole argument is on one page](/super-agents).',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best AI super agent, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that deals with customers and suppliers under its own name:** [Obsession](/blueprints), because it gives any agent an inbox, a number and a browser under one persona, with blueprints for ready jobs.',
+        '**Best for one person who wants finished documents and research:** Genspark or Manus, because each produces finished outputs from one prompt.',
+        '**Best for teams already in ClickUp:** ClickUp Super Agents, because they know your tasks and Docs.',
+        '**Best for Salesforce customers:** Salesforce Agentforce, because one coordinating agent fronts specialist agents.',
+        '**Best for people already in ChatGPT:** ChatGPT Work, because it makes documents with triggers from Gmail and Slack.',
+      ],
     },
 
     { kind: 'h2', id: 'criteria', text: 'What separates one super agent from another' },
@@ -191,11 +203,6 @@ export const post: BlogPost = {
       caption: 'AI super agents compared, with the free plan and entry price each page lists.',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
-        ['Genspark Super Agent: documents, research, phone calls', 'Finished outputs from one prompt; calls on your behalf', 'Free 100 credits a day; Plus from $24.99 a month', 'Each call is a task you start; no sales calls', 'One person'],
-        ['ClickUp Super Agents: work inside ClickUp', 'Knows your tasks and Docs; runs on schedules', 'Free Forever; Core $9 a user annual; credits $0.001', 'Lives in your workspace', 'Teams on ClickUp'],
-        ['Salesforce Agentforce: a coordinating superagent', 'One front door over specialist agents', '$2 a conversation or $500 per 100,000 Flex Credits', 'Built on Salesforce', 'Salesforce customers'],
-        ['Manus: background tasks and a Cloud Computer', 'Parallel tasks; a machine that stays on', 'Free 300 credits a day; Pro from $20 a month', 'Works on its own virtual computer', 'Research and build tasks'],
-        ['ChatGPT Work: deliverables and triggered tasks', 'Documents, with triggers from Gmail and Slack', 'Included with Plus, Pro and Business; no price listed for Work', 'Acts through your connected apps', 'People in ChatGPT'],
         [
           'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser), [Blueprints](/blueprints)',
           'Equips any agent to act under its own inbox, number and browser, with jobs as blueprints and every step on one record',
@@ -203,6 +210,11 @@ export const post: BlogPost = {
           'Not an agent itself: it equips yours, or runs a blueprint',
           'An agent that deals with customers and suppliers under its own name',
         ],
+        ['Genspark Super Agent: documents, research, phone calls', 'Finished outputs from one prompt; calls on your behalf', 'Free 100 credits a day; Plus from $24.99 a month', 'Each call is a task you start; no sales calls', 'One person'],
+        ['ClickUp Super Agents: work inside ClickUp', 'Knows your tasks and Docs; runs on schedules', 'Free Forever; Core $9 a user annual; credits $0.001', 'Lives in your workspace', 'Teams on ClickUp'],
+        ['Salesforce Agentforce: a coordinating superagent', 'One front door over specialist agents', '$2 a conversation or $500 per 100,000 Flex Credits', 'Built on Salesforce', 'Salesforce customers'],
+        ['Manus: background tasks and a Cloud Computer', 'Parallel tasks; a machine that stays on', 'Free 300 credits a day; Pro from $20 a month', 'Works on its own virtual computer', 'Research and build tasks'],
+        ['ChatGPT Work: deliverables and triggered tasks', 'Documents, with triggers from Gmail and Slack', 'Included with Plus, Pro and Business; no price listed for Work', 'Acts through your connected apps', 'People in ChatGPT'],
       ],
     },
 

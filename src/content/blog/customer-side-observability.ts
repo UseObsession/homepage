@@ -37,7 +37,7 @@ export const post: BlogPost = {
   metaTitle: 'Customer-side observability: test journeys as customers do',
   description:
     'Customer-side observability tests your emails, texts, checkout and chat the way customers meet them, over days. How it differs from RUM and synthetics.',
-  answer: 'Customer-side observability is testing your own emails, texts, checkout and chat the way customers meet them, from outside, over days and weeks, with every step dated. It covers what your own logs and dashboards can’t see, the messages that reach customers through other companies’ systems. On Obsession a persona, an AI agent with its own inbox, number and browser, signs up as a customer, and every email, text and page lands in one event log.',
+  answer: 'Customer-side observability is testing your own emails, texts, checkout and chat the way customers meet them, from outside, over days and weeks, with every step dated. On Obsession a persona, an AI agent with its own inbox, number and browser, does the testing: it signs up as a customer, and every email, text and page lands in one event log. It covers what your own logs and dashboards can’t see, the messages that reach customers through other companies’ systems.',
   primaryKeyword: 'customer-side observability',
   keywords: [
     'customer side observability',
@@ -49,7 +49,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 8,
   order: 5,
   authors: [
@@ -80,7 +80,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Customer-side observability fills that gap. It tests a company from where its customers stand, starting with your own, and keeps every step with its time. An AI agent with its own inbox, phone number and browser does the testing.',
+      text: 'Customer-side observability fills that gap. It tests a company from where its customers stand, starting with your own, and keeps every step with its time. On Obsession, a persona, an AI agent with its own inbox, phone number and browser, does the testing.',
     },
     {
       kind: 'quote',

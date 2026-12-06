@@ -32,7 +32,7 @@ export const post: BlogPost = {
   description:
     'An AI agent for restaurants answers calls, texts back, takes bookings, handles large parties and reorders stock. Its jobs, its cost and its limits.',
   answer:
-    'An AI agent for restaurants answers the calls and messages nobody can take during service, takes or changes bookings in the system you already use, confirms and reminds guests, handles large-party enquiries by email and reorders from suppliers when stock runs low. Allergy and food-safety questions always go to a person or are answered only from your own written list. In a worked example, with texting registration included, one restaurant’s agent costs about $345 a month at list rates and 30 sites about $9,870.',
+    'An AI agent for restaurants answers the calls and messages nobody can take during service, books or changes tables in the system you already use, confirms and reminds guests, and reorders from suppliers when stock runs low. Obsession gives that agent its own phone number, inbox and browser under one identity, with missed call text back and supplier reorder blueprints. Allergy questions always go to a person or your written list; in a worked example one restaurant’s agent costs about $345 a month at list rates.',
   primaryKeyword: 'ai agent for restaurants',
   keywords: [
     'ai agent for restaurant reservations',
@@ -42,7 +42,7 @@ export const post: BlogPost = {
   ],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -68,11 +68,23 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI agent for restaurants does the phone, inbox and admin work that stops during service. When the dining room is full, the line rings out, the enquiry email waits until Monday and the supplier order slips a day. An agent that has its own phone number, email inbox and web browser picks these up while your team is on the floor: it answers or texts back, books or changes a table in the system you use, confirms and reminds the guest, and logs every step.',
+      text: 'An AI agent for restaurants does the phone, inbox and admin work that stops during service. When the dining room is full, the line rings out, the enquiry email waits until Monday and the supplier order slips a day. An agent that has its own phone number, email inbox and web browser picks these up while your team is on the floor: it answers or texts back, books or changes a table in the system you use, confirms and reminds the guest, and logs every step. Obsession gives an agent that phone number, inbox and browser under one identity.',
     },
     {
       kind: 'p',
       text: 'It does not replace the host, the chef or the manager. It takes the repeatable calls and messages, and it passes the ones that need a person.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agents for restaurants, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for phone, inbox and supplier work in one place:** Obsession’s [missed call text back](/blueprints/missed-call-text-back) and [supplier reorder agent](/blueprints/supplier-reorder-agent) blueprints, because one identity answers and texts back, books, confirms and reorders, with each step logged.',
+        '**Best for restaurants already on SevenRooms:** SevenRooms Voice AI, because it answers calls in peak service and books into the restaurant’s system.',
+        '**Best for restaurants already on OpenTable:** a voice partner such as Loman AI, because it takes, changes and cancels reservations through OpenTable’s Integration Marketplace.',
+        '**Best for a dedicated phone host in a full-service restaurant:** Hostie, because it handles reservations and takeaway by phone or text.',
+        '**Best for allergy questions and the full room:** a host or front-of-house person, because judgement and warmth need a person.',
+      ],
     },
 
     { kind: 'h2', id: 'missed', text: 'What a restaurant misses during service' },
@@ -204,6 +216,13 @@ export const post: BlogPost = {
       compare: true,
       rows: [
         [
+          'Obsession (ours): one agent with its own number, inbox and browser',
+          'Answers and texts back, books into whichever system you run, confirms and reminds, handles event email and reorders from suppliers, each step logged',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Needs your logins and your written fact and allergen sheets; no US texting until registered; a person takes allergy and unusual questions',
+          'Restaurants and groups that want phone, inbox and supplier work in one place',
+        ],
+        [
           'SevenRooms Voice AI',
           'Answers calls in peak service and after hours, books into the restaurant’s system and answers questions about hours, menus and policies',
           'No price on its pages; a free 15 minute demo',
@@ -230,13 +249,6 @@ export const post: BlogPost = {
           'US median $14.05 an hour (May 2023)',
           'One place at a time; cannot take calls while seating guests; no night or weekend cover without paying for it',
           'Every restaurant, for the guests in front of it',
-        ],
-        [
-          'Obsession (ours): one agent with its own number, inbox and browser',
-          'Answers and texts back, books into whichever system you run, confirms and reminds, handles event email and reorders from suppliers, each step logged',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Needs your logins and your written fact and allergen sheets; no US texting until registered; a person takes allergy and unusual questions',
-          'Restaurants and groups that want phone, inbox and supplier work in one place',
         ],
       ],
     },

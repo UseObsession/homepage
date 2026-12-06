@@ -78,18 +78,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'Exa: Search, Contents, Agent, Monitors, Websets, MCP',
-          'Search and read the public web, with company and people data, in one call',
-          '$10 free credit a month\nSearch $4 to $7 per 1,000\nEnterprise $12,000 a year',
-          'No sign-up, inbox or signed-in browser on its pages',
-          'Finding and reading public pages',
-        ],
-        [
           'Obsession (ours): Browser, Email, Phone, Messaging, Sandbox, Personas',
           'A browser that stays signed in, an inbox and a number for each agent',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'No web search index of its own',
           'Agents that sign up, sign in and act',
+        ],
+        [
+          'Exa: Search, Contents, Agent, Monitors, Websets, MCP',
+          'Search and read the public web, with company and people data, in one call',
+          '$10 free credit a month\nSearch $4 to $7 per 1,000\nEnterprise $12,000 a year',
+          'No sign-up, inbox or signed-in browser on its pages',
+          'Finding and reading public pages',
         ],
       ],
     },

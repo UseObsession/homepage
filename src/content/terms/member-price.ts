@@ -8,9 +8,9 @@ export const ref: ReferencePage = {
   line: 'A lower price a company gives only to loyalty members or account holders, shown beside the price everyone else pays.',
   meta: {
     path: '/glossary/member-price',
-    title: 'What is a member price? Loyalty prices beside public ones',
+    title: 'What is a member price? Clubcard Prices and loyalty pricing',
     description:
-      'A member price is a lower price shown only to loyalty members or account holders, beside the public one. Where it shows up, and how pricing teams track it.',
+      'A member price is the lower price only loyalty members pay, like Tesco Clubcard Prices, shown beside the public one. Where it appears and how to track it.',
     answer:
       'A member price is a lower price a company gives only to people in its loyalty scheme or with an account, shown beside the higher price everyone else pays. A competitor’s public page shows one of the two prices, so a price check that never joins the scheme records the price members don’t pay.',
     ogImage: '/og/glossary-member-price.png',

@@ -194,18 +194,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'n8n: workflows, AI Agent node, n8n Agents (Preview)',
-          '500+ integrations, a canvas anyone can edit, every step of a run open to inspect, self-hosting',
-          'Starter €20 a month\nPro €50 a month\nBusiness €667 a month, self-hosted\nEnterprise on request',
-          'Each run is one pass. It has no inbox, number or browser of its own, so partner nodes supply them',
-          'One event and one response, and jobs a team wants to see and edit as a diagram',
-        ],
-        [
           'Obsession (ours): Email, Phone, Messaging, Browser, Sandbox, Personas, blueprints',
           'An agent with its own inbox, number and browser under one persona, alive between events',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'A blueprint is code, so nobody edits it by dragging boxes',
           'Jobs that stay open for days, with a named agent for each conversation',
+        ],
+        [
+          'n8n: workflows, AI Agent node, n8n Agents (Preview)',
+          '500+ integrations, a canvas anyone can edit, every step of a run open to inspect, self-hosting',
+          'Starter €20 a month\nPro €50 a month\nBusiness €667 a month, self-hosted\nEnterprise on request',
+          'Each run is one pass. It has no inbox, number or browser of its own, so partner nodes supply them',
+          'One event and one response, and jobs a team wants to see and edit as a diagram',
         ],
       ],
     },

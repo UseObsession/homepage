@@ -27,7 +27,7 @@ export const post: BlogPost = {
   description:
     'How to sell AI agents to local businesses: the offers owners buy, what each costs to run, setup and monthly pricing, white label and the consent rules.',
   answer:
-    'To sell AI agents to local businesses, sell one outcome they already feel, such as every missed call texted back within seconds, and prove it on their own calls before they pay. Charge a setup fee plus a monthly fee, and keep your cost per business to cents of usage plus US texting registration. Tell every caller it’s an AI, and text and call only people who gave the business their number.',
+    'To sell AI agents to local businesses, sell one outcome they already feel, such as every missed call texted back within seconds, and prove it on their own calls before they pay. Obsession’s Missed call text back blueprint gives each agent its own number, inbox and browser, so you charge a setup fee plus a monthly fee against cents of usage and US texting registration. Tell every caller it’s an AI, and text and call only people who gave the business their number.',
   primaryKeyword: 'sell ai agents to local businesses',
   keywords: [
     'sell ai agents to businesses',
@@ -38,7 +38,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -63,7 +63,18 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'The way to sell AI agents to local businesses is to sell a result the owner can already count in their diary: calls answered, appointments kept, enquiries replied to. Owners of trades, clinics, salons, restaurants, property firms and gyms don’t shop for “AI agents”. They shop for a phone that never goes unanswered. You set the agent up under your name, show it working on their own calls for a week, then charge a setup fee and a monthly fee.',
+      text: 'The way to sell AI agents to local businesses is to sell a result the owner can already count in their diary: calls answered, appointments kept, enquiries replied to. Owners of trades, clinics, salons, restaurants, property firms and gyms don’t shop for “AI agents”. They shop for a phone that never goes unanswered. You set the agent up under your name, show it working on their own calls for a week, then charge a setup fee and a monthly fee. Obsession’s Missed call text back blueprint runs that job under your brand.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Selling AI agents to local businesses, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for agencies and freelancers running many small clients:** Obsession’s [Missed call text back](/blueprints/missed-call-text-back) and [Appointment reminders](/blueprints/appointment-reminders), because each agent gets a number, inbox and browser, with results under your brand.',
+        '**Best for owner-run shops that want to answer this week:** Goodcall, because it is a finished AI phone agent with a local number on every plan.',
+        '**Best for firms that want a person on standby:** Smith.ai AI Receptionist, because it transfers complex calls to a live receptionist.',
+        '**Best for developers building many agents:** a voice-agent builder, because you pick the model and voice and build to the client’s rules.',
+      ],
     },
 
     { kind: 'h2', id: 'what-they-buy', text: 'What local businesses buy, and how they say it' },
@@ -236,10 +247,10 @@ export const post: BlogPost = {
       caption: 'Ways to put an AI agent on a local business’s phone, from each provider’s own pages as listed on 22 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        ['Obsession (ours): [Missed call text back](/blueprints/missed-call-text-back), [Appointment reminders](/blueprints/appointment-reminders)', 'A number, inbox and browser per agent; ready-made jobs; results under your brand', 'Free, then $20, $99 or $499 a month; usage per piece', 'US texting registration is extra; white label is on Enterprise', 'Agencies and freelancers running many small clients'],
         ['Goodcall', 'A finished AI phone agent; every plan includes a local number, or forward your own', '$79, $129 or $299 a month\nAbout 150 to 3,000 calls', 'Billed per unique caller; you resell the plan', 'Owner-run shops that want to answer this week'],
         ['Smith.ai AI Receptionist', 'Answers 24/7, qualifies leads and transfers complex calls to a live receptionist', 'Free for 25 calls\n$150 to $500 a month for 75 to 300 calls', 'Billed per call; quoted past 1,000 calls', 'Firms that want a person on standby'],
         ['A voice-agent builder', 'Pick the model and voice and build to the client’s rules', 'Per minute, with a number extra', 'You build, test and maintain every agent', 'Developers building many agents'],
-        ['Obsession (ours): [Missed call text back](/blueprints/missed-call-text-back), [Appointment reminders](/blueprints/appointment-reminders)', 'A number, inbox and browser per agent; ready-made jobs; results under your brand', 'Free, then $20, $99 or $499 a month; usage per piece', 'US texting registration is extra; white label is on Enterprise', 'Agencies and freelancers running many small clients'],
       ],
     },
 

@@ -86,18 +86,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'Browserbase: Browsers, Stagehand, Search, Fetch, Sandboxes, Agent Identity',
-          'Browsers at high volume, with logins kept, session replays and stealth modes',
-          'Free: 1 browser hour\nDeveloper $20 a month\nStartup $99 a month\nProxy data $10 to $12 a GB',
-          'No email inbox or phone number on its pages',
-          'Agents that live in the browser',
-        ],
-        [
           'Obsession (ours): Browser, Email, Phone, Messaging, Sandbox, Personas',
           'A browser that stays signed in, plus the inbox and number for every code',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'Stops before payment unless given your card',
           'Agents that sign up, confirm a code and come back',
+        ],
+        [
+          'Browserbase: Browsers, Stagehand, Search, Fetch, Sandboxes, Agent Identity',
+          'Browsers at high volume, with logins kept, session replays and stealth modes',
+          'Free: 1 browser hour\nDeveloper $20 a month\nStartup $99 a month\nProxy data $10 to $12 a GB',
+          'No email inbox or phone number on its pages',
+          'Agents that live in the browser',
         ],
       ],
     },

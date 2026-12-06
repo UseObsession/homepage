@@ -20,13 +20,13 @@ export const post: BlogPost = {
   description:
     'How tool calling works in the OpenAI Agents SDK: function tools, hosted tools and MCP servers, plus a sketch that gives an agent an inbox of its own.',
   answer:
-    'The OpenAI Agents SDK gives an agent tools in 3 main ways: function tools that wrap your own code, hosted tools that run on OpenAI’s servers, and MCP servers that expose another service’s tools. To give an agent real-world tools such as an inbox or a phone number, wrap each call in a function tool, or connect a server that offers them.',
+    'The OpenAI Agents SDK gives an agent tools in 3 main ways: function tools that wrap your own code, hosted tools that run on OpenAI’s servers, and MCP servers that expose another service’s tools. To give an agent real-world tools such as an inbox, a phone number or a browser, wrap each Obsession call in a function tool, or connect Obsession’s MCP server.',
   primaryKeyword: 'openai agents sdk tools',
   keywords: ['openai agents sdk tools', 'openai agents sdk tool calling'],
   category: 'Build agent products',
   order: 6,
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 9,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -71,7 +71,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A tool is something an agent can do besides write text. The OpenAI Agents SDK, in Python and JavaScript, runs a loop: the model reads the task, may call a tool, reads what the tool returned, and repeats until it has an answer. Tool calling is that loop. Most of the work in a useful agent is choosing its tools, and that choice decides what the agent can touch outside the conversation.',
+      text: 'A tool is something an agent can do besides write text. The OpenAI Agents SDK, in Python and JavaScript, runs a loop: the model reads the task, may call a tool, reads what the tool returned, and repeats until it has an answer. Tool calling is that loop. Most of the work in a useful agent is choosing its tools, and that choice decides what the agent can touch outside the conversation. Obsession gives the agent an inbox, a phone number and a browser to call as tools.',
     },
     {
       kind: 'p',
@@ -179,7 +179,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'If your agent needs one piece, one specialist is enough, and [the best email API for AI agents](/blog/best-email-api-for-ai-agents) compares 7. [AgentMail, Twilio, Browserbase and E2B, or every piece on one API](/compare/agentmail-twilio-browserbase-e2b) sets 4 vendors beside one. Obsession’s MCP server gives the same calls as tools to any MCP client, and [the infrastructure stack](/blog/ai-agent-infrastructure-stack) shows where each piece sits. Teams who don’t code can run a blueprint such as the [Inbox agent](/blueprints/inbox-agent) instead. With its own number and browser, the same agent can also confirm appointments by text, chase a supplier’s quote or check a competitor’s sign-up, from one agent to ten thousand.',
+      text: 'If your agent needs one piece, one specialist is enough, and [the best email API for AI agents](/blog/best-email-api-for-ai-agents) compares 8. [AgentMail, Twilio, Browserbase and E2B, or every piece on one API](/compare/agentmail-twilio-browserbase-e2b) sets 4 vendors beside one. Obsession’s MCP server gives the same calls as tools to any MCP client, and [the infrastructure stack](/blog/ai-agent-infrastructure-stack) shows where each piece sits. Teams who don’t code can run a blueprint such as the [Inbox agent](/blueprints/inbox-agent) instead. With its own number and browser, the same agent can also confirm appointments by text, chase a supplier’s quote or check a competitor’s sign-up, from one agent to ten thousand.',
     },
     {
       kind: 'cta',
@@ -234,6 +234,7 @@ export const post: BlogPost = {
   ],
 
   related: [
+    'crewai-tools',
     '/developers',
     'ai-agent-tools-vs-mcp',
     'mcp-server-email',

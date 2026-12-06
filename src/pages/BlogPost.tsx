@@ -193,6 +193,8 @@ export function BlogPost({ post }: { post: Post }) {
             </aside>
             <div className="s-art-main">
               <p className="s-art-lead">{post.answer}</p>
+              {/* Seun, 7 Dec 2026: Obsession is named in every answer, so the disclosure sits beside it, not only above a table. */}
+              {/\bObsession\b/.test(post.answer) && <p className="s-art-disclose">{blogUi.disclose}</p>}
               {compareAt && (
                 <a className="s-art-jump" href={`#${compareAt.id}`}>
                   <span className="s-art-jump__k">{blogUi.compareTag}</span>

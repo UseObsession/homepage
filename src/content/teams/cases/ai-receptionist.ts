@@ -151,7 +151,7 @@ export const useCase: TeamPage = {
       {
         q: 'What does an AI receptionist cost?',
         a: `Start on the Free plan, with no credit card: it includes a number that receives calls and texts. To text back and call out, paid plans are ${orList(fees)} a month, and usage is billed at list rates. A number is ${prices.number.amount} a month, calls ${prices.voice.amount} a minute and texts ${prices.sms.amount} each. ${registration.line}`,
-        link: { label: 'See pricing', to: '/pricing' },
+        link: { label: 'What AI receptionists cost', to: '/blog/ai-receptionist-cost' },
       },
       {
         q: 'Does the receptionist say it’s an AI?',

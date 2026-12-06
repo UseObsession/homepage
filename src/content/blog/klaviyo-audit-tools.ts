@@ -61,12 +61,12 @@ export const post: BlogPost = {
   description:
     'Klaviyo audit tools and services for ecommerce brands, by job and price: Klaviyo’s own audits, audit apps, agencies, inbox tests and email archives.',
   answer:
-    'A Klaviyo audit tool reads a store’s Klaviyo account (its flows, segments, sign-up forms, campaigns and sending health) and returns a list of fixes in priority order. Klaviyo’s Composer audits from inside the account, apps such as Fluxchek and SPARK CRM connect with read-only access, and agencies such as Flowium and Netalico audit by hand. On Obsession the mystery shopping blueprint signs up to your store as a new customer every week and keeps each email after a sign-up, a basket and a checkout, dated.',
+    'A Klaviyo audit tool reads a store’s Klaviyo account (its flows, segments, sign-up forms, campaigns and sending health) and returns a list of fixes in priority order. Klaviyo’s Composer audits from inside the account, while Obsession’s Mystery shopping blueprint checks from outside, signing up to your store as a new customer every week and keeping each email after a sign-up, a basket and a checkout, dated; apps such as Fluxchek and SPARK CRM and agencies such as Flowium audit the account itself.',
   primaryKeyword: 'klaviyo audit tool',
   keywords: ['klaviyo auditor', 'klaviyo account audit', 'klaviyo audit template', 'klaviyo audit tools', 'best klaviyo audit tool'],
   category: 'Test sign-up and agents',
   published: '2026-11-14',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 19,
   order: 3,
   authors: [
@@ -95,7 +95,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Ecommerce brands that run Klaviyo use a Klaviyo audit tool to catch what breaks in the account before it costs orders. It finds a flow that stopped sending, a segment with no suppression or a spam complaint rate climbing at Gmail. Founders, heads of ecommerce and CRM or retention leads run them on their own account. Agencies that do email, retention or conversion work run them on clients and on brands they pitch. The 14 tools and services here sit in groups by job, and each entry gives what the tool checks, what it can’t see and its price as listed on 14 November 2026.',
+      text: 'Ecommerce brands that run Klaviyo use a Klaviyo audit tool to catch what breaks in the account before it costs orders. It finds a flow that stopped sending, a segment with no suppression or a spam complaint rate climbing at Gmail. Founders, heads of ecommerce and CRM or retention leads run them on their own account. Agencies that do email, retention or conversion work run them on clients and on brands they pitch. The 14 tools and services here sit in groups by job, and each entry gives what the tool checks, what it can’t see and its price as listed on 14 November 2026. Obsession’s Mystery shopping blueprint covers the other side, what each new customer receives.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Klaviyo audit tools, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what each new customer receives:** Obsession’s [Mystery shopping blueprint](/blueprints/mystery-shopper), because it keeps every email after each step, dated, and shows each one that did not arrive.',
+        '**Best for a first review inside Klaviyo:** Klaviyo Composer audits, because they review flows, forms, segments and campaigns in a chat.',
+        '**Best for a monthly score with evidence:** SPARK CRM, because each of its 30 checks shows its evidence.',
+        '**Best for Gmail’s spam rate:** Google Postmaster Tools, because it shows reputation and authentication for every brand sending to Gmail.',
+        '**Best for 1 to 3 stores checked once:** a new inbox and a sheet, by hand, because they show what 1 new customer received, with the time.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-is', text: 'What is a Klaviyo audit tool?' },
@@ -517,6 +529,13 @@ export const post: BlogPost = {
       caption: 'Klaviyo audit tools and services by job, from each provider’s own pages on 14 November 2026. Prices as listed',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Email](/email), [Personas](/personas)',
+          'Every email a new customer gets after each step, dated, and every one that never came',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Reads what arrives, with the account’s settings left to Klaviyo',
+          'What each new customer receives, every week, beside the stores you compete with',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'A flow that stops shows as a quiet month', 'Accounts tested since their last change'],
         ['By hand: a new inbox and a sheet', 'What 1 new customer received, with the time', 'Free, plus staff hours', 'One store, one moment, no history', '1 to 3 stores, checked once'],
         ['Klaviyo Composer audits', 'Flows, forms, segments and campaigns reviewed in a chat', 'Free plan: 500 credits\n$20 a month: 2,000 credits', 'Reads what is built in Klaviyo', 'A first review inside Klaviyo'],
@@ -533,13 +552,6 @@ export const post: BlogPost = {
         ['Mailgun Inspect', 'Previews and QA checks, published prices', '$99 or $199 a month', 'Before the send', 'Pre-send tests by API'],
         ['Milled', '53 million+ emails from 104,230 brands', 'Team 5: $249.92 a month', 'Basket and checkout emails not described', 'Category research back to 2012'],
         ['Panoramata', 'Competitors’ emails, texts, ads and flows', '$99 to $399 a month', 'Collection method not stated', 'Many competitors in one place'],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Email](/email), [Personas](/personas)',
-          'Every email a new customer gets after each step, dated, and every one that never came',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Reads what arrives, with the account’s settings left to Klaviyo',
-          'What each new customer receives, every week, beside the stores you compete with',
-        ],
       ],
     },
 

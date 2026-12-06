@@ -38,7 +38,7 @@ export const post: BlogPost = {
   description:
     'Sales business case template for account executives: page 1 is the prospect’s own dated problem and screenshot, then the cost, options, plan and proof.',
   answer:
-    'A sales business case template sets out what a buyer’s finance lead needs to approve a deal: the problem, its cost, the options, the plan and the proof. Put the prospect’s own problem on page 1, dated, with the screenshot or email that shows it, such as a basket reminder that never arrived. Obsession’s prospect intelligence blueprint sends a persona to sign up at each prospect and keeps what it shows new customers, dated with a screenshot.',
+    'A sales business case template sets out what a buyer’s finance lead needs to approve a deal: the problem, its cost, the options, the plan and the proof. Put the prospect’s own problem on page 1, dated, with the screenshot or email that shows it; Obsession’s prospect intelligence blueprint sends a persona to sign up at each prospect and keeps what it shows new customers, dated with a screenshot.',
   primaryKeyword: 'sales business case template',
   keywords: [
     'sales business case template',
@@ -52,7 +52,7 @@ export const post: BlogPost = {
   category: 'Watch the market',
   order: 4,
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -78,7 +78,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A sales business case template is the document a buyer’s finance lead reads before signing: the problem, its cost, the options, the plan and how the result will be proved. The template here is for account executives at B2B software companies whose product touches what their prospects’ customers see. That covers email and SMS, help desk and AI support, checkout and payments, and identity and onboarding. Its first page is the prospect’s own problem, dated, with the screenshot or email that shows it.',
+      text: 'A sales business case template is the document a buyer’s finance lead reads before signing: the problem, its cost, the options, the plan and how the result will be proved. The template here is for account executives at B2B software companies whose product touches what their prospects’ customers see. That covers email and SMS, help desk and AI support, checkout and payments, and identity and onboarding. Its first page is the prospect’s own problem, dated, with the screenshot or email that shows it. Obsession’s Prospect intelligence blueprint supplies that first page.',
     },
     {
       kind: 'p',
@@ -100,6 +100,16 @@ export const post: BlogPost = {
       text: 'Most of those people never meet the account executive. [Forrester’s release](' +
         FORRESTER +
         ') also says 86% of B2B purchases stall during the buying process. A case that gets forwarded has to make its point on page 1, in evidence the reader can open.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'A sales business case template, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for a dated page 1 on every open deal:** Obsession’s [Prospect intelligence](/blueprints/prospect-intelligence), because it keeps what each account sends and shows its customers, dated with screenshots.',
+        '**Best for news, docs and company facts about an account:** Exa, because it searches the public web and company data in one call, with sources.',
+        '**Best for a few late-stage deals:** your own sign-ups, a spare inbox and a sheet, by hand, because you see each step as a customer does.',
+      ],
     },
 
     { kind: 'h2', id: 'template', text: 'The sales business case template, section by section' },
@@ -305,6 +315,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Account watch](/blueprints/account-watch), API and MCP',
+          'What each account sends and shows its customers, dated with screenshots, in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'A dated page 1 for every open deal',
+        ],
+        [
           'By hand: your own sign-ups, a spare inbox and a sheet',
           'Firsthand, and you see each step as a customer does',
           'Your time: about 20 minutes a journey (example)',
@@ -317,13 +334,6 @@ export const post: BlogPost = {
           '$10 free credit a month\nSearch from $4 per 1,000\nEnterprise $12,000 a year',
           'Its pages don’t describe keeping what a company sends customers',
           'News, docs and company facts about an account',
-        ],
-        [
-          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Account watch](/blueprints/account-watch), API and MCP',
-          'What each account sends and shows its customers, dated with screenshots, in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'A dated page 1 for every open deal',
         ],
       ],
     },

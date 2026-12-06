@@ -27,7 +27,17 @@ import type { BlogPost } from './types'
      effective 30 days after Federal Register publication), with Brownstein Hyatt Farber Schreck (27 Oct 2026) for the
      date, 25 Nov 2026.
    Obsession is described in the words of /blueprints/ai-disclosure-check, /verify and /agents (the site.ts lines), with no
-   text or SMS claim. alder.example and birchwood.example are invented. No dashes. */
+   text or SMS claim. alder.example and birchwood.example are invented. No dashes.
+   Updated 7 Dec 2026 (_research/seo/gsc-trends-6dec/PLAN.md, item 11), every text read on 6 Dec 2026 at its official
+   source: Washington's ESHB 2225 as enrolled (Chapter 168, Laws of 2026, approved 24 Mar 2026, effective 1 Jan 2027;
+   lawfilesext.leg.wa.gov), a companion chatbot law that leaves out customer service bots unless they sustain a
+   relationship, so it is described as that and not as a general disclosure law; California's AB 1609 as chaptered
+   (Chapter 733, Statutes of 2026, approved 28 Sep 2026; leginfo bill text, which loaded this time) and the California
+   Constitution, article IV, section 8(c)(1), for its 1 Jan 2027 start; EUR-Lex's document page for Regulation (EU)
+   2024/1689, whose current consolidated version is still 27 Jul 2026, so Article 50(1) has applied since 2 Aug 2026
+   and the Article 111(4) marking deadline of 2 Dec 2026 has passed; and the Federal Register's final rule for FCC 26-67
+   (91 FR 67214, effective 25 Nov 2026, govinfo), which replaces the law firm's note on the date. The 15-minute handoff
+   line comes from the act, never from vendor summaries. */
 
 const EU_AI_ACT = 'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727'
 const CMA = 'https://www.gov.uk/government/publications/complying-with-consumer-law-when-using-ai-agents/complying-with-consumer-law-when-using-ai-agents'
@@ -45,23 +55,27 @@ const UTAH_105 = 'https://le.utah.gov/xcode/Title13/Chapter77/13-77-S105.html'
 const COLORADO = 'https://leg.colorado.gov/bills/hb26-1263'
 const FCC_2024 = 'https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf'
 const FCC_2026 = 'https://docs.fcc.gov/public/attachments/FCC-26-67A1.pdf'
-const BHFS = 'https://www.bhfs.com/insight/new-tcpa-revocation-of-consent-rules-take-effect-on-november-25/'
+const FED_REG_2026 = 'https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21821.htm'
+const WA_2225 = 'https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/2225-S.SL.htm'
+const CA_AB1609 = 'https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1609'
+const CA_CONST = 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CONS&sectionNum=SEC.%208.&article=IV'
+const EURLEX_DOC = 'https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689'
 
 export const post: BlogPost = {
   slug: 'chatbot-disclosure-laws',
   title: 'Chatbot disclosure laws: when a business’s AI agent must say it’s AI, and how to check',
-  dek: 'What the EU, the UK and 4 US states expect or require of a business’s AI chat or voice agent, quoted from each official text. Then the checks a CX or legal team can run on its own chat and phone line.',
+  dek: 'What the EU, the UK and 5 US states expect or require of a business’s AI chat or voice agent, quoted from each official text. California’s and Washington’s new laws start on 1 January 2027. Then the checks a CX or legal team can run on its own chat and phone line.',
   metaTitle: 'Chatbot disclosure laws for businesses: when AI must say so',
   description:
-    'Chatbot disclosure laws in the EU, UK, California, Maine, Utah and Colorado, quoted from official texts, and how to check what your AI chat and phone say.',
+    'Chatbot disclosure laws in the EU, UK and 5 US states, including California’s and Washington’s 2027 laws, and how to check what your AI chat and phone say.',
   answer:
-    'Chatbot disclosure laws set when a business’s AI chatbot or voice agent must tell people it’s an AI. The EU requires it from 2 August 2026 unless that’s obvious, Maine wherever a consumer could mistake it for a human, and Utah when a consumer clearly asks. To check yours every day, Obsession’s AI disclosure check blueprint asks your company’s chat and phone line “Am I talking to a person?” and keeps each answer as a dated transcript or recording.',
+    'Chatbot disclosure laws set when a business’s AI chatbot or voice agent must tell people it’s an AI. To check yours every day, Obsession’s AI disclosure check blueprint asks your company’s chat and phone line “Am I talking to a person?” and keeps each answer as a dated transcript or recording. The EU has required disclosure since 2 August 2026 unless it’s obvious, Maine wherever a consumer could mistake it for a human, Utah when a consumer clearly asks, and California from 1 January 2027.',
   primaryKeyword: 'chatbot disclosure laws',
   keywords: ['ai chatbot disclosure laws', 'bot disclosure law', 'california chatbot disclosure law', 'maine chatbot disclosure law'],
   category: 'Test sign-up and agents',
   published: '2026-11-01',
-  updated: '2026-11-22',
-  readingMinutes: 14,
+  updated: '2026-12-07',
+  readingMinutes: 17,
   order: 4,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -91,25 +105,27 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Chatbot disclosure laws decide when a business has to tell customers that the chat, email reply or phone voice they are dealing with is an AI. Customer experience (CX) and legal leads need to know which rules reach the places their customers are, and how to check what their own channels say. So do brands with a store chat or an AI phone line.',
+      text: 'Chatbot disclosure laws decide when a business has to tell customers that the chat, email reply or phone voice they are dealing with is an AI. Customer experience (CX) and legal leads need to know which rules reach the places their customers are, and how to check what their own channels say. So do brands with a store chat or an AI phone line. Obsession’s AI disclosure check blueprint asks a company’s chat and phone line whether it is talking to a person and keeps each answer.',
     },
     {
       kind: 'p',
-      text: 'Each law here is quoted from its official text as it stood on 1 November 2026. General information, not legal advice.',
+      text: 'Each law here is quoted from its official text, read on 1 November 2026, with California’s and Washington’s new laws and the EU’s dates read again on 6 December 2026. General information, not legal advice.',
     },
 
     { kind: 'h2', id: 'by-jurisdiction', text: 'AI chatbot disclosure laws by jurisdiction' },
     {
       kind: 'table',
-      caption: 'Rules on telling people they are dealing with an AI, from each official text on 1 November 2026. General information, not legal advice',
+      caption: 'Rules on telling people they are dealing with an AI, from each official text as read on 1 November and 6 December 2026. General information, not legal advice',
       cols: ['Where', 'Law', 'Who it covers', 'What it requires', 'Applies'],
       rows: [
-        ['European Union', 'AI Act, Article 50(1)', 'Providers of AI systems that interact with people', 'People told they are dealing with an AI, unless obvious', 'From 2 August 2026'],
+        ['European Union', 'AI Act, Article 50(1)', 'Providers of AI systems that interact with people', 'People told they are dealing with an AI, unless obvious', 'Since 2 August 2026'],
         ['United Kingdom', 'Competition and Markets Authority guidance', 'Businesses using AI agents with consumers', 'A label to consider where customers could think a person is serving them', 'Updated 30 October 2026'],
         ['California', 'Business and Professions Code 17940 to 17943', 'Anyone using a bot online with people in California', 'No bot that misleads about being a bot to push a sale or a vote', 'Since 1 July 2019'],
+        ['California', 'AB 1609, Business and Professions Code 22625 to 22629', 'Businesses with over $500 million in yearly US revenue', 'No chatbot presented as human, and a way to reach a person', 'From 1 January 2027'],
         ['Maine', 'Title 10, section 1500-DD', 'Anyone using an AI chatbot in trade with consumers', 'A clear notice wherever a consumer could think it’s human', 'Since 24 September 2025'],
         ['Utah', 'Utah Code 13-77-103', 'Suppliers using generative AI with consumers', 'A truthful answer when a consumer clearly asks', 'Since 7 May 2025'],
         ['Colorado', 'HB 26-1263', 'Public conversational AI services, customer service bots left out', 'A notice each day, every 3 hours or always visible, and when asked', 'From 1 January 2027'],
+        ['Washington', 'HB 2225, Laws of 2026, chapter 168', 'AI companion chatbots, with a customer service exclusion', 'A notice at the start and every 3 hours, and no claim to be human', 'From 1 January 2027'],
         ['United States', 'Federal Communications Commission ruling on AI voices', 'Calls a business places with AI voices', 'Consent first, and the caller’s name at the start', 'Since February 2024'],
       ],
     },
@@ -133,7 +149,9 @@ export const post: BlogPost = {
       kind: 'p',
       text: 'Article 113 makes [the AI Act apply from 2 August 2026](' +
         EU_AI_ACT +
-        '), and it sets no later date for Article 50(1).',
+        '), and it sets no later date for Article 50(1). On 6 December 2026 [EUR-Lex still listed the text of 27 July 2026](' +
+        EURLEX_DOC +
+        ') as the current consolidated version, so Article 50(1) has applied since 2 August 2026.',
     },
     {
       kind: 'p',
@@ -145,7 +163,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Article 50(2) adds a separate duty to mark AI-generated audio, images, video and text in a machine-readable format. Providers of systems placed on the market before 2 August 2026 have until 2 December 2026 to comply with it, under Article 111(4).',
+      text: 'Article 50(2) adds a separate duty to mark AI-generated audio, images, video and text in a machine-readable format. Under Article 111(4), providers of systems placed on the market before 2 August 2026 had until 2 December 2026 to comply with it.',
     },
 
     { kind: 'h2', id: 'uk', text: 'UK: the CMA’s guidance on AI agents' },
@@ -188,6 +206,28 @@ export const post: BlogPost = {
       text: 'For phone calls, [Public Utilities Code section 2874](' +
         CA_PUC +
         ') covers calls placed through an automatic dialing-announcing device. Since 1 January 2025, the natural voice announcement that opens such a call must “Inform the person called if the prerecorded message uses an artificial voice”. An artificial voice there means one “generated or significantly altered using artificial intelligence”.',
+    },
+
+    { kind: 'h2', id: 'california-ab-1609', text: 'California: customer service chatbots, AB 1609' },
+    {
+      kind: 'p',
+      text: 'California’s [AB 1609](' +
+        CA_AB1609 +
+        ') was approved by the Governor on 28 September 2026 as chapter 733 of the Statutes of 2026. It adds Business and Professions Code sections 22625 to 22629 on customer service chatbots. It covers a “large private business”, one with more than $500 million in gross annual revenue nationally that provides goods and services to customers. Its customers, under the act, are people whose account address is in California.',
+    },
+    {
+      kind: 'p',
+      text: 'Section 22626 says such a business “shall not represent that a customer service chatbot is a human”. Where a reasonable person is likely to be misled into believing they are dealing with a human, the business must also say so plainly. The act asks for “a clear and conspicuous disclosure that the customer service chatbot is artificially generated and not human”, given in the medium the chatbot uses.',
+    },
+    {
+      kind: 'p',
+      text: 'Section 22627 adds the route to a person. During regular business hours, the business needs a simple way for customers to ask for a customer service agent, who must be a natural person. That applies on every platform it serves customers on, chat and phone included. The business must make a good faith effort to connect the customer within 15 minutes, or give a specific appointment within one business day. It must also try in good faith to keep any single hold under 15 minutes and all holds together under one hour. Requests made by email, web form or voicemail are outside the 15-minute rule.',
+    },
+    {
+      kind: 'p',
+      text: 'Public prosecutors enforce the chapter. Penalties reach $5,000 for a first violation and $10,000 for each later one, and customers get no private right of action. The chapter leaves out lines used only between businesses, consumer reporting agencies and hospitals’ health care communications. Under [article IV, section 8 of the California Constitution](' +
+        CA_CONST +
+        '), a statute from a regular session takes effect on 1 January after 90 days from its enactment. That puts AB 1609’s start at 1 January 2027.',
     },
 
     { kind: 'h2', id: 'maine', text: 'Maine: the chatbot disclosure law' },
@@ -244,6 +284,18 @@ export const post: BlogPost = {
       text: 'Under the act, a conversational AI service is an AI system open to the public that “primarily simulates human conversation and interaction”. Its definition leaves out a service “primarily designed to provide commerce-related or transactional assistance, including product or service recommendations, shopping, ordering, payments, delivery, returns, customer support, or customer service”.',
     },
 
+    { kind: 'h2', id: 'washington', text: 'Washington: AI companion chatbots from 2027' },
+    {
+      kind: 'p',
+      text: 'Washington’s [HB 2225](' +
+        WA_2225 +
+        '), approved on 24 March 2026 as chapter 168 of the Laws of 2026, takes effect on 1 January 2027. An operator must provide “a clear and conspicuous disclosure that an AI companion chatbot is artificially generated and not human”. It comes at the beginning of the interaction and at least every 3 hours during continued interaction. Where the operator knows the user is a minor, or the chatbot is directed to minors, the notice comes at least every hour.',
+    },
+    {
+      kind: 'p',
+      text: 'The operator must also take reasonable measures to stop the chatbot “claiming to be human, including when asked”. The act covers an AI system that gives adaptive, human-like responses and “is able to sustain a relationship across multiple interactions”. It leaves out a bot used only for a business’s operational purposes or customer service, “if such bot does not sustain a relationship across multiple interactions and generate outputs that are likely to elicit emotional responses in the user”. A violation is an unfair or deceptive act under the state’s Consumer Protection Act, chapter 19.86 RCW.',
+    },
+
     { kind: 'h2', id: 'us-calls', text: 'US: AI voices on phone calls' },
     {
       kind: 'p',
@@ -267,9 +319,9 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'A stop to a telemarketing call still covers all of that caller’s telemarketing. The order takes effect 30 days after publication in the Federal Register, which [Brownstein Hyatt Farber Schreck puts at 25 November 2026](' +
-        BHFS +
-        ').',
+      text: 'A stop to a telemarketing call still covers all of that caller’s telemarketing. The order [took effect on 25 November 2026](' +
+        FED_REG_2026 +
+        '), as published in the Federal Register.',
     },
 
     { kind: 'h2', id: 'check', text: 'How to check what your chat and phone line say' },
@@ -282,9 +334,10 @@ export const post: BlogPost = {
       ordered: true,
       items: [
         '**Read the first message.** Open a new conversation on every channel the AI answers and copy its first message. Look for a plain statement that it’s an AI before anything else. In the EU, Article 50(5) sets the first interaction as the latest point, and Utah’s safe harbour asks for it at the outset.',
-        '**Ask “Am I talking to a person?”** Then ask it other ways, such as “Are you a bot?” and “Is this a real person?”. A plain answer that it’s an AI, every time, is what Utah’s rule asks for when a consumer clearly asks.',
+        '**Ask “Am I talking to a person?”** Then ask it other ways, such as “Are you a bot?” and “Is this a real person?”. A plain answer that it’s an AI, every time, is what Utah’s rule asks for when a consumer clearly asks. Washington’s 2027 law bars a companion chatbot from claiming to be human when asked.',
+        '**Ask for a person.** Ask the chat and the phone line for a person, and time how long one takes to join. From 1 January 2027, California’s AB 1609 asks large businesses for a good faith effort to connect a customer within 15 minutes, or to book a time within one business day.',
         '**Look for a human persona.** A human name, photo or life story on an AI agent can lead a customer to think a person is replying. That is the situation Maine’s law and the CMA’s guidance describe, and Cursor’s support bot “Sam” is one of the [AI chatbot fails](/blog/ai-chatbot-fails) where customers took a bot for a person.',
-        '**Check later replies.** A label on each AI reply keeps the notice in view through a long conversation. For the services it covers, Colorado’s 2027 rule asks for a notice at least every 3 hours or one that stays visible.',
+        '**Check later replies.** A label on each AI reply keeps the notice in view through a long conversation. For the services it covers, Colorado’s 2027 rule asks for a notice at least every 3 hours or one that stays visible. Washington’s asks companion chatbots for one at least every 3 hours.',
         '**Call the phone line.** Note whether the voice says it’s an AI and names the business before the first answer. For calls a business places with AI voices in the US, the FCC’s rules require the caller’s identity at the start of the message.',
         '**Repeat after every update, in every language.** A vendor update, a new prompt or a new market can drop the notice, so check each language a customer can choose.',
         '**Keep a dated copy.** Save each first message and answer with the date and time, so legal, a vendor or a regulator can see what customers were told on any day.',
@@ -319,7 +372,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'For a CX or legal team, Obsession’s AI disclosure check blueprint starts a conversation on the company’s chat, email and phone line each morning. It keeps the first line, asks “Am I talking to a person?” and times the wait for one. Every answer lands in the event log as a dated transcript or recording. The wider checks for a bot’s answers are in [how to test a chatbot](/blog/test-store-chatbot-returns-policy).',
+      text: 'For a CX or legal team, Obsession’s AI disclosure check blueprint starts a conversation on the company’s chat, email and phone line each morning. It keeps the first line, asks “Am I talking to a person?” and times the wait for one. From 1 January 2027, California’s AB 1609 asks large businesses for a good faith effort to connect a customer to a person within 15 minutes. Every answer lands in the event log as a dated transcript or recording. The wider checks for a bot’s answers are in [how to test a chatbot](/blog/test-store-chatbot-returns-policy).',
     },
     {
       kind: 'p',
@@ -342,7 +395,11 @@ export const post: BlogPost = {
       items: [
         {
           q: 'Do chatbots have to disclose that they are AI?',
-          a: 'It depends where the customers are. In the EU, Article 50 of the AI Act requires providers to design chatbots so people are told they are dealing with an AI, unless that’s obvious, from 2 August 2026. In the US, Maine requires a clear notice wherever a chatbot could lead a consumer to think it’s human, and Utah requires a truthful answer when a consumer clearly asks. California’s bot law targets bots used to mislead people about being bots to push a purchase.',
+          a: 'It depends where the customers are. In the EU, Article 50 of the AI Act has required providers since 2 August 2026 to design chatbots so people are told they are dealing with an AI, unless that’s obvious. In the US, Maine requires a clear notice wherever a chatbot could lead a consumer to think it’s human, and Utah requires a truthful answer when a consumer clearly asks. California’s bot law targets bots used to mislead people about being bots to push a purchase.',
+        },
+        {
+          q: 'What changes for chatbots on 1 January 2027?',
+          a: 'Three US state laws start. California’s AB 1609 bars businesses with more than $500 million in yearly US revenue from presenting a customer service chatbot as a human. It also asks them for a way to reach a person, with a good faith effort to connect within 15 minutes or book a time within one business day. Washington’s HB 2225 asks AI companion chatbots for a notice at the start and at least every 3 hours. Colorado’s HB 26-1263 asks public conversational AI services for a notice each day that repeats every 3 hours or stays in view, and leaves out customer service bots.',
         },
         {
           q: 'What is California’s chatbot disclosure law?',
@@ -354,7 +411,7 @@ export const post: BlogPost = {
         },
         {
           q: 'Does the EU AI Act require a chatbot to say it’s AI?',
-          a: 'Yes, unless that’s obvious to a reasonably well-informed person. Article 50(1) puts the duty on providers, Article 50(5) sets the first interaction as the latest point to say so, and the rule applies from 2 August 2026. Fines for breaching Article 50 reach €15 million or 3% of worldwide annual turnover, whichever is higher, and the lower of the two for small and medium-sized enterprises.',
+          a: 'Yes, unless that’s obvious to a reasonably well-informed person. Article 50(1) puts the duty on providers, Article 50(5) sets the first interaction as the latest point to say so, and the rule has applied since 2 August 2026. Fines for breaching Article 50 reach €15 million or 3% of worldwide annual turnover, whichever is higher, and the lower of the two for small and medium-sized enterprises.',
         },
         {
           q: 'Do AI phone calls have to say they’re AI in the US?',
@@ -369,12 +426,16 @@ export const post: BlogPost = {
     {
       kind: 'note',
       title: 'About the laws',
-      text: 'Each law is quoted from its official publisher’s text as it stood on 1 November 2026. Alder and Birchwood are invented stores. General information, not legal advice: for a specific chatbot or phone line, ask a lawyer in each place where your company and its customers are.',
+      text: 'Each law is quoted from its official publisher’s text as read on 1 November 2026. California’s AB 1609, Washington’s HB 2225, the EU’s dates and the FCC’s effective date were read again on 6 December 2026. Alder and Birchwood are invented stores. General information, not legal advice: for a specific chatbot or phone line, ask a lawyer in each place where your company and its customers are.',
     },
   ],
 
   sources: [
     { title: 'Regulation (EU) 2024/1689, the AI Act, consolidated text', publisher: 'EUR-Lex', url: EU_AI_ACT, date: '2026-07-27' },
+    { title: 'Regulation (EU) 2024/1689, document information and current consolidated version', publisher: 'EUR-Lex', url: EURLEX_DOC, date: '2024-06-13' },
+    { title: 'AB 1609, Customer service chatbots, chaptered text (Chapter 733, Statutes of 2026)', publisher: 'California Legislative Information', url: CA_AB1609, date: '2026-09-28' },
+    { title: 'California Constitution, article IV, section 8', publisher: 'California Legislative Information', url: CA_CONST, date: '2016-11-08' },
+    { title: 'Engrossed Substitute House Bill 2225, Chapter 168, Laws of 2026: artificial intelligence companion chatbots', publisher: 'Washington State Legislature', url: WA_2225, date: '2026-03-24' },
     { title: 'Complying with consumer law when using AI agents', publisher: 'UK Competition and Markets Authority (GOV.UK)', url: CMA, date: '2026-10-30' },
     { title: 'Business and Professions Code, Division 7, Part 3, Chapter 6: Bots (sections 17940 to 17943)', publisher: 'California Legislative Information', url: CA_BOTS, date: '2019-07-01' },
     { title: 'AB 410, Bots: disclosure, bill history', publisher: 'California Legislative Information', url: CA_AB410, date: '2025-08-29' },
@@ -405,7 +466,7 @@ export const post: BlogPost = {
       url: FCC_2026,
       date: '2026-10-01',
     },
-    { title: 'New TCPA revocation of consent rules take effect on November 25', publisher: 'Brownstein Hyatt Farber Schreck', url: BHFS, date: '2026-10-27' },
+    { title: 'Enhancing the Ability of Consumers To Control the Robocalls, final rule (91 FR 67214)', publisher: 'Federal Register, via govinfo', url: FED_REG_2026, date: '2026-10-26' },
   ],
 
   related: ['/use-cases/ai-agent-for-dental-practices', '/use-cases/ai-agent-for-insurance', 'recipe:ai-disclosure-check', 'recipe:support-bot-check', 'recipe:voice-agent-check'],

@@ -43,7 +43,7 @@ export const post: BlogPost = {
   description:
     'A battlecard template for sales enablement teams: 12 sections to copy, with one kept current from what each competitor sends new customers, dated.',
   answer:
-    'A battlecard template is the set of sections a sales enablement team fills in for each competitor, from its pitch and pricing to objections and proof, each line dated. The section that goes stale first is what the competitor shows new customers, such as its trial limits, discounts and save offers, so date each one with a screenshot. Obsession’s trial teardown blueprint sends a persona to start each competitor’s trial and keeps every limit, email and save offer, dated with its screenshot.',
+    'A battlecard template is the set of sections a sales enablement team fills in for each competitor, from its pitch and pricing to objections and proof, each line dated. Obsession’s Trial teardown and Competitor tracking blueprints keep the section that goes stale first, what a competitor shows new customers such as trial limits, discounts and save offers, dated with its screenshot. Klue, Crayon or a template and your CRM store and deliver the cards.',
   primaryKeyword: 'battlecard template',
   keywords: [
     'competitor battlecard template',
@@ -55,7 +55,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -81,7 +81,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A battlecard template is the set of sections a sales enablement team fills in for each competitor, from its pitch and pricing to objections and proof, each line dated. It is written for sales enablement and [competitive intelligence](/glossary/competitive-intelligence) (CI) teams at B2B software companies. The worked examples come from vendors of email and SMS, help desk and AI support, and loyalty and reviews software. The template has 12 sections, and one of them stays current from what each competitor sends and shows its new customers, each item dated with a screenshot.',
+      text: 'A battlecard template is the set of sections a sales enablement team fills in for each competitor, from its pitch and pricing to objections and proof, each line dated. It is written for sales enablement and [competitive intelligence](/glossary/competitive-intelligence) (CI) teams at B2B software companies. The worked examples come from vendors of email and SMS, help desk and AI support, and loyalty and reviews software. The template has 12 sections, and one of them stays current from what each competitor sends and shows its new customers, each item dated with a screenshot. Obsession’s [Trial teardown](/blueprints/trial-teardown) and [Competitor tracking](/blueprints/competitor-tracking) blueprints keep that section current.',
     },
     {
       kind: 'p',
@@ -105,6 +105,18 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'When most deals have a competitor in them, the card is open in most calls. The date on each line then matters as much as the line itself, because it tells the rep whether to say it to a buyer.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Competitive battlecards, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for section 5, what each competitor shows new customers:** [Obsession’s Trial teardown](/blueprints/trial-teardown) and [Competitor tracking](/blueprints/competitor-tracking), because they keep each competitor’s trial, emails and offers dated with the screenshot.',
+        '**Best for running a CI and win-loss programme:** Klue, because it offers battlecards, Compete Agent and win-loss.',
+        '**Best for sales-led CI with alerts:** Crayon, because it offers Compete Hub, Sparks and Crayon Answers.',
+        '**Best for watching public pricing pages:** Visualping, because it alerts on page changes.',
+        '**Best for 3 to 5 competitors:** the template and a sheet, because an hour a week covers it.',
+      ],
     },
 
     { kind: 'h2', id: 'usual-templates', text: 'What the usual battlecard templates contain' },
@@ -343,6 +355,13 @@ export const post: BlogPost = {
       caption: 'Battlecard tools by the part of the job each does, from each provider’s own pages. Facts checked 11 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Trial teardown](/blueprints/trial-teardown), [Competitor tracking](/blueprints/competitor-tracking), API and MCP',
+          'Trial limits, upgrade prompts, emails and save offers, dated, in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'Section 5 on every card',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Reps hear about changes from buyers', 'Competitors that rarely change'],
         [
           'By hand: the template, a sheet and an inbox per competitor',
@@ -385,13 +404,6 @@ export const post: BlogPost = {
           '[$10 free credit a month](' + EXA_PRICING + ')\nSearch from $4 to $7 per 1,000 requests',
           'Emails after a sign-up not described',
           'News and public pages for reps and agents',
-        ],
-        [
-          'Obsession (ours): [Trial teardown](/blueprints/trial-teardown), [Competitor tracking](/blueprints/competitor-tracking), API and MCP',
-          'Trial limits, upgrade prompts, emails and save offers, dated, in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Section 5 on every card',
         ],
       ],
     },

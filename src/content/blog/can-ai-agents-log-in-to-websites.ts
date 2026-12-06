@@ -51,7 +51,7 @@ export const post: BlogPost = {
   description:
     'Yes, AI agents can log in to websites and keep the session. How cookies, MFA and login codes work, what US and UK law says, and what each run costs.',
   answer:
-    'Yes, AI agents can log in to websites: ChatGPT’s cloud browser, Claude’s computer use, Browserbase and Browser Use fill in sign-in forms and keep the session cookie, though a one-time code often needs a person. Whether an agent may log in turns on the site’s terms and on computer misuse law, which US courts still apply to agents case by case. Obsession gives an agent a cloud browser that keeps its logins, with an inbox and a phone number of its own to receive each login code, so it signs in once and stays signed in for weeks.',
+    'Yes, AI agents can log in to websites: ChatGPT’s cloud browser, Claude’s computer use, Browserbase and Browser Use fill in sign-in forms and keep the session cookie, though a one-time code often needs a person. Obsession gives an agent a cloud browser that keeps its logins, with an inbox and a phone number of its own to receive each login code, so it signs in once and stays signed in for weeks. Whether an agent may log in turns on the site’s terms and on computer misuse law.',
   primaryKeyword: 'can ai agents log in to websites',
   keywords: [
     'ai agent login to website',
@@ -62,7 +62,7 @@ export const post: BlogPost = {
   category: 'Work behind logins',
   order: 8,
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 17,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -101,7 +101,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Yes, AI agents can log in to websites. ChatGPT’s cloud browser, Claude’s computer use, Browserbase and Browser Use fill in sign-in forms, keep the session cookie the site sets and come back later without signing in again. A [one-time code](/glossary/one-time-password) or an expired session can still send the run back to a person.',
+      text: 'Yes, AI agents can log in to websites. ChatGPT’s cloud browser, Claude’s computer use, Browserbase and Browser Use fill in sign-in forms, keep the session cookie the site sets and come back later without signing in again. A [one-time code](/glossary/one-time-password) or an expired session can still send the run back to a person. Obsession’s Browser keeps an agent’s logins for weeks, with an inbox and number of its own for each login code.',
     },
     {
       kind: 'p',
@@ -116,6 +116,18 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'Most agents act as a person inside that person’s own account. Another kind holds an account of its own at the company, as a customer that says it’s an AI. [The web behind the login](/blog/the-web-behind-the-login) explains what each kind can reach, and the guide to how teams [scrape data behind a login](/blog/scrape-data-behind-login) covers the code.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agents that log in to websites, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for agents that stay signed in for weeks, codes and all:** [Obsession](/browser), because its browser keeps cookies and storage between runs at $0.10 a browser hour, with an inbox and number of its own for each code.',
+        '**Best for a person’s own accounts:** ChatGPT’s cloud browser, which pauses for the person at each sign-in.',
+        '**Best for teams building their own agent:** Claude computer use, on a machine you run and isolate.',
+        '**Best for many browsers run from code:** Browserbase or Browser Use, whose contexts and profiles keep cookies and login state.',
+        '**Best for a few accounts checked now and then:** a person signing in by hand, who reads every screen and passes every check.',
+      ],
     },
 
     { kind: 'h2', id: 'today', text: 'How AI agents log in to websites today' },
@@ -396,6 +408,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Trial teardown](/blueprints/trial-teardown)',
+          'A browser that keeps its logins, with its own inbox and number for every code',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'One specialist can go deeper on a single piece\nStops before payment unless given your card',
+          'Agents that stay signed in for weeks, codes and all',
+        ],
+        [
           'By hand: a person signs in',
           'Reads every screen, passes every check',
           'Staff time per check',
@@ -429,13 +448,6 @@ export const post: BlogPost = {
           '$0.02 a browser hour\nAgents from $0.006 a task',
           'A person at the 2FA screen',
           'High-volume browser runs',
-        ],
-        [
-          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Trial teardown](/blueprints/trial-teardown)',
-          'A browser that keeps its logins, with its own inbox and number for every code',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Agents that stay signed in for weeks, codes and all',
         ],
       ],
     },

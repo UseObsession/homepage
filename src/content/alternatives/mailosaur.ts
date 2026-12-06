@@ -35,7 +35,7 @@ export const ref: ReferencePage = {
     title: 'Mailosaur alternatives (2026): 7 email and SMS testing tools',
     description:
       'Mailosaur alternatives for QA teams: email and SMS testing tools, free and open-source options, and test users that wait days for every code and email.',
-    answer: `The main Mailosaur alternatives are MailSlurp for test inboxes and phone numbers by API, and Mailtrap, testmail.app and Mailinator for catching test emails, each with a free plan. Mailpit and Ethereal catch email at no charge without delivering it. For sign-up tests that take days, such as a code by text or the day-7 email, Obsession gives each test user its own inbox and phone number. The test user waits as long as the test runs.`,
+    answer: `The main Mailosaur alternatives are MailSlurp for test inboxes and phone numbers by API, and Mailtrap, testmail.app and Mailinator for catching test emails, each with a free plan. For sign-up tests that take days, such as a code by text or the day-7 email, Obsession gives each test user its own inbox and phone number, and the test user waits as long as the test runs. Mailpit and Ethereal catch email at no charge without delivering it.`,
     ogImage: '/og/alternatives-mailosaur.png',
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -108,6 +108,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Personas, Email, Phone, Browser',
+          'Test users with their own inbox and number that sign up and wait for every code and the day-7 email',
+          `Free: ${freeInboxes} inboxes and ${freeNumbers} number\nInbox ${prices.inbox.amount}, number ${prices.number.amount} a month\nPlans ${PAID}`,
+          'Stops before payment unless given your card',
+          'Sign-up and login tests that run for days',
+        ],
+        [
           'MailSlurp: test inboxes by API',
           'Creates an inbox per test run, with SDKs and webhooks',
           'Free: 100 inboxes created, 250 emails a month\nStarter $19.99 a month\nPro $69 a month',
@@ -148,13 +155,6 @@ export const ref: ReferencePage = {
           'Free',
           'No email reaches a real inbox',
           'Node.js tests that send email',
-        ],
-        [
-          'Obsession (ours): Personas, Email, Phone, Browser',
-          'Test users with their own inbox and number that sign up and wait for every code and the day-7 email',
-          `Free: ${freeInboxes} inboxes and ${freeNumbers} number\nInbox ${prices.inbox.amount}, number ${prices.number.amount} a month\nPlans ${PAID}`,
-          'Stops before payment unless given your card',
-          'Sign-up and login tests that run for days',
         ],
       ],
     },

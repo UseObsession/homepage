@@ -47,7 +47,7 @@ export const post: BlogPost = {
   description:
     'Competitor price comparison template for ecommerce and pricing teams: list price, price after the welcome code, member price, delivery, stock, date read.',
   answer:
-    'A competitor price comparison template is a table that sets each competitor’s prices, delivery and stock beside yours, product by product, from the list price to the member price. The price after the welcome code and the member price appear only after a sign-up with a new email address or a free account. Obsession’s price watch blueprint keeps each competitor’s subscriber codes, member prices and emailed offers every morning, dated with a screenshot.',
+    'A competitor price comparison template is a table that sets each competitor’s prices, delivery and stock beside yours, product by product, from the list price to the member price. Obsession’s price watch blueprint fills the two columns a public page never shows, the price after the welcome code and the member price, by keeping each competitor’s subscriber codes, member prices and emailed offers every morning, dated with a screenshot.',
   primaryKeyword: 'competitor price comparison template',
   keywords: [
     'competitor price comparison excel template free',
@@ -60,7 +60,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-11-14',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 7,
   authors: [
@@ -90,8 +90,31 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A competitor price comparison template shows what a customer pays for the same product at each competitor. Pricing teams, ecommerce brands, brands’ channel and marketplace teams, and agencies that set clients’ prices all keep one. The template has 10 columns, and 2 of them hold prices a public product page never shows: the price after the welcome code and the member price. Copy it into Excel or Google Sheets, fill it by hand with a new email address and a free account, and refresh the columns that change fastest every week.',
+      text: 'A competitor price comparison template shows what a customer pays for the same product at each competitor. Pricing teams, ecommerce brands, brands’ channel and marketplace teams, and agencies that set clients’ prices all keep one. The template has 10 columns, and 2 of them hold prices a public product page never shows: the price after the welcome code and the member price. Copy it into Excel or Google Sheets, fill it by hand with a new email address and a free account, and refresh the columns that change fastest every week. Obsession’s price watch blueprint fills those two columns each morning, at any competitor you name.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'Competitor price comparison, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for the code and member price columns:** Obsession’s [price watch](/blueprints/price-watch) blueprint, because it keeps each competitor’s subscriber codes, member prices and emailed offers every morning, with screenshots.',
+
+        '**Best for list prices and stock across a catalogue:** Prisync, because it updates 3 times a day and sends Excel reports.',
+
+        '**Best for a small catalogue, starting free:** Pricefy, which is free for 50 SKUs.',
+
+        '**Best for prices behind a cart or login step:** Price2Spy, because it lists cart and login prices and promo codes as a field.',
+
+        '**Best for 3 to 5 competitors and your top 10 products:** the template filled by hand, which costs staff hours and nothing else.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'template', text: 'What goes in a competitor price comparison template?' },
     {
@@ -313,13 +336,6 @@ export const post: BlogPost = {
       caption: 'Ways to fill a competitor price comparison table, from each provider’s own pages as listed on 14 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
-        ['Doing nothing', 'Costs no time', 'Free', 'A competitor’s price cut shows up as lost orders', 'Weeks with no sale or launch'],
-        ['By hand: the template, a new inbox and a free account', 'Every column, at any competitor', 'Free, plus staff hours', 'One inbox, on the day you check', '3 to 5 competitors, your top 10 products'],
-        ['Google Sheets IMPORTXML', 'List prices from public pages into cells', 'Included in Google Sheets', 'Signing in not described', 'List prices on pages you know'],
-        ['Prisync', 'List price and stock, 3 updates a day, Excel reports', '$99 a month for 100 products\n14 days free', 'Pricing page doesn’t mention login or code prices', '100 to 5,000 products'],
-        ['Pricefy', 'Daily updates, AI product matching', 'Free for 50 SKUs\n$49 a month for 100', 'Free plan updates once a day', 'A small catalogue, starting free'],
-        ['Price2Spy', 'Cart and login prices, promo codes as a field', 'No prices listed\n14 days free', 'Extra details listed on Premium', 'Prices behind a cart or login step'],
-        ['Visualping', 'Any page, behind a login your team holds', 'Free for 5 pages\n$14 a month for 10', 'Each page set up by hand', 'Pages your team picks one by one'],
         [
           'Obsession (ours): [Price watch](/blueprints/price-watch), [Browser](/browser), [Email](/email)',
           'The subscriber code, the member price and every emailed offer, at any competitor you name',
@@ -327,6 +343,13 @@ export const post: BlogPost = {
           'Stops before payment\nRepricing stays with your own tools',
           'Member prices and subscriber codes each morning, basket totals if you choose, with screenshots',
         ],
+        ['Doing nothing', 'Costs no time', 'Free', 'A competitor’s price cut shows up as lost orders', 'Weeks with no sale or launch'],
+        ['By hand: the template, a new inbox and a free account', 'Every column, at any competitor', 'Free, plus staff hours', 'One inbox, on the day you check', '3 to 5 competitors, your top 10 products'],
+        ['Google Sheets IMPORTXML', 'List prices from public pages into cells', 'Included in Google Sheets', 'Signing in not described', 'List prices on pages you know'],
+        ['Prisync', 'List price and stock, 3 updates a day, Excel reports', '$99 a month for 100 products\n14 days free', 'Pricing page doesn’t mention login or code prices', '100 to 5,000 products'],
+        ['Pricefy', 'Daily updates, AI product matching', 'Free for 50 SKUs\n$49 a month for 100', 'Free plan updates once a day', 'A small catalogue, starting free'],
+        ['Price2Spy', 'Cart and login prices, promo codes as a field', 'No prices listed\n14 days free', 'Extra details listed on Premium', 'Prices behind a cart or login step'],
+        ['Visualping', 'Any page, behind a login your team holds', 'Free for 5 pages\n$14 a month for 10', 'Each page set up by hand', 'Pages your team picks one by one'],
       ],
     },
     {

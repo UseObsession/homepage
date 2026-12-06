@@ -40,7 +40,7 @@ export const post: BlogPost = {
   description:
     'QBR template for account managers and customer success: 9 slides written out, plus a before and after slide built on what the account’s customers received.',
   answer:
-    'A QBR template is the slide deck an account manager brings to a quarterly business review, from the account’s goals and results to the decisions it ends on. A complete one adds what the account’s customers received before and after last quarter’s changes, from the welcome email to the cart reminder, each dated with a screenshot. On Obsession the account watch blueprint keeps an AI agent signed up as a customer at every account in the book and dates each email it receives.',
+    'A QBR template is the slide deck an account manager brings to a quarterly business review, from the account’s goals and results to the decisions it ends on. A complete one adds what the account’s customers received before and after last quarter’s changes, which Obsession’s account watch blueprint keeps by signing an AI agent up as a customer at every account in the book and dating each email it receives.',
   primaryKeyword: 'qbr template',
   keywords: [
     'qbr template',
@@ -53,7 +53,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -86,7 +86,18 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'In the deck, the account is the company that pays for your product, and its customers are the people who buy from it. Your product’s reports show what the account sent. The before and after slide shows what arrived at the other end, each message dated with its screenshot.',
+      text: 'In the deck, the account is the company that pays for your product, and its customers are the people who buy from it. Your product’s reports show what the account sent. The before and after slide shows what arrived at the other end, each message dated with its screenshot. Obsession’s Account watch blueprint keeps that evidence for every account.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'A QBR template, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for slides 4 and 6 for every account, every quarter:** Obsession’s [Account watch](/blueprints/account-watch), because it keeps what each account sends a new customer, dated with screenshots.',
+        '**Best for a first QBR deck:** Miro or Smartsheet templates, because they give a ready layout for free.',
+        '**Best for health scores and decks across a large book:** Gainsight CS, because its pricing page lists dashboards among its features.',
+        '**Best for the 5 to 10 accounts renewing soonest:** a new customer account per account and a sheet, by hand, because it shows exactly what a new customer receives, dated.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-contains', text: 'What a quarterly business review template contains' },
@@ -318,6 +329,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Account watch](/blueprints/account-watch), [Email and SMS tracking](/blueprints/email-sms-tracking), [Delivery monitoring](/blueprints/delivery-monitoring)',
+          'Keeps what each account sends a new customer: emails, texts, support answers and codes, dated with screenshots',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'Slides 4 and 6 for every account, every quarter',
+        ],
+        [
           'Doing nothing',
           'Costs no time',
           'Free',
@@ -351,13 +369,6 @@ export const post: BlogPost = {
           `[$10 free credit a month](${EXA_PRICING})\nSearch from $4 per 1,000\nEnterprise $12,000 a year`,
           'Its pages don’t describe keeping what a company sends its customers',
           'News, pages and company data about an account',
-        ],
-        [
-          'Obsession (ours): [Account watch](/blueprints/account-watch), [Email and SMS tracking](/blueprints/email-sms-tracking), [Delivery monitoring](/blueprints/delivery-monitoring)',
-          'Keeps what each account sends a new customer: emails, texts, support answers and codes, dated with screenshots',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'History starts the day a persona signs up\nStops before payment unless given your card',
-          'Slides 4 and 6 for every account, every quarter',
         ],
       ],
     },

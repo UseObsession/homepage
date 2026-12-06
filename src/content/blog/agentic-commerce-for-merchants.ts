@@ -75,7 +75,7 @@ export const post: BlogPost = {
   description:
     'Agentic commerce for Shopify and DTC stores: what’s live in ChatGPT, Google AI Mode and Copilot, the settings to check, and a readiness test you run.',
   answer:
-    'Agentic commerce for merchants is selling to shoppers whose AI agents search, compare and build a basket, then hand the purchase to the shopper to approve in the AI app or on the store’s own checkout. To check a store is ready, ask the main AI assistants your customers’ questions, check the product data and policies agents read, and walk an agent from search to the checkout handoff. Obsession’s blueprints ask AI assistants and a store’s own sales agent what shoppers ask, keep each answer word for word and dated, and follow it to checkout.',
+    'Agentic commerce for merchants is selling to shoppers whose AI agents search, compare and build a basket, then hand the purchase to the shopper to approve in the AI app or on the store’s own checkout. Obsession’s blueprints ask AI assistants and a store’s own sales agent what shoppers ask, keep each answer word for word and dated, and follow it to checkout. To check a store is ready by hand, ask the main assistants your customers’ questions, check the product data agents read, and walk an agent to the checkout handoff.',
   primaryKeyword: 'agentic commerce for merchants',
   keywords: [
     'how do ai shopping agents work',
@@ -87,7 +87,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   order: 11,
   authors: [
@@ -115,7 +115,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Shopify and DTC stores now sell through AI assistants as well as their own sites, and a store can check in an afternoon whether those assistants find, describe and sell its products correctly.',
+      text: 'Shopify and DTC stores now sell through AI assistants as well as their own sites, and a store can check in an afternoon whether those assistants find, describe and sell its products correctly. Obsession’s [Listings and AI answers](/blueprints/listings-ai-answers) blueprint asks the assistants every Monday and keeps each answer, dated.',
     },
     {
       kind: 'p',
@@ -131,6 +131,18 @@ export const post: BlogPost = {
       label: 'forecast rise in traffic from AI assistants to US retail sites over the 2026 holiday season, against 2025',
       source: 'Adobe Analytics, 28 Sep 2026',
       href: ADOBE,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Agentic commerce readiness tools, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what assistants tell shoppers, followed to checkout every week:** Obsession’s [Listings and AI answers](/blueprints/listings-ai-answers) and [Sales agent check](/blueprints/sales-agent-check) blueprints, because each answer is kept word for word and dated, then followed to checkout.',
+        '**Best for a first check:** the readiness test by hand, because it shows exactly what 1 shopper sees for an afternoon.',
+        '**Best for monthly AI visibility reports:** Otterly.AI, Peec AI, Profound or Ahrefs Brand Radar, because they ask your questions on a schedule across assistants, with history.',
+        '**Best for eligibility and listing quality:** the settings in Shopify and Google Merchant Center, because they come with your plan.',
+        '**Best for a quick product data check:** Shopify’s page check or Colter, because they scan a product page for the data agents read.',
+      ],
     },
 
     { kind: 'h2', id: 'what-is-agentic-commerce', text: 'What agentic commerce is' },
@@ -430,6 +442,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Listings and AI answers](/blueprints/listings-ai-answers), [Sales agent check](/blueprints/sales-agent-check), [Mystery shopping](/blueprints/mystery-shopper)',
+          'Listings and AI answers: assistants asked every Monday\nSales agent check: your agent asked daily, each answer followed to checkout\nMystery shopping: every email, text and reply timed',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment\nYour settings and feeds stay with your team',
+          'What shoppers and their AI agents get, from the answer to checkout, each answer kept and dated',
+        ],
+        [
           'Doing nothing',
           'Costs no time, and Shopify manages your AI channels by default',
           'Free',
@@ -470,13 +489,6 @@ export const post: BlogPost = {
           'Set by each agency',
           'Depends on its method and how often it tests',
           'Stores without the time in house',
-        ],
-        [
-          'Obsession (ours): [Listings and AI answers](/blueprints/listings-ai-answers), [Sales agent check](/blueprints/sales-agent-check), [Mystery shopping](/blueprints/mystery-shopper)',
-          'Listings and AI answers: assistants asked every Monday\nSales agent check: your agent asked daily, each answer followed to checkout\nMystery shopping: every email, text and reply timed',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment\nYour settings and feeds stay with your team',
-          'What shoppers and their AI agents get, from the answer to checkout, each answer kept and dated',
         ],
       ],
     },

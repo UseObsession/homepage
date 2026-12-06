@@ -81,18 +81,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'Firecrawl: Search, Scrape, Crawl, Map, Interact, Monitor',
-          'Any page as markdown or JSON, whole sites crawled, open source',
-          'Free: 1,000 credits a month\nStandard $99 a month\nScale $749 a month',
-          'Interact isn’t built for long sessions; no inbox or number on its pages',
-          'Turning public pages into data',
-        ],
-        [
           'Obsession (ours): Browser, Email, Phone, Messaging, Sandbox, Personas',
           'A browser that stays signed in, with the inbox and number for every code',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'No crawler of its own',
           'Agents that work inside portals and accounts',
+        ],
+        [
+          'Firecrawl: Search, Scrape, Crawl, Map, Interact, Monitor',
+          'Any page as markdown or JSON, whole sites crawled, open source',
+          'Free: 1,000 credits a month\nStandard $99 a month\nScale $749 a month',
+          'Interact isn’t built for long sessions; no inbox or number on its pages',
+          'Turning public pages into data',
         ],
       ],
     },

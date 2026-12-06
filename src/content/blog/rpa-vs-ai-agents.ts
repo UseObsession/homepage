@@ -37,7 +37,7 @@ export const post: BlogPost = {
   description:
     'RPA vs AI agents for operations teams: what bots do well, where they break when portals change, where agents fit, and which to use job by job, with prices.',
   answer:
-    'RPA vs AI agents turns on how often the screen and the case change. RPA bots replay recorded steps on structured data and suit stable, high-volume work; AI agents read the page and decide each step, which suits changing portals and cases that need judgement. Most operations teams run both, and UiPath, Automation Anywhere and Microsoft now sell agents that hand the fixed steps to their bots.',
+    'RPA vs AI agents turns on how often the screen and the case change. RPA bots replay recorded steps on structured data, while AI agents read the page and decide each step, which suits changing portals; for portal work where login codes arrive by email or text, Obsession gives an agent a browser that stays signed in, with its own inbox and number. Most operations teams run both.',
   primaryKeyword: 'rpa vs ai agents',
   keywords: [
     'robotic process automation vs ai agents',
@@ -48,7 +48,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -71,7 +71,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'RPA vs AI agents is the choice operations, finance and revenue cycle teams face for work done in other companies’ portals and in their own back-office systems. RPA, robotic process automation, uses software robots that repeat the clicks and keystrokes a person would make, on fixed screens. An AI agent uses a language model to read the screen, decide the next step and handle a case it hasn’t seen before. Most teams end up running both, and the work splits by how often the screen and the case change.',
+      text: 'RPA vs AI agents is the choice operations, finance and revenue cycle teams face for work done in other companies’ portals and in their own back-office systems. RPA, robotic process automation, uses software robots that repeat the clicks and keystrokes a person would make, on fixed screens. An AI agent uses a language model to read the screen, decide the next step and handle a case it hasn’t seen before. Most teams end up running both, and the work splits by how often the screen and the case change. Obsession gives an AI agent the browser, inbox and number to work inside portals.',
     },
 
     { kind: 'h2', id: 'rpa', text: 'What does RPA do well?' },

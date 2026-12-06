@@ -96,18 +96,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'E2B: Sandbox, Code Interpreter, Desktop, BYOC, Embed',
-          'Isolated microVMs at very high concurrency, billed by the second, with pause, fork and self-hosting',
-          'Hobby: free, $100 one-time credit\nPro $150 a month plus usage\nAbout $0.05 a running vCPU hour',
-          'Sessions up to 1 hour on Hobby, 24 on Pro\nNo inbox or phone number on its pages',
-          'Coding agents, evaluations and training runs at scale',
-        ],
-        [
           'Obsession (ours): Sandbox, Email, Phone, Messaging, Browser, Personas',
           'A sandbox beside the agent’s own inbox, number and browser, under one identity',
           planLine,
           'Stops before payment unless given the customer’s own payment card',
           'Agents that receive files and act on the web',
+        ],
+        [
+          'E2B: Sandbox, Code Interpreter, Desktop, BYOC, Embed',
+          'Isolated microVMs at very high concurrency, billed by the second, with pause, fork and self-hosting',
+          'Hobby: free, $100 one-time credit\nPro $150 a month plus usage\nAbout $0.05 a running vCPU hour',
+          'Sessions up to 1 hour on Hobby, 24 on Pro\nNo inbox or phone number on its pages',
+          'Coding agents, evaluations and training runs at scale',
         ],
       ],
     },

@@ -44,7 +44,7 @@ export const post: BlogPost = {
   description:
     'Churn risk indicators for customer success teams: usage, NPS, tickets and sponsors, plus the outside signal of what each account’s customers receive.',
   answer:
-    'Churn risk indicators are the signs that a customer may not renew: falling product usage, a low Net Promoter Score, rising support tickets, a sponsor who leaves and late payments. Software that reaches the customer’s own customers, such as an email, help desk or payments platform, has one more outside the product: a welcome email that stops arriving, or emails that start coming from another email platform. Obsession’s Account watch blueprint signs a persona up as a customer of each account and lands each change, dated, on the account’s record in your CRM before the renewal call.',
+    'Churn risk indicators are the signs that a customer may not renew: falling product usage, a low Net Promoter Score, rising support tickets, a sponsor who leaves and late payments. For software that reaches the customer’s own customers, Obsession’s Account watch blueprint signs a persona up as a customer of each account and adds one more indicator, such as a welcome email that stops arriving, dated on the account’s record in your CRM before the renewal call.',
   primaryKeyword: 'churn risk indicators',
   keywords: [
     'churn risk signals',
@@ -56,7 +56,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -82,7 +82,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Churn risk indicators are the signs that a customer may not renew. The usual ones are product usage falling, a low Net Promoter Score (NPS, the 0 to 10 survey of whether a customer would recommend you), support tickets piling up, a sponsor leaving and invoices paid late. Customer success teams combine them in a customer health score and work the accounts that turn red before the renewal.',
+      text: 'Churn risk indicators are the signs that a customer may not renew. The usual ones are product usage falling, a low Net Promoter Score (NPS, the 0 to 10 survey of whether a customer would recommend you), support tickets piling up, a sponsor leaving and invoices paid late. Customer success teams combine them in a customer health score and work the accounts that turn red before the renewal. Obsession’s Account watch blueprint adds one more, what an account’s own customers stop receiving.',
     },
     {
       kind: 'p',
@@ -91,6 +91,18 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'Gross revenue retention is the share of last year’s recurring revenue a team keeps before any expansion. Each point of it is worth $500,000 a year on a $50m book, $100,000 on a $10m book and $20,000 on a $2m book (example books). An outside indicator can show weeks before the renewal call, which is the time a customer success manager needs to save the account.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Churn risk tools, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for the indicator outside your product, across every account:** [Obsession’s Account watch](/blueprints/account-watch), because it keeps what each account sends its own customers, dated.',
+        '**Best for running customer success at scale:** Gainsight, ChurnZero or Vitally, which score the data you feed them.',
+        '**Best for teams already on HubSpot:** its customer success workspace, with health scores from events and properties.',
+        '**Best for champion moves and hiring:** Common Room.',
+        '**Best for the 10 to 20 largest renewals:** a spare inbox and number per account, checked by hand.',
+      ],
     },
 
     { kind: 'h2', id: 'indicators-today', text: 'The churn risk indicators customer success teams track today' },
@@ -366,6 +378,13 @@ export const post: BlogPost = {
       caption: 'Churn risk tools, by where their indicators come from. From each provider’s own pages, 11 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Account watch](/blueprints/account-watch), [Email and SMS tracking](/blueprints/email-sms-tracking)',
+          'Keeps what each account sends its own customers: emails, texts, sign-up, basket and the platform behind each email',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day each account is added\nEvery check stops short of paying',
+          'The indicator outside your product, for every account on your book',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'The renewal call is the first warning', 'Books with very low churn'],
         [
           'By hand: a spare inbox and number per account',
@@ -394,13 +413,6 @@ export const post: BlogPost = {
           'Essential: $2,500 a month, billed annually\nAdvanced, Enterprise: custom',
           'Its pages don’t describe what an account’s customers receive',
           'Champion moves and hiring',
-        ],
-        [
-          'Obsession (ours): [Account watch](/blueprints/account-watch), [Email and SMS tracking](/blueprints/email-sms-tracking)',
-          'Keeps what each account sends its own customers: emails, texts, sign-up, basket and the platform behind each email',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'History starts the day each account is added\nEvery check stops short of paying',
-          'The indicator outside your product, for every account on your book',
         ],
       ],
     },

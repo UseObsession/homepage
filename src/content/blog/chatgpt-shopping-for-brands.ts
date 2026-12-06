@@ -54,7 +54,7 @@ export const post: BlogPost = {
   description:
     'ChatGPT shopping for brands: how ChatGPT picks products from feeds, pages and reviews, and how to check what it tells shoppers about your products.',
   answer:
-    'ChatGPT shopping is ChatGPT answering “what should I buy” with products, prices and reasons, which it picks using product data, pages on the web and what the shopper asked. Answers change from one run to the next, so a brand checks what ChatGPT says about its products repeatedly, logged out and against its live store. To track what ChatGPT tells shoppers about your products, Obsession’s listings and AI answers blueprint asks the same shopping questions every week and keeps each answer, dated, with the page it cites.',
+    'ChatGPT shopping is ChatGPT answering “what should I buy” with products, prices and reasons, which it picks using product data, pages on the web and what the shopper asked. To track what ChatGPT tells shoppers about your products, Obsession’s listings and AI answers blueprint asks the same shopping questions every week and keeps each answer, dated, with the page it cites. Answers change from one run to the next, so a brand checks repeatedly, logged out and against its live store.',
   primaryKeyword: 'chatgpt shopping',
   keywords: [
     'chatgpt shopping research',
@@ -67,7 +67,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-11-01',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   order: 1,
   authors: [
@@ -95,13 +95,24 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'ChatGPT shopping is ChatGPT working as a shopping assistant. When a question suggests the person wants to buy, ChatGPT shows products with images, prices and review summaries. Each one links to the stores that sell it.',
+      text: 'ChatGPT shopping is ChatGPT working as a shopping assistant. When a question suggests the person wants to buy, ChatGPT shows products with images, prices and review summaries. Each one links to the stores that sell it. Obsession’s listings and AI answers blueprint asks ChatGPT the same shopping questions every week and keeps each answer, dated.',
     },
     {
       kind: 'p',
       text: 'For an ecommerce brand, those answers decide which products a shopper sees before reaching any store, and much of what ChatGPT reads is the brand’s own product data. [Adobe forecasts](' +
         ADOBE +
         ') that traffic from AI services to US retail sites, counted as shoppers clicking a link, will rise 130% year on year over the 2026 holiday season.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'ChatGPT shopping checks, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what ChatGPT tells shoppers, every week, and what your store gives them next:** [Obsession](/blueprints/listings-ai-answers), because it asks every week, dates each answer, then logs what your store sends a new customer.',
+        '**Best for a first look at 10 to 20 questions:** a logged-out chat and a sheet, by hand.',
+        '**Best for a daily count across many prompts and products:** Profound or Peec AI.',
+        '**Best for quiet months with no price change or launch:** doing nothing, because Shopify Catalog or your feed already sends product data to ChatGPT.',
+      ],
     },
 
     { kind: 'h2', id: 'today', text: 'What ChatGPT shopping does today' },
@@ -349,6 +360,13 @@ export const post: BlogPost = {
       caption: 'Ways a brand can check what ChatGPT tells shoppers about its products, from each provider’s own pages on 1 November 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Listings and AI answers](/blueprints/listings-ai-answers), [Mystery shopping](/blueprints/mystery-shopper)',
+          'ChatGPT asked every week, each answer dated, then what your store sends a new customer, in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'OpenAI decides what ChatGPT shows',
+          'What shoppers are told, and what your store then gives them',
+        ],
         ['Doing nothing: Shopify Catalog or your feed', 'Product data reaches ChatGPT with no extra work', 'Free', 'No record of what shoppers are told', 'Months with no price change or launch'],
         ['By hand: a logged-out chat and a sheet', 'Your own judgement on every answer', 'Free, plus staff hours', 'Hours grow with every question and run', 'A first look at 10 to 20 questions'],
         [
@@ -357,13 +375,6 @@ export const post: BlogPost = {
           'Profound: [Enterprise](' + PROFOUND_PRICING + '), custom price\nPeec AI: $95 to $495 a month',
           'Profound: ChatGPT Shopping on Enterprise plans\nPeec AI: 3 assistants on each priced plan',
           'A daily count across many prompts and products',
-        ],
-        [
-          'Obsession (ours): [Listings and AI answers](/blueprints/listings-ai-answers), [Mystery shopping](/blueprints/mystery-shopper)',
-          'ChatGPT asked every week, each answer dated, then what your store sends a new customer, in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'OpenAI decides what ChatGPT shows',
-          'What shoppers are told, and what your store then gives them',
         ],
       ],
     },

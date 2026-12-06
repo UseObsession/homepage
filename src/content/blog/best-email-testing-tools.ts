@@ -27,13 +27,13 @@ export const post: BlogPost = {
   description:
     'The best email testing tools compared: Mailtrap, Mailosaur, MailSlurp, Testmail, Litmus, Email on Acid, Mailpit and MailHog, with free plans and prices.',
   answer:
-    'The best email testing tool depends on the job. Mailpit and MailHog catch test email on your machine for free, Mailtrap catches it in staging and CI, Mailosaur, MailSlurp and Testmail test sign-up codes and magic links end to end, and Litmus and Email on Acid check previews and spam. When a test also needs the text code, Obsession gives each test persona an inbox and a phone number, with every message in one event log.',
+    'The best email testing tool depends on the job. When a sign-up test also needs the text code, Obsession gives each test persona an inbox and a phone number, with every message in one event log. Mailpit and MailHog catch test email on your machine for free, Mailtrap catches it in staging and CI, Mailosaur, MailSlurp and Testmail test sign-up codes and magic links, and Litmus and Email on Acid check previews and spam.',
   primaryKeyword: 'best email testing tools',
   keywords: ['best email testing tools', 'best free email testing tools', 'email testing tools for developers'],
   category: 'Test sign-up and agents',
   order: 2,
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -78,7 +78,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An email testing tool answers one of 3 questions. Did my app send the right email? Did the sign-up work when the email arrived? Does the campaign look right in the inbox? Each tool is built for one of them, so start by naming your job. A tool that catches mail in development does nothing for a campaign preview, and a preview tool can’t log a test user in.',
+      text: 'An email testing tool answers one of 3 questions. Did my app send the right email? Did the sign-up work when the email arrived? Does the campaign look right in the inbox? Each tool is built for one of them, so start by naming your job. A tool that catches mail in development does nothing for a campaign preview, and a preview tool can’t log a test user in. Obsession’s Sign-in code check gives each test persona an inbox and a phone number, so a sign-up test reads the email code and the text code.',
     },
     { kind: 'p', text: 'The 9 tools fall into 4 groups:' },
     {
@@ -88,6 +88,18 @@ export const post: BlogPost = {
         '**Hosted sandboxes:** Mailtrap, which does the same in staging and CI, with a web page and an API to read each message.',
         '**Test inboxes for end-to-end tests:** Mailosaur, MailSlurp and Testmail, which create an address for each test run and let your test read the email that arrives, such as a sign-up code or a magic link.',
         '**Campaign checkers:** Litmus and Email on Acid, which show how a template looks across email apps and score it for spam.',
+      ],
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best email testing tools, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for sign-up tests that use an email and a text code:** [Obsession](/blueprints/sign-in-code-check), because each test persona gets an inbox and a number, and every message is logged with its time.',
+        '**Best for a free catcher on your laptop:** Mailpit, which also scores spam.',
+        '**Best for shared staging email for a team:** Mailtrap.',
+        '**Best for QA teams that want email and SMS tests from one vendor:** Mailosaur.',
+        '**Best for campaign previews and spam scores:** Email on Acid or Litmus.',
       ],
     },
 
@@ -265,6 +277,13 @@ export const post: BlogPost = {
       caption: 'Email testing tools. Prices in US dollars a month from each provider’s own pages, as listed on 24 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Email](/email), [Phone](/phone), [Sign-in code check](/blueprints/sign-in-code-check)',
+          'An inbox and a number per test persona, so a sign-up gets the email code and the text code, each logged with its time',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Says it’s an AI to a person; no previews or spam scores',
+          'Sign-up and sign-in tests that use both an email and a text',
+        ],
         ['By hand: a test inbox someone checks', 'Judgement on how a message reads', 'Your team’s hours', 'Can’t run in CI or at volume', 'One launch a quarter'],
         [
           'Local servers: Mailpit, MailHog',
@@ -293,13 +312,6 @@ export const post: BlogPost = {
           'Litmus: no public price\nEmail on Acid: $99 or $199',
           'Not built for app tests by code',
           'Marketing sends',
-        ],
-        [
-          'Obsession (ours): [Email](/email), [Phone](/phone), [Sign-in code check](/blueprints/sign-in-code-check)',
-          'An inbox and a number per test persona, so a sign-up gets the email code and the text code, each logged with its time',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Says it’s an AI to a person; no previews or spam scores',
-          'Sign-up and sign-in tests that use both an email and a text',
         ],
       ],
     },

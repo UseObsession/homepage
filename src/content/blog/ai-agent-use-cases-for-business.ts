@@ -22,7 +22,7 @@ export const post: BlogPost = {
   description:
     'AI agent use cases for business, by type of work: 25 jobs agents finish with their own phone, inbox and browser, who each fits, the result and the cost.',
   answer:
-    'AI agent use cases for business are jobs an agent finishes from start to end: answering missed calls, chasing documents, reading supplier portals, checking competitors’ prices and testing sign-ups. The jobs that touch the outside world need an agent with its own phone number, inbox and browser. Obsession groups 25 of them into seven types of blueprints, each with the business it fits and the result it sends to your tools.',
+    'AI agent use cases for business are jobs an agent finishes from start to end: answering missed calls, chasing documents, reading supplier portals, checking competitors’ prices and testing sign-ups. Obsession gives an agent the phone number, inbox and browser those jobs need, and groups 25 of them into seven types of blueprints, each with the business it fits and the result it sends to your tools.',
   primaryKeyword: 'ai agent use cases for business',
   keywords: [
     'ai agent use cases',
@@ -33,7 +33,7 @@ export const post: BlogPost = {
   ],
   category: 'Talk to customers',
   published: '2026-10-31',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 13,
   order: 2,
   authors: [

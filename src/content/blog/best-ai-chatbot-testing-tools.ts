@@ -69,7 +69,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-28',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 17,
   order: 3,
   authors: [
@@ -115,7 +115,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'AI chatbot testing tools check what an AI chatbot or AI agent tells customers, before release and once it is live. An AI agent here is software that answers customers in writing or by voice using an AI model. It can also act for them, such as starting a refund or booking a slot. Engineers, product managers and CX leads pick a tool by the job they need done, and the tools fall into 5 jobs.',
+      text: 'AI chatbot testing tools check what an AI chatbot or AI agent tells customers, before release and once it is live. An AI agent here is software that answers customers in writing or by voice using an AI model. It can also act for them, such as starting a refund or booking a slot. Engineers, product managers and CX leads pick a tool by the job they need done, and the tools fall into 5 jobs. Obsession’s [Support bot check](/blueprints/support-bot-check) and [Voice agent check](/blueprints/voice-agent-check) blueprints cover the customer-side job.',
     },
     {
       kind: 'list',
@@ -132,6 +132,18 @@ export const post: BlogPost = {
       text: 'In the UK, a business is responsible for what its AI agent does in the same way it is responsible for what an employee does, even if someone else provides it. The Competition and Markets Authority set this out in [guidance published on 9 March 2026](' +
         CMA +
         '), which also tells businesses to check regularly how well an AI agent is performing.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI chatbot testing tools, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what customers are told on every channel, every day:** [Obsession’s Support bot check](/blueprints/support-bot-check) and [Voice agent check](/blueprints/voice-agent-check), because they chat with, email and call your live agent as a persona and keep each answer dated.',
+        '**Best for prompts and models before release:** Promptfoo, because it is free, open source and runs in the build pipeline.',
+        '**Best for live conversations from the agent’s own logs:** LangSmith or Langfuse, because they show cost, speed and quality in production.',
+        '**Best for voice agents before and after launch:** Cekura, Coval, Hamming or Roark, because they run simulated callers.',
+        '**Best for many bots across an enterprise:** Cyara Botium, because it tests many bots, languages and platforms on every release.',
+      ],
     },
 
     { kind: 'h2', id: 'criteria', text: 'How we compared the tools' },
@@ -440,6 +452,13 @@ export const post: BlogPost = {
       caption: 'Ways to test an AI chatbot or AI agent. Prices in US dollars from each provider’s own pages, 28 October 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Support bot check](/blueprints/support-bot-check), [Voice agent check](/blueprints/voice-agent-check), [Drift watch](/blueprints/drift-watch), [AI disclosure check](/blueprints/ai-disclosure-check), [Resolution check](/blueprints/resolution-check), [Vendor agent check](/blueprints/vendor-agent-check)',
+          'The live chat, email and phone asked daily and after updates, each answer dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Keeps what customers are told, on the channels your team names',
+          'What customers are told on every channel, every day, dated',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Customers meet each wrong answer first', 'An agent that rarely changes'],
         [
           'By hand: a phone, a test account and a sheet',
@@ -482,13 +501,6 @@ export const post: BlogPost = {
           'UndercoverAgent: $500 a week\nTokenSurf: $1,500 audit, $1,500 a month',
           'UndercoverAgent: 1 agent per retainer\nTokenSurf: public chatbots',
           'A review of one bot, done for your team',
-        ],
-        [
-          'Obsession (ours): [Support bot check](/blueprints/support-bot-check), [Voice agent check](/blueprints/voice-agent-check), [Drift watch](/blueprints/drift-watch), [AI disclosure check](/blueprints/ai-disclosure-check), [Resolution check](/blueprints/resolution-check), [Vendor agent check](/blueprints/vendor-agent-check)',
-          'The live chat, email and phone asked daily and after updates, each answer dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Keeps what customers are told, on the channels your team names',
-          'What customers are told on every channel, every day, dated',
         ],
       ],
     },

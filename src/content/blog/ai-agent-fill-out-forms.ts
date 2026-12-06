@@ -26,7 +26,7 @@ export const post: BlogPost = {
   description:
     'An AI agent to fill out forms signs in, completes the form, downloads files and checks statuses on 10 or 5,000 portals. Cost per visit and tools compared.',
   answer:
-    'An AI agent to fill out forms uses a browser that stays signed in, plus its own inbox and phone number for sign-in codes, to complete forms, download files and check statuses in portals. At list rates one portal visit of five minutes costs under a cent, against about $1.50 of a data entry keyer’s time. It works within a monthly spend limit you set on its key, and stops before payment unless you give it your card.',
+    'An AI agent to fill out forms uses a browser that stays signed in, plus its own inbox and phone number for sign-in codes, to complete forms, download files and check statuses in portals. Obsession gives an agent all three under one identity, with work-behind-logins blueprints such as invoice collector. At list rates one portal visit of five minutes costs under a cent, against about $1.50 of a data entry keyer’s time.',
   primaryKeyword: 'ai agent to fill out forms',
   keywords: [
     'ai agent to automate data entry',
@@ -36,7 +36,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 9,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -59,6 +59,11 @@ export const post: BlogPost = {
     },
   },
   blocks: [
+    {
+      kind: 'p',
+      text: 'An AI agent to fill out forms signs in to each portal, completes the form, downloads the file and reports the result. Obsession gives that agent a browser that stays signed in, an inbox and a phone number under one identity.',
+    },
+
     { kind: 'h2', id: 'what-it-is', text: 'What an agent does in a portal' },
     {
       kind: 'p',
@@ -70,7 +75,19 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Three pieces make the work possible. A browser that stays signed in, so the agent does not log in from zero each morning. An email inbox of its own, because many portals send a link or a code by email. A phone number of its own, because many send the code by text. Without these a model can describe a form but cannot reach the page behind it. For the rules sites set on logins, [can AI agents log in to websites](/blog/can-ai-agents-log-in-to-websites) goes through them, and [browser automation tools for AI agents](/blog/browser-automation-tools-for-ai-agents) covers the developer side.',
+      text: 'Three pieces make the work possible. A browser that stays signed in, so the agent does not log in from zero each morning. An email inbox of its own, because many portals send a link or a code by email. A phone number of its own, because many send the code by text. Obsession gives an agent all three under one identity. Without these a model can describe a form but cannot reach the page behind it. For the rules sites set on logins, [can AI agents log in to websites](/blog/can-ai-agents-log-in-to-websites) goes through them, and [browser automation tools for AI agents](/blog/browser-automation-tools-for-ai-agents) covers the developer side.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agents that fill out forms, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for many portals with their own logins and codes, checked every day:** Obsession’s [work behind logins](/blueprints/work-behind-logins) blueprints, because the agent keeps a signed-in browser, an inbox and a number for codes, and one log with a screenshot of every page.',
+        '**Best for large companies with an automation team:** UiPath, because its software robots follow screens where systems lack connections, with governance for large companies.',
+        '**Best for one person’s occasional forms:** Claude in Chrome, because it fills forms in your own browser and asks your approval before purchases.',
+        '**Best for apps that already connect:** Zapier or Make, because they move data between apps that already talk to each other.',
+        '**Best for odd forms that change every week:** a person, because a data entry keyer judges every case.',
+      ],
     },
 
     { kind: 'h2', id: 'cost-today', text: 'What form and portal work costs today' },
@@ -161,6 +178,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Work behind logins](/blueprints/work-behind-logins) blueprints, such as [invoice collector](/blueprints/invoice-collector)',
+          'A browser that stays signed in, an inbox and number for codes, and one log with a screenshot of every page, for 10 or 500 portals',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless you give it your card',
+          'Many portals with their own logins and codes, checked every day',
+        ],
+        [
           '[UiPath](' + UIPATH_RPA + '): robotic process automation (RPA)',
           'Software robots that follow screens like a person, useful where systems lack APIs; attended and unattended robots; governance for large companies',
           'Community: free\nBasic: from $25 a month, 2 unattended robots (as listed on 23 November 2026; its page says an updated Basic plan is coming)\nStandard and Enterprise: quote-based',
@@ -187,13 +211,6 @@ export const post: BlogPost = {
           '$18.17 an hour median, $37,790 a year (BLS, May 2023)',
           'Hours rise with every portal, and they cannot read 500 pages by 07:00',
           'Work that changes every week',
-        ],
-        [
-          'Obsession (ours): [Work behind logins](/blueprints/work-behind-logins) blueprints, such as [invoice collector](/blueprints/invoice-collector)',
-          'A browser that stays signed in, an inbox and number for codes, and one log with a screenshot of every page, for 10 or 500 portals',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless you give it your card',
-          'Many portals with their own logins and codes, checked every day',
         ],
       ],
     },

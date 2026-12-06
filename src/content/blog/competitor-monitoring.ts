@@ -38,7 +38,7 @@ export const post: BlogPost = {
   description:
     'Competitor monitoring for software companies: what to track, the tools that watch pages and news, and each competitor’s trial emails and offers, dated.',
   answer:
-    'Competitor monitoring is the ongoing tracking of what competitors change, from pricing pages and launches to the trial emails and offers they send new sign-ups, so battlecards stay current. Visualping watches the pages you choose, Crayon, Klue and Kompyte turn competitor intel into battlecards, and Google Alerts catches the news. Obsession’s competitor tracking and trial teardown blueprints sign up to each competitor and keep the trial emails, upgrade prompts and save offers, dated with screenshots.',
+    'Competitor monitoring is the ongoing tracking of what competitors change, from pricing pages and launches to the trial emails and offers they send new sign-ups, so battlecards stay current. Obsession’s competitor tracking and trial teardown blueprints sign up to each competitor and keep the trial emails, upgrade prompts and save offers, dated with screenshots; Visualping watches chosen pages, Crayon, Klue and Kompyte build battlecards, and Google Alerts catches the news.',
   primaryKeyword: 'competitor monitoring',
   keywords: [
     'competitor monitoring software',
@@ -51,7 +51,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 15,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -77,7 +77,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Competitor monitoring for software companies is the weekly work of tracking what each competitor changes, from its pricing page and launches to the trial emails and offers it sends new sign-ups. The [competitive intelligence](/glossary/competitive-intelligence) (CI) and product marketing teams who brief sales turn those changes into [battlecards](/glossary/battlecard), pricing notes and positioning. A rep can then answer the competitor a buyer names with a fact from this week. Page monitors, CI platforms and news alerts cover the public half well. The other half appears only inside a competitor’s product and inbox, and it moves most often at the self-serve competitors that turn up in deal after deal.',
+      text: 'Competitor monitoring for software companies is the weekly work of tracking what each competitor changes, from its pricing page and launches to the trial emails and offers it sends new sign-ups. The [competitive intelligence](/glossary/competitive-intelligence) (CI) and product marketing teams who brief sales turn those changes into [battlecards](/glossary/battlecard), pricing notes and positioning. A rep can then answer the competitor a buyer names with a fact from this week. Page monitors, CI platforms and news alerts cover the public half well. The other half appears only inside a competitor’s product and inbox, and it moves most often at the self-serve competitors that turn up in deal after deal. Obsession’s competitor tracking and trial teardown blueprints cover that second half by signing up to each competitor and keeping what arrives, dated.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Competitor monitoring software, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what competitors send and show signed-up users:** Obsession’s [competitor tracking](/blueprints/competitor-tracking) and [trial teardown](/blueprints/trial-teardown) blueprints, because a persona signs up to each competitor and keeps every trial email and save offer, dated.',
+        '**Best for a pricing or docs page change:** Visualping, because it watches the pages you choose and is free for 5 pages.',
+        '**Best for monitoring and battlecards in one place:** Crayon or Kompyte.',
+        '**Best for monitoring with win-loss interviews:** Klue, because the programme and the interviews sit together.',
+        '**Best for news, funding and launches:** Google Alerts, because it is free and emails new Google results for each name.',
+      ],
     },
 
     { kind: 'h2', id: 'what-to-track', text: 'What competitor monitoring covers at a software company' },
@@ -390,6 +402,13 @@ export const post: BlogPost = {
       caption: 'Competitor monitoring software, from each provider’s own pages on 11 November 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Competitor tracking](/blueprints/competitor-tracking), [Trial teardown](/blueprints/trial-teardown), [Email and SMS tracking](/blueprints/email-sms-tracking)',
+          'Trial limits, prompts, onboarding emails and save offers, each dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'What competitors show the people who sign up',
+        ],
         ['By hand: a trial account, an inbox and a spreadsheet', 'Everything a new customer sees, at any public sign-up', 'Free, plus about 2 hours a competitor a month', 'Trials end, one profile per inbox', 'A first tier of 3 to 5 competitors'],
         ['Google Alerts', 'New Google results for each name, by email', 'Free', 'What Google search finds', 'Launches, funding and press'],
         ['Visualping', 'Changes to chosen pages, AI summaries, API and MCP', 'Free: 150 checks a month\n$14 to $350 a month', 'Pages, with 3 months of history by default', 'Pricing, plans and docs pages'],
@@ -397,13 +416,6 @@ export const post: BlogPost = {
         ['Klue', 'Compete Agent and win-loss interviews together', 'Not published\nDemo only', 'Signing up to products not described', 'CI programmes with win-loss'],
         ['Kompyte', 'Websites, reviews, social, ads and job posts', 'Not listed on its home page', 'Public sources', 'Web tracking beside Semrush'],
         ['Exa', 'The public web in seconds, Monitors on a schedule', 'Monitors $2 per 1,000\nSearch from $4 per 1,000', 'Signing up to companies not described', 'Research on any competitor'],
-        [
-          'Obsession (ours): [Competitor tracking](/blueprints/competitor-tracking), [Trial teardown](/blueprints/trial-teardown), [Email and SMS tracking](/blueprints/email-sms-tracking)',
-          'Trial limits, prompts, onboarding emails and save offers, each dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'What competitors show the people who sign up',
-        ],
       ],
     },
     {

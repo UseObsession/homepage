@@ -36,7 +36,7 @@ export const post: BlogPost = {
   description:
     'RL environments for LLMs, for AI research teams: how to design tasks, state, rewards and resets, when a run needs a real inbox, and 8 frameworks compared.',
   answer:
-    'RL environments for LLMs are the programs a language-model agent acts in during reinforcement learning. Each one sets a task, reports what the agent’s actions change, scores the result as a reward and resets for the next try. Teams build them on frameworks such as Gymnasium, OpenEnv and verifiers, and test against benchmarks such as WebArena, OSWorld, τ-bench and SWE-bench.',
+    'RL environments for LLMs are the programs a language-model agent acts in during reinforcement learning: each sets a task, reports what the agent’s actions change, scores the result as a reward and resets. Teams build them on Gymnasium, OpenEnv and verifiers, and for episodes in a real inbox, phone or browser, Obsession gives each episode a fresh inbox, number, browser and sandbox under one identity.',
   primaryKeyword: 'rl environments for llms',
   keywords: [
     'rl environments meaning',
@@ -46,7 +46,7 @@ export const post: BlogPost = {
   ],
   category: 'Train and test agents',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 14,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -72,7 +72,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'RL environments for LLMs are where a language-model agent practises a task during reinforcement learning (RL). RL trains a model by letting it try, scoring each try and shifting the model towards the tries that scored higher. For an agent, the environment is everything outside the model. That covers the task text, the tools it can call, the sites and files it works in, and the code that decides whether it succeeded. Research engineers at AI labs and agent companies build environments to train models. Evaluation teams reuse the same tasks to score each new model version before it ships.',
+      text: 'RL environments for LLMs are where a language-model agent practises a task during reinforcement learning (RL). RL trains a model by letting it try, scoring each try and shifting the model towards the tries that scored higher. For an agent, the environment is everything outside the model. That covers the task text, the tools it can call, the sites and files it works in, and the code that decides whether it succeeded. Research engineers at AI labs and agent companies build environments to train models. Evaluation teams reuse the same tasks to score each new model version before it ships. Obsession supplies the real inbox, number and browser for episodes that need them.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'RL environments for LLMs, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for episodes in a real inbox, phone or browser:** Obsession’s [Train and test agents blueprints](/blueprints/train-and-test-agents), because each episode gets a fresh inbox, number, browser and sandbox, with every event in one ordered log.',
+        '**Best for wrapping a new environment for any trainer:** Gymnasium, because it defines the reset and step interface most RL code expects.',
+        '**Best for sharing environments across teams:** OpenEnv, because each environment is a Docker image run locally, on a cloud sandbox or as a Hugging Face Space.',
+        '**Best for teams training with prime-rl:** verifiers, because it integrates with Prime Intellect’s trainer and the Environments Hub.',
+        '**Best for web agents scored on several benchmarks:** BrowserGym, because one Gym interface covers MiniWoB, WebArena and others.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-is', text: 'What is an RL environment for an LLM agent?' },
@@ -227,6 +239,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Train and test agents blueprints](/blueprints/train-and-test-agents), [Sandbox](/sandbox), [Browser](/browser), [Personas](/personas)',
+          'A fresh inbox, US or UK number, browser and sandbox per episode, under one identity, with every event in one ordered log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless given your card, which your reward scores as a correct ending',
+          'Episodes whose steps happen in a real inbox, phone or browser, and evaluation runs replayed from the log',
+        ],
+        [
           '[Gymnasium](' + GYM + ') (Farama Foundation)',
           'The reset and step interface most RL code expects, with terminated and truncated kept apart',
           'Free, open source',
@@ -288,13 +307,6 @@ export const post: BlogPost = {
           'Each provider’s own rates, on separate bills',
           'Per-episode reset, clean-up and one ordered log across providers are yours to build and maintain',
           'Teams with engineers to spare for the plumbing',
-        ],
-        [
-          'Obsession (ours): [Train and test agents blueprints](/blueprints/train-and-test-agents), [Sandbox](/sandbox), [Browser](/browser), [Personas](/personas)',
-          'A fresh inbox, US or UK number, browser and sandbox per episode, under one identity, with every event in one ordered log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card, which your reward scores as a correct ending',
-          'Episodes whose steps happen in a real inbox, phone or browser, and evaluation runs replayed from the log',
         ],
       ],
     },

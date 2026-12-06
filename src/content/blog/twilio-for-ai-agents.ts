@@ -39,12 +39,12 @@ export const post: BlogPost = {
   description:
     'Twilio for AI agents: numbers, SMS, WhatsApp and Conversation Relay voice AI at Twilio’s listed prices, and the inbox and browser an agent needs too.',
   answer:
-    'Twilio for AI agents covers the phone line: numbers from $1.15 a month, texts, WhatsApp, and Conversation Relay, which puts your own AI model on a live call for $0.07 a minute. An agent that also signs up to websites needs its own inbox and a browser that stays signed in. Obsession gives an AI agent a phone number, an inbox, a browser and a sandbox on one API and one bill, under one identity.',
+    'Twilio for AI agents covers the phone line: numbers from $1.15 a month, texts, WhatsApp, and Conversation Relay, which puts your own AI model on a live call for $0.07 a minute. For an agent that also signs up to websites, Obsession gives it a phone number, an inbox, a browser and a sandbox on one API and one bill, under one identity.',
   primaryKeyword: 'twilio for ai agents',
   keywords: ['twilio voice ai agents', 'twilio ai agent phone number', 'twilio ai agent pricing', 'twilio sms ai agent'],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 9,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -72,7 +72,18 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Twilio for AI agents means using Twilio’s phone numbers, texts and voice products as the phone line for an agent you build. Developers use it to let an agent answer calls, text customers back and hold WhatsApp conversations, at volumes from one number to thousands. Twilio’s voice AI product, Conversation Relay, turns a caller’s speech into text for your AI model and speaks its replies back. An agent that also works on the web, signing up to a portal or reading a login code from an email, needs an inbox and a browser beside the number.',
+      text: 'Twilio for AI agents means using Twilio’s phone numbers, texts and voice products as the phone line for an agent you build. Developers use it to let an agent answer calls, text customers back and hold WhatsApp conversations, at volumes from one number to thousands. Twilio’s voice AI product, Conversation Relay, turns a caller’s speech into text for your AI model and speaks its replies back. An agent that also works on the web, signing up to a portal or reading a login code from an email, needs an inbox and a browser beside the number. Obsession gives an agent a [phone number](/phone), an inbox and a browser under one identity.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Twilio for AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that talks to customers and also works on the web:** [Obsession](/phone), because one identity holds a number, an inbox and a browser, with one event log.',
+        '**Best for voice and text agents at high volume:** Twilio, because its number at $1.15 a month, text at $0.0083 and Conversation Relay at $0.07 a minute cost less on phone-only work.',
+        '**Best for calls that carry health or card data:** Twilio, because it lists HIPAA-eligible set-ups and PCI-compliant flows for Conversation Relay.',
+        '**Best for teams already running all three vendors:** Twilio with SendGrid and a browser vendor, because a specialist covers each piece.',
+      ],
     },
 
     { kind: 'h2', id: 'what-twilio-gives', text: 'What Twilio gives an AI agent' },
@@ -164,6 +175,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Phone, Email, Messaging, Browser, Sandbox, Personas',
+          'A number, an inbox and a browser under one identity, with one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless given the customer’s own payment card',
+          'Agents that talk to customers and work on the web',
+        ],
+        [
           'Twilio: Phone Numbers, SMS, Voice, Conversation Relay, WhatsApp',
           'Numbers, texts and voice AI at any volume, with HIPAA-eligible and PCI options on calls',
           'Number $1.15 a month\nText $0.0083, plus carrier fees\nCalls $0.0085 in, $0.014 out\nConversation Relay $0.07 a minute',
@@ -176,13 +194,6 @@ export const post: BlogPost = {
           'Each vendor’s own plans and bills',
           'Codes, sessions and logs joined in your own code',
           'Teams already running all three',
-        ],
-        [
-          'Obsession (ours): Phone, Email, Messaging, Browser, Sandbox, Personas',
-          'A number, an inbox and a browser under one identity, with one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given the customer’s own payment card',
-          'Agents that talk to customers and work on the web',
         ],
       ],
     },

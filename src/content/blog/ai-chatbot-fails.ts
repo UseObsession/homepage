@@ -37,12 +37,12 @@ export const post: BlogPost = {
   description:
     'AI chatbot fails at Air Canada, DPD, Cursor and New York City: what each bot told customers, what it cost, and how CX teams catch them before customers.',
   answer:
-    'AI chatbot fails are public cases where a business’s chatbot or voice agent misbehaved or gave a false policy, price or promise, like the refund rule Air Canada had to honour. A customer or reporter found each one first, and some followed an update, so CX teams catch them by asking the live chat what customers ask and checking each answer against policy. On Obsession the support bot check blueprint asks your chat what customers ask every morning and after every update, and keeps each answer word for word, dated, beside the policy page.',
+    'AI chatbot fails are public cases where a business’s chatbot or voice agent misbehaved or gave a false policy, price or promise, like the refund rule Air Canada had to honour. Obsession’s support bot check blueprint asks your chat what customers ask every morning and after every update, and keeps each answer word for word, dated, beside the policy page. A customer or reporter found each public fail first, so CX teams catch them by asking the live chat and checking each answer against policy.',
   primaryKeyword: 'ai chatbot fails',
   keywords: ['ai bot fails', 'ai chatbot error', 'ai chatbot problems'],
   category: 'Test sign-up and agents',
   published: '2026-11-01',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 11,
   order: 3,
   authors: [
@@ -64,7 +64,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI chatbot fail is an answer from a business’s AI agent that a customer can hold the business to, or shares in public. Typical ones are a refund rule that doesn’t exist, a price nobody approved and a legal right misstated. Customer experience (CX) teams, which run the email, chat and phone lines customers contact, can use the public cases to test their own channels before a customer does. So can ecommerce teams with a store chat and anyone about to launch an AI agent.',
+      text: 'An AI chatbot fail is an answer from a business’s AI agent that a customer can hold the business to, or shares in public. Typical ones are a refund rule that doesn’t exist, a price nobody approved and a legal right misstated. Customer experience (CX) teams, which run the email, chat and phone lines customers contact, can use the public cases to test their own channels before a customer does. So can ecommerce teams with a store chat and anyone about to launch an AI agent. Obsession’s [support bot check](/blueprints/support-bot-check) asks a live chat those questions every morning.',
     },
     {
       kind: 'p',

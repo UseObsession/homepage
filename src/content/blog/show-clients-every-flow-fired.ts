@@ -45,7 +45,7 @@ export const post: BlogPost = {
   description:
     'Retention agency client reporting a client can check: a weekly log that each flow reached a new customer, the hours it takes, and what it can’t prove.',
   answer:
-    'Retention agency client reporting a client can check is a weekly flow log: each flow’s email, the time it arrived, whether it fired on time, and the dates of any fix. It proves delivery only, and revenue stays in the email platform’s own report. Obsession’s mystery shopping blueprint signs up to every client store each week and keeps every email exactly as it arrived, ready for the log.',
+    'Retention agency client reporting a client can check is a weekly flow log: each flow’s email, the time it arrived, whether it fired on time and the dates of any fix. Obsession’s mystery shopping blueprint signs up to every client store each week and keeps every email exactly as it arrived, ready for the log. The log proves delivery only; revenue stays in the email platform’s own report.',
   primaryKeyword: 'retention agency client reporting',
   keywords: [
     'retention agency client reporting',
@@ -59,7 +59,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 8,
   authors: [
@@ -88,7 +88,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Retention and email agencies can add a record to their client reporting that the client checks for themselves. **A flow log is a dated record, made as a new customer, that one flow’s email reached an inbox: what you did, the email itself, the minute it arrived and the tab it landed in.** A weekly flow log proves that each flow’s email was delivered. It is not evidence of revenue and should not be presented as such.',
+      text: 'Retention and email agencies can add a record to their client reporting that the client checks for themselves. **A flow log is a dated record, made as a new customer, that one flow’s email reached an inbox: what you did, the email itself, the minute it arrived and the tab it landed in.** A weekly flow log proves that each flow’s email was delivered. It is not evidence of revenue and should not be presented as such. Obsession’s [mystery shopping blueprint](/blueprints/mystery-shopper) signs up to every client store each week and keeps every email exactly as it arrived.',
     },
     {
       kind: 'p',

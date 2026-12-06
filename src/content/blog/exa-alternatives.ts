@@ -53,7 +53,7 @@ export const post: BlogPost = {
   description:
     'Exa alternatives sorted by job and priced from each provider’s own pages: SERP APIs, agent search, extraction, research, lists and data behind a login.',
   answer:
-    'The best Exa alternatives depend on the job: Serper for Google results, Tavily, Linkup or Brave for agent search, Firecrawl or Jina Reader for clean page text, and Parallel for research and monitoring. Exa stays a strong default for search by meaning over its own index of 100 billion documents. For what a company sends after a sign-up, Obsession gives an agent its own inbox, phone number and a browser that stays signed in, and many teams use it beside a search API.',
+    'The best Exa alternatives depend on the job: Serper for Google results, Tavily, Linkup or Brave for agent search, Firecrawl or Jina Reader for page text, and Parallel for research and monitoring. When the job is what a company sends after a sign-up, Obsession gives an agent its own inbox, phone number and a browser that stays signed in, and it works beside a search API. Exa stays a strong default for search by meaning.',
   primaryKeyword: 'exa alternatives',
   keywords: [
     'exa ai alternatives',
@@ -65,7 +65,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 18,
   order: 4,
   authors: [
@@ -94,8 +94,31 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Developers and data teams look for Exa alternatives when a search bill grows, a benchmark disappoints or a job needs data a search index doesn’t hold. The right replacement depends on the job. There are 6 jobs, from cheap Google results to the data a company shows only to signed-up customers, and each has its own best tool. Every option is described from its provider’s own pages, with its listed price per 1,000 calls where it publishes one. For the 4 best-known APIs head to head, read [Exa vs Tavily vs Firecrawl vs Parallel](/blog/exa-vs-tavily-vs-firecrawl).',
+      text: 'Developers and data teams look for Exa alternatives when a search bill grows, a benchmark disappoints or a job needs data a search index doesn’t hold. The right replacement depends on the job. There are 6 jobs, from cheap Google results to the data a company shows only to signed-up customers, and each has its own best tool. For the last, Obsession gives an agent an inbox, a number and a browser of its own. Every option is described from its provider’s own pages, with its listed price per 1,000 calls where it publishes one. For the 4 best-known APIs head to head, read [Exa vs Tavily vs Firecrawl vs Parallel](/blog/exa-vs-tavily-vs-firecrawl).',
     },
+
+    { kind: 'h2', id: 'picks', text: 'Exa alternatives, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for what a company sends after a sign-up:** Obsession’s [personas](/personas) with its [browser](/browser) and [email](/email), because an agent gets an inbox, a number and a browser that stays signed in for weeks, with every email and text dated.',
+
+        '**Best for semantic search, research and lists from one provider:** staying on Exa.',
+
+        '**Best for the cheapest Google results at volume:** Serper, from $0.30 per 1,000.',
+
+        '**Best for search and crawling from one provider:** Tavily.',
+
+        '**Best for named pages, your own logins included:** Firecrawl.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'what-exa-does', text: 'What Exa does, and why teams compare it' },
     {
@@ -367,7 +390,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Search APIs index what companies publish, and extraction APIs read a page on request. An agent on Obsession signs up the way any customer can, waits free for weeks, and receives every email and text the company sends next, each one dated. Exa covers what a company publishes and the persona covers what it sends, so many teams use both.',
+      text: 'Search APIs index what companies publish, and extraction APIs read a page on request. An agent on Obsession signs up the way any customer can, waits free for weeks, and receives every email and text the company sends next, each one dated. Exa covers what a company publishes and the persona covers what it sends, so the two work side by side.',
     },
     {
       kind: 'p',
@@ -419,6 +442,13 @@ export const post: BlogPost = {
       caption: 'Exa alternatives by job, from each provider’s own pages on 11 November 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Browser](/browser), [Email](/email), [Personas](/personas), [Trial teardown](/blueprints/trial-teardown)',
+          'An inbox, a number and a browser that stays signed in for weeks, every email and text dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'No web search of its own; works beside a search API',
+          'Agents that sign up and receive what companies send',
+        ],
         ['Staying on Exa', 'Search by meaning over its own index, text in the same call', '$4 to $12 per 1,000 searches\n$10 free a month', 'Ranks its own index, so Google’s order needs a SERP API', 'Semantic search, research and lists from one provider'],
         ['By hand: a spare inbox and a spreadsheet', 'Any company, emails and member prices included', 'Free, plus staff hours', 'Hours grow with every company and every week', 'A few companies, checked now and then'],
         ['Serper', 'Google results as JSON in 1 to 2 seconds', '$0.30 to $1.00 per 1,000\n2,500 free queries', 'Google results only', 'Cheapest Google results at volume'],
@@ -432,13 +462,6 @@ export const post: BlogPost = {
         ['Parallel', 'Its own index, research tasks and monitors', 'Search $1 per 1,000\nMonitor from $3 per 1,000 checks', 'Monitors watch what appears on the web', 'Research and monitoring at a low price per call'],
         ['Exa Websets', 'Lists of companies and people with enrichment columns', '$49 or $449 a month', '100 or 1,000 results per list by plan', 'Sales lists for Clay or a CRM'],
         ['Parallel FindAll', 'Lists of entities with citations and confidence scores', 'A cost per run plus a cost per match', 'Price set by the generator picked', 'A list builder as an API'],
-        [
-          'Obsession (ours): [Browser](/browser), [Email](/email), [Personas](/personas), [Trial teardown](/blueprints/trial-teardown)',
-          'An inbox, a number and a browser that stays signed in for weeks, every email and text dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'No web search of its own; works beside a search API',
-          'Agents that sign up and receive what companies send',
-        ],
       ],
     },
 

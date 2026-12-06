@@ -27,7 +27,7 @@ export const post: BlogPost = {
   description:
     'An AI agent for accountants chases clients for documents by email and text, fetches portal files and collects late invoices. What it saves, what it costs.',
   answer:
-    'An AI agent for accountants takes the waiting out of the practice: it chases clients for receipts, statements and signed forms by email and text until each arrives, downloads invoices and statements from portals with the logins the firm gives it, reminds clients of deadlines and chases late payments. At list rates the usage for a 120-client practice is under $10 a month, or about $26 with US texting registration, against about 40 staff hours of chasing.',
+    'An AI agent for accountants takes the waiting out of the practice: it chases clients for receipts, statements and signed forms by email and text until each arrives, and downloads invoices from portals with the logins the firm gives it. Obsession gives that agent its own number, inbox and browser under one identity, with a document chaser blueprint to start. At list rates a 120-client practice’s usage is under $10 a month, against about 40 staff hours of chasing.',
   primaryKeyword: 'ai agent for accountants',
   keywords: [
     'ai agent for accounting firm',
@@ -38,7 +38,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -64,11 +64,23 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI agent for accountants is software that does the follow-up work of a practice, start to finish, in the places it happens: a client’s inbox, a text thread, a supplier’s or bank’s portal. A chat assistant such as ChatGPT can draft the reminder. An agent sends it from the practice’s own address, waits for the reply, files what arrives and asks again. In a firm, that is the difference between a draft you still have to send and a document that turns up.',
+      text: 'An AI agent for accountants is software that does the follow-up work of a practice, start to finish, in the places it happens: a client’s inbox, a text thread, a supplier’s or bank’s portal. A chat assistant such as ChatGPT can draft the reminder. An agent sends it from the practice’s own address, waits for the reply, files what arrives and asks again. In a firm, that is the difference between a draft you still have to send and a document that turns up. Obsession gives an agent its own [number](/phone), [inbox](/email) and [browser](/browser) to do that follow-up.',
     },
     {
       kind: 'p',
       text: 'For a bookkeeper or accountant, the cost is the hours: at 20 minutes of chasing per client a month, a 120-client practice loses 40 hours and a 2,000-client firm about 667, around $195,000 a year in wages at the US clerk median.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best AI agent for accountants, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for the follow-up outside your practice software:** Obsession’s [document chaser](/blueprints/document-chaser) and [blueprints](/blueprints), because the agent chases by email and text from its own number, fetches from portals and keeps every step in one event log.',
+        '**Best for one system for work, clients and requests:** Karbon or TaxDome, because each holds client requests and workflows in one place for the team.',
+        '**Best for a branded client portal:** Canopy, because it adds secure messaging, client requests and automated reminders.',
+        '**Best for payables and receivables workflows:** Bill, because it handles bill pay, invoice approval and payment reminders.',
+        '**Best for judgement and one-off requests:** a person, because relationships and unusual cases need one.',
+      ],
     },
 
     { kind: 'h2', id: 'year', text: 'Where a practice’s hours go' },
@@ -178,6 +190,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser), [blueprints](/blueprints)',
+          'An agent with its own number, inbox and browser under one identity, chasing by email and text and fetching from portals, with every step in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Needs the logins and consent you give it, and says it is an AI',
+          'The follow-up that happens outside your practice software',
+        ],
+        [
           `Karbon: [practice management](${KARBON})`,
           'Client requests, email and inbox triage in one workspace for the team',
           '$59 per user a month billed annually, $79 monthly (Team)\n$89 billed annually, $99 monthly (Business; check which plan includes automatic client reminders)',
@@ -211,13 +230,6 @@ export const post: BlogPost = {
           '$24.36 an hour, US median for bookkeeping, accounting and auditing clerks, May 2025',
           'Working hours, one task at a time; the follow-up queue grows in busy season',
           'Work that needs a person',
-        ],
-        [
-          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser), [blueprints](/blueprints)',
-          'An agent with its own number, inbox and browser under one identity, chasing by email and text and fetching from portals, with every step in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Needs the logins and consent you give it, and says it is an AI',
-          'The follow-up that happens outside your practice software',
         ],
       ],
     },

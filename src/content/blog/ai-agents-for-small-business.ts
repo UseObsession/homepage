@@ -31,7 +31,7 @@ export const post: BlogPost = {
   description:
     'An AI agent for small business can text missed callers, answer emails, chase invoices and check supplier portals. 15 jobs with the saving and monthly cost.',
   answer:
-    'An AI agent for small business does the jobs that need a phone line, an inbox or a login: texting back missed callers, answering customer emails, reminding people of appointments, chasing late invoices and checking supplier portals. Start with the job where you lose the most, usually missed calls or late invoices. At list rates, most of these jobs cost between a few dollars and about $10 a month in usage.',
+    'An AI agent for small business does the jobs that need a phone line, an inbox or a login: texting back missed callers, answering customer emails, reminding people of appointments, chasing late invoices and checking supplier portals. Obsession gives that agent its own phone number, inbox and browser, with ready-made blueprints such as missed call text back. At list rates, most of these jobs cost between a few dollars and about $10 a month in usage.',
   primaryKeyword: 'ai agent for small business',
   keywords: [
     'ai agents for small business owners',
@@ -41,7 +41,7 @@ export const post: BlogPost = {
   ],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 14,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -71,7 +71,19 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Fifteen jobs follow, in four parts of the business, each with a sum in your own numbers and its monthly cost at list rates.',
+      text: 'Fifteen jobs follow, in four parts of the business, each with a sum in your own numbers and its monthly cost at list rates. Obsession gives the agent its own phone number, inbox and browser to do them.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agents for small business, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for jobs that need a phone, an inbox or a login, done every day:** Obsession’s [missed call text back](/blueprints/missed-call-text-back) and other [blueprints](/blueprints), because the agent has its own number, inbox and browser and keeps every step in one event log.',
+        '**Best for one customer database:** HubSpot’s Starter Smart CRM, because it keeps contacts, deals and email in one place.',
+        '**Best for linking the apps you already use:** Zapier Agents, because they act across the tools you already pay for.',
+        '**Best for writing, planning and thinking jobs:** ChatGPT, because it drafts, researches and runs scheduled tasks in a chat.',
+        '**Best for work that needs a person:** a virtual assistant, because judgement and relationships need one.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-takes', text: 'What an agent needs to do real work' },
@@ -196,6 +208,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser), [blueprints](/blueprints)',
+          'An agent with its own number, inbox and browser under one identity, running ready-made jobs, with every email, text, call and page in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Asks you for logins and consent, and says it is an AI',
+          'Jobs that need a phone, an inbox or a login, done every day',
+        ],
+        [
           `HubSpot: [Starter Smart CRM](${HUBSPOT})`,
           'Contacts, deals and email in one place, with 500 HubSpot Credits included, built for owners juggling many roles',
           'From $7 a seat a month for new customers\n$20 a seat reference price',
@@ -236,13 +255,6 @@ export const post: BlogPost = {
           '$250 a month for 50 minutes\n$720 for 200 minutes',
           'Calls only; priced by the minute',
           'Calls where a person matters most',
-        ],
-        [
-          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser), [blueprints](/blueprints)',
-          'An agent with its own number, inbox and browser under one identity, running ready-made jobs, with every email, text, call and page in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Asks you for logins and consent, and says it is an AI',
-          'Jobs that need a phone, an inbox or a login, done every day',
         ],
       ],
     },

@@ -70,7 +70,7 @@ export const post: BlogPost = {
   description:
     'Competitor email tracking tools for brands and agencies, by job and price, beside Obsession, which keeps every email a competitor sends its customers.',
   answer:
-    'By job, the best competitor email tracking tools are Milled or BadRep for campaigns competitors already sent, and Panoramata for many competitors’ emails, texts and ads. SendView, Sendsitive or Owletter follow a list of competitors you name, and for 1 to 3 competitors a spare inbox for each is enough. Obsession’s email and SMS tracking blueprint keeps every email and text any competitor you name sends its customers, basket reminders included, dated as it arrived.',
+    'By job, the best competitor email tracking tools are Obsession’s email and SMS tracking blueprint for every email and text any competitor you name sends its customers, dated as it arrived; Milled or BadRep for campaigns competitors already sent; and Panoramata for many competitors’ emails, texts and ads. SendView, Sendsitive or Owletter follow a list of competitors you name, and for 1 to 3 competitors a spare inbox for each is enough.',
   primaryKeyword: 'competitor email tracking tools',
   keywords: [
     'competitor email tracking',
@@ -88,7 +88,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 20,
   order: 18,
   authors: [
@@ -119,7 +119,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Retention agencies, brand CRM leads and founders track competitors’ emails and texts to time their own offers, plan Black Friday and show clients what the market sends. Eleven dedicated tools do the job, and they differ most in what they collect.',
+      text: 'Retention agencies, brand CRM leads and founders track competitors’ emails and texts to time their own offers, plan Black Friday and show clients what the market sends. Eleven dedicated tools do the job, and they differ most in what they collect. Obsession’s email and SMS tracking blueprint keeps every email and text a competitor sends its customers, dated as it arrived.',
     },
     {
       kind: 'p',
@@ -137,6 +137,18 @@ export const post: BlogPost = {
       label: 'of email revenue came from automated flows, which were 5.3% of email sends',
       source: 'Klaviyo 2026 benchmarks',
       href: KLAVIYO_BENCH,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Competitor email tracking tools, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for every email and text a competitor sends its customers, basket reminders included:** [Obsession’s email and SMS tracking](/blueprints/email-sms-tracking), because it keeps each one exactly as it arrived, dated, for as long as you follow them.',
+        '**Best for design and copy ideas:** Really Good Emails or Email Love, both free.',
+        '**Best for what a category sent around a holiday:** Milled, with its holiday filters, or MailCharts.',
+        '**Best for emails, texts and ads from many competitors:** Panoramata, with up to 20 on Startup and no limit from Professional.',
+        '**Best for 1 to 3 competitors:** the method by hand, with an assistant reading the inbox.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-is', text: 'What competitor email tracking is' },
@@ -476,6 +488,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Email and SMS tracking](/blueprints/email-sms-tracking), [Competitor tracking](/blueprints/competitor-tracking)',
+          'Every email and text any competitor you name sends a new customer, basket reminders included, dated as it arrived',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History from the day each competitor is added',
+          'Every email a new subscriber gets from any competitor, and the reminders that never came, in one event log',
+        ],
+        [
           'Doing nothing',
           'Costs no time',
           'Free',
@@ -565,13 +584,6 @@ export const post: BlogPost = {
           '$15, $49, $99 or $249 a month',
           'Email only on its pages',
           '1 to 25 named competitors, with analytics',
-        ],
-        [
-          'Obsession (ours): [Email and SMS tracking](/blueprints/email-sms-tracking), [Competitor tracking](/blueprints/competitor-tracking)',
-          'Every email and text any competitor you name sends a new customer, basket reminders included, dated as it arrived',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'History from the day each competitor is added',
-          'Every email a new subscriber gets from any competitor, and the reminders that never came, in one event log',
         ],
       ],
     },

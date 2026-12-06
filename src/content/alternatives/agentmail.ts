@@ -38,7 +38,7 @@ export const ref: ReferencePage = {
     path: '/alternatives/agentmail',
     title: 'AgentMail alternatives (2026): 9 options for agent inboxes',
     description: `AgentMail alternatives by job: agent inbox APIs, email APIs that receive, test inboxes and open-source code, with Obsession’s inbox at ${prices.inbox.amount} a month.`,
-    answer: `The main AgentMail alternatives are Nylas Agent Accounts for hosted agent inboxes with a calendar, and Resend, Mailgun or Postmark for application email with inbound webhooks. MailSlurp makes test inboxes, and NornWeave, DearAgent and Stalwart are open source to host yourself. For an agent that also needs a phone number, a browser and a sandbox, Obsession puts its inbox beside them on one API and one bill, at ${prices.inbox.amount} an inbox a month.`,
+    answer: `The main AgentMail alternatives are Nylas Agent Accounts for hosted agent inboxes with a calendar, and Resend, Mailgun or Postmark for application email with inbound webhooks. For an agent that also needs a phone number, a browser and a sandbox, Obsession puts its inbox beside them on one API and one bill, at ${prices.inbox.amount} an inbox a month. MailSlurp makes test inboxes, and NornWeave, DearAgent and Stalwart are open source to host yourself.`,
     ogImage: '/og/alternatives-agentmail.png',
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -116,6 +116,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Email, Phone, Messaging, Browser, Sandbox, Personas',
+          'An inbox, plus a number, messaging, a browser and a sandbox under one identity',
+          PLANS,
+          'Stops before payment unless given your own payment card',
+          'Agents that email, text, browse and run code',
+        ],
+        [
           'Nylas: Agent Accounts',
           'An address and a calendar for each agent, on your own domain, with IMAP on paid plans and an MCP server',
           'Free: 3 accounts\nEssentials $15 a month, 10 accounts\nPro $49 a month, 50 accounts',
@@ -163,13 +170,6 @@ export const ref: ReferencePage = {
           'Community edition under AGPL-3.0\nEnterprise edition paid',
           'You run delivery, DNS and spam filtering yourself',
           'Teams that want their own mail server',
-        ],
-        [
-          'Obsession (ours): Email, Phone, Messaging, Browser, Sandbox, Personas',
-          'An inbox, plus a number, messaging, a browser and a sandbox under one identity',
-          PLANS,
-          'Stops before payment unless given your own payment card',
-          'Agents that email, text, browse and run code',
         ],
       ],
     },

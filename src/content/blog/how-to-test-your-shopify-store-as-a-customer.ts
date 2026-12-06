@@ -45,7 +45,7 @@ export const post: BlogPost = {
   description:
     'How do I test my Shopify store? Place a free test order in test mode, then run 10 checks on a phone as a new customer, from the ad to the reminder emails.',
   answer:
-    'To test your Shopify store, place a free test order with test card numbers in Shopify’s test mode, then shop the store on a phone as a new customer. Check each step against a pass mark, from the buttons and codes to the welcome and reminder emails over the next 48 hours. Obsession’s Mystery shopping blueprint sends a persona through your store and your competitors’ every week and after every change, and dates every email, code and page.',
+    'To test your Shopify store, place a free test order with test card numbers in Shopify’s test mode, then shop the store on a phone as a new customer and check each step against a pass mark, from buttons and codes to the welcome and reminder emails over 48 hours. For the same test every week and after every change, Obsession’s Mystery shopping blueprint sends a persona through your store and your competitors’ and dates every email, code and page.',
   primaryKeyword: 'how do i test my shopify store',
   keywords: [
     'test my shopify store',
@@ -58,7 +58,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-29',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 17,
   order: 1,
   authors: [
@@ -87,7 +87,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Shopify founders and operators can run this test before a launch, after a theme or app change, or when sales look wrong. So can the freelancers and agencies they ask for help. It takes one evening: a free test order, then 10 checks on a phone in the order a shopper meets them, each with its pass mark.',
+      text: 'Shopify founders and operators can run this test before a launch, after a theme or app change, or when sales look wrong. So can the freelancers and agencies they ask for help. It takes one evening: a free test order, then 10 checks on a phone in the order a shopper meets them, each with its pass mark. Obsession’s Mystery shopping blueprint runs the same journey every week and after every change.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'How to test your Shopify store, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for the same journey every week and after every change:** Obsession’s [Mystery shopping blueprint](/blueprints/mystery-shopper), because it keeps every email, code and page the store and its competitors show, with the time.',
+        '**Best for one store before a launch:** the 10 checks by hand on a phone, because they cost only staff time.',
+        '**Best for payment, tax and shipping:** Shopify’s test orders, because they run with no charge in test mode.',
+        '**Best for choosing between 2 themes:** Shopify SimGym, because AI shoppers compare a draft theme with the live one.',
+        '**Best for an alert when checkout breaks:** Shoptest, because it runs set shopper journeys on a schedule.',
+      ],
     },
 
     { kind: 'h2', id: 'why', text: 'Why test your store as a customer' },
@@ -389,6 +401,13 @@ export const post: BlogPost = {
       caption: 'Ways to test a Shopify store as a customer, from each provider’s own pages on 29 October 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Competitor tracking](/blueprints/competitor-tracking), [QA on your own flows](/blueprints/website-audit)',
+          'Every email, code and page the store and its competitors show after a sign-up, a basket and a checkout, kept with its time',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Leaves the payment step to Shopify’s test mode',
+          'Sign-up to checkout, every week and after every change, at the store and its competitors',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Customers meet the broken step first', 'Steady orders and no change or sale ahead'],
         [
           'By hand: the 10 checks on a phone',
@@ -417,13 +436,6 @@ export const post: BlogPost = {
           '$99 to $499 a month\n30 days free',
           'Tests stop before payment, on the journeys set up\nSign-ups and emails not described',
           'An alert within hours when checkout breaks',
-        ],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Competitor tracking](/blueprints/competitor-tracking), [QA on your own flows](/blueprints/website-audit)',
-          'Every email, code and page the store and its competitors show after a sign-up, a basket and a checkout, kept with its time',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Leaves the payment step to Shopify’s test mode',
-          'Sign-up to checkout, every week and after every change, at the store and its competitors',
         ],
       ],
     },

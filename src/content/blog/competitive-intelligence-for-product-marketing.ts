@@ -42,7 +42,7 @@ export const post: BlogPost = {
   description:
     'Competitive intelligence for product marketing: read each competitor’s launch through the emails, trial limits and offers it sends new customers, dated.',
   answer:
-    'Competitive intelligence for product marketing is tracking what competitors claim, launch, charge and send, to set positioning, plan launches and keep battlecards current. A launch page shows what a competitor says, and only a sign-up shows what it sends a new customer: the welcome email, trial limits, upgrade prompts and offers. Obsession’s Trial teardown blueprint starts each competitor’s trial with an AI agent of its own and keeps every email, limit and offer, dated in one event log.',
+    'Competitive intelligence for product marketing is tracking what competitors claim, launch, charge and send, to set positioning, plan launches and keep battlecards current. Obsession’s Trial teardown blueprint starts each competitor’s trial with an AI agent of its own and keeps every email, limit and offer, dated in one event log. A launch page shows what a competitor says, and only a sign-up shows what it sends a new customer.',
   primaryKeyword: 'competitive intelligence for product marketing',
   keywords: [
     'competitive intelligence product marketing',
@@ -55,7 +55,7 @@ export const post: BlogPost = {
   category: 'Watch the market',
   order: 10,
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 14,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -81,11 +81,23 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Competitive intelligence for product marketing is tracking what competitors claim, launch, charge and send, to set positioning, plan launches and keep battlecards current. Product marketing teams also use it to explain wins and losses. Launch posts, pricing pages and release notes show what a competitor says. What it does with a new customer, from the welcome email to the offer when a trial ends, reaches only someone who signs up.',
+      text: 'Competitive intelligence for product marketing is tracking what competitors claim, launch, charge and send, to set positioning, plan launches and keep battlecards current. Product marketing teams also use it to explain wins and losses. Launch posts, pricing pages and release notes show what a competitor says. What it does with a new customer, from the welcome email to the offer when a trial ends, reaches only someone who signs up. Obsession’s Trial teardown blueprint keeps what each competitor shows a new customer, dated.',
     },
     {
       kind: 'p',
       text: 'That second half matters most for software that sits close to your prospects’ own customers: email and SMS platforms, help desks with AI support, checkout and payments, and identity and onboarding tools. Buyers in those markets run a trial before they sign, so what each competitor’s trial shows them weighs on the deal as much as its launch page. Take the pipeline where your main competitor is in the deal. On $500m of it a year, 1 point of win rate is worth $5m. On $50m it is worth $500,000, and on $5m it is worth $50,000 (example pipelines).',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Competitive intelligence for product marketing, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what a new customer gets from each competitor, launch by launch:** [Obsession’s Trial teardown](/blueprints/trial-teardown), because an AI agent starts each competitor’s trial and keeps every email, limit and offer, dated.',
+        '**Best for running a CI programme and battlecards:** Klue, Crayon or Kompyte.',
+        '**Best for launch, pricing and release note pages:** Visualping, free for 5 pages.',
+        '**Best for why deals were won and lost:** win-loss interviews from Clozd or Klue.',
+        '**Best for 3 to 5 competitors:** a product marketer with a shared inbox and a trial at each, by hand.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-covers', text: 'What competitive intelligence for product marketing covers' },
@@ -333,6 +345,13 @@ export const post: BlogPost = {
       caption: 'Competitive intelligence options for product marketing, by where their facts come from. From each provider’s own pages, 11 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Trial teardown](/blueprints/trial-teardown), [Competitor tracking](/blueprints/competitor-tracking)',
+          'Keeps what each competitor you name shows new customers: trial emails, limits, upgrade prompts, signed-in prices, offers',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day each competitor is added\nEvery trial stops short of paying',
+          'What a new customer gets from each competitor, launch by launch, for as long as you follow it',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'A competitor’s launch shows up first in your lost deals', 'Markets that rarely change'],
         [
           'By hand: a PMM, a shared inbox and a trial at each competitor',
@@ -368,13 +387,6 @@ export const post: BlogPost = {
           'From $4 per 1,000 Lite searches\n$10 of free credit a month',
           'Its pages don’t describe keeping what companies send their customers',
           'Public pages and company data, in an agent',
-        ],
-        [
-          'Obsession (ours): [Trial teardown](/blueprints/trial-teardown), [Competitor tracking](/blueprints/competitor-tracking)',
-          'Keeps what each competitor you name shows new customers: trial emails, limits, upgrade prompts, signed-in prices, offers',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'History starts the day each competitor is added\nEvery trial stops short of paying',
-          'What a new customer gets from each competitor, launch by launch, for as long as you follow it',
         ],
       ],
     },

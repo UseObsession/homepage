@@ -37,13 +37,13 @@ export const post: BlogPost = {
   description:
     'The best SMS API compared: Twilio, Telnyx, Plivo, Vonage, Sinch, Bandwidth, Bird and AgentPhone on US price per text, carrier fees and 10DLC registration.',
   answer:
-    'The best SMS API depends on what you send: Telnyx and Bird list the lowest US prices per text, Twilio has the widest set of developer tools, and Plivo has a flat rate card. As listed on 24 November 2026, US texts cost $0.0035 to $0.0083 each before carrier fees. Obsession charges $0.015 a text with carrier fees included, on a number an agent owns beside an inbox and a browser, and files your US registration for you.',
+    'The best SMS API depends on what you send: Telnyx and Bird list the lowest US prices per text, Twilio has the widest developer tools and Plivo has a flat rate card, at $0.0035 to $0.0083 a text before carrier fees as listed on 24 November 2026. When an agent needs a number beside an inbox and a browser, Obsession charges $0.015 a text with carrier fees included and files your US registration for you, at $25 once per campaign and $17 a month.',
   primaryKeyword: 'best sms api',
   keywords: ['best sms api for developers', 'best sms api provider'],
   category: 'Talk to customers',
   order: 2,
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -68,7 +68,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An SMS API lets your software send text messages and receive replies. One call sends a text from a number you rent. A webhook, an address in your app, receives each incoming text. Developers choosing one compare the price per text, the monthly price of a number and the carrier fees. They also check how the provider handles registration, because US carriers require a business to register before it texts.',
+      text: 'An SMS API lets your software send text messages and receive replies. One call sends a text from a number you rent. A webhook, an address in your app, receives each incoming text. Developers choosing one compare the price per text, the monthly price of a number and the carrier fees. They also check how the provider handles registration, because US carriers require a business to register before it texts. Obsession gives an AI agent a number for texts beside its inbox and browser.',
     },
     {
       kind: 'p',
@@ -85,6 +85,18 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'Every provider is described from its own US pricing page as read on 24 November 2026, in US dollars. For what an AI agent needs from texting, such as reading a sign-in code, see [SMS for AI agents](/blog/sms-for-ai-agents), which owns that topic.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best SMS API, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that texts, emails and signs in under one identity:** [Obsession](/phone), because the number sits beside its inbox and browser, with carrier fees included at $0.015 a text.',
+        '**Best for the lowest price per text:** Bird or Telnyx, on their listed rates, with carrier fees on top.',
+        '**Best for texts beside calls and WhatsApp:** Twilio.',
+        '**Best for a flat rate card and a cheap number:** Plivo.',
+        '**Best for large volume through a sales team:** Bandwidth or Sinch, with a quote.',
+      ],
     },
 
     { kind: 'h2', id: 'checks', text: 'What to check before you choose' },
@@ -264,6 +276,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser)',
+          'A number an agent owns beside its inbox and browser, carrier fees included',
+          'Number $2 a month; texts $0.015 with carrier fees included; US registration $25 once then $17 a month; plans from Free',
+          'Dearer per text than a plain SMS API; registration is a separate fee',
+          'Agents that text, email and sign in as one identity',
+        ],
+        [
           'Twilio: [its US SMS page](' + TWILIO_SMS + ')',
           'The widest developer toolkit, every fee on one page',
           '$0.0083 a segment plus carrier fees of $0.0035 to $0.005; number $1.15 a month',
@@ -318,13 +337,6 @@ export const post: BlogPost = {
           'Numbers from $3 a month; texts from 2 cents a segment',
           'No inbox or browser listed',
           'An agent that needs a number only',
-        ],
-        [
-          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser)',
-          'A number an agent owns beside its inbox and browser, carrier fees included',
-          'Number $2 a month; texts $0.015 with carrier fees included; US registration $25 once then $17 a month; plans from Free',
-          'Dearer per text than a plain SMS API; registration is a separate fee',
-          'Agents that text, email and sign in as one identity',
         ],
       ],
     },

@@ -47,7 +47,7 @@ export const post: BlogPost = {
   description:
     'Abandoned cart email sequence for online stores: when to send each reminder, how many to send, what each says, and how to test your own as a customer.',
   answer:
-    'An abandoned cart email sequence is 2 or 3 reminders, sent 1 to 4 hours after the basket and again a day later, each with the item, price and a link back. Test it as a new customer at 4, 8, 12, 24 and 48 hours, because a flow can stop sending without an error. On Obsession the mystery shopping blueprint fills a basket at your store and your competitors’ every week, and keeps each reminder with the minute it arrived.',
+    'An abandoned cart email sequence is 2 or 3 reminders, sent 1 to 4 hours after the basket and again a day later, each with the item, price and a link back. Obsession’s mystery shopping blueprint tests it as a new customer, filling a basket at your store and your competitors’ every week and keeping each reminder with the minute it arrived. Read it at 4, 8, 12, 24 and 48 hours, because a flow can stop sending without an error.',
   primaryKeyword: 'abandoned cart email sequence',
   keywords: [
     'abandoned cart email sequence',
@@ -60,7 +60,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-11-14',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 11,
   order: 1,
   authors: [
@@ -87,7 +87,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An [abandoned cart email](/glossary/abandoned-cart-email) sequence is the 2 or 3 reminders an online store sends a shopper who left items in the basket or at checkout. Send the first 1 to 4 hours after the basket is left, with the item, its price and a link back to that basket. Send a second about a day later, and keep any discount code for the last.',
+      text: 'An [abandoned cart email](/glossary/abandoned-cart-email) sequence is the 2 or 3 reminders an online store sends a shopper who left items in the basket or at checkout. Send the first 1 to 4 hours after the basket is left, with the item, its price and a link back to that basket. Send a second about a day later, and keep any discount code for the last. Obsession’s [mystery shopping blueprint](/blueprints/mystery-shopper) tests the flow as a new customer, every week.',
     },
     {
       kind: 'p',

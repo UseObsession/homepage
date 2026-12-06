@@ -47,7 +47,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 8,
   order: 8,
   authors: [
@@ -78,6 +78,18 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'On Obsession that agent is a [persona](/personas), an AI agent with its own inbox, number and browser under one name. Watching one company’s email costs it about $0.52 a month, and a year of that costs less than one human mystery shop.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agent cost per month, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what customers get at many companies, month after month:** Obsession’s [personas](/personas) and [mystery shopping](/blueprints/mystery-shopper), because a persona is free while it waits and every event lands in one log.',
+        '**Best for in-store service, staff and the feel of a place:** a human mystery shopper such as T-ROC or Secret View, because a trained person judges tone and service in person.',
+        '**Best for 1 to 3 companies, once:** your own team by hand, because it knows the brand and its context.',
+        '**Best for a one-off web lookup:** ChatGPT’s cloud browser, because it completes one web task on request.',
+        '**Best for developers watching a few hundred companies:** agents you build from retail services, because you keep full control of each piece.',
+      ],
     },
 
     { kind: 'h2', id: 'one-month', text: 'What one persona costs a month' },
@@ -199,11 +211,11 @@ export const post: BlogPost = {
       caption: 'Ways to see what a company does to its customers, with prices from each provider’s own page, 24 Oct 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        ['Obsession (ours): [Personas](/personas), [Mystery shopping](/blueprints/mystery-shopper), [Competitor tracking](/blueprints/competitor-tracking)', 'A fleet of personas, free while they wait, every event in one log', 'Free, then $20, $99 or $499 a month; usage per piece', 'History starts the day a persona signs up\nStops before payment unless given your card', 'What customers get at many companies, for months'],
         ['Human mystery shopper: T-ROC, Secret View', 'Judges service, tone and the store in person', 'T-ROC: $50 to $200 a shop\nSecret View: €29.99 to €49.99 a shopper', 'One visit per fee', 'In-store and service quality'],
         ['Your own team: by hand', 'Knows the brand and its context', 'Your hours at your rate', 'Time for every check, every week', '1 to 3 companies, once'],
         ['AI browser agent: ChatGPT cloud browser', 'Completes one web task on request', 'Paid ChatGPT plans', 'No inbox or number described', 'One-off lookups'],
         ['Agents you build: retail services, one at a time', 'Every email and page for months, kept', 'About $2 a month each at retail', 'An inbox, a browser and a log from separate vendors', 'Developers watching a few hundred companies'],
-        ['Obsession (ours): [Personas](/personas), [Mystery shopping](/blueprints/mystery-shopper), [Competitor tracking](/blueprints/competitor-tracking)', 'A fleet of personas, free while they wait, every event in one log', 'Free, then $20, $99 or $499 a month; usage per piece', 'Stops before payment unless given your card', 'What customers get at many companies, for months'],
       ],
     },
     {

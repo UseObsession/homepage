@@ -38,12 +38,12 @@ export const post: BlogPost = {
   description:
     'SMS for AI agents: how an agent gets a number, US 10DLC and toll-free rules, consent and STOP, verification codes, and 5 SMS providers priced.',
   answer:
-    `An AI agent sends and receives texts through a phone number tied to an SMS API, which posts every incoming text to your code. In the US, business texting from a local number needs 10DLC registration, or toll-free verification for a toll-free number, and marketing texts need written consent. Providers such as Twilio, Telnyx and Plivo charge $0.004 to $0.0083 a text plus carrier fees, and Obsession charges $0.015 a text with carrier fees included.`,
+    `An AI agent sends and receives texts through a phone number tied to an SMS API, which posts every incoming text to your code. Obsession’s Phone piece gives an agent a number, texts and sign-up codes under one identity with its inbox and browser, at $0.015 a text with carrier fees included. Twilio, Telnyx and Plivo charge $0.004 to $0.0083 a text plus carrier fees, and US business texting needs 10DLC registration or toll-free verification.`,
   primaryKeyword: 'sms for ai agents',
   keywords: ['sms api for ai agents'],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 8,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -68,7 +68,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'SMS for AI agents means giving an agent a phone number it can text from and receive texts on. A booking agent confirms a table by text. A support agent answers the reply. A sign-up agent reads the 6-digit code a website texts it. An SMS API is the way software does this: one call sends a text, and a webhook, a web address in your app, receives each incoming one. The questions that decide the build are how the number is registered, what consent you hold, and what each text costs.',
+      text: 'SMS for AI agents means giving an agent a phone number it can text from and receive texts on. A booking agent confirms a table by text. A support agent answers the reply. A sign-up agent reads the 6-digit code a website texts it. An SMS API is the way software does this: one call sends a text, and a webhook, a web address in your app, receives each incoming one. The questions that decide the build are how the number is registered, what consent you hold, and what each text costs. Obsession’s [Phone piece](/phone) gives an agent a number that sends and receives texts and reads sign-up codes, beside its inbox and browser.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'SMS for AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for agents that sign up to websites and read the code themselves:** [Obsession’s Phone piece](/phone), because it pulls each code out of its text for the agent, beside an inbox and a browser, with carrier fees included.',
+        '**Best for developers who already run on Twilio:** Twilio, because it has the widest developer API for texts, calls and WhatsApp.',
+        '**Best for volume senders:** Telnyx, because it lists the lowest text price among the carriers compared.',
+        '**Best for a simple rate card:** Plivo, because it charges flat rates in and out on long codes, toll-free and short codes.',
+        '**Best for an agent that needs a number and little else:** AgentPhone, because it gives numbers, calls and texts through one webhook.',
+      ],
     },
 
     { kind: 'h2', id: 'how', text: 'How an AI agent gets a number to text from' },
@@ -148,6 +160,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser)',
+          'A number, an inbox and a browser under one identity, with each code pulled out of its text for the agent',
+          `Number $2 a month; texts $0.015 with carrier fees included; US registration $25 once then $17 a month; plans from Free`,
+          'Dearer per text than a plain SMS API; registration is a separate fee',
+          'Agents that sign up to websites and read the code themselves',
+        ],
+        [
           'Twilio: [its US SMS page](' + TWILIO_SMS + ')',
           'The widest developer API for texts, calls and WhatsApp, with an open source SDK on its conversational AI pages',
           'Number $1.15 a month; $0.0083 a segment, in or out, plus carrier fees of $0.0035 to $0.005; its 10DLC fees are in a help article',
@@ -174,13 +193,6 @@ export const post: BlogPost = {
           'Numbers from $3 a month, texts from 2 cents a segment, $5 free credit',
           'US and Canada numbers; other countries “coming soon”; its page shows no date',
           'Agents that need a number and little else',
-        ],
-        [
-          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser)',
-          'A number, an inbox and a browser under one identity, with each code pulled out of its text for the agent',
-          `Number $2 a month; texts $0.015 with carrier fees included; US registration $25 once then $17 a month; plans from Free`,
-          'Dearer per text than a plain SMS API; registration is a separate fee',
-          'Agents that sign up to websites and read the code themselves',
         ],
       ],
     },

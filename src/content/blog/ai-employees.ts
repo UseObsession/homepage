@@ -26,12 +26,12 @@ export const post: BlogPost = {
   description:
     'AI employees for business: the roles that work today, what one costs a month against a hire, and how to hire your first AI employee in five steps.',
   answer:
-    'AI employees for business are AI agents given a job, their own inbox and phone number, logins to your tools, a schedule and a person who checks their work. Roles that work today are following up leads, answering a support inbox, reminding and booking appointments, chasing documents and researching accounts. At list rates one agent’s month of email, calls, texts and browsing comes to about $9.',
+    'AI employees for business are AI agents given a job, their own inbox and phone number, logins to your tools, a schedule and a person who checks their work. On Obsession, a persona gives one agent that inbox, number and browser under one identity, and ready blueprints run roles such as following up leads, chasing documents and answering a support inbox. At list rates one agent’s month of email, calls, texts and browsing comes to about $9.',
   primaryKeyword: 'ai employees for business',
-  keywords: ['hire ai employees', 'hire your first ai employee', 'how to hire an ai employee', 'ai employee for sales', 'ai employee for marketing'],
+  keywords: ['what is an ai employee', 'ai employee', 'hire ai employees', 'hire your first ai employee', 'how to hire an ai employee', 'ai employee for sales', 'ai employee for marketing'],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 10,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -57,10 +57,11 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI employee is an AI agent that holds a role in your business, such as following up leads or answering the support inbox. It has its own email address and phone number, logins to the tools it works in, a schedule and a person who checks its work. A month of one agent’s work costs about $9 at list rates, against about $3,730 in wages for a median customer service hire.',
+      text: 'An AI employee is an AI agent that holds a role in your business, such as following up leads or answering the support inbox. It has its own email address and phone number, logins to the tools it works in, a schedule and a person who checks its work. A month of one agent’s work costs about $9 at list rates, against about $3,730 in wages for a median customer service hire. Obsession gives each agent its own inbox, phone number and browser under one persona, with ready blueprints for the roles.',
     },
 
-    { kind: 'h2', id: 'what', text: 'What an AI employee is' },
+
+    { kind: 'h2', id: 'what', text: 'What is an AI employee?' },
     {
       kind: 'p',
       text: 'Vendors use “AI employee” for anything from a chat assistant to a team of agents, and no standard defines it. Five parts make an agent an employee. An agent missing one is an assistant that helps a person.',
@@ -80,6 +81,17 @@ export const post: BlogPost = {
       text: 'ChatGPT or Claude in a chat window has none of these. It answers when you type and stops when you close the tab. An AI employee keeps going between your messages, which is the difference between getting a draft and getting the work done.',
     },
 
+    { kind: 'h2', id: 'picks', text: 'AI employees for business, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for roles that deal with customers and other companies directly:** [Obsession’s blueprints](/blueprints#ai-employees), because each agent has its own phone number, inbox and browser, with ready jobs for follow-up, inboxes and chasing.',
+        '**Best for roles that need trust and judgement:** a person hired, because judgement, relationships and anything unwritten stay with a person.',
+        '**Best for staff who want an assistant in their tools:** Lindy, because it works in Slack, over iMessage and on your inboxes.',
+        '**Best for solo owners wanting a ready team:** Marblism, because it comes with seven named AI employees.',
+        '**Best for larger companies replacing headcount:** Relevance AI, because it offers calling and meeting agents and unlimited agents.',
+      ],
+    },
     { kind: 'h2', id: 'roles', text: 'Roles that work today' },
     {
       kind: 'p',
@@ -221,12 +233,12 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       compare: true,
       rows: [
+        ['Obsession (ours): the pieces and blueprints', 'Each agent gets its own phone number, inbox and browser; ready blueprints for follow-up, inboxes and chasing', 'Free, then $20, $99 or $499 a month; usage per piece', 'Runs the jobs you give it; people keep judgement calls', 'One agent or one per location, with no code'],
         ['A person hired', 'Judgement, relationships and anything unwritten', 'Median $44,770 a year for customer service (BLS)', 'Works set hours and costs benefits and management time', 'Roles that need trust'],
         ['Lindy: a teammate across your tools', 'Works in Slack, over iMessage and on your inboxes, with 40+ skills and scheduled routines', 'Free with $50 credits for 7 days\nTeam from $29.99 per user a month', 'Phone calls aren’t listed on its pricing page', 'Staff who want an assistant in their tools'],
         ['Marblism: seven named AI employees', 'A receptionist, lead generation, executive assistant and others', '$24 a month billed yearly, $44 monthly', 'A fixed team, with 50 hours of work a month', 'Solo owners wanting a ready team'],
         ['Taskade: AI agents with roles and tools', 'Agents with their own role, tools and knowledge, in a workspace', 'Free\nStarter $6, Pro $10, Business $25 a month billed yearly', 'Its pricing page lists plans, users and AI credits, with no phone numbers', 'Teams organising work with agents'],
         ['Relevance AI: an AI workforce', 'Calling and meeting agents, evaluations and unlimited agents', 'Enterprise, by talking to sales', 'No public price', 'Larger companies replacing headcount'],
-        ['Obsession (ours): the pieces and blueprints', 'Each agent gets its own phone number, inbox and browser; ready blueprints for follow-up, inboxes and chasing', 'Free, then $20, $99 or $499 a month; usage per piece', 'Runs the jobs you give it; people keep judgement calls', 'One agent or one per location, with no code'],
       ],
     },
     {
@@ -345,6 +357,7 @@ export const post: BlogPost = {
   ],
 
   related: [
+    'team-of-ai-agents',
     '/super-agents',
     '/use-cases/ai-agents-for-enterprise', '/use-cases/ai-agents-for-sales-teams', 
     '/no-code',

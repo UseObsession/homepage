@@ -24,7 +24,7 @@ export const post: BlogPost = {
   description:
     'Do AI agents make money? Not alone. Three ways to make money with AI agents, with what customers pay today, running costs at list rates and the risks.',
   answer:
-    'AI agents don’t make money on their own; a business makes money when it sells a job that agents do. There are three models: run a service whose work agents do, set up and run agents for businesses under your own brand, or build a product where each user gets an agent. Each starts from a job people already pay for.',
+    'AI agents don’t make money on their own; a business makes money when it sells a job that agents do. Obsession gives each agent its own phone number, inbox and browser under one identity, behind all three models: run a service whose work agents do, set up and run agents for businesses under your own brand, or build a product where each user gets an agent. Each starts from a job people already pay for.',
   primaryKeyword: 'how to make money with ai agents',
   keywords: [
     'how to make money selling ai agents',
@@ -34,7 +34,7 @@ export const post: BlogPost = {
   ],
   category: 'Build agent products',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -57,8 +57,29 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'The fair answer to “do AI agents make money” is no, not by themselves. An agent is a worker. A business makes money when someone pays it for a job the agent does, and the margin is the price of the job less what the agent costs to run. So how to make money with AI agents is a question about which job to sell and to whom. The three models run from doing the job yourself to building a product your users run. Each has an invented business, what customers pay today for the same job and the running cost at list rates. You do the sum for your own prices.',
+      text: 'The fair answer to “do AI agents make money” is no, not by themselves. An agent is a worker. A business makes money when someone pays it for a job the agent does, and the margin is the price of the job less what the agent costs to run. So how to make money with AI agents is a question about which job to sell and to whom. The three models run from doing the job yourself to building a product your users run. Each has an invented business, what customers pay today for the same job and the running cost at list rates. You do the sum for your own prices. Obsession supplies the phone number, inbox and browser each agent works with in all three.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'How to make money with AI agents, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for giving any of the three models agents of their own, without code:** Obsession’s [personas](/personas), because each agent has a phone number, an inbox and a browser under one identity.',
+
+        '**Best for anyone with one trade to serve:** running a service, because the customer buys a result and never handles an agent.',
+
+        '**Best for agencies and freelancers:** running agents under your brand, a retainer repeated across clients.',
+
+        '**Best for developers and technical founders:** building a product, because one build serves every user.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'what-agents-do', text: 'What an agent has to do before it can earn anything' },
     {
@@ -156,9 +177,6 @@ export const post: BlogPost = {
       caption: 'The three models, with Obsession’s own list rates; customer prices as listed on 23 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
-        ['Run a service', 'The customer buys a result and never handles an agent', 'You set it; Brightside’s practice costs $22.65 a month to run', 'You promise the result', 'Anyone with one trade to serve'],
-        ['Run agents under your brand', 'A retainer repeated across clients', 'You set it; $58.07 a month a business in the example', 'You are the vendor', 'Agencies and freelancers'],
-        ['Build a product', 'One build serves every user', 'You set it; $4.08 to $21.08 a user in the example', 'Needs developer time', 'Developers and technical founders'],
         [
           'Obsession (ours): numbers, inboxes, browsers and blueprints behind all three',
           'Each agent has its own phone number, inbox and browser under one identity',
@@ -166,6 +184,9 @@ export const post: BlogPost = {
           'It runs the work; you choose the job and the customer',
           'Teams that want all three without code',
         ],
+        ['Run a service', 'The customer buys a result and never handles an agent', 'You set it; Brightside’s practice costs $22.65 a month to run', 'You promise the result', 'Anyone with one trade to serve'],
+        ['Run agents under your brand', 'A retainer repeated across clients', 'You set it; $58.07 a month a business in the example', 'You are the vendor', 'Agencies and freelancers'],
+        ['Build a product', 'One build serves every user', 'You set it; $4.08 to $21.08 a user in the example', 'Needs developer time', 'Developers and technical founders'],
       ],
     },
 

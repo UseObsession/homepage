@@ -43,7 +43,7 @@ export const post: BlogPost = {
   description:
     'What to build with AI agents that sign up, wait and act: 10 production builds, the pieces each one uses, the events it returns and where they land.',
   answer:
-    'Developers can build 10 kinds of production system with AI agents that need an inbox, a phone number and a browser of their own, from sign-up and login code tests on every deploy to competitor feeds, prospect facts in Clay and AI disclosure checks. Each one makes its agent an inbox, a number or a browser in one call, then gets events such as email.received and page.visited at a webhook, the address its code listens on. Obsession is the toolkit for AI agents that gives every piece through one API and one bill.',
+    'Developers can build 10 kinds of production system with AI agents that need an inbox, a phone number and a browser of their own, from sign-up and login code tests on every deploy to competitor feeds and prospect facts in Clay. Obsession is the toolkit for AI agents that gives every piece through one API and one bill, so each build makes its agent an inbox, a number or a browser in one call. Events such as email.received and page.visited arrive at a webhook, the address its code listens on.',
   primaryKeyword: 'what to build with ai agents',
   keywords: [
     'what to build with ai agents',
@@ -56,7 +56,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 10,
   order: 20,
   authors: [
@@ -88,11 +88,23 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Engineers and technical founders who want agents to sign up, wait and act on what companies send need an agent that lasts. [AI agents as customers](/blog/ai-customers) explains the idea, [long-running AI agents](/blog/long-running-ai-agents) covers the engineering behind them, and [the developer guide](/blog/ai-customers-for-developers) prices the parts.',
+      text: 'Engineers and technical founders who want agents to sign up, wait and act on what companies send need an agent that lasts. [AI agents as customers](/blog/ai-customers) explains the idea, [long-running AI agents](/blog/long-running-ai-agents) covers the engineering behind them, and [the developer guide](/blog/ai-customers-for-developers) prices the parts. Obsession gives an agent that inbox, number and browser in one call.',
     },
     {
       kind: 'p',
       text: 'Each build has 4 decisions a team makes before writing code: what fires it, which pieces it uses, what comes back and where the results land.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'What to build with AI customers, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for builds that need an inbox, a number and a browser under one identity for weeks:** [Obsession](/personas), because every piece sits on one key and one bill, and the persona waits free.',
+        '**Best for sign-up and login tests in CI on your own product:** Mailosaur, because it gives inboxes for automated end to end tests.',
+        '**Best for uptime and key paths on your own site:** Checkly, because it runs Playwright browser checks and API checks as code.',
+        '**Best for browsing competitors’ campaigns:** Panoramata, because it holds emails and ads from over 20,000 brands.',
+        '**Best for a handful of companies:** a spare inbox, a phone and a script by hand, because it works on any company today.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-gives', text: 'What an agent needs to act as a customer' },
@@ -282,6 +294,13 @@ export const post: BlogPost = {
       caption: 'Ways to build the 10. Prices from each provider’s own pages, 24 October 2026, in US dollars, billed as each page states',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser), [Sandbox](/sandbox) and [Personas](/personas)',
+          'Every piece on one key, webhook and bill\nPersonas that wait free for weeks',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless given your own card',
+          'Builds that need several pieces under one identity, for weeks',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Customers find each gap first', 'Builds nobody depends on'],
         ['By hand: a spare inbox, a phone and a script', 'Any company, today', 'Your hours', 'Hours grow with each company and check', 'A handful of companies'],
         [
@@ -311,13 +330,6 @@ export const post: BlogPost = {
           'AgentMail: $20 a month, 10 inboxes\nTwilio: $1.15 a month per US number\nBrowserbase: $20 a month, 100 hours',
           'Waiting, programs and evidence are yours',
           'Teams building their own system',
-        ],
-        [
-          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser), [Sandbox](/sandbox) and [Personas](/personas)',
-          'Every piece on one key, webhook and bill\nPersonas that wait free for weeks',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your own card',
-          'Builds that need several pieces under one identity, for weeks',
         ],
       ],
     },

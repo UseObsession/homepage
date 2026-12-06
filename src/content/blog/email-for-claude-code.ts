@@ -34,12 +34,12 @@ export const post: BlogPost = {
   description:
     'Email for Claude Code: give it its own inbox with claude mcp add obsession, then read, triage and reply to every email, each one kept in your event log.',
   answer:
-    'To give Claude Code email, connect an MCP server that holds an inbox. Run claude mcp add obsession, and Claude Code can create an address of its own, send from it and read every email that arrives, each one kept in your event log between sessions. To work in your own Gmail or Outlook instead, connect Anthropic’s Gmail or Microsoft 365 connector on claude.ai.',
+    'To give Claude Code email, connect an MCP server that holds an inbox. Obsession’s email piece gives Claude Code an address of its own over MCP, so it can send from it and read every email that arrives, each one kept in your event log between sessions; to work in your own Gmail or Outlook instead, connect Anthropic’s Gmail or Microsoft 365 connector on claude.ai.',
   primaryKeyword: 'email for claude code',
   keywords: ['email skill claude code', 'email triage claude code'],
   category: 'Build agent products',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 10,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -64,8 +64,31 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Developers can give Claude Code email in two ways: an inbox of its own, or a connection to their own Gmail or Outlook. An inbox of its own suits an agent you are building, a shared support address or the sign-up tests in your app, and one command adds it, claude mcp add obsession. Both routes run on [MCP](/glossary/model-context-protocol), the Model Context Protocol, which is how Claude Code calls tools outside your code.',
+      text: 'Developers can give Claude Code email in two ways: an inbox of its own, or a connection to their own Gmail or Outlook. An inbox of its own suits an agent you are building, a shared support address or the sign-up tests in your app, and Obsession adds one with a single command, claude mcp add obsession. Both routes run on [MCP](/glossary/model-context-protocol), the Model Context Protocol, which is how Claude Code calls tools outside your code.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'Email for Claude Code, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for an agent or a test that needs its own address:** Obsession’s [email](/email) piece and [inbox agent](/blueprints/inbox-agent) blueprint over MCP, because it adds an inbox in one call, plus a number and a browser on the same key.',
+
+        '**Best for questions about mail you already receive:** Anthropic’s Gmail connector, which searches and reads your Gmail with citations.',
+
+        '**Best for teams that work in Outlook:** Anthropic’s Microsoft 365 connector, which sends and drafts with write actions on.',
+
+        '**Best for drafting in Gmail under Google’s sign-in:** Google’s Gmail MCP server, free in Developer Preview, with no send tool.',
+
+        '**Best for developers who want to own the code:** open source Gmail, Outlook or IMAP servers you host.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'how-it-works', text: 'How Claude Code reaches email' },
     {
@@ -187,18 +210,18 @@ export const post: BlogPost = {
       caption: 'Ways to give Claude Code email, from each provider’s own pages, as listed on 23 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Email](/email), [Personas](/personas) and the [Inbox agent blueprint](/blueprints/inbox-agent), over MCP',
+          'An inbox of its own in one call, plus a number and a browser on the same key\nEvery email in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'One specialist can go deeper on a single piece\nStops before payment unless given your card',
+          'Agents and tests that need their own address',
+        ],
         ['Anthropic’s Gmail connector', 'Searches and reads your Gmail, with citations', 'Included with Claude; Team and Enterprise owners enable it', 'Your own mailbox; its pages differ on sending', 'Questions about mail you already receive'],
         ['Anthropic’s Microsoft 365 connector', 'Searches Outlook; sends and drafts with write actions on', 'Included in every Claude plan', 'Your own account; drafts carry no attachments', 'Teams that work in Outlook'],
         ['Google’s Gmail MCP server', 'Google’s own server: threads, labels and drafts', 'Free, in Developer Preview', 'No send tool; you send the drafts', 'Drafting in Gmail under Google’s sign-in'],
         ['Open source servers: Gmail, Outlook, IMAP', 'Full control of a mailbox, on your own machine', 'Free; you host them', 'You set up the sign-in for one person’s mailbox', 'Developers who want to own the code'],
         ['A triage skill: SKILL.md', 'Your rules, loaded only when a task needs them', 'Free', 'Holds rules; reads mail through a tool', 'The same buckets and tone on every run'],
-        [
-          'Obsession (ours): [Email](/email), [Personas](/personas) and the [Inbox agent blueprint](/blueprints/inbox-agent), over MCP',
-          'An inbox of its own in one call, plus a number and a browser on the same key\nEvery email in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Agents and tests that need their own address',
-        ],
       ],
     },
 
@@ -281,5 +304,6 @@ export const post: BlogPost = {
     { title: 'Configure the Gmail MCP server', publisher: 'Google for Developers', url: GOOGLE_GMAIL_MCP },
   ],
 
-  related: ['/email', '/personas', '/developers', 'recipe:inbox-agent', 'mcp-server-email', 'langchain-email-agent', 'ai-agent-tools-vs-mcp', '/use-cases/otp-testing'],
+  related: [
+    'claude-agent-sdk-tools','/email', '/personas', '/developers', 'recipe:inbox-agent', 'mcp-server-email', 'langchain-email-agent', 'ai-agent-tools-vs-mcp', '/use-cases/otp-testing'],
 }

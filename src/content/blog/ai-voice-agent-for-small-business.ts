@@ -35,7 +35,7 @@ export const post: BlogPost = {
   description:
     'An AI voice agent for small business answers calls, books jobs and texts after the call. Setup steps, the number it needs, US texting rules and costs.',
   answer:
-    'An AI voice agent for small business answers your phone at any hour, books jobs into your calendar, quotes from your price list and passes urgent calls to a person. It needs a phone number to answer on and, to text customers in the US afterwards, a texting registration filed before the first text. On 22 November 2026, voice-agent builders listed $0.07 to $0.31 a minute, AI answering services started at $79 a month, and live receptionists at $250 a month for 50 minutes.',
+    'An AI voice agent for small business answers your phone at any hour, books jobs into your calendar, quotes from your price list and passes urgent calls to a person. Obsession’s Phone piece gives that agent a US or UK number for calls and texts at $2 a month, and its Voice agent check blueprint calls the line every morning to confirm it books and quotes correctly. On 22 November 2026, voice-agent builders listed $0.07 to $0.31 a minute and AI answering services started at $79 a month.',
   primaryKeyword: 'ai voice agent for small business',
   keywords: [
     'ai voice agent pricing',
@@ -45,7 +45,7 @@ export const post: BlogPost = {
   ],
   category: 'Talk to customers',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -71,7 +71,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI [voice agent](/glossary/voice-agent) for small business answers your phone line in a natural voice and does what a front desk does on a call. It books the job, quotes from your price list, answers questions about hours and service areas, takes a message or puts the call through to you. Plumbers, salons, dental and vet practices, law firms, garages and property managers use them. They run from an owner with one van to a group with a dozen locations. Most start with the calls that go to voicemail today: after hours, weekends and the times the line is busy.',
+      text: 'An AI [voice agent](/glossary/voice-agent) for small business answers your phone line in a natural voice and does what a front desk does on a call. It books the job, quotes from your price list, answers questions about hours and service areas, takes a message or puts the call through to you. Obsession gives the agent its own [phone number](/phone) for calls and texts, with a ready blueprint that checks it every morning. Plumbers, salons, dental and vet practices, law firms, garages and property managers use them. They run from an owner with one van to a group with a dozen locations. Most start with the calls that go to voicemail today: after hours, weekends and the times the line is busy.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI voice agents for small business, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for texts, emails and callbacks after the call, checked every morning:** [Obsession’s Phone](/phone) beside your voice agent, with the [Voice agent check](/blueprints/voice-agent-check) blueprint, because its number takes calls and texts under one identity and keeps every call, text and email in one event log.',
+        '**Best for one location answering this week:** Goodcall, because it includes a local number or forwards yours.',
+        '**Best for a person ready behind the AI:** Smith.ai, because its AI can put a call through to a live receptionist.',
+        '**Best for an agent built to your rules:** Retell AI or Vapi, because you pick the model and voice and pay by the minute.',
+        '**Best for fewer than 5 calls a day:** voicemail and your own phone, because each call is returned within the hour.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-does', text: 'What an AI voice agent does on a call' },
@@ -210,13 +222,6 @@ export const post: BlogPost = {
       caption: 'Ways to answer a local business’s calls, from each provider’s own pages, as listed on 22 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
-        ['Voicemail', 'Costs nothing and takes every message', 'Free', 'A caller who wanted a booking may ring the next business', 'Owners who return every call within the hour'],
-        ['A receptionist on staff', 'Knows your customers, jobs and walk-ins', '$38,010 a year, US median pay', 'Office hours, one call at a time', 'Busy front desks'],
-        ['Ruby', 'Live receptionists around the clock, with bilingual support', '$250 a month for 50 minutes\n$1,725 for 500 minutes', 'Priced by the minute', 'Calls where a person matters most'],
-        ['Smith.ai AI Receptionist', 'AI answering 24/7, lead qualification and transfer to a live North America-based receptionist', 'Free for 25 calls\n$150 to $500 a month for 75 to 300 calls', 'Billed per call; quoted past 1,000 calls', 'Firms that want a person on standby'],
-        ['Goodcall', 'An AI agent with a local number included, or your number forwarded', '$79, $129 or $299 a month\nAbout 150 to 3,000 calls', 'Billed per unique caller', 'Owner-run shops and multi-site groups'],
-        ['Retell AI', 'Build your own agent, pick the model and voice; 20 calls at once included', '$0.07 to $0.31 a minute\n$2 a month a number\n$10 free credit', 'You build and test the agent, or pay someone to', 'A developer or agency building to your rules'],
-        ['Vapi', 'Bring any speech, model and voice provider; Vapi’s own telephony is free, carrier fees are extra', '$0.05 a minute plus providers\n$5 free credit', '4 calls at once on pay as you go; you build the agent', 'Developers building agents for many businesses'],
         [
           'Obsession (ours): [Phone](/phone), [Voice agent check](/blueprints/voice-agent-check)',
           'Its own number for calls and texts, an inbox and a browser under one identity; every call, text and email in one event log',
@@ -224,6 +229,13 @@ export const post: BlogPost = {
           'Your voice agent speaks, or one connects through us; US texting registration is extra',
           'Agents that call, text and email from one identity, checked every morning',
         ],
+        ['Voicemail', 'Costs nothing and takes every message', 'Free', 'A caller who wanted a booking may ring the next business', 'Owners who return every call within the hour'],
+        ['A receptionist on staff', 'Knows your customers, jobs and walk-ins', '$38,010 a year, US median pay', 'Office hours, one call at a time', 'Busy front desks'],
+        ['Ruby', 'Live receptionists around the clock, with bilingual support', '$250 a month for 50 minutes\n$1,725 for 500 minutes', 'Priced by the minute', 'Calls where a person matters most'],
+        ['Smith.ai AI Receptionist', 'AI answering 24/7, lead qualification and transfer to a live North America-based receptionist', 'Free for 25 calls\n$150 to $500 a month for 75 to 300 calls', 'Billed per call; quoted past 1,000 calls', 'Firms that want a person on standby'],
+        ['Goodcall', 'An AI agent with a local number included, or your number forwarded', '$79, $129 or $299 a month\nAbout 150 to 3,000 calls', 'Billed per unique caller', 'Owner-run shops and multi-site groups'],
+        ['Retell AI', 'Build your own agent, pick the model and voice; 20 calls at once included', '$0.07 to $0.31 a minute\n$2 a month a number\n$10 free credit', 'You build and test the agent, or pay someone to', 'A developer or agency building to your rules'],
+        ['Vapi', 'Bring any speech, model and voice provider; Vapi’s own telephony is free, carrier fees are extra', '$0.05 a minute plus providers\n$5 free credit', '4 calls at once on pay as you go; you build the agent', 'Developers building agents for many businesses'],
       ],
     },
 
@@ -346,5 +358,6 @@ export const post: BlogPost = {
     { title: 'Receptionists: Occupational Outlook Handbook', publisher: 'U.S. Bureau of Labor Statistics', url: BLS, date: '2026-10-29' },
   ],
 
-  related: ['/use-cases/ai-receptionist', '/blueprints/answer-every-customer', 'recipe:voice-agent-check', 'ai-voice-agent-testing', 'can-ai-make-phone-calls', '10dlc-registration', 'recipe:missed-call-text-back', 'recipe:appointment-reminders'],
+  related: [
+    'ai-receptionist-cost','/use-cases/ai-receptionist', '/blueprints/answer-every-customer', 'recipe:voice-agent-check', 'ai-voice-agent-testing', 'can-ai-make-phone-calls', '10dlc-registration', 'recipe:missed-call-text-back', 'recipe:appointment-reminders'],
 }

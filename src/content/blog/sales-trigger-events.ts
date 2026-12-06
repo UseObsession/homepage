@@ -47,7 +47,7 @@ export const post: BlogPost = {
   description:
     'Sales trigger events examples for ABM teams: funding and new leaders, plus a target account’s new offers, prices and emails, each with its proof and play.',
   answer:
-    'Sales trigger events examples include funding rounds, new leaders and hiring pushes, and changes in what a target account sends its own customers, such as a new offer or a price change. Each one gives ABM and demand gen teams a dated reason to move the account up a tier, change its ads and brief its sales rep. On Obsession the account watch blueprint keeps an AI agent signed up as a customer at each target account and dates every new offer, price and email it receives.',
+    'Sales trigger events examples include funding rounds, new leaders and hiring pushes, and changes in what a target account sends its own customers, such as a new offer or a price change. Each gives ABM and demand gen teams a dated reason to move an account up a tier, and Obsession’s account watch blueprint keeps an AI agent signed up as a customer at each target account to date every new offer, price and email it receives.',
   primaryKeyword: 'sales trigger events examples',
   keywords: [
     'sales trigger events',
@@ -59,7 +59,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 16,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -85,11 +85,23 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Sales trigger events examples include funding rounds, new leaders and hiring pushes, and changes in what a target account sends its own customers, such as a new offer or a price change. Most account based marketing (ABM) teams already track the first group, which shows on the public web. The second group, which also covers a new onboarding email or emails from a new email platform, shows only to someone signed up as the account’s customer. It matters most to vendors whose product touches those customers: email and SMS, loyalty and reviews, checkout and payments, help desk and AI support, messaging, and identity and onboarding.',
+      text: 'Sales trigger events examples include funding rounds, new leaders and hiring pushes, and changes in what a target account sends its own customers, such as a new offer or a price change. Most account based marketing (ABM) teams already track the first group, which shows on the public web. The second group, which also covers a new onboarding email or emails from a new email platform, shows only to someone signed up as the account’s customer. It matters most to vendors whose product touches those customers: email and SMS, loyalty and reviews, checkout and payments, help desk and AI support, messaging, and identity and onboarding. Obsession’s Account watch blueprint dates the second kind at each target account.',
     },
     {
       kind: 'p',
       text: 'A trigger is worth the pipeline it opens. Take a play that turns triggers into 10 extra opportunities a quarter (example inputs). At a $100,000 average deal it adds $1m of pipeline, at $25,000 it adds $250,000, and at $5,000 it adds $50,000. Each trigger marks work that has already started at the account, so the chance to help shrinks with every week it waits in a queue.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Sales trigger events, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for triggers in what an account sends its customers:** Obsession’s [Account watch](/blueprints/account-watch), because it dates every new offer, price and email for as long as you follow the account.',
+        '**Best for funding triggers and forecasts:** Crunchbase, because it covers funding rounds, leadership hires and product launches.',
+        '**Best for job changes and warm ways in:** UserGems, because it offers 30+ native signals, including job changes and hiring.',
+        '**Best for accounts reading about your category:** Bombora, because it tracks research activity across 25,300+ topics.',
+        '**Best for a Tier 1 list of 20 to 50:** an inbox and phone number per account, by hand, because you see what a customer sees.',
+      ],
     },
 
     { kind: 'h2', id: 'what-they-are', text: 'What sales trigger events are' },
@@ -365,6 +377,13 @@ export const post: BlogPost = {
       caption: 'Sales trigger event tools, by where their triggers come from. From each provider’s own pages, 11 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Account watch](/blueprints/account-watch), [Prospect intelligence](/blueprints/prospect-intelligence), [Price watch](/blueprints/price-watch)',
+          'What each target account sends a customer, each dated: offers, prices, emails, texts, support answers, the email platform',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'Triggers in what an account sends its customers, for as long as you follow it',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'A change reaches you when the account mentions it', 'Accounts that rarely change'],
         [
           'By hand: an inbox and phone number per account',
@@ -407,13 +426,6 @@ export const post: BlogPost = {
           '[Search from $4 per 1,000 requests](' + EXA_PRICING + ')\nMonitors $2 per 1,000 requests\n$10 free credit a month',
           'The public web and partners such as Crunchbase, ZoomInfo and Similarweb',
           'Public triggers across a whole target list',
-        ],
-        [
-          'Obsession (ours): [Account watch](/blueprints/account-watch), [Prospect intelligence](/blueprints/prospect-intelligence), [Price watch](/blueprints/price-watch)',
-          'What each target account sends a customer, each dated: offers, prices, emails, texts, support answers, the email platform',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'History starts the day a persona signs up\nStops before payment unless given your card',
-          'Triggers in what an account sends its customers, for as long as you follow it',
         ],
       ],
     },

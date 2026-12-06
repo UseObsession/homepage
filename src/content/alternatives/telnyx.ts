@@ -34,7 +34,7 @@ export const ref: ReferencePage = {
     path: '/alternatives/telnyx',
     title: 'Telnyx alternatives (2026): numbers, SMS and voice AI',
     description: `Telnyx alternatives for numbers, texts, calls and voice AI, each priced from its own page, with Obsession’s number at ${prices.number.amount} a month for AI agents.`,
-    answer: `The main Telnyx alternatives are Twilio, Vonage, SignalWire, Plivo, Bandwidth, Sinch and Bird, and AgentPhone for a number built for an AI agent. Each is priced from its own page, checked 23 November 2026. For an agent that also needs an inbox, a browser and a sandbox, Obsession puts them under one persona with one event log and one bill, with a number at ${prices.number.amount} a month.`,
+    answer: `The main Telnyx alternatives are Twilio, Vonage, SignalWire, Plivo, Bandwidth, Sinch and Bird, and AgentPhone for a number built for an AI agent. For an agent that also needs an inbox, a browser and a sandbox, Obsession puts them under one persona with one event log and one bill, with a number at ${prices.number.amount} a month. Each is priced from its own page, checked 23 November 2026.`,
     ogImage: '/og/alternatives-telnyx.png',
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -106,6 +106,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Phone, Email, Messaging, Browser, Sandbox, Personas',
+          'A number with an inbox, WhatsApp, iMessage, a browser and a sandbox under one identity',
+          `Number ${prices.number.amount} a month\nTexts ${prices.sms.amount}, carrier fees included\nCalls ${prices.voice.amount} a minute\n${PLANS}`,
+          'Calls run through the voice agent you bring or connect',
+          'Agents that text, call, email and browse',
+        ],
+        [
           'Telnyx (the baseline)',
           'A Voice API, a built-in Voice AI Agent, texts, numbers and WhatsApp messages and calls on one number',
           'Texts from $0.004\nNumber $1.00 a month\nVoice AI Agent $0.05 a minute\nWhatsApp from $0.004 plus Meta’s fee',
@@ -167,13 +174,6 @@ export const ref: ReferencePage = {
           'Number from $3 a month\nCalls from 13 cents a minute\nTexts from 2 cents\n$5 free credit',
           'US and Canadian numbers; WhatsApp not mentioned',
           'An agent that needs only a number',
-        ],
-        [
-          'Obsession (ours): Phone, Email, Messaging, Browser, Sandbox, Personas',
-          'A number with an inbox, WhatsApp, iMessage, a browser and a sandbox under one identity',
-          `Number ${prices.number.amount} a month\nTexts ${prices.sms.amount}, carrier fees included\nCalls ${prices.voice.amount} a minute\n${PLANS}`,
-          'Calls run through the voice agent you bring or connect',
-          'Agents that text, call, email and browse',
         ],
       ],
     },

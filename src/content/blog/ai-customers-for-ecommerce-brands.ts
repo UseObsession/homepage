@@ -68,7 +68,7 @@ export const post: BlogPost = {
   description:
     'AI agents for ecommerce that shop as customers: what a store and its competitors send new customers, and what a silent flow costs before Black Friday.',
   answer:
-    'Ecommerce brands use AI agents for ecommerce that shop as customers because much of their revenue runs through automated emails, texts, codes and reminders that can stop working without raising an error, and a customer sees the failure first. An agent that is a real customer of the store and its competitors, and asks AI assistants what shoppers ask, keeps each email, text and answer it receives, dated, every week and after every change. Obsession’s Mystery shopping blueprint does it with a persona, an AI agent with its own inbox, number and browser, and every email, code and reminder lands dated in one event log.',
+    'Ecommerce brands use AI agents for ecommerce that shop as customers because automated emails, texts, codes and reminders can stop working without an error, and a customer sees the failure first. Obsession’s Mystery shopping blueprint gives each agent its own inbox, number and browser and keeps every email, code and reminder dated in one event log, at your store and your competitors’.',
   primaryKeyword: 'ai agents for ecommerce',
   keywords: [
     'ai agents for ecommerce business',
@@ -81,7 +81,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 12,
   authors: [
@@ -109,7 +109,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Founders, heads of ecommerce, and growth and CRM leads at Shopify and direct to consumer brands can send AI agents as customers to see their store as its customers do, from the sign up to what AI assistants say about it.',
+      text: 'Founders, heads of ecommerce, and growth and CRM leads at Shopify and direct to consumer brands can send AI agents as customers to see their store as its customers do, from the sign up to what AI assistants say about it. Obsession’s Mystery shopping blueprint runs that for a store and its competitors.',
     },
     {
       kind: 'p',
@@ -124,6 +124,18 @@ export const post: BlogPost = {
       text: 'Black Friday is on Friday 27 November 2026. Adobe forecasts [$12.9 billion of US online spending that day](' +
         ADOBE_2026 +
         '), about 2.9 times the daily average of its $275.1 billion forecast for 1 November to 31 December. For a store whose sales follow the market, a broken step costs about 3 times as much on Black Friday as on an average day of the season.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Shopify store monitoring, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what a new customer gets after sign up, click and checkout:** [Obsession’s Mystery shopping](/blueprints/mystery-shopper), because it keeps every email, code and price dated, at your store and your competitors’.',
+        '**Best for alerts at any hour when a page or the cart fails:** Checkly or Pingdom, because they alert when a page or scripted path fails.',
+        '**Best for checkout tests without a developer:** Checkout Doctor, because it tests checkout, discounts and shipping on a schedule.',
+        '**Best for competitor research across channels:** Panoramata, because it tracks competitors’ emails, ads and pages with history.',
+        '**Best for a store that rarely changes:** a new address, a phone and a sheet, because a monthly check by hand covers it.',
+      ],
     },
 
     { kind: 'h2', id: 'their-world', text: 'How an ecommerce brand earns' },
@@ -389,6 +401,13 @@ export const post: BlogPost = {
       caption: 'Ways to watch a store, its competitors and its AI answers. Prices from each provider’s own pages, 24 October 2026. Otterly.AI’s prices are billed monthly',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [QA on your own flows](/blueprints/website-audit), [Mystery shopping](/blueprints/mystery-shopper), [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch), [Listings and AI answers](/blueprints/listings-ai-answers)',
+          'What your store and its competitors show new customers, every email, code and price dated in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'What a new customer gets after sign up, click and checkout, dated',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'A fault runs until sales dip or a customer writes', 'A store that rarely changes'],
         [
           'By hand: a new address, a phone and a sheet',
@@ -438,13 +457,6 @@ export const post: BlogPost = {
           'Paid ChatGPT plans, except Free and Go',
           'Pauses for your input or a sign in',
           'One off checks of a page or form',
-        ],
-        [
-          'Obsession (ours): [QA on your own flows](/blueprints/website-audit), [Mystery shopping](/blueprints/mystery-shopper), [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch), [Listings and AI answers](/blueprints/listings-ai-answers)',
-          'What your store and its competitors show new customers, every email, code and price dated in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'What a new customer gets after sign up, click and checkout, dated',
         ],
       ],
     },

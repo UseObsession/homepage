@@ -43,7 +43,7 @@ export const post: BlogPost = {
   description:
     'Agentic AI use cases in ecommerce: 27 jobs an agent does as a customer for Shopify brands and agencies, from abandoned checkouts to competitors’ prices.',
   answer:
-    'Agentic AI use cases in ecommerce come from three kinds of AI agent: the store’s own agents, shoppers’ agents, and agents that work for a brand or agency as a customer of any store. Only the third stays a new customer of a store for months and keeps what it sends, from the welcome code at checkout to a competitor’s real price, with each email and page kept as it arrived. Obsession gives each of those agents its own inbox, phone number and browser under one identity, so brands catch a broken flow the day it breaks and agencies open pitches with the store’s own emails.',
+    'Agentic AI use cases in ecommerce come from three kinds of AI agent: the store’s own agents, shoppers’ agents, and agents that work for a brand or agency as a customer of any store. Obsession gives that third kind its own inbox, phone number and browser under one identity, so brands catch a broken flow the day it breaks and agencies open pitches with the store’s own emails. The other two kinds come from the store and from shopping platforms.',
   primaryKeyword: 'agentic ai use cases in ecommerce',
   keywords: [
     'ai use cases in ecommerce',
@@ -54,7 +54,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-31',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 10,
   order: 1,
   authors: [
@@ -98,11 +98,23 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'The store’s agents and the shoppers’ agents get most of the coverage. Customer-side agents do a job neither can. They sign up to a store as a new customer, wait and keep what it sends and shows. That covers the welcome email and the pop-up code at checkout, the reminder after an abandoned checkout and a competitor’s price after its welcome code.',
+      text: 'The store’s agents and the shoppers’ agents get most of the coverage. Customer-side agents do a job neither can. They sign up to a store as a new customer, wait and keep what it sends and shows. That covers the welcome email and the pop-up code at checkout, the reminder after an abandoned checkout and a competitor’s price after its welcome code. Obsession gives each of these agents its own inbox, phone number and browser, so it stays a new customer of the store.',
     },
     {
       kind: 'p',
       text: 'Founders, heads of ecommerce and CRM, retention and growth leads all have jobs for one. So do the retention, CRO (conversion rate optimisation) and Shopify Plus agencies that serve them. For every other industry, see [AI agent use cases for business](/blog/ai-agent-use-cases-for-business).',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Ways to see what a store sends its customers, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for seeing what any store sends a new customer, every week:** Obsession’s [mystery shopping](/blueprints/mystery-shopper) blueprint, because a persona signs up, fills a basket and keeps every email and text with the minute it arrived.',
+        '**Best for checking a theme change before launch:** Shopify SimGym, because its AI shoppers browse and add to cart before the change goes live.',
+        '**Best for browsing competitors’ campaigns:** an email archive such as Panoramata or Owletter, because it holds the emails, texts and ads competitors send.',
+        '**Best for alerts on a few competitor pages:** a page monitor such as Visualping, because it flags when a page changes.',
+        '**Best for one store before a sale:** doing it by hand, because a new inbox and a sheet cost only staff hours.',
+      ],
     },
 
     { kind: 'h2', id: 'three-kinds', text: 'Three kinds of AI agent around a store' },
@@ -532,6 +544,13 @@ export const post: BlogPost = {
       caption: 'Ways a brand or agency can see what a store sends its customers, from each provider’s own pages on 31 October 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [QA on your own flows](/blueprints/website-audit), [Ad landing check](/blueprints/ad-landing-check), [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch), [Listings and AI answers](/blueprints/listings-ai-answers)',
+          'A persona per store with its own inbox, number and browser, every email, page and price kept in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment, and leaves the fix to the store’s team',
+          'Every store a brand or agency names, checked as a customer',
+        ],
         ['Doing nothing: Shopify and Klaviyo reports', 'What the store’s platforms sent and earned', 'In the plans the store pays for', 'A flow that never fired, and what shoppers saw', 'Revenue reporting'],
         [
           'By hand: a new inbox, a phone and a sheet',
@@ -567,13 +586,6 @@ export const post: BlogPost = {
           'Panoramata: $99 to $399 a month\nOwletter: $29 to $99 a month',
           'Competitors’ marketing, with no test of a checkout',
           'Browsing competitors’ campaigns',
-        ],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [QA on your own flows](/blueprints/website-audit), [Ad landing check](/blueprints/ad-landing-check), [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch), [Listings and AI answers](/blueprints/listings-ai-answers)',
-          'A persona per store with its own inbox, number and browser, every email, page and price kept in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment, and leaves the fix to the store’s team',
-          'Every store a brand or agency names, checked as a customer',
         ],
       ],
     },

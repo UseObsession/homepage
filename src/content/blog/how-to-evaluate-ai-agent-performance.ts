@@ -34,7 +34,7 @@ export const post: BlogPost = {
   description:
     'How to evaluate AI agent performance: task success, pass^k, tool use, latency, cost per task, policy errors and escalation, scored offline and live.',
   answer:
-    'To evaluate AI agent performance, score task success, reliability across repeated trials, tool use, latency, cost per task, policy errors and escalation on tasks whose end state you can write down. Score a fixed set of tasks offline before each release and a sample of real runs live, reading the end state the agent left as well as what it said. On Obsession, every email, text, call, page and sandbox run lands in one event log, so each metric is read from what the agent did.',
+    'To evaluate AI agent performance, score task success, reliability across repeated trials, tool use, latency, cost per task, policy errors and escalation on tasks whose end state you can write down. Obsession gives each run a real sandbox, browser, inbox and number and lands every step in one event log, so each metric is read from what the agent did, with scoring in your own code or a framework. Score a fixed set of tasks offline before each release and a sample of real runs live.',
   primaryKeyword: 'how to evaluate ai agent performance',
   keywords: [
     'how to measure ai agent performance',
@@ -45,7 +45,7 @@ export const post: BlogPost = {
   ],
   category: 'Train and test agents',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -75,8 +75,31 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'To evaluate AI agent performance, measure whether the agent finished the task, how reliably it does so, how long it took, what it cost and whether it broke a rule. Product managers, evaluation leads and research engineers use these numbers to decide whether a new model, prompt or tool ships. Scored on live traffic, the same numbers show the week an agent starts to slip. Definitions come from each framework’s own documentation, as listed on 22 November 2026.',
+      text: 'To evaluate AI agent performance, measure whether the agent finished the task, how reliably it does so, how long it took, what it cost and whether it broke a rule. Product managers, evaluation leads and research engineers use these numbers to decide whether a new model, prompt or tool ships. Scored on live traffic, the same numbers show the week an agent starts to slip. Definitions come from each framework’s own documentation, as listed on 22 November 2026. Obsession supplies the environment and the log for each run.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'How to evaluate AI agent performance, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for tasks with codes, emails, texts or waits of days:** Obsession’s [sandbox](/sandbox), [browser](/browser) and [personas](/personas), because each run gets real ones and every step lands in one event log, with scoring in your own code.',
+
+        '**Best for Python teams scoring tool use and goals:** Ragas, which is free and open source.',
+
+        '**Best for open tasks with no single right answer:** DeepEval, which judges task completion from the trace.',
+
+        '**Best for comparing versions before each release:** Braintrust, with datasets, experiments and scores.',
+
+        '**Best for teams building on LangChain or LangGraph:** LangSmith, with online evaluators on production traces.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'end-state', text: 'Start from the end state the agent leaves' },
     {
@@ -273,6 +296,13 @@ export const post: BlogPost = {
       caption: 'Ways to evaluate an AI agent, from each provider’s own pages, as listed on 22 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Sandbox](/sandbox), [Browser](/browser), [Personas](/personas), [Drift watch](/blueprints/drift-watch)',
+          'A real sandbox, browser, inbox and number per run, with every step in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Supplies the environment and the log, with scoring in your own code or a framework',
+          'Tasks with codes, emails, texts or waits of days',
+        ],
         ['Doing nothing: reading a few chats', 'Costs no time', 'Free', 'Misses rare failures and slow drift', 'A prototype with no users yet'],
         ['By hand: a sheet and a person', 'Catches nuance a script misses', 'Free, plus staff hours', 'Slow, and grades vary between reviewers', 'Calibrating graders on 20 to 50 tasks'],
         [
@@ -309,13 +339,6 @@ export const post: BlogPost = {
           'Developer: $0, 1 seat, 5,000 traces\nPlus: $39 a seat a month, 10,000 traces',
           'Base traces kept 14 days',
           'Teams building on LangChain or LangGraph',
-        ],
-        [
-          'Obsession (ours): [Sandbox](/sandbox), [Browser](/browser), [Personas](/personas), [Drift watch](/blueprints/drift-watch)',
-          'A real sandbox, browser, inbox and number per run, with every step in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Supplies the environment and the log, with scoring in your own code or a framework',
-          'Tasks with codes, emails, texts or waits of days',
         ],
       ],
     },

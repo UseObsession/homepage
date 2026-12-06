@@ -74,7 +74,7 @@ export const post: BlogPost = {
   description:
     'How to get email marketing clients for a retention agency: which brands to target, where to find them, the first message, pricing and the pipeline sum.',
   answer:
-    'To get email marketing clients, choose brands that can pay a retainer and send from a platform you work in, sign up to each as a new customer, and open with a dated finding the owner can check on their phone, such as a welcome email that never arrived. Find them through client and partner referrals, the Klaviyo and Shopify partner directories, technology partners, content and events, and cold email built on store data, then run the audit after the first call and price the proposal from it. Obsession’s prospect intelligence blueprint sends a persona to sign up at every store you name and keeps what each sends a new subscriber, dated.',
+    'To get email marketing clients, choose brands that can pay a retainer and send from a platform you work in, sign up to each as a new customer, and open with a dated finding the owner can check on their phone, such as a welcome email that never arrived. Obsession’s prospect intelligence blueprint sends a persona to sign up at every store you name and keeps what each sends a new subscriber, dated. Find the brands through referrals, partner directories, content and cold email built on store data.',
   primaryKeyword: 'how to get email marketing clients',
   keywords: [
     'how to find email marketing clients',
@@ -87,7 +87,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 17,
   authors: [
@@ -120,7 +120,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Retention, email and SMS agencies win new clients by choosing brands that can pay a retainer, checking what each brand sends a new subscriber, and opening with a finding the owner can check on their own phone. The same method works on Klaviyo, Postscript, Attentive and Omnisend, for a freelancer and for a team of 50.',
+      text: 'Retention, email and SMS agencies win new clients by choosing brands that can pay a retainer, checking what each brand sends a new subscriber, and opening with a finding the owner can check on their own phone. The same method works on Klaviyo, Postscript, Attentive and Omnisend, for a freelancer and for a team of 50. Obsession’s prospect intelligence blueprint does the checking for every store on the list.',
     },
     {
       kind: 'p',
@@ -135,6 +135,29 @@ export const post: BlogPost = {
       source: 'Agency Management Institute, Agency Core 2026 (415 responses)',
       href: AMI,
     },
+
+    { kind: 'h2', id: 'picks', text: 'How to get email marketing clients, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for what each brand sends a new subscriber, kept as proof:** Obsession’s [leak checks for retention agencies](/use-cases/leak-checks-for-retention-agencies) and [prospect intelligence](/blueprints/prospect-intelligence) blueprint, because every email and text is dated.',
+
+        '**Best for the top source of new business:** referrals from clients and partner agencies.',
+
+        '**Best for brands already looking for a Klaviyo or Shopify partner:** the Klaviyo and Shopify directories.',
+
+        '**Best for building the list:** Store Leads, then Apollo or Clay for the people.',
+
+        '**Best for the first 5 to 10 prospects:** new Gmail addresses, a phone and a sheet, by hand.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'which-brands', text: 'Which brands need an agency' },
     {
@@ -218,6 +241,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Leak checks for retention agencies](/use-cases/leak-checks-for-retention-agencies), [Prospect intelligence](/blueprints/prospect-intelligence), [Email and SMS tracking](/blueprints/email-sms-tracking)',
+          'Leak checks: what each store sends a new customer after a sign-up, a text opt-in and a basket, dated\nProspect intelligence: a verdict and a proof link per company\nEmail and SMS tracking: each competitor’s emails and texts',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Finds no contacts or email addresses, and stops before payment',
+          'What a real customer gets at every brand on a pitch list, kept as proof',
+        ],
+        [
           'Doing nothing: referrals only',
           'The top source of new business in SparkToro’s survey',
           'Free',
@@ -279,13 +309,6 @@ export const post: BlogPost = {
           'Apollo: free, Basic $49, Professional $79 a user a month, billed yearly\nClay: free, Launch $185, Growth $495 a month, or $167 and $446 billed yearly',
           'Gives no reason to write, and each country’s consent rules apply',
           'Reaching the founder or head of ecommerce',
-        ],
-        [
-          'Obsession (ours): [Leak checks for retention agencies](/use-cases/leak-checks-for-retention-agencies), [Prospect intelligence](/blueprints/prospect-intelligence), [Email and SMS tracking](/blueprints/email-sms-tracking)',
-          'Leak checks: what each store sends a new customer after a sign-up, a text opt-in and a basket, dated\nProspect intelligence: a verdict and a proof link per company\nEmail and SMS tracking: each competitor’s emails and texts',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Finds no contacts or email addresses, and stops before payment',
-          'What a real customer gets at every brand on a pitch list, kept as proof',
         ],
       ],
     },

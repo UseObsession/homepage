@@ -55,12 +55,12 @@ export const post: BlogPost = {
   description:
     'Competitor ad tracking tools for brands and agencies, by job and price: free ad libraries, ad trackers, spend estimates and what happens after the click.',
   answer:
-    'Competitor ad tracking means recording the ads other companies run, when each started and how long it runs, so a team sees what each competitor is pushing. The free ad libraries and tools such as Foreplay, SpyFu, Semrush and Pathmatics record each ad, its search ad history or its estimated spend. On Obsession, the toolkit for AI agents, a persona follows each competitor ad past the click to its page, price and code, then signs up where the ad offers a code and keeps what arrives, dated.',
+    'Competitor ad tracking means recording the ads other companies run, when each started and how long it runs, so a team sees what each competitor is pushing. On Obsession, a persona follows each competitor ad past the click to its page, price and code, then signs up where the ad offers a code and keeps what arrives, dated. Ad tracking software for competitors, from the free ad libraries to Foreplay, SpyFu, Semrush and Pathmatics, records each ad, its search ad history or its estimated spend.',
   primaryKeyword: 'competitor ad tracking',
-  keywords: ['competitive ad tracking', 'competitor ad tracker', 'competitor ad monitoring', 'competitor ad tracking tools', 'best competitor ad tracking tools'],
+  keywords: ['competitive ad tracking', 'ad tracking software for competitors', 'competitor ad tracking software', 'competitor ad tracker', 'competitor ad monitoring', 'competitor ad tracking tools', 'best competitor ad tracking tools'],
   category: 'Watch the market',
   published: '2026-11-14',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 17,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -88,10 +88,22 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Marketing, growth and paid media teams at ecommerce brands use competitor ad tracking to see which ads each competitor runs, since when and with what offer. So do the agencies that run paid social, search or conversion work for them. The 4 free ad libraries and 9 paid tools here sit in groups by job. Each entry gives what the tool records, where it stops and its price as listed on 14 November 2026. Past every ad sits what a customer meets after the click: the page it lands on, the code it offers and the emails that follow a sign-up.',
+      text: 'Marketing, growth and paid media teams at ecommerce brands use competitor ad tracking to see which ads each competitor runs, since when and with what offer. So do the agencies that run paid social, search or conversion work for them. The 4 free ad libraries and 9 paid tools here sit in groups by job. Each entry gives what the tool records, where it stops and its price as listed on 14 November 2026. Past every ad sits what a customer meets after the click: the page it lands on, the code it offers and the emails that follow a sign-up. Obsession’s Ad tracking blueprint follows each competitor ad past the click to its page, price and code.',
     },
 
-    { kind: 'h2', id: 'what-it-is', text: 'What is competitor ad tracking?' },
+    { kind: 'h2', id: 'picks', text: 'Competitor ad tracking tools, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what a customer meets after the click:** [Obsession’s Ad tracking](/blueprints/ad-tracking), because a persona follows each ad to its page, price and code, signs up and keeps every email after it, dated.',
+        '**Best for a first look at any competitor:** the free ad libraries from Meta, Google, LinkedIn and TikTok.',
+        '**Best for creative teams saving ads that work:** Foreplay, from $59 a month.',
+        '**Best for Google Ads history before a pitch:** SpyFu, from $39 a month.',
+        '**Best for share of voice and spend estimates by channel:** Pathmatics or Similarweb.',
+      ],
+    },
+
+    { kind: 'h2', id: 'what-it-is', text: 'What is competitor ad tracking software?' },
     {
       kind: 'p',
       text: 'Competitor ad tracking is recording the ads other companies run: the words, the image or video, the platforms, the start date and how long each one runs. An ad that runs for months is one a competitor keeps paying for, so run length is the plainest public sign of an ad that sells. Some tools add estimated spend and share of voice, the share of a category’s ad impressions each company holds. An impression is one showing of an ad on someone’s screen.',
@@ -413,6 +425,13 @@ export const post: BlogPost = {
       caption: 'Competitor ad tracking tools by job, from each provider’s own pages, as listed on 14 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Ad tracking](/blueprints/ad-tracking), [Ad landing check](/blueprints/ad-landing-check)',
+          'Each competitor ad followed to its page, price and code, then the sign-up and every email after it, dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Never clicks paid ads at volume, so spend estimates stay with panel tools',
+          'What any competitor shows and sends after its ads, in Slack, a sheet or the API',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'A competitor’s offer seen after it ran', 'Months with no launch planned'],
         ['By hand: the free libraries, a phone, a sheet', 'The ad, the page and the inbox, any competitor', 'Free, plus staff hours', 'About 37 minutes per competitor a week', '1 to 5 competitors'],
         ['The free ad libraries: Meta, Google, LinkedIn, TikTok', 'Each platform’s own record of its ads', 'Free', 'No landing page click-through on Google', 'A first look at any competitor'],
@@ -425,13 +444,6 @@ export const post: BlogPost = {
         ['Pathmatics', 'Spend and impressions across social, display and streaming TV', 'No price on its pages', 'Estimates from a panel and crawlers', 'Share of voice by channel and season'],
         ['Similarweb', 'Modelled spend, creatives and landing pages', '$542 a month, billed annually, 1 user', 'Spend and impressions are modelled', 'Channel mix against competitors'],
         ['Panoramata', 'Ads on 7 networks, with emails, texts and flows', '$99 to $399 a month', 'In beta, accounts opened on request', 'Many competitors in one place'],
-        [
-          'Obsession (ours): [Ad tracking](/blueprints/ad-tracking), [Ad landing check](/blueprints/ad-landing-check)',
-          'Each competitor ad followed to its page, price and code, then the sign-up and every email after it, dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Never clicks paid ads at volume, so spend estimates stay with panel tools',
-          'What any competitor shows and sends after its ads, in Slack, a sheet or the API',
-        ],
       ],
     },
 

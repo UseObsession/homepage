@@ -53,12 +53,12 @@ export const post: BlogPost = {
   description:
     'Agentic commerce companies by layer: card networks, agent cards and wallets, shopping agents, merchant tools, and the inboxes and browsers agents buy with.',
   answer:
-    'Agentic commerce companies build what an AI agent needs to buy for a person or a business, in 5 layers: payments, agent cards and wallets, shopping agents, merchant tools, and the agent’s identity, inbox, number and browser. Visa, Mastercard, Stripe, PayPal and Adyen lead payments; OpenAI, Google, Amazon and Microsoft run consumer shopping agents; Shopify, commercetools and Cloudflare get stores ready. Obsession gives a buying agent its own identity, with an inbox for every receipt, a phone number and a browser, and it pays with the card you give it.',
+    'Agentic commerce companies build what an AI agent needs to buy for a person or a business, in 5 layers: payments, agent cards and wallets, shopping agents, merchant tools, and the agent’s identity, inbox, number and browser. Obsession covers the last layer: it gives a buying agent its own inbox for every receipt, a phone number and a browser under one identity, and it pays with the card you give it. Visa, Mastercard, Stripe, PayPal and Adyen lead payments; OpenAI and Google run consumer shopping agents.',
   primaryKeyword: 'agentic commerce companies',
   keywords: ['top agentic commerce companies', 'agentic commerce platform', 'agentic commerce infrastructure companies'],
   category: 'Buy, book and order',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 3,
   authors: [
@@ -86,11 +86,23 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Agentic commerce companies build what an AI agent needs to buy something for a person or a business, and what a store needs to sell to that agent. They fall into 5 layers: card networks and payments, agent cards and wallets, shopping and buying agents, merchant tools, and the identity, inbox, phone number and browser an agent buys with.',
+      text: 'Agentic commerce companies build what an AI agent needs to buy something for a person or a business, and what a store needs to sell to that agent. They fall into 5 layers: card networks and payments, agent cards and wallets, shopping and buying agents, merchant tools, and the identity, inbox, phone number and browser an agent buys with. Obsession is in that last layer.',
     },
     {
       kind: 'p',
       text: 'The 30 companies here are each described from their own website, docs or announcement, as of 23 November 2026. Teams building agents that buy can see which parts to rent, and ecommerce, payments and procurement teams can see who to work with. [Agentic commerce](/blog/agentic-commerce) explains how an agent buys, books and orders step by step, and [agentic commerce protocols compared](/blog/agentic-commerce-protocols) sets out the standards they share.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Agentic commerce companies, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for giving a buying agent an inbox, a number and a browser under one identity:** Obsession ([personas](/personas)), because every confirmation, receipt and delivery text lands in one event log.',
+        '**Best for payments:** Visa, Mastercard, Stripe, PayPal or Adyen, because they lead the payment layer.',
+        '**Best for a card or wallet for the agent:** Stripe Issuing for agents, Privacy or Crossmint, because each issues a payment credential with limits.',
+        '**Best for consumer shopping agents:** OpenAI, Google, Amazon or Microsoft, because each runs one that buys for people.',
+        '**Best for getting a store ready to sell to agents:** Shopify, commercetools or Cloudflare, because each adds agent channels or controls to a store.',
+      ],
     },
 
     { kind: 'h2', id: 'map', text: 'The agentic commerce map: 5 layers' },
@@ -327,6 +339,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Personas](/personas), [Email](/email), [Phone](/phone), [Browser](/browser), [Buy, book and order blueprints](/blueprints/buy-book-and-order)',
+          'An inbox, a number and a browser under one identity, with every confirmation, receipt and delivery text in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece\nInbox $0.50 and US number $2 a month\nBrowser $0.10 an hour',
+          'Pays with the card you give it, and stops before payment without one',
+          'Buying agents that need an inbox, a number and a browser under one name',
+        ],
+        [
           'A person’s own email, phone and card',
           'Nothing to set up',
           'Free',
@@ -367,13 +386,6 @@ export const post: BlogPost = {
           'Web agents: $0.006 a task, median\nStealth browsers: $0.06 a browser hour\n$1 free',
           'Browser only',
           'Agents that act inside websites',
-        ],
-        [
-          'Obsession (ours): [Personas](/personas), [Email](/email), [Phone](/phone), [Browser](/browser), [Buy, book and order blueprints](/blueprints/buy-book-and-order)',
-          'An inbox, a number and a browser under one identity, with every confirmation, receipt and delivery text in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece\nInbox $0.50 and US number $2 a month\nBrowser $0.10 an hour',
-          'Pays with the card you give it, and stops before payment without one',
-          'Buying agents that need an inbox, a number and a browser under one name',
         ],
       ],
     },

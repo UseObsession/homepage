@@ -26,8 +26,8 @@ export const ref: ReferencePage = {
   title: 'AI agent harness: the loop, tools, memory and limits around a model',
   dek: 'The model decides. The harness is what lets the decision happen: it calls the tools, keeps the context and stops the run.',
   primaryKeyword: 'ai agent harness',
-  keywords: ['ai agent harness', 'what is an agent harness', 'agent harness meaning', 'agent harness vs framework', 'agent runtime'],
-  checked: '2026-11-24',
+  keywords: ['ai agent harness', 'agent harness', 'what is an agent harness', 'agent harness meaning', 'agent harness vs framework', 'agent runtime'],
+  checked: '2026-12-07',
   readingMinutes: 3,
   reader: 'developers',
   term: {
@@ -62,6 +62,11 @@ export const ref: ReferencePage = {
         '**Memory:** what is kept between steps, and between sessions for work that runs for days.',
         '**Guardrails:** the limits on what it may do, how many steps it gets and when a person must approve.',
       ],
+    },
+    { kind: 'h2', id: 'long-running', text: 'Harnesses for agents that run for days' },
+    {
+      kind: 'p',
+      text: 'A task that outlasts one context window needs the harness to carry the work between sessions. Anthropic’s engineers call the Claude Agent SDK a general-purpose agent harness, and describe a harness that leaves each new session a written record of progress so the next one picks up where the last stopped ([Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)). For an agent that waits days for a reply from a customer or a supplier, the same idea reaches outside the program: the reply has to arrive somewhere the agent owns, and wake it.',
     },
     { kind: 'h2', id: 'harness-versus-model', text: 'Harness versus model, framework and protocol' },
     {

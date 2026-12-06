@@ -20,7 +20,7 @@ export const post: BlogPost = {
   description:
     'How to get clients as a marketing agency: become a customer of each ecommerce brand you pitch, then open with one finding, its time and a screenshot.',
   answer:
-    'To get clients as a marketing agency, become a customer of each ecommerce brand you pitch and open with one finding from its store, with its time and a screenshot. A finding the brand can check in its own inbox, such as a welcome code that never arrived, sets the pitch apart from every agency promising growth. Obsession’s Mystery shopping blueprint sends an AI agent with its own inbox and browser to every brand on the list and returns each email dated, at 300, 1,000 or 5,000 brands a month.',
+    'To get clients as a marketing agency, become a customer of each ecommerce brand you pitch and open with one finding from its store, with its time and a screenshot. Obsession’s Mystery shopping blueprint sends an AI agent with its own inbox and browser to every brand on the list and returns each email dated, at 300, 1,000 or 5,000 brands a month. A finding the brand can check in its own inbox sets the pitch apart.',
   primaryKeyword: 'how to get clients as a marketing agency',
   keywords: [
     'how to get clients as a creative agency',
@@ -31,7 +31,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-29',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 16,
   order: 0,
   authors: [
@@ -56,7 +56,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Founders and new-business leads at ecommerce agencies can open every pitch with something the brand has never seen: what its own store sends a new customer. Retention, CRO (conversion rate optimisation), performance, Shopify Plus, paid social and creative agencies run the same workflow. They become a customer, wait for what arrives and lead with one finding.',
+      text: 'Founders and new-business leads at ecommerce agencies can open every pitch with something the brand has never seen: what its own store sends a new customer. Retention, CRO (conversion rate optimisation), performance, Shopify Plus, paid social and creative agencies run the same workflow. They become a customer, wait for what arrives and lead with one finding. Obsession’s mystery shopping blueprint does the waiting and the checking for every brand on the list.',
     },
     {
       kind: 'p',
@@ -77,6 +77,29 @@ export const post: BlogPost = {
         FORBES +
         '), James Fratzke describes the outside-in marketing audit as judging a brand by what its audience sees, rather than by its intentions.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'How to get clients as a marketing agency, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for every brand on a long list checked as a customer:** Obsession’s [mystery shopping](/blueprints/mystery-shopper) and [prospect intelligence](/blueprints/prospect-intelligence) blueprints, because each email is dated and the same checks repeat weekly on clients.',
+
+        '**Best for 5 brands a week or fewer:** a new address per journey and a sheet, by hand.',
+
+        '**Best for a steady list once the steps are written:** a VA or a team member.',
+
+        '**Best for a one-off look at a page or a form:** ChatGPT’s cloud browser.',
+
+        '**Best for agencies whose referrals fill the calendar:** pitching on the promise, which costs no time.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'why-proof-wins', text: 'How to win ecommerce clients: show the brand its own store' },
     {
@@ -372,6 +395,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Prospect intelligence](/blueprints/prospect-intelligence), [Email](/email)',
+          'What every brand on the list sends a new customer, from the pop-up to checkout, each email dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment; the message and the call stay with the agency',
+          'Every brand on a long list checked as a customer, then weekly client checks',
+        ],
+        [
           'Doing nothing: pitch on the promise',
           'Costs no time before the first reply',
           'Free',
@@ -398,13 +428,6 @@ export const post: BlogPost = {
           'Paid ChatGPT plans in supported regions, excluding Free and Go',
           'Pauses for sign-ins\nNo inbox of its own described',
           'A one-off look at a page or a form',
-        ],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Prospect intelligence](/blueprints/prospect-intelligence), [Email](/email)',
-          'What every brand on the list sends a new customer, from the pop-up to checkout, each email dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment; the message and the call stay with the agency',
-          'Every brand on a long list checked as a customer, then weekly client checks',
         ],
       ],
     },

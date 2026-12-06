@@ -40,12 +40,12 @@ export const post: BlogPost = {
   description:
     'AI voice agent testing platforms compared: Coval, Hamming, Cekura, Vapi and Retell, with prices, and how to test the live line as a real caller.',
   answer:
-    'AI voice agent testing checks what a voice agent says and does on a call: whether it picks up, understands the caller, gives the right answer and hands over to a person. Coval, Hamming and Cekura put the agent through simulated callers before launch and score its live calls once it launches, and Vapi and Retell test agents built on their own platforms. Obsession’s Voice agent check rings your live number each morning as an AI caller with its own phone number, and keeps every call recorded and dated beside your price list.',
+    'AI voice agent testing checks what a voice agent says and does on a call: whether it picks up, understands the caller, gives the right answer and hands over to a person. Obsession’s Voice agent check rings your live number each morning as an AI caller with its own phone number and keeps every call recorded and dated beside your price list. Coval, Hamming and Cekura run simulated callers before launch, and Vapi and Retell test agents built on their own platforms.',
   primaryKeyword: 'ai voice agent testing',
   keywords: ['ai voice agent testing platform', 'automated ai voice agent testing', 'voice agent testing'],
   category: 'Test sign-up and agents',
   published: '2026-11-01',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -72,7 +72,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'AI [voice agent](/glossary/voice-agent) testing checks a voice agent before customers meet it and after every change. A voice agent is software that answers or makes phone calls with AI. It turns the caller’s speech into text, writes a reply with a large language model (LLM) and speaks it. Along the way it may book a slot, quote a price or transfer the call.',
+      text: 'AI [voice agent](/glossary/voice-agent) testing checks a voice agent before customers meet it and after every change. A voice agent is software that answers or makes phone calls with AI. It turns the caller’s speech into text, writes a reply with a large language model (LLM) and speaks it. Along the way it may book a slot, quote a price or transfer the call. Obsession’s [Voice agent check](/blueprints/voice-agent-check) blueprint tests the live line as a caller.',
     },
     {
       kind: 'p',
@@ -84,6 +84,18 @@ export const post: BlogPost = {
         '**The conversation:** what the agent says, which tools it calls and whether it follows the policy.',
         '**The voice:** whether it hears accents, background noise and interruptions, and how fast it replies.',
         '**The phone line:** whether the number rings through, the keypad works and a transfer reaches a person.',
+      ],
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI voice agent testing, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what callers hear on the live line, every day:** [Obsession’s Voice agent check](/blueprints/voice-agent-check), because it rings your number as an AI caller and keeps every call recorded and dated beside your price list.',
+        '**Best for published monthly plans:** Coval, because it lists plans from $100 a month.',
+        '**Best for per-minute prices and free credits:** Cekura, because it charges $0.25 a test minute with 300 free credits.',
+        '**Best for very large simulations or many clients:** Hamming, because it runs large simulations on a sales-led plan.',
+        '**Best for an agent built on Vapi or Retell:** the platform’s own tests, because they sit next to the agent.',
       ],
     },
 
@@ -299,6 +311,13 @@ export const post: BlogPost = {
       caption: 'Ways to test an AI voice agent, from each provider’s own pages on 1 November 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Voice agent check](/blueprints/voice-agent-check), [AI disclosure check](/blueprints/ai-disclosure-check), [Resolution check](/blueprints/resolution-check)',
+          'The live number rung every morning, every call recorded, transcribed and dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Calls the numbers your company gives it',
+          'What callers hear on the live line, every day',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Callers meet each wrong answer first', 'An agent that rarely changes'],
         ['By hand: a phone and a sheet', 'A person hears every call', 'Staff hours', 'A few calls a day at most', 'A few checks before launch'],
         [
@@ -335,13 +354,6 @@ export const post: BlogPost = {
           'Billed as production use\nAI QA: 100 minutes free',
           'No separate test tier',
           'Teams building on Retell',
-        ],
-        [
-          'Obsession (ours): [Voice agent check](/blueprints/voice-agent-check), [AI disclosure check](/blueprints/ai-disclosure-check), [Resolution check](/blueprints/resolution-check)',
-          'The live number rung every morning, every call recorded, transcribed and dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Calls the numbers your company gives it',
-          'What callers hear on the live line, every day',
         ],
       ],
     },

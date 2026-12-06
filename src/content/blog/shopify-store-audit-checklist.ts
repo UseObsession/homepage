@@ -63,7 +63,7 @@ export const post: BlogPost = {
   description:
     'A Shopify store audit in 2 halves: read your conversion funnel, GA4 and speed data, then test sign up, codes, checkout and emails as a new customer.',
   answer:
-    'A Shopify store audit has 2 halves: read your own data (Shopify’s conversion rate breakdown, GA4, session recordings, PageSpeed Insights, a crawler and Search Console) to find the step, device and page where visitors stop, then shop the store as a new customer on a phone to test the sign up, welcome code, basket, checkout, payment methods, discount codes and every email. When sales drop, find the step in the data first, then reproduce it as a customer on the same device. For the second half after every release, Obsession’s QA on your own flows blueprint sends a persona through the store as a new customer and keeps every email, code and page, dated.',
+    'A Shopify store audit has 2 halves: read your own data to find the step where visitors stop, then shop the store as a new customer on a phone to test every email, code and checkout step. For that second half after every release, Obsession’s QA on your own flows blueprint sends a persona through the store and keeps every email, code and page, dated. Shopify’s reports, GA4 and session recordings find the step in the data.',
   primaryKeyword: 'shopify store audit',
   keywords: [
     'shopify store audit checklist',
@@ -79,7 +79,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 12,
   authors: [
@@ -117,7 +117,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'A Shopify store audit checks 2 things: what your data says about where visitors stop, and what a customer receives when they use the store. Crawlers and other website audit tools check pages for search, speed and broken links, and Shopify’s reports count visitors at each step. Neither signs up, opens the welcome email, uses the code or places an order, so the second half of the audit is done as a customer.',
+      text: 'A Shopify store audit checks 2 things: what your data says about where visitors stop, and what a customer receives when they use the store. Crawlers and other website audit tools check pages for search, speed and broken links, and Shopify’s reports count visitors at each step. Neither signs up, opens the welcome email, uses the code or places an order, so the second half of the audit is done as a customer. Obsession’s QA on your own flows blueprint does that second half after every release.',
     },
     {
       kind: 'p',
@@ -131,6 +131,18 @@ export const post: BlogPost = {
       label: 'of US shoppers who abandoned an order said the website had errors or crashed, leaving out those only browsing',
       source: 'Baymard Institute, updated September 2025',
       href: BAYMARD,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The Shopify store audit, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what a customer receives after every change:** [Obsession’s QA on your own flows](/blueprints/website-audit), because a persona goes through the store as a new customer and keeps every email and checkout step, dated.',
+        '**Best for finding the step where visitors stop:** Shopify’s reports and GA4, because they count the funnel by step, device and landing page.',
+        '**Best for finding the cause at a known step:** session recordings such as Microsoft Clarity, because they show what the visitor did.',
+        '**Best for a store that rarely changes:** the 12 checks by hand, because they cost nothing and cover 1 inbox, 1 device and 1 moment.',
+        '**Best for a redesign or growth plan:** an agency audit, because an expert reviews the store and gives a plan.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-covers', text: 'What the audit covers' },
@@ -375,6 +387,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [QA on your own flows](/blueprints/website-audit), [Mystery shopping](/blueprints/mystery-shopper), [Delivery monitoring](/blueprints/delivery-monitoring)',
+          'Every email, link and code a new customer meets after every release or each morning, kept with its time',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'What a customer gets after every change, for stores that change often or run paid traffic',
+        ],
+        [
           'Doing nothing',
           'No time or money up front',
           'Free',
@@ -443,13 +462,6 @@ export const post: BlogPost = {
           '$299 to $3,999, as cro.media lists it in Shopify’s Partner Directory',
           'One date, and the scope varies',
           'A redesign or a growth plan',
-        ],
-        [
-          'Obsession (ours): [QA on your own flows](/blueprints/website-audit), [Mystery shopping](/blueprints/mystery-shopper), [Delivery monitoring](/blueprints/delivery-monitoring)',
-          'Every email, link and code a new customer meets after every release or each morning, kept with its time',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'What a customer gets after every change, for stores that change often or run paid traffic',
         ],
       ],
     },

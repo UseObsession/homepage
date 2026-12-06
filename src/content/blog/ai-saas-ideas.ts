@@ -23,12 +23,12 @@ export const post: BlogPost = {
   description:
     '20 AI SaaS ideas, from micro SaaS to agent products. Each shows who pays today, what the agent does and its running cost per user at list rates.',
   answer:
-    'The best AI SaaS ideas now are jobs where each customer’s agent needs contact details of its own: an inbox to answer, a number to call and text from, or a browser that stays signed in to a portal. On Obsession’s list rates, such an agent costs from under $1 to about $21 a user a month in infrastructure, and a voice that speaks for itself adds $0.0676 a minute. Model usage is billed on top.',
+    'The best AI SaaS ideas now are jobs where each customer’s agent needs contact details of its own: an inbox to answer, a number to call and text from, or a browser that stays signed in to a portal. Obsession’s persona gives each user’s agent all three under one identity, free while it waits, and at list rates the infrastructure runs from under $1 to about $21 a user a month. A voice that speaks for itself adds $0.0676 a minute.',
   primaryKeyword: 'ai saas ideas',
   keywords: ['ai micro saas ideas', 'ai saas business ideas', 'ai agent app ideas', 'ai saas ideas 2026'],
   category: 'Build agent products',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -51,6 +51,10 @@ export const post: BlogPost = {
     },
   },
   blocks: [
+    {
+      kind: 'p',
+      text: 'Each of these ideas can run on Obsession’s [persona](/personas): an inbox, a phone number and a browser for every user’s agent, through one API and one bill.',
+    },
     { kind: 'h2', id: 'what-works-now', text: 'Which AI SaaS ideas work now?' },
     {
       kind: 'p',

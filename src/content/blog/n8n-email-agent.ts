@@ -20,13 +20,13 @@ export const post: BlogPost = {
   description:
     'Build an n8n email agent that triages and replies to mail: the trigger, the AI Agent node, its tools and a template, plus when it needs its own inbox.',
   answer:
-    'An n8n email agent is a workflow that starts when an email arrives, passes it to the AI Agent node with a chat model and tools, and sends or drafts the reply. Start from the Gmail Trigger for your own mailbox. When the agent should have an address of its own, Obsession gives it an inbox in one call and delivers each new email to an n8n Webhook node.',
+    'An n8n email agent is a workflow that starts when an email arrives, passes it to the AI Agent node with a chat model and tools, and sends or drafts the reply. Start from the Gmail Trigger for your own mailbox; when the agent should have an address of its own, Obsession gives it an inbox in one call and delivers each new email to an n8n Webhook node.',
   primaryKeyword: 'n8n email agent',
   keywords: ['n8n email agent', 'n8n email agent template', 'n8n email triage agent', 'n8n email reply agent'],
   category: 'Build agent products',
   order: 5,
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 9,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -49,7 +49,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An email agent in n8n is a workflow with 4 jobs. It notices a new email and works out what it asks. It looks up what the answer needs, then replies or passes the email to a person. n8n suits this because each job is a node you connect on a canvas, and the language model sits in the middle as one of them. Most builds fail for a plain reason: the mailbox they read belongs to a person.',
+      text: 'An email agent in n8n is a workflow with 4 jobs. It notices a new email and works out what it asks. It looks up what the answer needs, then replies or passes the email to a person. n8n suits this because each job is a node you connect on a canvas, and the language model sits in the middle as one of them. Most builds fail for a plain reason: the mailbox they read belongs to a person. Obsession gives the agent an inbox of its own instead.',
     },
     { kind: 'p', text: 'The parts, in the order a workflow runs them:' },
     {
@@ -128,7 +128,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'An inbox API creates the address in code. [The best email API for AI agents](/blog/best-email-api-for-ai-agents) compares 7, and [the guide to email servers for the Model Context Protocol (MCP)](/blog/mcp-server-email) covers the tool route. If you would rather connect an agent to tools than build the plumbing yourself, [AI agent tools versus MCP](/blog/ai-agent-tools-vs-mcp) explains the difference.',
+      text: 'An inbox API creates the address in code. [The best email API for AI agents](/blog/best-email-api-for-ai-agents) compares 8, and [the guide to email servers for the Model Context Protocol (MCP)](/blog/mcp-server-email) covers the tool route. If you would rather connect an agent to tools than build the plumbing yourself, [AI agent tools versus MCP](/blog/ai-agent-tools-vs-mcp) explains the difference.',
     },
 
     { kind: 'h2', id: 'one-identity', text: 'One agent, one identity, every piece the job needs' },

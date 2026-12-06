@@ -41,7 +41,7 @@ export const post: BlogPost = {
   keywords: ['langchain agent email address', 'give a langchain agent an inbox'],
   category: 'Build agent products',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 8,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -66,7 +66,18 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Developers building a LangChain email agent need more than a model. The agent needs tools that send, a way to wake it when a reply lands, and memory that picks the conversation back up. With an inbox and a phone number of its own, it writes from an address and number that belong to it, and every reply reaches your code as an event. The code uses LangChain’s TypeScript library and [Obsession’s TypeScript SDK](/developers), as documented on 23 November 2026.',
+      text: 'Developers building a LangChain email agent need more than a model. The agent needs tools that send, a way to wake it when a reply lands, and memory that picks the conversation back up. With an inbox and a phone number of its own, it writes from an address and number that belong to it, and every reply reaches your code as an event. The code uses LangChain’s TypeScript library and [Obsession’s TypeScript SDK](/developers), as documented on 23 November 2026. Obsession gives the agent that inbox and number in two calls.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'A LangChain email agent, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent with its own address and number:** Obsession’s [Email](/email) and [Phone](/phone) pieces, because an inbox and a number take two calls and every reply arrives as an event.',
+        '**Best for an agent that works in a person’s Gmail:** LangChain’s Gmail toolkit, because it gives five ready tools: search, read, thread, draft and send.',
+        '**Best for learning the whole pattern:** LangChain agents-from-scratch, because it covers triage, replies, approvals and memory in notebooks.',
+        '**Best for reusing a server you already run:** an MCP server through MCPAdapter, because it loads that server’s tools into createAgent.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-needs', text: 'What a LangChain email agent needs' },
@@ -170,17 +181,17 @@ export const post: BlogPost = {
       caption: 'Ways to give a LangChain agent email, from each provider’s own pages, as listed on 23 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
-        ['LangChain Gmail toolkit', 'Five ready tools: search, read, thread, draft and send', 'Free; Gmail API quota of 250 units per user per second', 'A Google account it signs in to; full mailbox scope in the example', 'Agents that work in a person’s Gmail'],
-        ['LangChain agents-from-scratch', 'Triage, replies, evaluation, approvals and memory, in notebooks', 'Free, MIT', 'Mock tools until you connect Gmail', 'Learning the whole email agent pattern'],
-        ['MCP servers through MCPAdapter', 'Any email MCP server’s tools, loaded into createAgent', 'Free adapter; each server priced by its maker', 'As wide as the server you pick', 'Reusing a server you already run'],
-        ['Your own tools on an email API', 'Full control of every call', 'Priced by the provider you choose', 'You build receiving, threads and the wake-up', 'One provider you already use'],
         [
           'Obsession (ours): [Email](/email), [Phone](/phone) and [Personas](/personas) through the SDK',
           'An inbox and a number in two calls\nEvery reply as an event, in one log',
           'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
+          'One specialist can go deeper on a single piece\nStops before payment unless given your card',
           'Agents with their own address and number',
         ],
+        ['LangChain Gmail toolkit', 'Five ready tools: search, read, thread, draft and send', 'Free; Gmail API quota of 250 units per user per second', 'A Google account it signs in to; full mailbox scope in the example', 'Agents that work in a person’s Gmail'],
+        ['LangChain agents-from-scratch', 'Triage, replies, evaluation, approvals and memory, in notebooks', 'Free, MIT', 'Mock tools until you connect Gmail', 'Learning the whole email agent pattern'],
+        ['MCP servers through MCPAdapter', 'Any email MCP server’s tools, loaded into createAgent', 'Free adapter; each server priced by its maker', 'As wide as the server you pick', 'Reusing a server you already run'],
+        ['Your own tools on an email API', 'Full control of every call', 'Priced by the provider you choose', 'You build receiving, threads and the wake-up', 'One provider you already use'],
       ],
     },
 
@@ -255,5 +266,6 @@ export const post: BlogPost = {
     { title: 'Model Context Protocol (MCP)', publisher: 'LangChain docs (TypeScript)', url: LC_MCP },
   ],
 
-  related: ['/email', '/phone', '/developers', '/personas', 'email-for-claude-code', 'mcp-server-email', 'how-to-build-an-ai-agent-from-scratch', 'long-running-ai-agents'],
+  related: [
+    'crewai-tools','/email', '/phone', '/developers', '/personas', 'email-for-claude-code', 'mcp-server-email', 'how-to-build-an-ai-agent-from-scratch', 'long-running-ai-agents'],
 }

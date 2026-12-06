@@ -53,7 +53,7 @@ export const post: BlogPost = {
   description:
     'Klaviyo flow not sending a welcome or basket email: sort the failure as silent, late, broken or wrong, check the cause, and cost one month of it.',
   answer:
-    'When a Klaviyo flow is not sending, the missing welcome or basket email has a cause in one of 4 places: the list or event never starts the flow, the flow skips the shopper, the message isn’t live, or a code or link fails. Test as a new customer with a control address, wait 48 hours, then read the message’s Skipped reasons to see which. Obsession’s mystery shopping blueprint signs up to your store as a new customer every week, keeps every email after a sign-up, a basket and a checkout, dated, and flags each missing one when its window closes.',
+    'When a Klaviyo flow is not sending, the missing welcome or basket email has a cause in one of 4 places: the flow never starts, skips the shopper, isn’t live, or a code or link fails. Obsession’s mystery shopping blueprint signs up to your store as a new customer every week, keeps every email after a sign-up, a basket and a checkout, dated, and flags each missing one when its window closes. To find the cause, test with a control address, wait 48 hours, then read the message’s Skipped reasons.',
   primaryKeyword: 'klaviyo flow not sending',
   keywords: [
     'klaviyo flow not sending',
@@ -67,7 +67,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   order: 2,
   authors: [
@@ -97,7 +97,7 @@ export const post: BlogPost = {
       kind: 'p',
       text: 'If you run retention for a store, or have taken over a client’s account, a welcome or basket flow can stop reaching shoppers while its report looks normal. A flow can work for shoppers who arrive through one form and miss those who arrive through another, and the report averages the two. A message left on draft [leaves no row in its analytics](' +
         CONTACTS +
-        '), and a shopper the trigger never reached doesn’t appear in the report at all.',
+        '), and a shopper the trigger never reached doesn’t appear in the report at all. Obsession’s [mystery shopping blueprint](/blueprints/mystery-shopper) signs up to a store as a new customer every week and flags each missing email.',
     },
     {
       kind: 'p',

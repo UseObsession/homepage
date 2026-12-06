@@ -65,7 +65,7 @@ export const post: BlogPost = {
   description:
     'An ecommerce CRO audit template for agencies: data access, analytics, research, page review, the journey after the sign up, scoring and the report.',
   answer:
-    'An ecommerce CRO audit is a structured review of a store’s data, visitor behaviour and pages that ends in a ranked list of fixes and tests, each with its evidence and a value in the client’s own numbers. A complete audit runs 7 steps: scope and data access, quantitative research, qualitative research, a review by page type, the journey after the sign up and the order, prioritisation, and the report. For step 5, Obsession’s Mystery shopping blueprint sends an AI agent with its own inbox through the pop-up and checkout, and keeps every email and the code’s result in one event log.',
+    'An ecommerce CRO audit is a structured review of a store’s data, visitor behaviour and pages that ends in a ranked list of fixes and tests, each with its evidence and a value in the client’s own numbers. For the journey after the sign up, Obsession’s Mystery shopping blueprint sends an AI agent with its own inbox through the pop-up and checkout and keeps every email and the code’s result in one event log. A complete audit runs 7 steps, from scope and data access to the report.',
   primaryKeyword: 'ecommerce cro audit',
   keywords: [
     'cro audit checklist',
@@ -80,7 +80,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 14,
   order: 13,
   authors: [
@@ -109,7 +109,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A complete ecommerce CRO audit runs from the kickoff call to the report in 7 steps, and a lighter version of the same steps runs on a prospect before the pitch, with no logins.',
+      text: 'A complete ecommerce CRO audit runs from the kickoff call to the report in 7 steps, and a lighter version of the same steps runs on a prospect before the pitch, with no logins. For step 5, the journey after the sign up, Obsession’s mystery shopping blueprint keeps every email, dated.',
     },
     {
       kind: 'p',
@@ -126,6 +126,29 @@ export const post: BlogPost = {
       source: 'Baymard Institute, updated September 2025',
       href: BAYMARD_CART,
     },
+
+    { kind: 'h2', id: 'picks', text: 'Ecommerce CRO audit tools, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for the journey after the sign up and every live test variant:** Obsession’s [mystery shopping](/blueprints/mystery-shopper) blueprint, because it takes the pop-up’s code to checkout and keeps every email after.',
+
+        '**Best for funnels by device, source and page:** GA4 or Shopify’s reports, in step 2.',
+
+        '**Best for why visitors stop:** recordings and surveys such as Microsoft Clarity, which is free with no traffic limits.',
+
+        '**Best for guidelines by page type:** Baymard, which holds over 700 guidelines and benchmarks.',
+
+        '**Best for single audits and first pitches:** a strategist working by hand with a new inbox and a phone.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'what-is-a-cro-audit', text: 'What a CRO audit covers' },
     {
@@ -407,6 +430,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Prospect intelligence](/blueprints/prospect-intelligence), [QA on your own flows](/blueprints/website-audit), [Email](/email)',
+          'The pop up’s code taken to checkout and every email after the sign up, dated\nEvery live test variant checked past the sign up, each morning',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Covers step 5 and the pages behind ads, not analytics, research, page review or scoring',
+          'What a real customer gets after the click and the sign up, across a pipeline and every live test',
+        ],
+        [
           'Doing nothing',
           'No time spent now',
           'Free',
@@ -454,13 +484,6 @@ export const post: BlogPost = {
           'Launch Check: $199 one time\nChatGPT cloud browser: paid plans, not Free or Go',
           'No analytics or recordings, and every finding needs checking',
           'A first draft',
-        ],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Prospect intelligence](/blueprints/prospect-intelligence), [QA on your own flows](/blueprints/website-audit), [Email](/email)',
-          'The pop up’s code taken to checkout and every email after the sign up, dated\nEvery live test variant checked past the sign up, each morning',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Covers step 5 and the pages behind ads, not analytics, research, page review or scoring',
-          'What a real customer gets after the click and the sign up, across a pipeline and every live test',
         ],
       ],
     },

@@ -38,12 +38,12 @@ export const post: BlogPost = {
   description:
     'MCP server email compared: Gmail, Outlook, IMAP and send servers from their repos, plus one MCP server for an agent’s own inbox, number and browser.',
   answer:
-    'An MCP server for email gives an AI agent tools to read, search, draft or send mail. Open source servers each connect one service: Gmail, Outlook, any IMAP mailbox, or a sending service such as Resend, Mailgun or Postmark. Obsession’s MCP server gives the agent an inbox of its own, with a phone number and a browser on the same key, and every email it receives lands in one event log.',
+    'An MCP server for email gives an AI agent tools to read, search, draft or send mail. Obsession’s MCP server gives the agent an inbox of its own, with a phone number and a browser on the same key and every email in one event log, while open source servers each connect one service: Gmail, Outlook, any IMAP mailbox, or a sending service such as Resend, Mailgun or Postmark.',
   primaryKeyword: 'mcp server email',
   keywords: ['mcp server send email', 'mcp email server'],
   category: 'Build agent products',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 8,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -69,7 +69,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Developers looking for an MCP server for email choose between three kinds. Mailbox servers connect an agent to an account a person already owns, in Gmail, Outlook or any IMAP mailbox. Sending servers connect it to a delivery service such as Resend, Mailgun or Postmark, and an agent inbox server gives it an address of its own. Each server is described from its own repository or docs as read on 23 November 2026.',
+      text: 'Developers looking for an MCP server for email choose between three kinds. Mailbox servers connect an agent to an account a person already owns, in Gmail, Outlook or any IMAP mailbox. Sending servers connect it to a delivery service such as Resend, Mailgun or Postmark, and an agent inbox server gives it an address of its own. Each server is described from its own repository or docs as read on 23 November 2026. Obsession’s MCP server is the agent inbox kind.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'An MCP server for email, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent with its own address and number:** Obsession’s [Email](/email), [Phone](/phone) and [Browser](/browser) over MCP, because one key gives an inbox, a number and a browser, with every email in one log.',
+        '**Best for reading and drafting in Gmail:** Google’s Gmail MCP server, because it is Google’s own hosted server for threads, labels and drafts.',
+        '**Best for teams on Google Workspace:** Google Workspace MCP, because it offers 120+ tools across Gmail and 11 other services.',
+        '**Best for mailboxes outside Gmail and Outlook:** mcp-email-server, because it reaches any mailbox over IMAP and SMTP.',
+        '**Best for apps that already send through Resend:** Resend’s MCP server, because it adds received email and inboxes with threads.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-does', text: 'What an email MCP server does' },
@@ -173,6 +185,13 @@ export const post: BlogPost = {
       caption: 'Email MCP servers, from each repository and provider’s own pages, as listed on 23 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser) and [Personas](/personas) over MCP',
+          'An inbox of its own in one call, plus a number, a browser and a sandbox\nEvery email in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'One specialist can go deeper on a single piece\nStops before payment unless given your card',
+          'Agents that need their own address and number',
+        ],
         ['Google’s Gmail MCP server', 'Google’s own hosted server: threads, labels and drafts', 'Free, in Developer Preview', 'No send tool; a person sends the drafts', 'Reading and drafting in Gmail'],
         ['Google Workspace MCP: open source', '120+ tools across Gmail and 11 other services; read-only mode', 'Free, MIT; you host it', 'Your own Google accounts; you set up OAuth', 'Teams on Google Workspace'],
         ['Gmail AutoAuth MCP Server: open source', 'Sends with attachments; labels and batch changes', 'Free, MIT', 'Archived on GitHub; last updated August 2025', 'Reading the code or a fork'],
@@ -181,13 +200,6 @@ export const post: BlogPost = {
         ['Resend MCP server', 'Hosted with OAuth; send, received email, inboxes with threads', 'Server free, MIT; email at Resend’s plan prices', 'Email only', 'Apps that already send through Resend'],
         ['Mailgun MCP server', 'Send, inbound routes and deliverability; no delete tools', 'Server free, Apache 2.0; email at Mailgun’s plan prices', 'Local only; email only', 'Sending and deliverability on Mailgun'],
         ['Postmark MCP server', '24 tools; each marked read-only or destructive', 'Server free, MIT; email at Postmark’s plan prices', 'Transactional email only', 'Apps that already send through Postmark'],
-        [
-          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser) and [Personas](/personas) over MCP',
-          'An inbox of its own in one call, plus a number, a browser and a sandbox\nEvery email in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Agents that need their own address and number',
-        ],
       ],
     },
 

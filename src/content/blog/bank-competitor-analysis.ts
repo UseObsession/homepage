@@ -55,7 +55,7 @@ export const post: BlogPost = {
   description:
     'Bank competitor analysis template for product and journey teams: rates, offers, onboarding and chat answers, where each comes from and what it misses.',
   answer:
-    'A bank competitor analysis compares competing banks’, card issuers’ and fintechs’ products, rates, fees, offers, onboarding steps, apps and service answers, each dated with its screenshot or email. Rate tables and regulators’ data cover advertised rates, while the rate an applicant is offered, offers after the application form and the emails that follow reach only someone who applies. On Obsession, the toolkit for AI agents, a persona starts an application at each bank you name and keeps those offers, emails and chat answers, dated.',
+    'A bank competitor analysis compares competing banks’, card issuers’ and fintechs’ products, rates, fees, offers, onboarding steps, apps and service answers, each dated with its screenshot or email. Obsession’s Competitor tracking blueprint covers what only an applicant sees: a persona starts an application at each bank you name and keeps the offers, emails and chat answers, dated. Rate tables and regulators’ data cover advertised rates.',
   primaryKeyword: 'bank competitor analysis',
   keywords: [
     'bank competitor analysis template',
@@ -68,7 +68,7 @@ export const post: BlogPost = {
   category: 'Watch the market',
   order: 3,
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 15,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -94,7 +94,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A bank competitor analysis compares what competing banks, card issuers and fintechs offer a customer: products, rates, fees, offers, onboarding steps, the app and the answers their service channels give. Rate tables and regulators’ data cover the advertised half well. The rate an applicant is offered, any offer shown after the application form and the emails that follow it reach only someone who applies.',
+      text: 'A bank competitor analysis compares what competing banks, card issuers and fintechs offer a customer: products, rates, fees, offers, onboarding steps, the app and the answers their service channels give. Rate tables and regulators’ data cover the advertised half well. The rate an applicant is offered, any offer shown after the application form and the emails that follow it reach only someone who applies. Obsession’s [Competitor tracking](/blueprints/competitor-tracking) blueprint keeps those, dated, for every bank you name.',
     },
     {
       kind: 'p',
@@ -105,6 +105,18 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'The benchmark a team picks moves real money in both directions. Each 0.10 percentage point on a savings rate is worth £10m a year on a £10bn book, £1m on a £1bn book and £100,000 on a £100m book (example balances). A rate set against the wrong competitor pays away margin when it is too high and loses deposits when it is too low.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Bank competitor analysis, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what a new customer gets from each competitor, on every channel:** [Obsession’s Competitor tracking](/blueprints/competitor-tracking), because a persona applies at each bank you name and keeps the offers, emails and chat answers dated.',
+        '**Best for headline rates and best buys:** Moneyfacts or Bankrate, because they answer advertised rate questions directly.',
+        '**Best for benchmarks and card terms:** the FDIC and the CFPB, because they publish official national rates and card agreements for free.',
+        '**Best for acquisition mail and prescreened card offers:** Comperemedia or Competiscan, because their panels receive the mail.',
+        '**Best for banking, investing and insurance benchmarks:** Corporate Insight, because its analysts benchmark competitors’ websites and apps.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-covers', text: 'What a bank competitor analysis covers' },
@@ -373,6 +385,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Competitor tracking](/blueprints/competitor-tracking), [Support bot check](/blueprints/support-bot-check)',
+          'Keeps what each bank and fintech you name shows only to its customers: offers after the form, every email and text, each step of the application forms, chat answers',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona applies\nCredit-file offers stay with panels',
+          'What a new customer gets from each competitor, on every channel, for as long as you follow it',
+        ],
+        [
           'Doing nothing',
           'Costs no time',
           'Free',
@@ -413,13 +432,6 @@ export const post: BlogPost = {
           'On request, with no seat licences',
           'Its pages describe research services and don’t describe an API',
           'Banking, investing and insurance benchmarks',
-        ],
-        [
-          'Obsession (ours): [Competitor tracking](/blueprints/competitor-tracking), [Support bot check](/blueprints/support-bot-check)',
-          'Keeps what each bank and fintech you name shows only to its customers: offers after the form, every email and text, each step of the application forms, chat answers',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'History starts the day a persona applies\nCredit-file offers stay with panels',
-          'What a new customer gets from each competitor, on every channel, for as long as you follow it',
         ],
       ],
     },

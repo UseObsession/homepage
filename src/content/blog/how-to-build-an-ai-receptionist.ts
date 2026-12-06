@@ -37,7 +37,7 @@ export const post: BlogPost = {
   description:
     'How to build an AI receptionist: a phone number, a voice agent, your calendar, a text and an email to confirm each booking, and a log of every call.',
   answer:
-    'To build an AI receptionist, give it its own phone number, connect a voice agent that answers in your business’s name, and let it check your calendar and book the slot. Then confirm each booking by text and email from the same identity, and keep every call’s transcript in one log. Teams without developers can pick ready-made jobs instead, such as missed call text back and appointment reminders, and Obsession runs them.',
+    'To build an AI receptionist, give it its own phone number, connect a voice agent that answers in your business’s name, and let it check your calendar and book the slot. Obsession gives the receptionist its own number and keeps every call in one event log; teams without developers can pick ready-made jobs such as missed call text back and appointment reminders instead. Then confirm each booking by text and email from the same identity.',
   primaryKeyword: 'how to build an ai receptionist',
   keywords: [
     'how to make an ai receptionist',
@@ -48,7 +48,7 @@ export const post: BlogPost = {
   ],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 10,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -74,7 +74,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI receptionist answers your business’s phone at any hour, books each caller into your calendar and confirms the booking by text and email. Building one takes five parts: a phone number, a [voice agent](/glossary/voice-agent), the calendar, the confirmation and a call log. The steps suit small businesses and clinics building their own, and the developers and agencies who build receptionists for them. Build them in order, and move on when each step passes its test.',
+      text: 'An AI receptionist answers your business’s phone at any hour, books each caller into your calendar and confirms the booking by text and email. Building one takes five parts: a phone number, a [voice agent](/glossary/voice-agent), the calendar, the confirmation and a call log. Obsession supplies the number, the texts and emails, and the log. The steps suit small businesses and clinics building their own, and the developers and agencies who build receptionists for them. Build them in order, and move on when each step passes its test.',
     },
 
     { kind: 'h2', id: 'decide', text: 'What to decide first' },
@@ -304,6 +304,7 @@ export const post: BlogPost = {
   ],
 
   related: [
+    'ai-receptionist-cost',
     '/use-cases/ai-receptionist',
     '/use-cases/ai-agent-for-dental-practices',
     '/phone',
