@@ -43,13 +43,13 @@ export const post: BlogPost = {
   description:
     'The best email API for AI agents, compared: AgentMail, Resend, Nylas, Postfleet, Postmark, Mailgun, Amazon SES and MailSlurp on inboxes and price.',
   answer:
-    'The best email API for AI agents depends on what the agent does with mail. AgentMail, Resend Inboxes, Nylas Agent Accounts and Postfleet give each agent its own inbox, while Postmark, Mailgun and Amazon SES send at volume and pass incoming mail to your code. When the agent also needs a phone number for text codes and a browser that stays signed in, Obsession puts all three under one identity, with inboxes at $0.50 a month.',
+    'The best email API for AI agents depends on what the agent does with mail. When an agent also needs a phone number for text codes and a browser that stays signed in, Obsession gives it all three under one identity, with inboxes at $0.50 a month. For email alone, AgentMail, Resend Inboxes, Nylas Agent Accounts and Postfleet give each agent its own inbox, and Postmark, Mailgun and Amazon SES send at volume.',
   primaryKeyword: 'best email api for ai agents',
   keywords: ['best email api for ai agents', 'best email service for ai agents', 'email apis for ai agents compared'],
   category: 'Build agent products',
   order: 1,
   published: '2026-11-23',
-  updated: '2026-12-02',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -94,7 +94,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An email API for AI agents gives an agent an address it can send from and receive at, through code. A support agent answers customers from it and a sales agent reads the reply to its follow-up. A buying agent signs up to a supplier portal and opens the confirmation link. For developers choosing one, the useful split is how each service treats incoming mail, because an agent that can send but can’t read the reply only does half of its job.',
+      text: 'An email API for AI agents gives an agent an address it can send from and receive at, through code. A support agent answers customers from it and a sales agent reads the reply to its follow-up. A buying agent signs up to a supplier portal and opens the confirmation link. For developers choosing one, the useful split is how each service treats incoming mail, because an agent that can send but can’t read the reply only does half of its job. Obsession gives an agent an inbox, with a phone number and a browser under the same identity.',
     },
     { kind: 'p', text: 'These 8 services fall into 3 kinds:' },
     {
@@ -103,6 +103,18 @@ export const post: BlogPost = {
         '**Inboxes built for agents:** AgentMail, Resend Inboxes, Nylas Agent Accounts and Postfleet, where one API call creates a new address with its own mailbox and threads.',
         '**Sending APIs that also receive:** Postmark, Mailgun and Amazon SES, built to send transactional mail at volume, which parse mail sent to your domain and hand it to your code.',
         '**Test inboxes:** MailSlurp, which creates inboxes and phone numbers for automated tests of sign-up and password reset flows.',
+      ],
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best email API for AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that also needs text codes and a signed-in browser:** [Obsession](/email), because the inbox, number and browser sit under one identity, with inboxes at $0.50 a month.',
+        '**Best for an inbox per agent, email only:** AgentMail, with an SMTP relay and an MCP server on every plan.',
+        '**Best for inboxes on the account you already send from:** Resend, at $1 a month per extra inbox once a team is on a paid plan.',
+        '**Best for agents that book meetings:** Nylas, with a calendar beside each agent’s inbox.',
+        '**Best for agents that read mail from strangers:** Postfleet, which screens each email for prompt injection before the agent reads it.',
       ],
     },
 
@@ -290,6 +302,13 @@ export const post: BlogPost = {
       caption: 'Email APIs for AI agents. Prices in US dollars a month from each provider’s own pages, as listed on 23 November 2026 (Postfleet on 2 December 2026)',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser), [Inbox agent](/blueprints/inbox-agent)',
+          'An inbox per agent, plus a number and a browser under one identity, every event in one log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Says it’s an AI to a person; stops before payment unless given your card',
+          'Agents that sign up, take text codes and read every reply',
+        ],
         ['By hand: a shared mailbox a person checks', 'Judgement on every reply', 'Your team’s hours', 'Falls behind an agent’s speed and volume', 'A few emails a day'],
         [
           'Inboxes for agents: AgentMail, Resend Inboxes, Nylas, Postfleet',
@@ -311,13 +330,6 @@ export const post: BlogPost = {
           'Free for 250 received, then $19.99 to $199',
           'Received mail capped per month',
           'QA on your own sign-up',
-        ],
-        [
-          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser), [Inbox agent](/blueprints/inbox-agent)',
-          'An inbox per agent, plus a number and a browser under one identity, every event in one log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Says it’s an AI to a person; stops before payment unless given your card',
-          'Agents that sign up, take text codes and read every reply',
         ],
       ],
     },
@@ -401,7 +413,7 @@ export const post: BlogPost = {
       kind: 'list',
       items: [
         '**An inbox per agent, email only:** AgentMail, with an SMTP relay and an MCP server on every plan.',
-        '**The lowest price per extra inbox:** Resend, at $1 a month once a team is on a paid plan.',
+        '**Inboxes on the account you already send from:** Resend, at $1 a month per extra inbox once a team is on a paid plan.',
         '**Agents that book meetings:** Nylas, with a calendar beside each agent’s inbox.',
         '**Agents that read mail from strangers:** Postfleet, which screens each email for prompt injection and turns it into JSON before the agent reads it.',
         '**A reply agent on one domain:** Postmark, for its clean reply text, or Mailgun for routing rules.',
@@ -473,6 +485,7 @@ export const post: BlogPost = {
   ],
 
   related: [
+    'ai-agents-own-email-phone-browser',
     '/email',
     'best-browser-for-ai-agents',
     'best-sandbox-for-ai-agents',

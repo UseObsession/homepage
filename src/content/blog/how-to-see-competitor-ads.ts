@@ -39,7 +39,7 @@ export const post: BlogPost = {
   description:
     'For marketing teams and agencies: see competitor ads in the Meta, Google, LinkedIn and TikTok libraries, step by step, then follow each ad past the click.',
   answer:
-    'To see competitor ads, search each competitor’s name or website in the free ad libraries: Meta’s for Facebook and Instagram, Google’s Ads Transparency Center, LinkedIn’s Ad Library and TikTok’s Commercial Content Library. Each shows the ad and when it ran, so open each ad’s landing page from its link, sign up where it offers a code and log what arrives. Obsession’s ad tracking blueprint follows each competitor ad to its page and code, signs up and keeps every email that follows, dated with its screenshot.',
+    'To see competitor ads, search each competitor’s name in the free ad libraries from Meta, Google, LinkedIn and TikTok, which show each ad and when it ran. To follow an ad past the click to its page, code and emails, Obsession’s ad tracking blueprint signs up and keeps every email that follows, dated with its screenshot; by hand, open each ad’s landing page and log what arrives.',
   primaryKeyword: 'how to see competitor ads',
   keywords: [
     'how to see competitor ads',
@@ -52,7 +52,7 @@ export const post: BlogPost = {
   category: 'Watch the market',
   order: 5,
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -78,7 +78,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Marketing, growth and paid media teams, and the agencies that run their ads, can see competitor ads free in 4 public ad libraries. There is one for each ad network: Meta’s for Facebook and Instagram, Google’s Ads Transparency Center, LinkedIn’s Ad Library and TikTok’s Commercial Content Library. Each shows the ad itself and when it ran. None follows the ad past the click. The page it lands on, the code it offers and the emails a new customer gets are found by hand, or with a tool built for it.',
+      text: 'Marketing, growth and paid media teams, and the agencies that run their ads, can see competitor ads free in 4 public ad libraries. There is one for each ad network: Meta’s for Facebook and Instagram, Google’s Ads Transparency Center, LinkedIn’s Ad Library and TikTok’s Commercial Content Library. Each shows the ad itself and when it ran. None follows the ad past the click. The page it lands on, the code it offers and the emails a new customer gets are found by hand, or with a tool built for it. Obsession’s ad tracking blueprint follows each ad to its page and code, then keeps the emails that follow.',
     },
     {
       kind: 'p',
@@ -92,6 +92,18 @@ export const post: BlogPost = {
       label: 'how long Meta keeps an ad that ran in the EU or the UK after its last impression. An ad that ran elsewhere shows only while it runs, unless it is about politics or social issues',
       source: 'Meta Business Help Centre, About the Meta Ad Library',
       href: META_HELP,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'How to see competitor ads, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for following an ad past the click:** Obsession’s [ad tracking blueprint](/blueprints/ad-tracking), because it opens each ad’s page, signs up and keeps every email that follows.',
+        '**Best for 1 to 5 competitors:** the 4 free libraries and a sheet, because the check takes about 37 minutes per competitor a week.',
+        '**Best for a library of winning ads:** Foreplay, because it saves ads from the Meta, TikTok and LinkedIn libraries.',
+        '**Best for searching ads at volume:** AdSpy, because it searches over 214 million ads by text, URL, page name or comments.',
+        '**Best for testing creative at scale:** Motion, because it reports on your own ads and finds competitors’ newest ads.',
+      ],
     },
 
     { kind: 'h2', id: 'what-each-shows', text: 'What each ad library shows' },
@@ -345,6 +357,13 @@ export const post: BlogPost = {
       caption: 'Ways to see and follow competitor ads. Prices from each provider’s own pages, 11 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Ad tracking](/blueprints/ad-tracking), [Ad landing check](/blueprints/ad-landing-check)',
+          'Every competitor ad followed to its page, price and code, then the sign-up and every email that arrives, dated with screenshots',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a competitor is added; never clicks paid ads at volume',
+          'What any competitor shows and sends after its ads, in Slack, a sheet or the API',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'You hear of a competitor’s offer after it ran', 'Months with no launch planned'],
         [
           'By hand: the 4 ad libraries, a phone, a sheet',
@@ -380,13 +399,6 @@ export const post: BlogPost = {
           '[Starter](' + MOTION + '): $999 a month, up to $50k of ad spend a month\nPro and Growth: on request, past $50k and $125k a month',
           'Its pages don’t describe following competitor ads past the click',
           'Brands testing creative at scale',
-        ],
-        [
-          'Obsession (ours): [Ad tracking](/blueprints/ad-tracking), [Ad landing check](/blueprints/ad-landing-check)',
-          'Every competitor ad followed to its page, price and code, then the sign-up and every email that arrives, dated with screenshots',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'History starts the day a competitor is added; never clicks paid ads at volume',
-          'What any competitor shows and sends after its ads, in Slack, a sheet or the API',
         ],
       ],
     },

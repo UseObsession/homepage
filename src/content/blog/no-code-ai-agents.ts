@@ -38,12 +38,12 @@ export const post: BlogPost = {
   description:
     'No-code AI agents compared: what Zapier, Make, n8n, Lindy and others build well, where they stop on phones, logins and waiting, and jobs ready to run.',
   answer:
-    'No-code AI agents are agents a team builds by describing the job in plain words, dragging steps on a canvas or starting from a template, with no code to write. Builders such as Zapier Agents, Make, n8n and Lindy connect a model to thousands of apps a team already uses, so they suit work inside your own inbox, CRM and Slack. When the agent acts as an outsider, such as signing up or waiting days for another company’s email, it needs an inbox, a number and a browser of its own.',
+    'No-code AI agents are agents a team builds by describing the job in plain words, dragging steps on a canvas or starting from a template, with no code to write. Builders such as Zapier Agents, Make, n8n and Lindy connect a model to the apps a team already uses; for jobs where the agent acts as an outsider, such as signing up or waiting days for another company’s email, Obsession’s blueprints give it an inbox, a number and a browser of its own.',
   primaryKeyword: 'no code ai agents',
   keywords: ['no code ai agent builder', 'no code ai agent platforms', 'no code ai agent builder free', 'no code ai agent tools'],
   category: 'Test sign-up and agents',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 10,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -72,7 +72,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Operations leads, founders, marketers and agency owners use no-code AI agents to hand a repeating job to software without waiting for an engineer. A no-code agent reads a trigger, such as a new form or email, decides what to do and acts in the apps it is connected to. The builders here are compared from their own pages as listed on 22 November 2026, each with what it does well, its price and where it stops.',
+      text: 'Operations leads, founders, marketers and agency owners use no-code AI agents to hand a repeating job to software without waiting for an engineer. A no-code agent reads a trigger, such as a new form or email, decides what to do and acts in the apps it is connected to. The builders here are compared from their own pages as listed on 22 November 2026, each with what it does well, its price and where it stops. Obsession runs ready-made blueprints for the jobs where an agent acts as an outsider.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'No-code AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for jobs where an agent acts as a new customer or lead:** Obsession’s [blueprints](/blueprints), because they run on agents with their own inbox, number and browser that wait days and keep every email, text and screenshot.',
+        '**Best for teams that already run Zaps:** Zapier Agents, because they act in 9,000+ apps and on the web.',
+        '**Best for seeing every decision:** Make AI Agents, because each decision shows step by step on its visual canvas.',
+        '**Best for self-hosting to keep data in-house:** n8n, because it has a Community Edition you can self-host.',
+        '**Best for email and meeting work for a team:** Lindy, because it manages inboxes and replies in your voice.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-is', text: 'What is a no-code AI agent?' },
@@ -149,6 +161,13 @@ export const post: BlogPost = {
       caption: 'No-code AI agent tools, from each provider’s own pages, as listed on 22 November 2026. Prices as each listed them',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [blueprints](/blueprints) such as [Lead response checks](/blueprints/lead-leaks), [Support bot check](/blueprints/support-bot-check) and [Competitor tracking](/blueprints/competitor-tracking)',
+          'Runs the job on agents with their own inbox, number and browser, waiting days and keeping every email, text and screenshot',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Runs the jobs on its list, and developers build others on the same pieces; stops before payment',
+          'Jobs where an agent acts as a new customer or lead',
+        ],
         ['Doing nothing', 'Costs nothing today', 'Free', 'The job stays on someone’s list', 'Jobs that come up a few times a month'],
         [
           'A person or a freelancer',
@@ -205,13 +224,6 @@ export const post: BlogPost = {
           'No price on its docs page',
           'Shutting down on 30 November 2026, per OpenAI’s docs',
           'Teams moving workflows to ChatKit or code',
-        ],
-        [
-          'Obsession (ours): [blueprints](/blueprints) such as [Lead response checks](/blueprints/lead-leaks), [Support bot check](/blueprints/support-bot-check) and [Competitor tracking](/blueprints/competitor-tracking)',
-          'Runs the job on agents with their own inbox, number and browser, waiting days and keeping every email, text and screenshot',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Runs the jobs on its list, and developers build others on the same pieces; stops before payment',
-          'Jobs where an agent acts as a new customer or lead',
         ],
       ],
     },

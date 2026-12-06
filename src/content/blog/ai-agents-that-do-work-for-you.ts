@@ -22,7 +22,7 @@ export const post: BlogPost = {
   description:
     'AI agents that do work for you finish the call, the email and the portal login. 25 jobs in four groups, each with its result, and what each tool costs.',
   answer:
-    'AI agents that do work for you finish jobs from start to end: they take the call, answer the email from their own address, sign in to a website and send the result to your team’s tools. Most AI tools stop at a suggestion, so you still send, call and click. An agent can only finish a job once it has its own phone number, inbox and browser.',
+    'AI agents that do work for you finish jobs from start to end: they take the call, answer the email from their own address, sign in to a website and send the result to your team’s tools. Obsession gives each agent its own phone number, inbox and browser under one identity, and its blueprints run the job and send the result to your team’s tools. Most AI chat tools stop at a suggestion, so you still send, call and click.',
   primaryKeyword: 'ai agents that do work for you',
   keywords: [
     'ai that can do tasks for you',
@@ -33,7 +33,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 10,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -56,6 +56,23 @@ export const post: BlogPost = {
     },
   },
   blocks: [
+    {
+      kind: 'p',
+      text: 'AI agents that do work for you finish a job instead of suggesting it. Obsession gives each agent its own phone number, inbox and browser, and its [blueprints](/blueprints) run jobs such as winning every lead and answering every customer.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agents that do work for you, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for jobs where an agent must call, email and sign in, for one location or thousands:** Obsession’s [Win every lead](/blueprints/win-every-lead) and [Answer every customer](/blueprints/answer-every-customer) blueprints, because each agent has its own number, inbox and browser and sends the result to Slack, a sheet, a CRM or a report.',
+        '**Best for one person’s research and drafting:** a chat assistant such as Claude, because it handles drafting, research and multi-step work in a chat.',
+        '**Best for connecting software you already run:** Zapier or n8n, because they link the apps your team already uses.',
+        '**Best for AI helpers on a credit budget:** Lindy, because its credits pool across a workspace.',
+        '**Best for work that changes every week:** a virtual assistant, because judgement on every case needs a person.',
+      ],
+    },
+
     { kind: 'h2', id: 'why-ai-stops', text: 'Why most AI tools stop at the suggestion' },
     {
       kind: 'p',
@@ -176,6 +193,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): nine types of blueprints, from [Win every lead](/blueprints/win-every-lead) to [Train and test agents](/blueprints/train-and-test-agents)',
+          'A phone number, inbox, browser and sandbox for each agent, or a blueprint that runs the job, with results in Slack, a sheet, a CRM or a report',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless you give it your card',
+          'Jobs where an agent must call, email and sign in, for one location or thousands',
+        ],
+        [
           '[Claude](' + CLAUDE_PRICING + '): a chat assistant with scheduled tasks',
           'Drafting, research and multi-step work; its Pro, Max and Ultra plans include handing off and scheduling tasks',
           'Claude Pro: $20 a month billed monthly, $17 billed annually\nClaude Max: $100 a month',
@@ -202,13 +226,6 @@ export const post: BlogPost = {
           '10 hours: $390 a month\n40 hours: $1,480 a month',
           'Hours rise with every call, portal and location',
           'Work that changes every week',
-        ],
-        [
-          'Obsession (ours): nine types of blueprints, from [Win every lead](/blueprints/win-every-lead) to [Train and test agents](/blueprints/train-and-test-agents)',
-          'A phone number, inbox, browser and sandbox for each agent, or a blueprint that runs the job, with results in Slack, a sheet, a CRM or a report',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless you give it your card',
-          'Jobs where an agent must call, email and sign in, for one location or thousands',
         ],
       ],
     },

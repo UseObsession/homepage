@@ -54,7 +54,7 @@ export const post: BlogPost = {
   description:
     'Speed to lead statistics, graded: where the 5 minute rule and the Harvard study come from, what Clay found in 2026 and how sales teams time their replies.',
   answer:
-    'The speed to lead statistics that hold up state their method and sample, like Clay’s 2026 test, in which two thirds of 6,346 companies never replied to a demo request. The 5 minute rule comes from a 2007 study of phone calls at 6 companies, and no study has been found behind “78% buy from the first to respond”. Obsession’s lead response checks blueprint times how fast, and how well, any company answers a new enquiry by form, chat, email and phone, your own team included, and keeps every reply dated.',
+    'The speed to lead statistics that hold up state their method and sample, like Clay’s 2026 test, in which two thirds of 6,346 companies never replied to a demo request. The 5 minute rule comes from a 2007 study of phone calls at 6 companies, and no study has been found behind “78% buy from the first to respond”. Obsession’s lead response checks blueprint times how fast any company answers a new enquiry by form, chat, email and phone, your own team included, and keeps every reply dated.',
   primaryKeyword: 'speed to lead statistics',
   keywords: [
     'speed to lead data',
@@ -66,7 +66,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-11-01',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 14,
   order: 5,
   authors: [
@@ -98,7 +98,19 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'The figures they quote come from 7 studies published between 2007 and 2026, each measuring something different. Two of the most repeated come from no study at all. A team’s own number comes from timing its own form, chat and phone the way a buyer meets them.',
+      text: 'The figures they quote come from 7 studies published between 2007 and 2026, each measuring something different. Two of the most repeated come from no study at all. A team’s own number comes from timing its own form, chat and phone the way a buyer meets them. Obsession’s [lead response checks blueprint](/blueprints/lead-leaks) does this on every way in and keeps each reply dated.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Speed to lead statistics and ways to time your own, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for the first reply a buyer gets on every way in:** [Obsession’s lead response checks](/blueprints/lead-leaks), because test enquiries go by form, chat and phone at set times and every first reply is timed and kept.',
+        '**Best for coaching reps once a lead has an owner:** HubSpot’s lead response time report, because it times every assigned contact to its owner’s first touch.',
+        '**Best for a single first-reply time:** Qualified’s Test My Response Time, because it is a free test of how fast reps answer a website enquiry.',
+        '**Best for a form that breaks outright:** Checkly, because browser checks fill in the form on a schedule and alert when it fails.',
+        '**Best for a spot check after a change:** a test by hand, because a person’s judgement covers any way in.',
+      ],
     },
 
     { kind: 'h2', id: 'graded', text: 'Speed to lead statistics, graded' },
@@ -419,6 +431,13 @@ export const post: BlogPost = {
       caption: 'Ways a sales team can time its own speed to lead, from each provider’s own pages on 1 November 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Lead response checks](/blueprints/lead-leaks), [Sales agent check](/blueprints/sales-agent-check), [Outbound agent check](/blueprints/outbound-agent-check), [Phone](/phone)',
+          'Test enquiries by form, chat and phone at set times, every first reply timed and kept',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Why a lead was misrouted sits in the CRM the team connects',
+          'The first reply a buyer gets on every way in, at the times the team picks',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'A missed lead shows only as a weaker quarter', 'A founder who answers every request the same day'],
         [
           'By hand: a new address, a phone and a sheet',
@@ -447,13 +466,6 @@ export const post: BlogPost = {
           'Free plan\n$24 or $64 a month, billed annually',
           'Confirms the form works, before anyone replies',
           'Forms that break outright',
-        ],
-        [
-          'Obsession (ours): [Lead response checks](/blueprints/lead-leaks), [Sales agent check](/blueprints/sales-agent-check), [Outbound agent check](/blueprints/outbound-agent-check), [Phone](/phone)',
-          'Test enquiries by form, chat and phone at set times, every first reply timed and kept',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Why a lead was misrouted sits in the CRM the team connects',
-          'The first reply a buyer gets on every way in, at the times the team picks',
         ],
       ],
     },

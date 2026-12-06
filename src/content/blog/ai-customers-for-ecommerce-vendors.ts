@@ -65,7 +65,7 @@ export const post: BlogPost = {
   description:
     'Shopify store leads show what a store has installed. What its customers receive shows if it works, so vendors selling to Shopify brands open with proof.',
   answer:
-    'Companies that sell to Shopify brands, such as email and SMS platforms, Shopify app vendors and deliverability vendors, use Shopify store leads to see what a store has installed, and only a customer of the store sees whether it works. A new customer of each store records what arrives, from the welcome email to the text after the opt in, so sales opens with a fact the store can check and customer success sees each account’s messages before the renewal. Obsession, the toolkit for AI agents, runs this as its prospect intelligence blueprint and puts each email and text back on your lead list’s rows in Clay, your CRM or a table.',
+    'Shopify store leads show a vendor which stores have a competitor or a category installed, and only a customer of the store sees whether it works. Obsession’s Prospect intelligence blueprint signs up at each store as a new customer and puts every email and text back on your lead list’s rows in Clay, your CRM or a table, so sales opens with a fact the store can check and customer success sees each account’s messages before the renewal.',
   primaryKeyword: 'shopify store leads',
   keywords: [
     'shopify store leads',
@@ -78,7 +78,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   order: 17,
   authors: [
@@ -108,7 +108,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Email and SMS platforms, Shopify app vendors and deliverability vendors sell to the same customers, Shopify and direct to consumer brands, and grow by winning more of them. An AI agent that signs up as a customer at each store shows their sales and customer success teams what each store’s new customers receive, which no install list records. [AI agents as customers](/blog/ai-customers) explains the idea, and [why AI agents as customers matter](/blog/why-ai-customers-matter) makes the case for every company.',
+      text: 'Email and SMS platforms, Shopify app vendors and deliverability vendors sell to the same customers, Shopify and direct to consumer brands, and grow by winning more of them. An AI agent that signs up as a customer at each store shows their sales and customer success teams what each store’s new customers receive, which no install list records. Obsession’s Prospect intelligence blueprint runs that check for every store on a lead list. [AI agents as customers](/blog/ai-customers) explains the idea, and [why AI agents as customers matter](/blog/why-ai-customers-matter) makes the case for every company.',
     },
     {
       kind: 'p',
@@ -126,6 +126,18 @@ export const post: BlogPost = {
       label: 'rise in a year in the ecommerce stores with Klaviyo installed, while Omnisend installs fell 18.5%',
       source: 'Store Leads, 16 October 2026',
       href: SL_KLAVIYO,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Shopify store leads, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for a fact about what each store’s customers receive:** [Obsession’s Prospect intelligence](/blueprints/prospect-intelligence), because it puts each email and text on the lead list’s rows, for the first email or the renewal.',
+        '**Best for building and sizing the list:** Store Leads or BuiltWith, because they list stores by what is installed.',
+        '**Best for people and page facts for each row:** Clay, because it enriches every row with people and page facts.',
+        '**Best for battlecards and competitor research:** Panoramata, because it holds libraries of competitors’ emails.',
+        '**Best for 10 to 20 top accounts a quarter:** a rep with a new address and a phone, because it needs no tool.',
+      ],
     },
 
     { kind: 'h2', id: 'their-world', text: 'How companies that sell to Shopify brands grow' },
@@ -341,6 +353,13 @@ export const post: BlogPost = {
       caption: 'Ways a sales team can qualify stores and open with a fact. Prices from each provider’s own page, 24 October 2026. Store Leads offers 15% off a yearly plan, and BuiltWith’s prices are its monthly plans',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Email and SMS tracking](/blueprints/email-sms-tracking), [Delivery monitoring](/blueprints/delivery-monitoring), [Account watch](/blueprints/account-watch)',
+          'What every store on the list and every account sends its customers, each email and text dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'What each store’s customers receive, as proof for the first email',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Every competitor writes to the same stores', 'Growth from App Store search alone'],
         [
           'By hand: a new address, a phone and a sheet',
@@ -383,13 +402,6 @@ export const post: BlogPost = {
           'Paid ChatGPT plans except Free and Go, in supported regions',
           'Pauses for input or a sign in',
           'One off checks of a sign up form',
-        ],
-        [
-          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Email and SMS tracking](/blueprints/email-sms-tracking), [Delivery monitoring](/blueprints/delivery-monitoring), [Account watch](/blueprints/account-watch)',
-          'What every store on the list and every account sends its customers, each email and text dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'What each store’s customers receive, as proof for the first email',
         ],
       ],
     },

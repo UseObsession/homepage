@@ -41,14 +41,17 @@ export const post: BlogPost = {
   slug: 'service-as-software',
   title: 'Service as software: what it means, the model and examples',
   dek: 'Service as software means a company sells finished work, done by AI agents, instead of a tool a person has to use. Here is where the phrase came from, how the model earns, the trades it reaches first, and how one owner or one freelancer can run a firm of agents.',
-  metaTitle: 'Service as software: what it means, the model and examples',
+  metaTitle: 'Service as a software: what it means, the model, examples',
   description:
-    'Service as software means selling a service done by AI agents as a product, priced per outcome. The model, examples by trade, and how to start one.',
+    'Service as software, often written service as a software, means selling work done by AI agents as a product, priced per outcome. The model and examples.',
   answer:
-    'Service as software means a company sells finished work, such as closed books or a reviewed contract, done by AI agents under a few people’s review. It is paid from the services budget, which Sequoia puts at six dollars for every one spent on software. Every agent in the firm needs its own identity at each client.',
+    'Service as software means a company sells finished work, such as closed books or a reviewed contract, done by AI agents under a few people’s review. It is paid from the services budget, which Sequoia puts at six dollars for every one spent on software. Every agent in the firm needs its own identity at each client, and Obsession gives it one: an inbox, a phone number and a browser under one persona.',
   primaryKeyword: 'service as software',
   keywords: [
     'service as software',
+    'service as a software',
+    'what is service as a software',
+    'service as a software examples',
     'services as software',
     'service as software examples',
     'service as software companies',
@@ -59,7 +62,7 @@ export const post: BlogPost = {
   category: 'Build agent products',
   order: 4,
   published: '2026-11-30',
-  updated: '2026-11-30',
+  updated: '2026-12-07',
   readingMinutes: 15,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -98,7 +101,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Picture a firm that keeps the books for 140 businesses with two accountants. Six AI agents do the daily work: each is invited into a client’s accounting software, chases the documents it needs by email and text, and hands the finished month to a person to approve. Clients pay for closed books, not for a login. That is service as software: the product is the work, and software does most of it.',
+      text: 'Picture a firm that keeps the books for 140 businesses with two accountants. Six AI agents do the daily work: each is invited into a client’s accounting software, chases the documents it needs by email and text, and hands the finished month to a person to approve. Clients pay for closed books, not for a login. That is service as software: the product is the work, and software does most of it. Obsession gives each of those agents its own inbox, phone number and browser.',
     },
     {
       kind: 'p',
@@ -108,7 +111,7 @@ export const post: BlogPost = {
     { kind: 'h2', id: 'meaning', text: 'What service as software means' },
     {
       kind: 'p',
-      text: 'Software as a service sells access to a tool, and the customer stays responsible for using it to get a result. Service as software turns that round. In Foundation Capital’s words, the responsibility for the outcome sits with the company selling the service ([Foundation Capital](' + FOUNDATION + ')). A tax return prepared by an AI accountant is the page’s own example, set against selling accounting software.',
+      text: 'Software as a service sells access to a tool, and the customer stays responsible for using it to get a result. Service as software turns that round. In Foundation Capital’s words, the responsibility for the outcome sits with the company selling the service ([Foundation Capital](' + FOUNDATION + ')). A tax return prepared by an AI accountant is the page’s own example, set against selling accounting software. Many people write it as “service as a software”, by analogy with software as a service; both name the same model.',
     },
     {
       kind: 'list',
@@ -290,7 +293,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'On Obsession, the first and fourth are live today. An agent gets its own inbox, phone number and browser under one persona, and every step lands in one event log. It signs in only with the logins you give it, and works within the monthly spend limit you set on its key. Per-client rules, approvals above a spending line and removal in one click are designed for V2, in May 2027. Until then, the client’s own tools do the removing: delete the user.',
+      text: 'On Obsession, the first and fourth are live today. An agent gets its own inbox, phone number and browser under one [persona](/personas), and every step lands in one event log; developers set it up on the [API](/developers). It signs in only with the logins you give it, and works within the monthly spend limit you set on its key. Per-client rules, approvals above a spending line and removal in one click are designed for V2, in May 2027. Until then, the client’s own tools do the removing: delete the user.',
     },
 
     { kind: 'desk', desk: 'signature', caption: 'An illustration. One super agent with its own inbox, number, browser and sandbox, under one persona, doing one job over two days. Larkfield and Northwind are examples.' },
@@ -391,8 +394,8 @@ export const post: BlogPost = {
       kind: 'faq',
       items: [
         {
-          q: 'What is service as software?',
-          a: 'Service as software is a model where a company sells finished work, done by AI agents with a few people reviewing, instead of a tool a person must operate. The company owns the result, and is paid per result, per job or per month.',
+          q: 'What is service as a software?',
+          a: 'Service as a software, usually written service as software, is a model where a company sells finished work, done by AI agents with a few people reviewing, instead of a tool a person must operate. The company owns the result, and is paid per result, per job or per month.',
           link: { label: 'AI agent business ideas', to: '/blog/ai-agent-business-ideas' },
         },
         {

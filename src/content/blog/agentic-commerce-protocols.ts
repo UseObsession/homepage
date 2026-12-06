@@ -15,7 +15,12 @@ import type { BlogPost } from './types'
    2026), mpp.dev, Stripe's MPP post (18 Mar 2026) and docs, the IETF Web Bot Auth working group page, and Rain's
    Agentic Payments Alliance release (18 Aug 2026). Facts, dates and doubts: notes_agentic-commerce-protocols.md.
    No partnership with any protocol is claimed; no competitor is named or linked. The café group and supplier in the
-   body illustration are invented, at .example. */
+   body illustration are invented, at .example.
+   Updated 7 Dec 2026 (_research/seo/gsc-trends-6dec/PLAN.md, item 13), read on 6 Dec 2026: x402.org (last updated
+   27 Oct 2026), the x402 V2 page on x402.org (last updated 24 Jun 2026) and the v2 specification in the x402-foundation
+   repository (version history v2.0, 9 Dec 2025); mpp.dev and its governance page. Stripe published no figures of its own
+   for agent purchases over Black Friday 2026 (the only figures are its chief economist's post on X and press reports of
+   it), so none are used. */
 
 const ACP_SITE = 'https://www.agenticcommerce.dev/'
 const ACP_GH = 'https://github.com/agentic-commerce-protocol/agentic-commerce-protocol'
@@ -47,6 +52,9 @@ const X402_FOUNDATION =
 const MPP_STRIPE = 'https://stripe.com/blog/machine-payments-protocol'
 const MPP_SITE = 'https://mpp.dev/'
 const MPP_DOCS = 'https://docs.stripe.com/payments/machine/mpp'
+const MPP_GOV = 'https://mpp.dev/governance'
+const X402_SPEC = 'https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md'
+const X402_V2 = 'https://www.x402.org/writing/x402-v2-launch'
 const WBA_IETF = 'https://datatracker.ietf.org/wg/webbotauth/about/'
 const APA = 'https://www.rain.xyz/resources/rain-launches-the-agentic-payments-alliance'
 const ACP_SCHEMA =
@@ -56,12 +64,12 @@ const UCP_BUYER = 'https://github.com/Universal-Commerce-Protocol/ucp/blob/main/
 export const post: BlogPost = {
   slug: 'agentic-commerce-protocols',
   title: 'Agentic commerce protocols compared: ACP, AP2, UCP and x402',
-  dek: 'Who backs each agentic commerce protocol and card programme, and what it carries from product search to payment and agent identity. Each one’s status on 23 November 2026, checked on its own pages.',
+  dek: 'Who backs each agentic commerce protocol and card programme, and what it carries from product search to payment and agent identity. Each one’s status checked on its own pages on 23 November 2026, with x402 and MPP checked again on 6 December 2026.',
   metaTitle: 'Agentic commerce protocols compared: ACP, AP2, UCP and x402',
   description:
     'Agentic commerce protocols compared: who backs ACP, UCP, AP2, Visa, Mastercard Agent Pay, x402 and MPP, what each covers, and where each stands in 2026.',
   answer:
-    'An agentic commerce protocol is an open standard that lets an AI agent find products, check out or pay at a store on a shopper’s behalf. OpenAI and Stripe’s ACP and Google’s UCP carry the basket and checkout, Google’s AP2 proves what the shopper approved, and Visa, Mastercard, x402 and MPP carry the payment itself. Obsession gives the agent what every protocol leaves to the buyer: its own inbox, phone number and signed-in browser, with every confirmation and receipt in one event log.',
+    'An agentic commerce protocol is an open standard that lets an AI agent find products, check out or pay at a store on a shopper’s behalf. Obsession gives the agent what every protocol leaves to the buyer: its own inbox, phone number and signed-in browser, with every confirmation and receipt in one event log. OpenAI and Stripe’s ACP and Google’s UCP carry the basket and checkout, Google’s AP2 proves what the shopper approved, and Visa, Mastercard, x402 and MPP carry the payment.',
   primaryKeyword: 'agentic commerce protocol',
   keywords: [
     'agent payments protocol',
@@ -78,8 +86,8 @@ export const post: BlogPost = {
   ],
   category: 'Buy, book and order',
   published: '2026-11-23',
-  updated: '2026-11-23',
-  readingMinutes: 13,
+  updated: '2026-12-07',
+  readingMinutes: 14,
   order: 2,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -119,7 +127,7 @@ export const post: BlogPost = {
         ACP_GH +
         ') was in beta. The [Agent Payments Protocol](' +
         AP2_FIDO +
-        ') had reached version 0.2 and moved to the FIDO Alliance, the industry body behind passkeys. Our guide to [agentic commerce](/blog/agentic-commerce) explains how agents buy, book and order end to end, and [agentic commerce companies](/blog/agentic-commerce-companies) maps who builds each part.',
+        ') had reached version 0.2 and moved to the FIDO Alliance, the industry body behind passkeys. Obsession gives a buying agent the inbox, phone number and browser that none of them provide. Our guide to [agentic commerce](/blog/agentic-commerce) explains how agents buy, book and order end to end, and [agentic commerce companies](/blog/agentic-commerce-companies) maps who builds each part.',
     },
 
     { kind: 'h2', id: 'what-a-protocol-covers', text: 'What an agentic commerce protocol covers' },
@@ -141,12 +149,12 @@ export const post: BlogPost = {
     { kind: 'h2', id: 'compared', text: 'Agentic commerce protocols compared', compare: true },
     {
       kind: 'p',
-      text: '9 standards and programmes cover those 5 jobs. Each row describes the protocol as its own specification, repository or announcement did on 23 November 2026. ACP, UCP, AP2 and x402 publish their code under the Apache 2.0 licence, so any store or agent builder can read and use them.',
+      text: '9 standards and programmes cover those 5 jobs. Each row describes the protocol as its own specification, repository or announcement did on 23 November 2026, or on 6 December 2026 for x402 and MPP. ACP, UCP, AP2 and x402 publish their code under the Apache 2.0 licence, so any store or agent builder can read and use them.',
     },
     {
       kind: 'table',
-      caption: 'Agentic commerce protocols and card programmes, from each one’s own pages as checked on 23 November 2026',
-      cols: ['Protocol', 'Backed by', 'What it covers', 'Status, 23 Nov 2026'],
+      caption: 'Agentic commerce protocols and card programmes, from each one’s own pages as checked on 23 November 2026, and x402 and MPP on 6 December 2026',
+      cols: ['Protocol', 'Backed by', 'What it covers', 'Status'],
       rows: [
         ['Agentic Commerce Protocol (ACP)', 'OpenAI and Stripe, its founding maintainers', 'Product feeds\nCheckout and orders\nDelegated payment tokens', 'Beta, version 2026-04-17'],
         ['Universal Commerce Protocol (UCP)', 'Google, Shopify, Etsy, Wayfair, Target, Walmart and other co-developers', 'Catalogue, cart and checkout\nAccount linking and loyalty\nOrders, returns and refunds', 'Version 2026-08-25, its 4th release'],
@@ -154,8 +162,8 @@ export const post: BlogPost = {
         ['Visa Intelligent Commerce', 'Visa', 'Card tokens for agents\nSpending limits and controls', 'Being deployed, Visa’s page says'],
         ['Trusted Agent Protocol', 'Visa, built with Cloudflare', 'Signed requests that tell a store a trusted agent intends to buy', 'Released 14 October 2025'],
         ['Mastercard Agent Pay', 'Mastercard', 'Network tokens for registered agents\nVerifiable Intent', 'Every issuer in Europe enabled, 2 June 2026'],
-        ['x402', 'Started at Coinbase, now the x402 Foundation', 'Payment inside a web request\nStablecoins first', 'Production ready, its site says'],
-        ['Machine Payments Protocol (MPP)', 'Stripe and Tempo', 'Payment inside a web request\nStablecoins, cards and Lightning', 'Launched 18 March 2026'],
+        ['x402', 'Started at Coinbase, now the x402 Foundation', 'Payment inside a web request\nStablecoins first, other rails through facilitators', 'Specification version 2, production ready, its site says'],
+        ['Machine Payments Protocol (MPP)', 'Stripe and Tempo', 'Payment inside a web request\nStablecoins, cards and Lightning among 11 listed methods', 'Launched 18 March 2026, core specification sent to the IETF'],
         ['Web Bot Auth', 'An IETF working group', 'Signatures that identify an automated visitor to a website', 'Working group active'],
       ],
     },
@@ -270,13 +278,39 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
+      text: 'The [x402 specification](' +
+        X402_SPEC +
+        ') in the foundation’s repository is at version 2, dated 9 December 2025 in its version history. It names networks with CAIP-2 chain identifiers and lists payment schemes including exact, upto, batch settlement and auth-capture. A facilitator, a service the seller calls or hosts itself, verifies each payment and settles it. The foundation’s [page on version 2](' +
+        X402_V2 +
+        ') says facilitators for ACH, SEPA or card networks fit the same model. It adds wallet-controlled sessions, so a client that has already paid can return to a resource without repeating the full payment.',
+    },
+    {
+      kind: 'p',
       text: 'Stripe and Tempo [launched the Machine Payments Protocol on 18 March 2026](' +
         MPP_STRIPE +
-        '). [Its site](' +
+        '). On 6 December 2026 [its site](' +
         MPP_SITE +
-        ') lists stablecoins on Tempo, cards through Stripe’s Shared Payment Tokens and Bitcoin over Lightning, and sessions that bill per request or per streamed token. In [Stripe’s documentation](' +
+        ') listed stablecoins on Tempo and other EVM chains, cards through Stripe’s Shared Payment Tokens and Bitcoin over Lightning, as well as Solana, the XRP Ledger and Stellar. It also offers sessions that bill per request or per streamed token. In [Stripe’s documentation](' +
         MPP_DOCS +
         '), each payment settles to the seller’s Stripe balance and the agent gets a receipt with the paid resource.',
+    },
+    {
+      kind: 'p',
+      text: 'MPP’s [governance page](' +
+        MPP_GOV +
+        ') says the core specification is published as the Payment HTTP Authentication Scheme and submitted to the IETF standards track. Each payment method is defined and maintained by the rail behind it, and any rail or third party can add a method without approval.',
+    },
+    {
+      kind: 'table',
+      caption: 'x402 and MPP side by side, from each one’s own pages as read on 6 December 2026',
+      cols: ['', 'x402', 'Machine Payments Protocol (MPP)'],
+      rows: [
+        ['Governed by', 'x402 Foundation, at the Linux Foundation', 'Co-authored by Tempo and Stripe'],
+        ['Core specification', 'Version 2, December 2025', 'Payment HTTP Authentication Scheme, sent to the IETF'],
+        ['Payment methods', 'Stablecoins on EVM chains and Solana\nOther rails through facilitators', 'Stablecoins on Tempo and EVM chains\nCards through Stripe, Lightning, Solana, XRP Ledger, Stellar'],
+        ['Who settles', 'A facilitator, or the seller itself', 'The rail behind each method\nThe seller’s Stripe balance for Stripe payments'],
+        ['Repeat use', 'Wallet-controlled sessions', 'Sessions billed per request or per streamed token'],
+      ],
     },
 
     { kind: 'h3', id: 'identity', text: 'Web Bot Auth and the Agentic Payments Alliance' },
@@ -393,7 +427,7 @@ export const post: BlogPost = {
         },
         {
           q: 'What is x402, and how does it differ from MPP?',
-          a: 'Both let an agent pay inside a web request, after a server answers with HTTP 402, Payment Required. Coinbase contributed x402 to the x402 Foundation, which governs it at the Linux Foundation, and it is used mainly for stablecoins. The Machine Payments Protocol, from Stripe and Tempo, accepts stablecoins, cards through Stripe and Bitcoin over Lightning, and can bill by session.',
+          a: 'Both let an agent pay inside a web request, after a server answers with HTTP 402, Payment Required. Coinbase contributed x402 to the x402 Foundation, which governs it at the Linux Foundation, and its specification, now at version 2, is used mainly for stablecoins. The Machine Payments Protocol, from Stripe and Tempo, accepts stablecoins, cards through Stripe, Bitcoin over Lightning and payments on chains such as Solana and Stellar, and can bill by session. Its core specification has been submitted to the IETF.',
         },
         {
           q: 'Do agentic commerce protocols give an agent its own email address or phone number?',
@@ -410,7 +444,7 @@ export const post: BlogPost = {
     {
       kind: 'note',
       title: 'How we checked this',
-      text: 'Each protocol was checked on its own specification, repository, documentation or announcement on 23 November 2026, and version dates come from each repository’s published releases. Every company named is independent of Obsession. Fees, liability and dispute rules differ by provider and country, and nothing here is legal or payment advice. The café group and supplier in the illustration are invented.',
+      text: 'Each protocol was checked on its own specification, repository, documentation or announcement on 23 November 2026, and x402 and MPP again on 6 December 2026. Version dates come from each repository’s published releases. Every company named is independent of Obsession. Fees, liability and dispute rules differ by provider and country, and nothing here is legal or payment advice. The café group and supplier in the illustration are invented.',
     },
   ],
 
@@ -440,6 +474,9 @@ export const post: BlogPost = {
     { title: 'Introducing the Machine Payments Protocol', publisher: 'Stripe', url: MPP_STRIPE, date: '2026-03-18' },
     { title: 'MPP: the Machine Payments Protocol', publisher: 'Tempo and Stripe', url: MPP_SITE },
     { title: 'MPP', publisher: 'Stripe docs', url: MPP_DOCS },
+    { title: 'Governance', publisher: 'MPP (Tempo and Stripe)', url: MPP_GOV },
+    { title: 'x402 specification, version 2', publisher: 'x402 Foundation, GitHub', url: X402_SPEC, date: '2025-12-09' },
+    { title: 'x402 V2', publisher: 'x402 Foundation', url: X402_V2, date: '2026-06-24' },
     { title: 'Web Bot Auth working group', publisher: 'IETF', url: WBA_IETF },
     { title: 'Rain launches the Agentic Payments Alliance to guide the future of agent-driven commerce', publisher: 'Rain', url: APA, date: '2026-08-18' },
     { title: 'Agentic Checkout schema, version 2026-04-17', publisher: 'OpenAI and Stripe, GitHub', url: ACP_SCHEMA, date: '2026-04-17' },

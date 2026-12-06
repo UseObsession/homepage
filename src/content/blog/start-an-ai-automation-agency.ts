@@ -29,7 +29,7 @@ export const post: BlogPost = {
   description:
     'Start an AI automation agency in 8 steps: pick a niche, see what clients pay today, set pricing, choose a stack and follow the rules for texts and calls.',
   answer:
-    'To start an AI automation agency, pick one niche and one job that repeats for every client, such as texting back missed calls. Price it as a setup fee plus a monthly fee and report results under your own name. On 23 November 2026, clients could buy a ready-made AI phone agent for $79 to $299 a month, so deliver more than the answered call; Obsession runs those agents for 10 clients or 200, each with its own number, inbox and browser.',
+    'To start an AI automation agency, pick one niche and one job that repeats for every client, such as texting back missed calls. Obsession runs those agents for 10 clients or 200, each with its own number, inbox and browser, on plans from Free to $499 a month plus usage. On 23 November 2026, clients could buy a ready-made AI phone agent for $79 to $299 a month, so price your service as a setup fee plus a monthly fee and deliver more than the answered call.',
   primaryKeyword: 'start an ai automation agency',
   keywords: [
     'ai automation agency',
@@ -39,7 +39,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -67,8 +67,20 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'You can sell a job clients already pay for, run it for a known cost per client and keep it identical across 200 clients. Each of the 8 steps ends with a pass mark.',
+      text: 'You can sell a job clients already pay for, run it for a known cost per client and keep it identical across 200 clients. Obsession runs the agents behind that service, each client’s with its own number, inbox and browser on one bill. Each of the 8 steps ends with a pass mark.',
     },
+    { kind: 'h2', id: 'picks', text: 'How to start an AI automation agency, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for 10 to 200 clients on one bill:** [Obsession’s blueprints and toolkit](/blueprints), because each client’s agent gets its own number, inbox and browser under one identity, with ready blueprints for the jobs above.',
+        '**Best for hosting your own automations:** n8n, because it offers visual workflows with a self-hosted edition.',
+        '**Best for clients who already use common apps:** Zapier, because it connects thousands of apps with no code.',
+        '**Best for a visual canvas:** Make, because it offers visual scenarios with a free plan.',
+        '**Best for an agency whose main service is a voice agent:** Retell AI, because you build a phone agent and choose its model and voice.',
+      ],
+    },
+
     { kind: 'h2', id: 'what-it-is', text: 'What an AI automation agency sells' },
     {
       kind: 'p',
@@ -146,11 +158,11 @@ export const post: BlogPost = {
       caption: 'Ways to build and run client agents, from each provider’s own pages as listed on 23 November 2026. Prices in the currency each page shows',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        ['Obsession (ours): blueprints and the toolkit', 'Ready blueprints for the jobs above, and each agent gets its own number, inbox and browser under one identity', 'Free, then $20, $99 or $499 a month; usage per piece', 'You choose the client, the price list and the wording. It runs the agents and does not sell your service for you', 'Agencies that want 10 to 200 clients on one bill'],
         ['n8n: workflow builder', 'Visual workflows with a self-hosted edition on GitHub', '€20 a month for 2,500 executions, billed yearly\n€50 for 10,000', 'Runs workflows. A phone number, inbox or browser per client comes from other services', 'Agencies that want to host their own automations'],
         ['Zapier: workflow builder', 'Connects thousands of apps with no code', 'Free for 100 tasks\n$19.99 a month for 750 tasks on the yearly plan\n$69 for 2,000 on Team', 'Counts every step as a task, so volume raises the bill. Calls need another service', 'Agencies whose clients already use common apps'],
         ['Make: workflow builder', 'Visual scenarios with a free plan', 'Free for 1,000 credits a month\nPaid plans on its pricing page', 'Phone, inbox and browser identities per client come from other services', 'Agencies that prefer a visual canvas'],
         ['Retell AI: voice platform', 'Build a phone agent and choose its model and voice', '$0.07 to $0.31 a minute headline, before heavier model choices\n$10 free credit', 'You build and test each agent. Texting, email and browsing sit elsewhere', 'Agencies whose main service is a voice agent'],
-        ['Obsession (ours): blueprints and the toolkit', 'Ready blueprints for the jobs above, and each agent gets its own number, inbox and browser under one identity', 'Free, then $20, $99 or $499 a month; usage per piece', 'You choose the client, the price list and the wording. It runs the agents and does not sell your service for you', 'Agencies that want 10 to 200 clients on one bill'],
       ],
     },
     {

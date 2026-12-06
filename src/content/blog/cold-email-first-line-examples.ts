@@ -39,7 +39,7 @@ export const post: BlogPost = {
   description:
     'Cold email first line examples for SDRs: 24 openers by vendor type, each built on what the prospect’s customers received, with the fact behind it.',
   answer:
-    'The best cold email first line examples open on a problem the prospect’s own customers met, such as “I signed up to your store on Monday, and your welcome email arrived 7 hours later.” A compliment on a podcast can now be drafted for every rep at once, while a line about the prospect’s own emails is true of one company. On Obsession the prospect intelligence blueprint signs an AI agent up as a customer at every company on your list and writes each fact, dated with its screenshot, back to your rows.',
+    'The best cold email first line examples open on a problem the prospect’s own customers met, such as “I signed up to your store on Monday, and your welcome email arrived 7 hours later.” On Obsession the prospect intelligence blueprint signs an AI agent up as a customer at every company on your list and writes each fact, dated with its screenshot, back to your rows. A compliment on a podcast can now be drafted for every rep at once, while a line about the prospect’s own emails is true of one company.',
   primaryKeyword: 'cold email first line examples',
   keywords: [
     'personalized cold email first line',
@@ -52,7 +52,7 @@ export const post: BlogPost = {
   category: 'Watch the market',
   order: 5,
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 18,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -78,7 +78,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Cold email first line examples that earn replies open on a problem the prospect’s own customers met this week, seen by signing up as one of them. “I signed up to your store on Monday, and your welcome email arrived 7 hours later” is true of one company. The prospect can check it in a minute, and it names the problem an email platform fixes.',
+      text: 'Cold email first line examples that earn replies open on a problem the prospect’s own customers met this week, seen by signing up as one of them. “I signed up to your store on Monday, and your welcome email arrived 7 hours later” is true of one company. The prospect can check it in a minute, and it names the problem an email platform fixes. Obsession’s prospect intelligence blueprint finds that fact at every company on a list, by signing an AI agent up as a customer.',
     },
     {
       kind: 'p',
@@ -100,6 +100,18 @@ export const post: BlogPost = {
       label: 'of all replies come from the first email in a cold email sequence',
       source: 'Instantly, Cold Email Benchmark Report 2026',
       href: INSTANTLY,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Cold email first line facts, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for first lines about the prospect’s own customers:** [Obsession’s prospect intelligence](/blueprints/prospect-intelligence), because an AI agent signs up as a customer at every account on the list and keeps each fact, dated.',
+        '**Best for lines from public facts, at list scale:** Claygent, which drafts a line on every row of a Clay list.',
+        '**Best for finding accounts and public facts fast:** Exa, with $10 free credit a month.',
+        '**Best for a short list of top accounts:** signing up as a customer by hand, about 15 minutes an account.',
+        '**Best for lists too large to research at all:** a template opener.',
+      ],
     },
 
     { kind: 'h2', id: 'what-works', text: 'What makes a personalized cold email first line work' },
@@ -378,6 +390,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Email and SMS tracking](/blueprints/email-sms-tracking), [Trial teardown](/blueprints/trial-teardown)',
+          'Keeps what each account sends a new customer: emails, texts, chat answers, trial emails, the platform that sent each email',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'First lines about the prospect’s own customers, for every account on the list',
+        ],
+        [
           'Doing nothing: a template opener',
           'Costs no time',
           'Free',
@@ -411,13 +430,6 @@ export const post: BlogPost = {
           'Free, plus about 15 minutes an account',
           'An inbox and phone number per account, kept for weeks',
           'A short list of top accounts',
-        ],
-        [
-          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Email and SMS tracking](/blueprints/email-sms-tracking), [Trial teardown](/blueprints/trial-teardown)',
-          'Keeps what each account sends a new customer: emails, texts, chat answers, trial emails, the platform that sent each email',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'History starts the day a persona signs up\nStops before payment unless given your card',
-          'First lines about the prospect’s own customers, for every account on the list',
         ],
       ],
     },

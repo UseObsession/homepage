@@ -20,7 +20,7 @@ export const post: BlogPost = {
   description:
     'How to start an AI business with no code: pick a job people already pay for, run it by hand, hand it to agents, price it and find your first 10 customers.',
   answer:
-    'To start an AI business, pick a job people already pay someone to do, run it by hand for one customer, then hand it to AI agents that work from their own phone number, inbox and browser. Running one customer costs a few dollars a month at list rates, and the Free plan costs $0.',
+    'To start an AI business, pick a job people already pay someone to do, run it by hand for one customer, then hand it to AI agents. Obsession gives each agent its own phone number, inbox and browser, so it makes the calls, answers email and signs in to websites; one customer costs a few dollars a month at list rates, and the Free plan costs $0.',
   primaryKeyword: 'how to start an ai business',
   keywords: [
     'how to start an ai business with no money',
@@ -30,7 +30,7 @@ export const post: BlogPost = {
   ],
   category: 'Build agent products',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 9,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -53,7 +53,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Founders, freelancers and small business owners can start an AI business without writing code, and with little money, by choosing a job that already has a price. Six steps take you from the idea to your first 10 customers, each with what a pass looks like and what it costs at list rates. A section on what is hard follows.',
+      text: 'Founders, freelancers and small business owners can start an AI business without writing code, and with little money, by choosing a job that already has a price. Six steps take you from the idea to your first 10 customers, each with what a pass looks like and what it costs at list rates. A section on what is hard follows. Obsession gives the agents in step 3 their own phone number, inbox and browser, with a Free plan to start.',
     },
 
     { kind: 'h2', id: 'what-it-is', text: 'What is an AI business, and what changed' },

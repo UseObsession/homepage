@@ -35,12 +35,12 @@ export const post: BlogPost = {
   description:
     'How to build an AI SDR: an inbox per rep on a domain you warm up slowly, account research in a browser, the first email, every reply handled, a meeting.',
   answer:
-    'To build an AI SDR, give each rep its own inbox on an outreach domain you warm up slowly, and a browser to research each account. A model writes one specific first email from that research, and one handler routes every reply, stopping the sequence, honouring opt-outs and offering meeting times. Keep a person approving first emails until reply rates and meetings booked hold steady.',
+    'To build an AI SDR, give each rep its own inbox on an outreach domain you warm up slowly, and a browser to research each account. Obsession puts the inbox, browser and number under one persona per rep, with every email and page in one event log. A model writes one specific first email from that research, one handler routes every reply and honours opt-outs, and a person approves first emails until reply rates and meetings booked hold steady.',
   primaryKeyword: 'how to build an ai sdr',
   keywords: ['how to create an ai sdr', 'how to build an sdr ai agent'],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -66,7 +66,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI SDR is an AI agent that does a sales development rep’s job: it researches each account, writes the first email, answers the replies and books the meeting. Building one takes six parts: an inbox per rep, research, the first email, sending within the rules, a reply handler and the booking. The steps suit founders building AI SDR products and sales teams running their own AI reps. Build them in order, and move on when each step passes its test.',
+      text: 'An AI SDR is an AI agent that does a sales development rep’s job: it researches each account, writes the first email, answers the replies and books the meeting. Building one takes six parts: an inbox per rep, research, the first email, sending within the rules, a reply handler and the booking. Obsession gives each rep the inbox and the browser under one persona. The steps suit founders building AI SDR products and sales teams running their own AI reps. Build them in order, and move on when each step passes its test.',
     },
 
     { kind: 'h2', id: 'decide', text: 'What to decide first' },

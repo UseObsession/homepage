@@ -243,7 +243,7 @@ export const lookupPage: LookupPage = {
       },
       {
         q: 'Can developers run this check from their own code?',
-        a: 'Yes. Create a persona with an inbox through the API, SDKs or MCP and send it to any store. Every email reaches your webhook about 50 ms after it lands, and each step lands in your event log. Start on the Free plan, with no credit card.',
+        a: 'Yes. Create a persona with an inbox through the API, SDKs or MCP and send it to any store. Your handler runs about 50 ms after each email lands, and each step lands in your event log. Start on the Free plan, with no credit card.',
         link: { label: 'Obsession for developers', to: '/developers' },
       },
       { q: 'Why does it need an email at my site?', a: 'So a report only goes to someone at the site it describes. The address has to be at the domain you look up, and the link goes to that address.' },

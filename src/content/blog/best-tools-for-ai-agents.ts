@@ -37,13 +37,13 @@ export const post: BlogPost = {
   description:
     'The best tools for AI agents, sorted by what an agent needs: an inbox, a phone number, a browser, a sandbox and memory, with each company’s own prices.',
   answer:
-    'The best tools for AI agents depend on what the agent has to do. For an inbox, AgentMail, Lumbox and MailSlurp; for a phone number, Twilio, Telnyx and AgentPhone; for a browser, Browserbase, Browser Use and Steel; for a sandbox, E2B and Daytona. To get all four under one identity on one bill, Obsession gives an agent an inbox at $0.50 a month, a number at $2, a browser at $0.10 an hour and a sandbox at $0.12 an active vCPU hour.',
+    'The best tools for AI agents depend on what the agent has to do. To get an inbox at $0.50 a month, a number at $2, a browser at $0.10 an hour and a sandbox at $0.12 an active vCPU hour under one identity on one bill, Obsession covers all four. For one piece, AgentMail, Lumbox and MailSlurp suit inboxes, Twilio, Telnyx and AgentPhone numbers, Browserbase, Browser Use and Steel browsers, and E2B and Daytona sandboxes.',
   primaryKeyword: 'best tools for ai agents',
   keywords: ['best tools for ai agents', 'best tools for building ai agents', 'tools for ai agents'],
   category: 'Build agent products',
   order: 2,
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -88,7 +88,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An AI agent that only thinks needs a model. An agent that acts needs more: an email address that receives its login codes, a phone number for texts and calls, a browser that stays signed in, and somewhere safe to run code. Searching for where to buy these returns a dozen vendors, each selling one piece. Here they are by job, each with its price as the company lists it.',
+      text: 'An AI agent that only thinks needs a model. An agent that acts needs more: an email address that receives its login codes, a phone number for texts and calls, a browser that stays signed in, and somewhere safe to run code. Searching for where to buy these returns a dozen vendors, each selling one piece. Here they are by job, each with its price as the company lists it. Obsession puts an inbox, a number, a browser and a sandbox under one identity on one bill.',
     },
     { kind: 'p', text: 'The tools fall into 7 groups:' },
     {
@@ -101,6 +101,18 @@ export const post: BlogPost = {
         '**Memory and tracing:** Mem0 and Langfuse.',
         '**One company, several pieces:** Obsession, Lupin and AgenticMail.',
         '**Frameworks and builders:** covered in [the best AI agent builders](/blog/best-ai-agent-builders).',
+      ],
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best tools for AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that signs in and receives codes by email and text:** [Obsession](/email), because the inbox, number, browser and sandbox sit under one persona, one event log and one bill.',
+        '**Best for inboxes only, at scale:** AgentMail or Lumbox.',
+        '**Best for texts and calls at high volume:** Twilio or Telnyx.',
+        '**Best for many browser hours cheaply:** Browser Use, or Browserbase for scale.',
+        '**Best for running untrusted code:** E2B or Daytona.',
       ],
     },
 
@@ -236,6 +248,13 @@ export const post: BlogPost = {
       caption: 'Tools for AI agents compared, with the lowest paid or pay as you go price each page lists, in US dollars.',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser), [Sandbox](/sandbox)',
+          'Every piece under one persona, one event log, one bill, blueprints',
+          'Free; $20 Developer; $0.50 inbox, $2 number, $0.10 browser hour, $0.12 sandbox vCPU hour',
+          'Not a memory or tracing tool',
+          'An agent that needs several pieces',
+        ],
         ['AgentMail: inbox', 'Inboxes by API, threads, webhooks, MCP', 'Free; $20 a month for 10 inboxes', 'Email only', 'A fleet of inboxes'],
         ['Lumbox: inbox', 'Low inbox prices', 'Free; $9 a month for 10 inboxes', 'Phone numbers in early access', 'Cheap inboxes at scale'],
         ['MailSlurp: inbox, SMS', 'Testing email and SMS', 'Free; $19.99 a month', 'Phone numbers priced separately', 'QA teams'],
@@ -250,13 +269,6 @@ export const post: BlogPost = {
         ['Daytona: sandbox', 'Per second pricing', '$0.0504 per vCPU hour', 'Compute only', 'Short, many sandboxes'],
         ['Lupin: several pieces', 'Inbox, phone, browser, containers', 'Free; $20 a month', 'No phone rates on its page', 'One key for the pieces'],
         ['AgenticMail: several pieces', 'Open source email and SMS', 'No price listed', 'You host it', 'Self hosting teams'],
-        [
-          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser), [Sandbox](/sandbox)',
-          'Every piece under one persona, one event log, one bill, blueprints',
-          'Free; $20 Developer; $0.50 inbox, $2 number, $0.10 browser hour, $0.12 sandbox vCPU hour',
-          'Not a memory or tracing tool',
-          'An agent that needs several pieces',
-        ],
       ],
     },
 

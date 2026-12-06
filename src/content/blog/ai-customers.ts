@@ -38,7 +38,7 @@ export const post: BlogPost = {
   description:
     'An AI agent as a customer signs up, fills a basket and asks questions like any customer, with its own inbox, number and browser, every event dated.',
   answer:
-    'An AI agent as a customer signs up, fills a basket and asks questions at a company the way any customer can, for the team that sent it. It works the other way round from an AI customer service agent, which works for the company and answers its customers. On Obsession, a persona does it with its own inbox, phone number and browser, and every email, text and page lands in one event log.',
+    'An AI agent as a customer signs up, fills a basket and asks questions at a company the way any customer can, for the team that sent it. Obsession’s persona does it with its own inbox, phone number and browser, and every email, text and page lands in one event log. It works the other way round from an AI customer service agent, which works for the company and answers its customers.',
   primaryKeyword: 'ai agent as a customer',
   keywords: [
     'ai customers',
@@ -50,7 +50,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 9,
   order: 1,
   authors: [
@@ -82,7 +82,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'An AI agent can be that customer, at any company, for as long as it takes. It signs up the way a person does, waits for what arrives and keeps each email, text and page with the time it arrived.',
+      text: 'An AI agent can be that customer, at any company, for as long as it takes. It signs up the way a person does, waits for what arrives and keeps each email, text and page with the time it arrived. Obsession runs this as a persona, an inbox, a phone number and a browser under one identity.',
     },
     {
       kind: 'p',

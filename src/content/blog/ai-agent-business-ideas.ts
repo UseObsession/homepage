@@ -33,7 +33,7 @@ export const post: BlogPost = {
   description:
     'AI agent business ideas for founders and freelancers: 30 services agents can run, with what each job costs today and what it costs to run per customer.',
   answer:
-    'The AI agent business ideas worth building are services that used to need people on the phone, in inboxes and in portals, such as missed-call text back, tender watching and claims chasing. Thirty are listed, each with who pays for the job today and what it costs to run per customer. On Obsession, every agent has its own phone number, inbox and browser.',
+    'The AI agent business ideas worth building are services that used to need people on the phone, in inboxes and in portals, such as missed-call text back, tender watching and claims chasing. Obsession gives each of those agents its own phone number, inbox and browser under one identity. Thirty ideas are listed, each with who pays for the job today and what it costs to run per customer.',
   primaryKeyword: 'ai agent business ideas',
   keywords: [
     'top ai agent business ideas',
@@ -43,7 +43,7 @@ export const post: BlogPost = {
   ],
   category: 'Build agent products',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 10,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -72,7 +72,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'The AI agent business ideas that hold up are services people already pay for, where the work is calls, emails and website forms. An agent with its own phone number, inbox and browser can do that work every day for hundreds of customers. These 30 ideas are for founders, freelancers and small business owners. Each shows who pays for the job today and what it costs to run per customer.',
+      text: 'The AI agent business ideas that hold up are services people already pay for, where the work is calls, emails and website forms. An agent with its own phone number, inbox and browser can do that work every day for hundreds of customers, and Obsession gives an agent all three under one identity. These 30 ideas are for founders, freelancers and small business owners. Each shows who pays for the job today and what it costs to run per customer.',
     },
 
     { kind: 'h2', id: 'what-works', text: 'What makes an agent business idea work' },

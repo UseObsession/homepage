@@ -53,7 +53,7 @@ export const post: BlogPost = {
   description:
     'See what ChatGPT says about your brand: ask 15 customer questions 3 times on ChatGPT, Perplexity and Google, log each run, score appearance and accuracy.',
   answer:
-    'To check what ChatGPT says about your store, ask 10 to 20 questions in your customers’ words, 3 times on each assistant, and log the date and country. Then score 2 numbers: how often your store is named, and how many of the claims in the answers match your own pages. Obsession’s Listings and AI answers blueprint asks the assistants your customers use the same questions every week and keeps each answer in one event log, with its date and the page it cites.',
+    'To check what ChatGPT says about your store, ask 10 to 20 questions in your customers’ words, 3 times on each assistant, and log the date and country. Obsession’s Listings and AI answers blueprint asks the assistants your customers use the same questions every week and keeps each answer in one event log, with its date and the page it cites. Then score 2 numbers: how often your store is named, and how many claims in the answers match your own pages.',
   primaryKeyword: 'what does chatgpt say about my brand',
   keywords: [
     'what does chatgpt say about my brand',
@@ -68,7 +68,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 14,
   order: 9,
   authors: [
@@ -94,7 +94,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Shopify and DTC stores, and the agencies that report AI visibility to them, can measure what ChatGPT, Perplexity and Google’s AI features say about a store by hand, free, in an afternoon. The method gives 2 rates for each assistant: the **appearance rate**, how often the store is named, and **accuracy**, how many claims in the answers match the store’s own pages. Both rates hold steadier across runs than any single answer.',
+      text: 'Shopify and DTC stores, and the agencies that report AI visibility to them, can measure what ChatGPT, Perplexity and Google’s AI features say about a store by hand, free, in an afternoon. The method gives 2 rates for each assistant: the **appearance rate**, how often the store is named, and **accuracy**, how many claims in the answers match the store’s own pages. Both rates hold steadier across runs than any single answer. Obsession’s [Listings and AI answers blueprint](/blueprints/listings-ai-answers) asks the same questions every week.',
     },
     {
       kind: 'p',

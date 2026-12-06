@@ -30,12 +30,12 @@ export const post: BlogPost = {
   description:
     'What can AI agents do for your business? 30 jobs in six groups, from answering calls to watching competitors, each with a real example and what it needs.',
   answer:
-    'AI agents can do six kinds of work for a business: answer customers, test your own sign-up and bots, work inside portals, watch competitors, power agent products and train other agents. An AI agent is a language model that decides its next step and uses tools to take it. Each job happens outside a chat window, so the agent needs an inbox, a phone number, a browser that stays signed in or a computer to run code.',
+    'AI agents can do six kinds of work for a business: answer customers, test your own sign-up and bots, work inside portals, watch competitors, power agent products and train other agents. Obsession gives each agent the inbox, phone number, browser and sandbox that work needs, as nine types of blueprints plus your own job. An AI agent is a language model that decides its next step and uses tools to take it.',
   primaryKeyword: 'what can ai agents do for my business',
   keywords: ['what can ai agents do', 'what can ai agents do for me', 'what tasks can ai agents do', 'what all can ai agents do'],
   category: 'Talk to customers',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -61,6 +61,22 @@ export const post: BlogPost = {
     },
   },
   blocks: [
+    {
+      kind: 'p',
+      text: 'An AI agent does real work for a business when it can reach the outside world: take a call, answer an email, sign in to a portal or run code. Obsession gives each agent an inbox, a phone number, a browser and a sandbox, and runs nine types of [blueprints](/blueprints) for the common jobs.',
+    },
+    { kind: 'h2', id: 'picks', text: 'What AI agents can do for a business, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for jobs where an agent must reach customers, portals or competitors:** [Obsession’s blueprints](/blueprints), because each agent gets an inbox, number, browser and sandbox, or a blueprint runs the job.',
+        '**Best for engineering teams building their own agent:** OpenAI Agents SDK, because the code is free under an MIT licence, with text, sandbox, realtime and voice examples.',
+        '**Best for teams already running Zapier:** Zapier Agents, because they act across the apps Zapier connects, with ready templates.',
+        '**Best for companies on Microsoft 365:** Microsoft Copilot Studio, because it offers pre-built agents and templates with a free trial.',
+        '**Best for work that changes every week:** staff, a temp or an assistant, because a person brings judgement to every case.',
+      ],
+    },
+
     { kind: 'h2', id: 'what-is-an-ai-agent', text: 'What is an AI agent, in business terms?' },
     {
       kind: 'p',
@@ -321,6 +337,13 @@ export const post: BlogPost = {
       caption: 'Ways to put an AI agent to work, from each provider’s own pages, as listed on 22 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): nine types of blueprints, from [Win every lead](/blueprints/win-every-lead) to [Train and test agents](/blueprints/train-and-test-agents)',
+          'An inbox, number, browser and sandbox per agent, or a blueprint that runs the job',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'One specialist can go deeper on a single piece\nStops before payment unless given your card',
+          'Jobs where an agent must reach customers, portals or competitors',
+        ],
         ['Doing nothing', 'Costs no time to set up', 'Free', 'Missed calls and slow replies stay as they are', 'Jobs that rarely come up'],
         ['By hand: staff, a temp or an assistant', 'Judgement on every case', 'Staff hours', 'Hours grow with every call, portal and competitor', 'Work that changes every week'],
         [
@@ -350,13 +373,6 @@ export const post: BlogPost = {
           '$200 a month per 25,000 Copilot Credits\nFree trial',
           'An Azure subscription to use agents',
           'Companies on Microsoft 365',
-        ],
-        [
-          'Obsession (ours): nine types of blueprints, from [Win every lead](/blueprints/win-every-lead) to [Train and test agents](/blueprints/train-and-test-agents)',
-          'An inbox, number, browser and sandbox per agent, or a blueprint that runs the job',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Jobs where an agent must reach customers, portals or competitors',
         ],
       ],
     },

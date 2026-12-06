@@ -41,7 +41,7 @@ export const post: BlogPost = {
   description:
     'A Consumer Duty fair value assessment template tied to PRIN 2A.4, and how to evidence what customers are shown, from fee wording to renewal notices.',
   answer:
-    'A Consumer Duty fair value assessment is a UK financial firm’s documented test, under PRIN 2A.4 of the FCA Handbook, that a product’s expected total price is reasonable for the benefits each group of its customers can expect. The FCA’s October 2026 findings say the weakest assessments rest on assumptions, outdated fee lists and headline price comparisons. On Obsession, a persona goes through your firm’s and competitors’ application forms, and keeps fee wording, application rates and every email after in one event log, each dated with its screenshot.',
+    'A Consumer Duty fair value assessment is a UK financial firm’s documented test, under PRIN 2A.4 of the FCA Handbook, that a product’s price is reasonable for the benefits each customer group can expect. Obsession’s support bot check and competitor tracking blueprints keep the application steps, fee wording, rates and emails customers are shown, at your firm and competitors, each dated with its screenshot. The FCA’s October 2026 findings say the weakest assessments rest on assumptions and headline price comparisons.',
   primaryKeyword: 'consumer duty fair value assessment',
   keywords: [
     'consumer duty fair value assessment template',
@@ -54,7 +54,7 @@ export const post: BlogPost = {
   category: 'Watch the market',
   order: 9,
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -79,12 +79,35 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A Consumer Duty fair value assessment is the written test that a financial product’s total price is reasonable for the benefits its customers can expect. It has to hold for every group of customers the product serves, and for as long as they are likely to keep it. Conduct, product governance and customer journey teams at UK banks, lenders, insurers and fintechs own it. The Financial Conduct Authority (FCA) says its weakest part is evidence of what customers are shown and charged.',
+      text: 'A Consumer Duty fair value assessment is the written test that a financial product’s total price is reasonable for the benefits its customers can expect. It has to hold for every group of customers the product serves, and for as long as they are likely to keep it. Conduct, product governance and customer journey teams at UK banks, lenders, insurers and fintechs own it. The Financial Conduct Authority (FCA) says its weakest part is evidence of what customers are shown and charged. Obsession keeps that evidence, dated, for your firm and for competitors.',
     },
     {
       kind: 'p',
       text: 'Each rule here is summarised from the FCA Handbook and the FCA’s own guidance pages as they stood on 11 November 2026. General information, not legal or regulatory advice.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'Consumer Duty fair value assessment evidence, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for dated evidence across many firms, after every change:** Obsession’s [competitor tracking](/blueprints/competitor-tracking) and [support bot check](/blueprints/support-bot-check) blueprints, because they keep each application step, email, rate and chat answer customers are shown, with a screenshot.',
+
+        '**Best for outcomes split by customer group:** your own MI on complaints, cancellations, arrears and usage, which every assessment needs first.',
+
+        '**Best for whether customers understood the charges:** customer research and comprehension testing.',
+
+        '**Best for one product reviewed once a year:** staff walking the journey by hand and saving each screen.',
+
+        '**Best for journeys that need a person:** mystery shopping by people, quoted per brief.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'rules', text: 'The price and value outcome: what PRIN 2A.4 requires' },
     {
@@ -284,12 +307,6 @@ export const post: BlogPost = {
       caption: 'Ways to evidence what customers are shown and charged, 11 November 2026. Price is each option’s own terms or the time it takes',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
-        ['Doing nothing beyond the file: fee schedule, terms, approval papers', 'Fast, and records what the firm intended', 'Staff time', 'Shows intent, not what customers saw on the day', 'A simple product with one published charge'],
-        ['Your own MI: complaints, cancellations, arrears, usage', 'Real outcomes, split by customer group', 'Staff and data time', 'Shows harm after it happens; complaints show only what customers raise', 'Every assessment, as its core'],
-        ['By hand: staff walk the journey and save each screen', 'Exactly what a customer sees, on the day', 'Staff time per journey', 'Hard to repeat after every change, or across many firms', 'One product, reviewed once a year'],
-        ['Customer research and comprehension testing', 'Whether customers understood the charges', 'Per study', 'A sample, at one point in time', 'A new or changed communication'],
-        ['Public rate pages and comparison sites', 'Headline market rates, quick to scan', 'Free to read, plus staff time', 'Public rates; not what an existing customer is paid', 'A first scan of the market'],
-        ['Mystery shopping by people', 'Branch, phone and adviser journeys', 'Per brief, quoted by the agency', 'Each visit is one moment in a sample', 'Journeys that need a person'],
         [
           'Obsession (ours): [Support bot check](/blueprints/support-bot-check), [Competitor tracking](/blueprints/competitor-tracking)',
           'Each application step customers are shown, every email after, rates and chat answers, at your firm and competitors, dated',
@@ -297,6 +314,12 @@ export const post: BlogPost = {
           'Opens no account, and never invents identity details',
           'Dated evidence across many firms, after every change',
         ],
+        ['Doing nothing beyond the file: fee schedule, terms, approval papers', 'Fast, and records what the firm intended', 'Staff time', 'Shows intent, not what customers saw on the day', 'A simple product with one published charge'],
+        ['Your own MI: complaints, cancellations, arrears, usage', 'Real outcomes, split by customer group', 'Staff and data time', 'Shows harm after it happens; complaints show only what customers raise', 'Every assessment, as its core'],
+        ['By hand: staff walk the journey and save each screen', 'Exactly what a customer sees, on the day', 'Staff time per journey', 'Hard to repeat after every change, or across many firms', 'One product, reviewed once a year'],
+        ['Customer research and comprehension testing', 'Whether customers understood the charges', 'Per study', 'A sample, at one point in time', 'A new or changed communication'],
+        ['Public rate pages and comparison sites', 'Headline market rates, quick to scan', 'Free to read, plus staff time', 'Public rates; not what an existing customer is paid', 'A first scan of the market'],
+        ['Mystery shopping by people', 'Branch, phone and adviser journeys', 'Per brief, quoted by the agency', 'Each visit is one moment in a sample', 'Journeys that need a person'],
       ],
     },
     {

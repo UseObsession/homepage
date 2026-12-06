@@ -41,13 +41,13 @@ export const post: BlogPost = {
   description:
     'The best sandbox for AI agents, compared: E2B, Daytona, Modal, Vercel, Cloudflare, Northflank and Runloop on price, idle billing, start time and limits.',
   answer:
-    'The best sandbox for AI agents depends on how much of each hour the agent spends waiting. E2B, Daytona and Northflank bill a running sandbox’s full size, while Vercel and Cloudflare bill CPU by active time. Obsession bills its sandbox by active CPU time, at $0.12 an active vCPU hour, beside the agent’s own inbox, phone number and browser.',
+    'The best sandbox for AI agents depends on how much of each hour the agent spends waiting. Obsession bills its sandbox by active CPU time, at $0.12 an active vCPU hour, beside the agent’s own inbox, phone number and browser. Vercel and Cloudflare also bill CPU by active time, while E2B, Daytona and Northflank bill a running sandbox’s full size.',
   primaryKeyword: 'best sandbox for ai agents',
   keywords: ['best sandbox for ai agents', 'ai agent sandboxes compared'],
   category: 'Train and test agents',
   order: 1,
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -86,7 +86,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A sandbox for AI agents is a computer in the cloud, set apart from your own systems, where an agent runs the code it writes. It installs packages, works on files and returns the result, then stops. Coding agents test their changes in one, data agents run Python on a spreadsheet, and AI labs start thousands at once to train and score models on real tasks.',
+      text: 'A sandbox for AI agents is a computer in the cloud, set apart from your own systems, where an agent runs the code it writes. It installs packages, works on files and returns the result, then stops. Coding agents test their changes in one, data agents run Python on a spreadsheet, and AI labs start thousands at once to train and score models on real tasks. Obsession’s Sandbox runs an agent’s code beside its inbox, number and browser, and bills only the CPU time in use.',
     },
     { kind: 'p', text: 'These 7 services fall into 2 kinds:' },
     {
@@ -94,6 +94,18 @@ export const post: BlogPost = {
       items: [
         '**Sandboxes built for agents:** E2B, Daytona and Runloop, which sell the sandbox itself, with SDKs to start one from an agent’s code.',
         '**Sandboxes on a cloud platform:** Modal, Vercel, Cloudflare and Northflank, which add sandboxes to compute a team may already run its app on.',
+      ],
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best sandbox for AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for code that runs on what an agent’s inbox or browser brings in:** [Obsession](/sandbox), because the sandbox bills active CPU time at $0.12 an active vCPU hour, beside the agent’s inbox, number and browser.',
+        '**Best for microVM isolation in an agent product:** E2B, with pause and resume that keeps memory.',
+        '**Best for the fastest stated start:** Daytona, under 90 milliseconds from code to execution.',
+        '**Best for snapshots of large repositories for coding agents:** Runloop.',
+        '**Best for agents that mostly wait on a model:** Vercel or Cloudflare, which bill CPU by active time.',
       ],
     },
 
@@ -258,6 +270,13 @@ export const post: BlogPost = {
       caption: 'Sandboxes for AI agents. Prices in US dollars from each provider’s own pages, as listed on 23 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Sandbox](/sandbox), [Email](/email), [Browser](/browser), [Train and test agents](/blueprints/train-and-test-agents)',
+          'A sandbox billed by active CPU time, beside the agent’s inbox, number and browser, every run in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Says it’s an AI to a person; stops before payment unless given your card',
+          'Agents that work on the files their inbox and browser bring in',
+        ],
         ['Your own containers on a server', 'Full control, no per-second fee', 'Your servers and your team’s hours', 'Isolation, scaling and clean-up are yours to run', 'Trusted code at low volume'],
         [
           'Built for agents: E2B, Daytona, Runloop',
@@ -272,13 +291,6 @@ export const post: BlogPost = {
           'Modal: $0.00003942 a core second\nVercel: $0.128 an active CPU hour\nCloudflare: about $0.07 an active vCPU hour\nNorthflank: $0.01667 a vCPU hour',
           'Modal: 24 hours at most\nVercel: memory billed while provisioned\nCloudflare: Workers Paid required\nNorthflank: full size billed while running',
           'Teams already on that platform',
-        ],
-        [
-          'Obsession (ours): [Sandbox](/sandbox), [Email](/email), [Browser](/browser), [Train and test agents](/blueprints/train-and-test-agents)',
-          'A sandbox billed by active CPU time, beside the agent’s inbox, number and browser, every run in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Says it’s an AI to a person; stops before payment unless given your card',
-          'Agents that work on the files their inbox and browser bring in',
         ],
       ],
     },

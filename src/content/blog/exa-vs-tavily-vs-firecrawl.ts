@@ -53,9 +53,9 @@ export const post: BlogPost = {
   dek: 'Four APIs that give AI agents the public web, compared on index, freshness, speed and price per 1,000 from their own pages on 11 November 2026. Beside them, Obsession gives an agent its own inbox, phone number and a browser that stays signed in, for what a company sends after the sign-up.',
   metaTitle: 'Exa vs Tavily vs Firecrawl vs Parallel for agent developers',
   description:
-    'Exa vs Tavily vs Firecrawl vs Parallel for AI agents, compared on index, freshness, speed, price per 1,000 and MCP, plus what search can’t receive.',
+    'Exa vs Tavily vs Firecrawl vs Parallel, compared on index, speed, markdown output and price per 1,000 searches (Exa Lite $4, Parallel $1), plus MCP.',
   answer:
-    'Exa vs Tavily comes down to the job: Exa searches its own index of 100 billion documents by meaning, and Tavily pairs fast search with page extraction in one credit-priced API. Firecrawl turns any page or site into clean markdown, and Parallel adds deep research and monitors on its own index, all four reading the public web. Obsession gives an agent its own inbox, phone number and a browser that stays signed in, so it receives what a company sends after the sign-up, and many teams use it beside a search API.',
+    'Exa vs Tavily comes down to the job: Exa searches its own index of 100 billion documents by meaning, Tavily pairs fast search with page extraction in one credit-priced API, Firecrawl turns any page into clean markdown and Parallel adds deep research and monitors, all four reading the public web. When the job is what a company sends after the sign-up, Obsession gives an agent its own inbox, phone number and a browser that stays signed in, and it works beside a search API.',
   primaryKeyword: 'exa vs tavily',
   keywords: [
     'exa vs firecrawl',
@@ -64,10 +64,11 @@ export const post: BlogPost = {
     'firecrawl vs exa',
     'tavily vs exa pricing',
     'exa vs firecrawl vs parallel',
+    'parallel vs tavily',
   ],
   category: 'Work behind logins',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 16,
   order: 2,
   authors: [
@@ -104,8 +105,31 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'All four share one boundary. They read the public web, the pages any visitor can open, plus the licensed and partner data some of them add. What a company sends and shows a customer after the sign-up, such as the welcome email, the code inside it and the signed-in price, sits past that boundary.',
+      text: 'All four share one boundary. They read the public web, the pages any visitor can open, plus the licensed and partner data some of them add. What a company sends and shows a customer after the sign-up, such as the welcome email, the code inside it and the signed-in price, sits past that boundary. Obsession covers that side with an inbox, a phone number and a browser of an agent’s own.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'Exa vs Tavily, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for what a company sends after the sign-up, and logins that last:** Obsession’s [email](/email), [phone](/phone) and [browser](/browser) under one [persona](/personas), because the agent keeps one identity for weeks.',
+
+        '**Best for semantic discovery and company research:** Exa.',
+
+        '**Best for grounding calls inside an agent loop:** Tavily, because it pairs fast search with page text in one API.',
+
+        '**Best for extraction, crawling and logins your team owns:** Firecrawl.',
+
+        '**Best for deep research, enrichment and monitoring:** Parallel.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'how-compared', text: 'How the four were compared' },
     {
@@ -378,6 +402,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone) and [Personas](/personas)',
+          'An inbox, a number and a browser that stays signed in, under one identity, for weeks',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'No web search of its own; pair it with a search API',
+          'What a company sends after the sign-up, and logins that last',
+        ],
+        [
           'No search: the model’s training data',
           'No cost and no extra latency',
           'Free',
@@ -418,13 +449,6 @@ export const post: BlogPost = {
           'Search: $1 to $5 per 1,000\nTask: $5 to $2,400 per 1,000 runs\nFree: $5 a month',
           'Its pages describe the open web and licensed publishers',
           'Deep research, enrichment and monitoring',
-        ],
-        [
-          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone) and [Personas](/personas)',
-          'An inbox, a number and a browser that stays signed in, under one identity, for weeks',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'No web search of its own; pair it with a search API',
-          'What a company sends after the sign-up, and logins that last',
         ],
       ],
     },
@@ -492,6 +516,10 @@ export const post: BlogPost = {
         {
           q: 'Exa vs Firecrawl: which should I use?',
           a: 'Use Exa to find pages by meaning across its own index. Use Firecrawl to turn known URLs or whole sites into clean markdown or JSON, or to click through a page or a login your team owns. An agent can use both, Exa to find pages and Firecrawl to read them in full.',
+        },
+        {
+          q: 'Parallel vs Tavily: which is better for markdown?',
+          a: 'Both return markdown. Tavily can add each result page’s cleaned content as markdown in the same search call, and its Extract endpoint returns a page you name. Parallel returns focused excerpts by default, or a page’s full markdown, from its own index or a live crawl. For a whole site as markdown, Firecrawl’s crawl endpoint is the closer fit.',
         },
         {
           q: 'What is the difference between Exa and Parallel?',

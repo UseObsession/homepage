@@ -25,12 +25,12 @@ export const post: BlogPost = {
   description:
     'Virtual assistant vs AI agent: what each does best, what each costs on the same month of work, how you check them and how to split the jobs between them.',
   answer:
-    'A virtual assistant vs AI agent comes down to the job. A person is better at judgement, relationships and situations nobody planned for, and an AI agent at repeatable calls, texts, emails and portal checks, at any hour. Most small businesses do best with both.',
+    'A virtual assistant vs AI agent comes down to the job: a person is better at judgement, relationships and situations nobody planned for. Obsession gives an AI agent its own phone number, inbox and browser for repeatable calls, texts, emails and portal checks at any hour, with plans from Free, and most small businesses do best with both.',
   primaryKeyword: 'virtual assistant vs ai agent',
   keywords: ['ai agent vs virtual assistant', 'virtual assistant vs ai', 'virtual assistant or ai', 'ai vs virtual assistant'],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -60,7 +60,18 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'The cheapest and safest set-up for most owners is both. The agent takes the repeatable calls, texts, emails and portal checks. The person takes the exceptions. The same month of work is priced both ways here, with a way to check either one.',
+      text: 'The cheapest and safest set-up for most owners is both. The agent takes the repeatable calls, texts, emails and portal checks, and Obsession gives it its own phone number, inbox and browser. The person takes the exceptions. The same month of work is priced both ways here, with a way to check either one.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Virtual assistant vs AI agent, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for repeatable calls, texts, emails and portal checks, done every day:** [Obsession’s blueprints](/blueprints), because the agent gets its own number, inbox and browser under one identity, with every action in one event log.',
+        '**Best for a role that is mostly judgement:** hiring directly, because a person handles judgement, a lasting relationship and work nobody planned for.',
+        '**Best for a steady, mixed workload for a person:** Wishup’s managed assistants, because a manager handles hiring and cover.',
+        '**Best for odd jobs and one-off research:** Fancy Hands, because you pay by the request and unused requests roll over.',
+      ],
     },
 
     { kind: 'h2', id: 'what-each-does', text: 'What each does best' },
@@ -119,6 +130,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser), [blueprints](/blueprints)',
+          'An agent with its own number, inbox and browser under one identity, running repeatable jobs at any hour, with every email, text, call and page in one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Needs your logins and consent, says it is an AI, and passes judgement calls to a person',
+          'Repeatable calls, texts, emails and portal checks, done every day',
+        ],
+        [
           `Hire directly: [BLS pay data](${BLS})`,
           'Judgement, a lasting relationship and work nobody planned for',
           '$23.23 an hour median for secretaries and administrative assistants, May 2025',
@@ -138,13 +156,6 @@ export const post: BlogPost = {
           '3 requests $35, 5 requests $55, 15 requests $125 a month',
           'Each request is up to 20 minutes; not built for a daily flow',
           'Odd jobs and one-off research',
-        ],
-        [
-          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser), [blueprints](/blueprints)',
-          'An agent with its own number, inbox and browser under one identity, running repeatable jobs at any hour, with every email, text, call and page in one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Needs your logins and consent, says it is an AI, and passes judgement calls to a person',
-          'Repeatable calls, texts, emails and portal checks, done every day',
         ],
       ],
     },

@@ -36,7 +36,7 @@ export const post: BlogPost = {
   description:
     'The AI agent infrastructure stack layer by layer: model, runtime, memory, MCP, email, phone, browser, sandbox, identity and traces, with who sells each.',
   answer:
-    'The AI agent infrastructure stack is every service an agent needs beyond its model: a runtime, memory, tools and MCP (the standard way agents call tools), email, phone, a cloud browser, a sandbox, an identity and traces of every step. Each of these 10 layers has specialist vendors, so a working agent often runs on 5 or more accounts, keys and bills. Email, phone, browser and sandbox, the parts that reach the outside world, are the ones most often bought from different companies.',
+    'The AI agent infrastructure stack is every service an agent needs beyond its model: a runtime, memory, tools, email, phone, a cloud browser, a sandbox, an identity and traces of every step. Obsession supplies the parts that reach the outside world, email, phone, messaging, a browser and a sandbox, under one identity on one API and one bill. Each of the 10 layers also has specialist vendors, so a working agent often runs on 5 or more accounts.',
   primaryKeyword: 'ai agent infrastructure stack',
   keywords: [
     'ai agent infrastructure',
@@ -47,7 +47,7 @@ export const post: BlogPost = {
   ],
   category: 'Build agent products',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -74,7 +74,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Founders, CTOs and engineers building agents meet the same question once a demo has to become a product: what does the agent run on besides the model? Most agents in production need the same 10 layers, whether they answer customers, work inside supplier portals or run jobs for a team. Each layer comes with what it gives the agent, who sells it, its price as listed on 22 November 2026, and where it stops.',
+      text: 'Founders, CTOs and engineers building agents meet the same question once a demo has to become a product: what does the agent run on besides the model? Most agents in production need the same 10 layers, whether they answer customers, work inside supplier portals or run jobs for a team. Each layer comes with what it gives the agent, who sells it, its price as listed on 22 November 2026, and where it stops. Obsession supplies the layers that reach the outside world, email, phone, browser and sandbox, under one identity.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The AI agent infrastructure stack, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that needs more than one of an inbox, a number, a browser and a sandbox:** Obsession ([personas](/personas)), because every outside piece sits under one identity with one event log.',
+        '**Best for one outside piece only:** a specialist such as AgentMail for inboxes, Twilio for a phone line at high volume, Browserbase for browser fleets or E2B for long code runs, because each does its one layer deeply.',
+        '**Best for models and a hosted agent loop:** Anthropic, because it supplies Claude models, built-in tools and Managed Agents.',
+        '**Best for memory across sessions:** Mem0, because it remembers each user across sessions.',
+        '**Best for traces and evaluations:** Langfuse, because it records traces, costs and evaluations and is open source.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-is', text: 'What is the AI agent infrastructure stack?' },
@@ -235,6 +247,13 @@ export const post: BlogPost = {
       caption: 'AI agent infrastructure companies by layer, from each provider’s own pages, as listed on 22 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Email](/email), [Phone](/phone), [Messaging](/messaging), [Browser](/browser), [Sandbox](/sandbox), [Personas](/personas)',
+          'Every outside piece under one identity, with one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Model, runtime and memory stay yours; stops before payment unless given your card',
+          'Agents that need more than one of an inbox, a number, a browser and a sandbox',
+        ],
         ['A model with no outside pieces', 'Reasons and writes with nothing extra to run', 'Model tokens only', 'Can’t receive email, browse or run code', 'Drafting and answers from what it knows'],
         [
           'Build every piece yourself',
@@ -255,13 +274,6 @@ export const post: BlogPost = {
         ['E2B: sandboxes', 'Isolated machines billed by the second', 'About $0.05 a vCPU hour\nPro $150 a month plus usage', 'Sessions up to 1 hour on Hobby, 24 on Pro', 'Long, busy code runs'],
         ['Auth0 for AI agents: access', 'Permissions to act for a user, every action auditable', 'Free to try', 'Access to existing accounts, with no address of its own', 'Agents acting inside a user’s systems'],
         ['Langfuse: observability', 'Traces, costs and evaluations, open source and self-hostable', 'Free: 50,000 units a month\nCore $29, Pro $199 a month', 'Shows what the agent did, without running it', 'Every agent in production'],
-        [
-          'Obsession (ours): [Email](/email), [Phone](/phone), [Messaging](/messaging), [Browser](/browser), [Sandbox](/sandbox), [Personas](/personas)',
-          'Every outside piece under one identity, with one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Model, runtime and memory stay yours; stops before payment unless given your card',
-          'Agents that need more than one of an inbox, a number, a browser and a sandbox',
-        ],
       ],
     },
 

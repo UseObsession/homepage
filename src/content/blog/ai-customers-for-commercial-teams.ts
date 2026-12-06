@@ -41,7 +41,7 @@ export const post: BlogPost = {
   description:
     'AI agents for marketing teams, sales and agencies: what competitors, prospects and clients send their customers, the weekly checks and what to do next.',
   answer:
-    'AI agents for marketing teams, sales teams, agencies and CX teams can do one job their other tools can’t: be a customer of a competitor, a prospect, a client or the team’s own company, and keep what it sends and shows. That gives marketing its competitors’ offers, sales a view of how each prospect treats its customers and agencies every client’s flows. On Obsession, a persona, an AI agent with its own inbox, number and browser, signs up as that customer, and blueprints such as Competitor tracking run the checks for any team.',
+    'AI agents for marketing teams, sales teams, agencies and CX teams can do one job their other tools can’t: be a customer of a competitor, a prospect, a client or the team’s own company, and keep what it sends and shows. Obsession’s persona, an AI agent with its own inbox, number and browser, signs up as that customer, and blueprints such as Competitor tracking run the checks. Marketing gets competitors’ offers, sales sees how each prospect treats its customers, and agencies see every client’s flows.',
   primaryKeyword: 'ai agents for marketing teams',
   keywords: [
     'ai for sales teams',
@@ -53,7 +53,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 9,
   order: 10,
   authors: [
@@ -89,7 +89,7 @@ export const post: BlogPost = {
       kind: 'p',
       text: 'Companies already put AI agents on their side of the conversation. Salesforce’s own [survey of service teams, published in May 2026](' +
         SF_SERVICE +
-        '), found 66% of customer service organisations use agentic AI, up from 39% in 2025. [AI agents as customers](/blog/ai-customers) work on the customer’s side: each signs up at a company, waits for what arrives and keeps it in an event log.',
+        '), found 66% of customer service organisations use agentic AI, up from 39% in 2025. [AI agents as customers](/blog/ai-customers) work on the customer’s side: each signs up at a company, waits for what arrives and keeps it in an event log. Obsession gives each team that agent as a persona, with ready blueprints such as [Competitor tracking](/blueprints/competitor-tracking).',
     },
     {
       kind: 'stat',

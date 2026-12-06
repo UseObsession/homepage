@@ -41,7 +41,7 @@ export const post: BlogPost = {
   description:
     'Traffic but no sales? Rule out tracking and the season, then shop your store on a phone as a new customer and run 8 checks from the ad to the payment page.',
   answer:
-    'When a store gets traffic but no sales, the cause is usually a step only a new customer sees, such as a cart that drops the free shipping the banner promised. Rule out tracking, traffic mix and the season, then shop the store on a phone as a new customer from the ad to the payment page. Obsession’s Mystery shopping blueprint sends an AI agent through the store as a new customer every week and after every change, and keeps every page, code and email in one event log.',
+    'When a store gets traffic but no sales, the cause is usually a step only a new customer sees, such as a cart that drops the free shipping the banner promised. Obsession’s Mystery shopping blueprint sends an AI agent through the store as a new customer every week and after every change, keeping every page, code and email in one event log. Rule out tracking, traffic mix and the season first, then shop the store on a phone from the ad to the payment page.',
   primaryKeyword: 'traffic but no sales',
   keywords: [
     'shopify traffic but no sales',
@@ -54,7 +54,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-29',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 15,
   order: 2,
   authors: [
@@ -83,13 +83,24 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Reports count the visits and the step where shoppers stop. The reason sits on the shopper’s screen: a banner promise the cart drops, a code refused at checkout, a chat button over Checkout. To see it, shop the store as a new customer. Black Friday falls on Friday 27 November 2026, so traffic is about to rise, and a broken step costs more on each of those days.',
+      text: 'Reports count the visits and the step where shoppers stop. The reason sits on the shopper’s screen: a banner promise the cart drops, a code refused at checkout, a chat button over Checkout. To see it, shop the store as a new customer. Obsession’s [Mystery shopping blueprint](/blueprints/mystery-shopper) does this every week and after every change. Black Friday falls on Friday 27 November 2026, so traffic is about to rise, and a broken step costs more on each of those days.',
     },
     {
       kind: 'quote',
       text: "people ARE clicking. They're landing on the site. They're just not buying. And I can't figure out where the disconnect is.",
       cite: 'An owner posting in r/PPC, May 2026',
       href: R_PPC,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Traffic but no sales, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what a new customer meets every week and after every change:** [Obsession’s Mystery shopping blueprint](/blueprints/mystery-shopper), because it keeps every page and email from the ad to the basket, with its time.',
+        '**Best for finding the cause at a step you already know:** session recordings such as Microsoft Clarity, because they replay real visitors’ taps and scrolls at the step they leave.',
+        '**Best for an alert the hour cart or checkout breaks:** Checkly, Pingdom or Shoptest, because they alert at any hour when a set path fails.',
+        '**Best for one store that changes rarely:** the 8 checks by hand each week, because they show what a new customer sees on a real phone and cost only staff time.',
+      ],
     },
 
     { kind: 'h2', id: 'rule-out', text: 'Rule out tracking, traffic mix and the season first' },
@@ -347,6 +358,13 @@ export const post: BlogPost = {
       caption: 'Ways to find why visitors don’t buy, from each provider’s own pages on 29 October 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Ad landing check](/blueprints/ad-landing-check), [QA on your own flows](/blueprints/website-audit)',
+          'Every page and email a new customer meets from the ad to the basket, kept with its time',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment, so the payment step needs a test order',
+          'What a new customer meets and receives, every week and after every change',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'The month’s orders find the break, after the sales are gone', 'Steady orders and no launch or sale ahead'],
         [
           'By hand: the 8 checks each week',
@@ -368,13 +386,6 @@ export const post: BlogPost = {
           'Checkly: Hobby free, Starter $24 a month billed yearly\nPingdom: priced by checks, free trial\nShoptest: $99 to $499 a month, 30 days free',
           'Runs only the paths set up for it\nShoptest: stops before payment',
           'An alert the hour cart or checkout breaks',
-        ],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Ad landing check](/blueprints/ad-landing-check), [QA on your own flows](/blueprints/website-audit)',
-          'Every page and email a new customer meets from the ad to the basket, kept with its time',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment, so the payment step needs a test order',
-          'What a new customer meets and receives, every week and after every change',
         ],
       ],
     },

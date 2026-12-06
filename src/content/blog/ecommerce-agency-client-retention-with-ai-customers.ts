@@ -39,7 +39,7 @@ export const post: BlogPost = {
   description:
     'Agency client retention for ecommerce agencies: show each brand what its customers got each week, with the services to sell and the case in your numbers.',
   answer:
-    'Agency client retention comes down to what a brand can see, so the ecommerce agencies that stand out show each client what its customers got this week, before the client finds a problem. Each check becomes a service an agency can sell, run at every client’s store, its competitors and the pages behind its ads, with each email and screenshot kept with its time. Obsession’s blueprints run each check as a new customer at every client store, competitor and ad page, and keep each email and screenshot with its time.',
+    'Agency client retention comes down to what a brand can see, so the ecommerce agencies that stand out show each client what its customers got this week, before the client finds a problem. Obsession’s blueprints run each check as a new customer at every client store, competitor and ad page and keep each email and screenshot with its time, while the fix and the client call stay with the agency.',
   primaryKeyword: 'agency client retention',
   keywords: [
     'marketing agency client management',
@@ -52,7 +52,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-29',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 17,
   order: 0,
   authors: [
@@ -89,8 +89,31 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Winning the brand comes first, and its method is in [how to get clients as a marketing agency](/blog/get-clients-as-a-marketing-agency). Keeping the brand, and growing what it pays, starts the week it signs.',
+      text: 'Winning the brand comes first, and its method is in [how to get clients as a marketing agency](/blog/get-clients-as-a-marketing-agency). Keeping the brand, and growing what it pays, starts the week it signs. Obsession’s blueprints run each check as a new customer at every client store and keep the email and screenshot as proof.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'Agency client retention, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for every client checked as a customer each week, with proof the client can open:** Obsession’s [delivery monitoring](/blueprints/delivery-monitoring) and [mystery shopping](/blueprints/mystery-shopper) blueprints, because each email and screenshot is kept as it arrived.',
+
+        '**Best for fast alerts on a scripted path:** Checkly, which checks every 2 minutes or faster, or Shoptest on Shopify, every 15 minutes to 3 hours by plan.',
+
+        '**Best for revenue reporting:** the email platform’s own reports, such as Klaviyo flow analytics.',
+
+        '**Best for shop floors, phone lines and websites:** mystery shopping firms such as T-ROC and CustomerOptix.',
+
+        '**Best for up to about 5 clients:** the team by hand, with a new inbox per journey and a sheet.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'why-brands-leave', text: 'Why brands leave agencies' },
     {
@@ -375,6 +398,13 @@ export const post: BlogPost = {
       caption: 'Ways an agency can see what each client’s customers get, from each provider’s own pages on 29 October 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Delivery monitoring](/blueprints/delivery-monitoring), [Mystery shopping](/blueprints/mystery-shopper), [QA on your own flows](/blueprints/website-audit), [Ad landing check](/blueprints/ad-landing-check), [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch)',
+          'What every client store, its competitors and its ads show a new customer, every email and screenshot kept as it arrived',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Leaves the fix and the client call to the agency',
+          'Every client checked as a customer each week, with proof the client can open',
+        ],
         ['Doing nothing: the platform reports alone', 'Costs no time', 'Free', 'The client finds a break first', 'Clients whose stores rarely change'],
         [
           'By hand: the team, a new inbox per journey and a sheet',
@@ -403,13 +433,6 @@ export const post: BlogPost = {
           'T-ROC: $40 to $150 a store visit\nCustomerOptix: from $45',
           'T-ROC: 4 to 6 visits per store a quarter suggested\nCustomerOptix: reports in as little as 48 to 72 hours',
           'Shop floors, phone lines and websites',
-        ],
-        [
-          'Obsession (ours): [Delivery monitoring](/blueprints/delivery-monitoring), [Mystery shopping](/blueprints/mystery-shopper), [QA on your own flows](/blueprints/website-audit), [Ad landing check](/blueprints/ad-landing-check), [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch)',
-          'What every client store, its competitors and its ads show a new customer, every email and screenshot kept as it arrived',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Leaves the fix and the client call to the agency',
-          'Every client checked as a customer each week, with proof the client can open',
         ],
       ],
     },

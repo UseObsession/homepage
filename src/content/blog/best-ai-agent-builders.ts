@@ -32,13 +32,13 @@ export const post: BlogPost = {
   description:
     'The best AI agent builders compared: Make, n8n, Zapier Agents, MindStudio, Lindy, Relevance AI, OpenAI, LangGraph and Bubble, with free plans and prices.',
   answer:
-    'The best AI agent builder depends on who builds. Make, n8n and Zapier Agents suit people who build without code, MindStudio and Lindy build agents from a prompt, and the OpenAI Agents SDK, LangGraph and the Vercel AI SDK suit developers. Whichever you pick, the agent needs its own inbox, phone number and browser to act, which Obsession supplies under one persona, with blueprints for people who would rather not build.',
+    'The best AI agent builder depends on who builds. Whichever builder you pick, Obsession gives its agent an inbox at $0.50 a month, a US number at $2 and a browser under one persona, with blueprints for people who would rather not build. Make, n8n and Zapier Agents suit people who build without code, MindStudio and Lindy build agents from a prompt, and the OpenAI Agents SDK, LangGraph and the Vercel AI SDK suit developers.',
   primaryKeyword: 'best ai agent builders',
   keywords: ['best ai agent builders', 'where can i build ai agents', 'best ai agent builder platform', 'best ai agent builder free'],
   category: 'Build agent products',
   order: 3,
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -83,7 +83,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An agent business needs two parts: a builder that decides what the agent does, and tools that let it act in the world. A builder does the first. A person starting out asks where to build, and the answer depends on whether they write code, how many runs they need and what the agent has to touch: a spreadsheet, a customer’s inbox, a supplier portal. Free plans differ a great deal, so each is listed here as its page shows it.',
+      text: 'An agent business needs two parts: a builder that decides what the agent does, and tools that let it act in the world. A builder does the first. A person starting out asks where to build, and the answer depends on whether they write code, how many runs they need and what the agent has to touch: a spreadsheet, a customer’s inbox, a supplier portal. Free plans differ a great deal, so each is listed here as its page shows it. Obsession sits beside whichever builder you choose: it gives the agent an inbox, a phone number and a browser to act with.',
     },
     { kind: 'p', text: 'The tools fall into 3 kinds:' },
     {
@@ -97,6 +97,18 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'App builders such as Bubble sit beside them: they build the screen your customers use, not the agent.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best AI agent builder, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that has to act, or a job done without building:** Obsession’s [blueprints](/blueprints), because they give any builder’s agent an inbox, a number and a browser, with ready jobs for people who would rather not build.',
+        '**Best for people who build without code:** Make, n8n or Zapier Agents, because you connect steps on a canvas or in a list.',
+        '**Best for describing the agent in a prompt:** MindStudio or Lindy, because the service assembles the agent from a description.',
+        '**Best for developers:** the OpenAI Agents SDK, LangGraph or the Vercel AI SDK, because you write the code.',
+        '**Best for the screen your customers use:** Bubble, because it builds the front end, not the agent.',
+      ],
     },
 
     { kind: 'h2', id: 'checks', text: 'What to check before you choose' },
@@ -288,6 +300,13 @@ export const post: BlogPost = {
       caption: 'AI agent builders compared, with the free plan and entry price each page lists.',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser), [Blueprints](/blueprints)',
+          'The inbox, number and browser any agent acts with, under one persona, plus blueprints that run a job',
+          'Free; $20 Developer; $0.50 inbox, $2 number, $0.10 browser hour',
+          'Not an app builder or a prompt based agent builder',
+          'An agent that has to act, or a job done without building',
+        ],
         ['Make: no-code builder', 'Visual canvas of apps', 'Free with 1,000 credits; paid plans list no price', 'Works through connected apps', 'Flow thinkers'],
         ['n8n: no-code builder', 'Free self-hosted edition', '€20 a month annual for 2,500 executions', 'You run the server if free', 'Technical builders'],
         ['Zapier Agents: no-code builder', 'Agents inside Zapier’s app connections', 'Free 100 tasks; Pro $19.99 a month annual', 'Tasks and activities counted apart', 'Teams on Zapier'],
@@ -298,13 +317,6 @@ export const post: BlogPost = {
         ['LangGraph: framework', 'Durable, stateful agents', 'LangSmith from $0 a seat', 'Low level', 'Engineers'],
         ['Vercel AI SDK: framework', 'Agent and web screen together', 'No price on its page', 'TypeScript', 'Web developers'],
         ['Bubble: app builder', 'Customer-facing screens', 'Free; Starter $32 a month annual', 'Does not build the agent', 'A front end'],
-        [
-          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser), [Blueprints](/blueprints)',
-          'The inbox, number and browser any agent acts with, under one persona, plus blueprints that run a job',
-          'Free; $20 Developer; $0.50 inbox, $2 number, $0.10 browser hour',
-          'Not an app builder or a prompt based agent builder',
-          'An agent that has to act, or a job done without building',
-        ],
       ],
     },
 

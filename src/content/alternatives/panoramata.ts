@@ -97,6 +97,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Competitor tracking, Email and SMS tracking and Ad tracking blueprints',
+          'A persona at each competitor: emails, texts, offers, member prices',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless given your card',
+          'The whole customer side, in your tools',
+        ],
+        [
           'MailCharts: email search, compare, reports',
           'Ecommerce email and SMS campaigns to browse',
           'Not listed\nContact us to get started',
@@ -130,13 +137,6 @@ export const ref: ReferencePage = {
           'Starter $15 a month, 1 competitor\nBusiness $249 a month, 25',
           'Email only\nCompetitors capped by plan',
           'A few competitors',
-        ],
-        [
-          'Obsession (ours): Competitor tracking, Email and SMS tracking and Ad tracking blueprints',
-          'A persona at each competitor: emails, texts, offers, member prices',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'The whole customer side, in your tools',
         ],
       ],
     },

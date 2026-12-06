@@ -59,7 +59,7 @@ export const post: BlogPost = {
   description:
     'Customer journey testing as a new customer: where revenue leaks hide in stores, lead forms and AI agents, what a pass looks like, and what one costs you.',
   answer:
-    'Customer journey testing finds revenue leaks where a company’s own reports can’t: a test customer signs up with its own inbox, phone number and browser, waits, opens every email, text and reply, and checks each one against what was promised. The leaks it finds are steps that fail without an error, such as a welcome text that never arrives, a code refused at checkout, a basket reminder hours late, a chatbot quoting the wrong policy or a demo form nobody answers. On Obsession a persona, an AI agent with its own inbox, number and browser, runs these checks every week and after every change, and every email, text and page lands in one event log, dated.',
+    'Customer journey testing finds revenue leaks where a company’s own reports can’t: a test customer signs up with its own inbox, phone number and browser, waits, and checks every email, text and reply against what was promised. On Obsession a persona, an AI agent with its own inbox, number and browser, runs these checks every week and after every change, and every email, text and page lands in one event log, dated. The leaks it finds are steps that fail without an error, such as a welcome text that never arrives, a code refused at checkout or a basket reminder hours late.',
   primaryKeyword: 'customer journey testing',
   keywords: [
     'revenue leaks',
@@ -72,7 +72,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 11,
   order: 7,
   authors: [
@@ -100,7 +100,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Store owners, retention and CRO agencies, RevOps leads and CX teams can use customer journey testing to find the steps that lose money without raising an error.',
+      text: 'Store owners, retention and CRO agencies, RevOps leads and CX teams can use customer journey testing to find the steps that lose money without raising an error. Obsession’s personas run those tests as a new customer, every week and after every change.',
     },
     {
       kind: 'p',
@@ -120,6 +120,18 @@ export const post: BlogPost = {
       label: 'of abandoned carts at 1,000 direct to consumer brands triggered a reminder email, so about 1 in 3 got none',
       source: 'Rejoiner, February 2025',
       href: REJOINER,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Customer journey testing, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what a real customer gets, weekly and after every change:** Obsession’s [mystery shopping](/blueprints/mystery-shopper), [QA on your own flows](/blueprints/website-audit), [lead response checks](/blueprints/lead-leaks) and [support bot check](/blueprints/support-bot-check), because every email, text and reply is kept dated with its proof.',
+        '**Best for uptime and checkout paths on your own site:** Datadog or Checkly, because they run scripted paths from many locations.',
+        '**Best for in person and phone service:** a human mystery shopper such as T-ROC or Secret View, because a person judges service in the room or on the call.',
+        '**Best for a one-off check of a page or form:** ChatGPT’s cloud browser, because it fills in forms and clicks through a task.',
+        '**Best for CX and conduct reviews:** S-PRO, because its shopper agents score evidence on public and private journeys.',
+      ],
     },
 
     { kind: 'h2', id: 'what-they-are', text: 'What revenue leaks are' },
@@ -382,6 +394,13 @@ export const post: BlogPost = {
       caption: 'Ways to find failed steps in your customer journeys. Prices from each company’s own pages, 24 October 2026. Secret View’s range is for 1 to 5 locations, before shop credit',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [QA on your own flows](/blueprints/website-audit), [Lead response checks](/blueprints/lead-leaks), [Support bot check](/blueprints/support-bot-check)',
+          'Every email, text and reply a new customer gets, kept dated with its proof',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'The cause sits in your own tools',
+          'What a real customer gets, weekly and after every change',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'You find out from the month’s numbers', 'Steps that never change'],
         ['By hand: a new address, a phone, a sheet', 'Any journey, at any company', 'Free, plus your hours', '1 moment, no history', '1 store, monthly and after changes'],
         ['Your own reports: email platform, Shopify, CRM', 'What was sent, and what it earned', 'In your plan', 'Steps that never triggered or arrived', 'Spotting a drop once it shows'],
@@ -412,13 +431,6 @@ export const post: BlogPost = {
           'Not listed',
           'Private journeys need your systems connected',
           'CX and conduct reviews',
-        ],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [QA on your own flows](/blueprints/website-audit), [Lead response checks](/blueprints/lead-leaks), [Support bot check](/blueprints/support-bot-check)',
-          'Every email, text and reply a new customer gets, kept dated with its proof',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'The cause sits in your own tools',
-          'What a real customer gets, weekly and after every change',
         ],
       ],
     },

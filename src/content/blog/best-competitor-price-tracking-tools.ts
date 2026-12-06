@@ -74,7 +74,7 @@ export const post: BlogPost = {
   description:
     'Competitor price tracking tools and comparison software for ecommerce, compared by job and price, beside member prices and codes read by a signed-in agent.',
   answer:
-    'Competitor price tracking tools read competitors’ product pages on a schedule and alert your team when a price changes. By job, Prisync and PriceMole track public prices at scale, Pricefy starts free, and Price2Spy and Priceva say they read cart and login prices. Obsession’s Price watch blueprint signs in at each competitor as an AI agent and reads member prices, subscriber codes and delivery every morning, each change dated with screenshots.',
+    'Competitor price tracking tools read competitors’ product pages on a schedule and alert your team when a price changes. Obsession’s Price watch blueprint reads the price a new customer pays, including member prices and subscriber codes, every morning, each change dated with screenshots. By job, Prisync and PriceMole track public prices at scale, Pricefy starts free, and Price2Spy and Priceva say they read cart and login prices.',
   primaryKeyword: 'competitor price tracking tools',
   keywords: [
     'competitor price tracking software',
@@ -89,10 +89,14 @@ export const post: BlogPost = {
     'competitor price monitoring software',
     'best price monitoring software',
     'price tracking software',
+    'price tracker software',
+    'price matching software',
+    'price crawler software',
+    'best price comparison software for d2c brands',
   ],
   category: 'Watch the market',
   published: '2026-10-28',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 24,
   order: 4,
   authors: [
@@ -121,7 +125,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Pricing teams and ecommerce brands use competitor price tracking software to see the day a competitor changes a price. So do brands’ channel and marketplace teams, and the agencies that run pricing or marketplace work for brands. It replaces opening every competitor’s site each morning with an alert and a table of matched prices. The 14 tools here are grouped by the job they do best, each with its price as listed on 14 November 2026, where it stops and who it suits.',
+      text: 'Pricing teams and ecommerce brands use competitor price tracking software to see the day a competitor changes a price. So do brands’ channel and marketplace teams, and the agencies that run pricing or marketplace work for brands. It replaces opening every competitor’s site each morning with an alert and a table of matched prices. The 14 tools here are grouped by the job they do best, each with its price as listed on 14 November 2026, where it stops and who it suits. Obsession’s Price watch blueprint reads the price a new customer pays at each competitor, including member prices and subscriber codes, each morning.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Competitor price tracking tools, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for the price a new customer pays at each competitor:** [Obsession’s Price watch](/blueprints/price-watch), because a persona signs up and reads member prices, subscriber codes and delivery each morning, with before and after screenshots.',
+        '**Best for list prices across hundreds or thousands of products:** Prisync or PriceMole, or Pricefy from $49 a month for 100 SKUs.',
+        '**Best for a team watching a few competitors:** Pricefy’s free plan for up to 50 SKUs, or Priceva’s for up to 20 products.',
+        '**Best for retailers kept to MAP:** Prisync’s Platinum plan, Pricefy’s Business plan, Price2Spy or Wiser.',
+        '**Best for a few competitors checked once before a sale:** doing it by hand with a [competitor price comparison template](/blog/competitor-price-comparison-template).',
+      ],
     },
 
     { kind: 'h2', id: 'tracking-comparison-monitoring', text: 'Are price tracking, price comparison and price monitoring the same thing?' },
@@ -136,6 +152,10 @@ export const post: BlogPost = {
         '**Competitor price comparison software** sets your price beside each competitor’s price for the same product, in a table or a price index. A pricing team sees at once where it is cheaper or dearer. Suites that add repricing and dashboards are often sold as a competitor price comparison platform.',
         '**Price monitoring software** checks prices against a rule your team sets, such as your own price floor or MAP. MAP is the minimum advertised price a brand sets for the retailers that resell its products.',
       ],
+    },
+    {
+      kind: 'p',
+      text: 'Three more names come up. **Price tracker software** is price tracking software by another name. A **price crawler** is the part that visits competitor pages and reads each price; every tool here runs its own, so your team never writes one. **Price matching software** goes a step further: it sets your price to match or beat a competitor’s by a rule you write. PriceMole and Pricefy (from its $99 Pro plan) do it for Shopify stores, and NetRivals and Omnia Retail for larger catalogues.',
     },
     {
       kind: 'p',
@@ -548,6 +568,7 @@ export const post: BlogPost = {
         '**The price a new customer pays at each competitor:** Obsession’s Price watch, signed in as a persona, reads each competitor’s prices, offers, delivery and subscriber codes every morning. Each change arrives with a before and after screenshot.',
         '**List prices across hundreds or thousands of products:** Prisync or PriceMole, or Pricefy from $49 a month for 100 SKUs.',
         '**A team watching a few competitors:** Pricefy’s free plan for up to 50 SKUs, Priceva’s for up to 20 products, or Visualping from $14 a month for a handful of pages.',
+        '**A D2C brand comparing its prices with direct competitors:** Pricefy free for up to 50 products with a one-click Shopify import, Omnia Retail for a large catalogue sold direct, Particl or Panoramata to monitor competitors’ discounts and emails, and Price watch for the codes and member prices competitors send new subscribers.',
         '**Prices in the cart or behind a login:** Price2Spy or Priceva, after reading each competitor’s terms.',
         '**Retailers kept to MAP:** Prisync’s Platinum plan, Pricefy’s Business plan, Price2Spy or Wiser.',
         '**Competitors’ discounts, emails and sales estimates beside their prices:** Particl or Panoramata.',
@@ -573,6 +594,13 @@ export const post: BlogPost = {
       caption: 'Competitor price tracking tools by job, from each provider’s own pages, as listed on 14 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Price watch](/blueprints/price-watch), [Competitor tracking](/blueprints/competitor-tracking), [Browser](/browser)',
+          'Member prices, subscriber codes and delivery each morning, signed in as a persona at any competitor you name',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Reports each change, with repricing left to your own tools; stops before payment',
+          'The price a new customer pays at each competitor, dated with screenshots',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'A competitor’s price cut shows up as lost sales', 'Months with no sale or launch'],
         [
           'By hand: a sheet, a new inbox and a weekly check',
@@ -595,13 +623,6 @@ export const post: BlogPost = {
         ['Omnia Retail', 'Dynamic pricing with marketplace and site monitoring', 'Quoted after a first call', 'Mostly European marketplaces', 'Retailers that want pricing rules'],
         ['Skuuudle', 'Managed collection down to the zip code or store', '$10,000 to $1 million a year', 'No self-serve plan', 'A price data budget in the tens of thousands'],
         ['Wiser', 'Marketplace price and MAP monitoring, free snapshot', 'Not listed\nFree snapshot', 'Sold through its team', 'A free first look, then a quote'],
-        [
-          'Obsession (ours): [Price watch](/blueprints/price-watch), [Competitor tracking](/blueprints/competitor-tracking), [Browser](/browser)',
-          'Member prices, subscriber codes and delivery each morning, signed in as a persona at any competitor you name',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Reports each change, with repricing left to your own tools; stops before payment',
-          'The price a new customer pays at each competitor, dated with screenshots',
-        ],
       ],
     },
 

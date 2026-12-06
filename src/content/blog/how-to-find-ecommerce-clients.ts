@@ -64,7 +64,7 @@ export const post: BlogPost = {
   description:
     'How to find ecommerce clients for a CRO or Shopify agency: fit signals, where to look, a first message brands can check, qualifying and the pipeline sum.',
   answer:
-    'To find ecommerce clients for CRO work, filter a store database for brands with about 500 or more orders a month, live paid ads and a recent change such as a new theme, find the founder or head of ecommerce on LinkedIn, and open with a specific finding about their own store that they can check on a phone. Referrals from clients and partner agencies were the top 2 sources of new business for agencies in 2025, so build them alongside outreach. Obsession’s Prospect intelligence blueprint sends a persona through each brand on a list, from its live ad to checkout, and dates every email and page.',
+    'To find ecommerce clients for CRO work, filter a store database for brands with about 500 or more orders a month, live paid ads and a recent change, reach the founder or head of ecommerce, and open with a finding about their own store that they can check on a phone. Obsession’s Prospect intelligence blueprint sends a persona through each brand on a list, from its live ad to checkout, and dates every email and page. Referrals from clients and partner agencies were the top 2 sources of new business in 2025.',
   primaryKeyword: 'how to find ecommerce clients',
   keywords: [
     'how to get ecommerce clients',
@@ -77,7 +77,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 15,
   order: 16,
   authors: [
@@ -110,7 +110,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'CRO and growth agencies win ecommerce clients in 3 moves: they choose brands with enough orders to test, reach the person who decides, and open with a finding about the brand’s own store that its team can check on a phone.',
+      text: 'CRO and growth agencies win ecommerce clients in 3 moves: they choose brands with enough orders to test, reach the person who decides, and open with a finding about the brand’s own store that its team can check on a phone. Obsession’s prospect intelligence blueprint produces that finding for every brand on the list.',
     },
     {
       kind: 'p',
@@ -125,6 +125,29 @@ export const post: BlogPost = {
       source: 'Agency Management Institute, Agency Core 2026',
       href: AMI,
     },
+
+    { kind: 'h2', id: 'picks', text: 'How to find ecommerce clients, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for an opening finding on every brand on a long list:** Obsession’s [prospect intelligence](/blueprints/prospect-intelligence) blueprint and [funnel QA for CRO agencies](/use-cases/funnel-qa-for-cro-agencies), because each brand gets a verdict and a dated proof link.',
+
+        '**Best for building the list:** Store Leads or BuiltWith, which filter by platform, plan, apps and estimated sales.',
+
+        '**Best for reaching the people at brands that fit:** Apollo, Clay or LinkedIn Sales Navigator, because Obsession supplies no contact data.',
+
+        '**Best for brands already looking for help:** partner directories such as Shopify’s and Klaviyo’s.',
+
+        '**Best for your top 10 to 20 prospects:** the ad libraries, PageSpeed Insights, a phone and a sheet, by hand.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'fit', text: 'Which brands fit CRO work' },
     {
@@ -407,6 +430,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Funnel QA for CRO agencies](/use-cases/funnel-qa-for-cro-agencies)',
+          'What each prospect shows a new customer, from the pop up’s code to checkout, with a verdict and a dated proof link',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Supplies no contact data, and leaves the list, the message and the call to you',
+          'What a new customer gets at each prospect, as opening findings across a long list',
+        ],
+        [
           'Doing nothing: waiting for referrals',
           'No time or money spent on new business',
           'Free',
@@ -461,13 +491,6 @@ export const post: BlogPost = {
           'Your time',
           'Months before it brings enquiries',
           'Next year’s pipeline',
-        ],
-        [
-          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Funnel QA for CRO agencies](/use-cases/funnel-qa-for-cro-agencies)',
-          'What each prospect shows a new customer, from the pop up’s code to checkout, with a verdict and a dated proof link',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Supplies no contact data, and leaves the list, the message and the call to you',
-          'What a new customer gets at each prospect, as opening findings across a long list',
         ],
       ],
     },

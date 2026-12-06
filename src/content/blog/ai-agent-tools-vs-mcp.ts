@@ -26,18 +26,18 @@ const AGENTMAIL = 'https://www.agentmail.to/pricing'
 
 export const post: BlogPost = {
   slug: 'ai-agent-tools-vs-mcp',
-  title: 'AI agent tools vs MCP vs skills: what your agent can use, explained for developers',
+  title: 'MCP vs API vs tools vs skills: what your AI agent can use, explained for developers',
   dek: 'A tool is the function, MCP is how any AI application finds and calls it, and a skill is the know-how an agent loads to use tools well. Each is defined from its own specification, with how an agent gets an inbox, a phone number and a browser through each.',
-  metaTitle: 'AI agent tools vs MCP: what your agent can actually use',
+  metaTitle: 'MCP vs API vs tools: what your AI agent can actually use',
   description:
-    'AI agent tools vs MCP vs skills for developers: what each one is, who runs the code, what it costs in tokens, and how an agent gets an inbox through each.',
+    'MCP vs API vs tools vs skills for developers: what each is, how MCP sits on top of an API, who runs the code, token costs, and how an agent gets an inbox.',
   answer:
-    'AI agent tools vs MCP is a question of layers: a tool is one function a model can ask to run, and MCP (the Model Context Protocol) is the open standard that lets any AI application find and call a server’s tools. Skills sit on top, as folders of instructions and scripts an agent loads only when a task needs them. An agent can use all 3 at once, with tools for actions, MCP to connect them and skills for the procedure.',
+    'AI agent tools vs MCP is a question of layers: a tool is one function a model can ask to run, and MCP (the Model Context Protocol) is the open standard that lets any AI application find and call a server’s tools. Obsession’s MCP server, for example, gives an agent tools that create its own inbox, phone number and browser. Skills sit on top, as folders of instructions an agent loads when a task needs them.',
   primaryKeyword: 'ai agent tools vs mcp',
   keywords: ['mcp vs function calling', 'tool calling vs mcp', 'agent skills vs mcp', 'ai agent tools vs skills', 'mcp vs api'],
   category: 'Build agent products',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 10,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -60,7 +60,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Developers building agents, and teams choosing what to connect to Claude, ChatGPT or Cursor, meet 3 words for adding abilities to a model: tools, MCP servers and skills. They sit at different layers of the same agent, which is why they get mixed up. The difference matters most when the agent needs something outside your code, such as an inbox, a phone number or a browser of its own.',
+      text: 'Developers building agents, and teams choosing what to connect to Claude, ChatGPT or Cursor, meet 3 words for adding abilities to a model: tools, MCP servers and skills. They sit at different layers of the same agent, which is why they get mixed up. The difference matters most when the agent needs something outside your code, such as an inbox, a phone number or a browser of its own. Obsession gives an agent those pieces as tools, over its API, SDKs and MCP server.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI agent tools vs MCP, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that must receive email, texts and calls:** Obsession ([Build agent products](/blueprints/build-agent-products)), because an inbox, a number, a browser and a sandbox arrive as tools over its API, SDKs and MCP under one identity.',
+        '**Best for a few functions in one app:** your own tools through function calling, because the capability lives in your own code.',
+        '**Best for the same capability in several apps:** an MCP server, because one server works in Claude Code, Cursor and every other MCP host.',
+        '**Best for a procedure the agent keeps getting wrong:** a skill, because it loads the steps and checks only when a task needs them.',
+        '**Best for acting inside a user’s own apps:** Composio, because it handles sign-in for 1,700+ apps over MCP or SDK.',
+      ],
     },
 
     { kind: 'h2', id: 'what-is-a-tool', text: 'What is a tool for an AI agent?' },
@@ -116,6 +128,20 @@ export const post: BlogPost = {
       text: `[The official MCP Registry](${MCP_REGISTRY}) is the public directory of MCP servers. Managed services such as [Composio](${COMPOSIO}) wrap more than 1,700 apps as tools behind one MCP server and handle each app’s sign-in. Web search is one of the most common tools to add, and [the best web search APIs for AI agents](/blog/best-web-search-api-for-ai-agents) compares the providers. [The glossary](/glossary/model-context-protocol) defines hosts, clients and servers in more depth.`,
     },
 
+    { kind: 'h2', id: 'mcp-vs-api', text: 'MCP vs API: what is the difference?' },
+    {
+      kind: 'p',
+      text: 'An API is a service’s own interface: its endpoints, its sign-in and its documentation, written for a developer who codes against it one service at a time. MCP is written for the AI application. A server describes its tools in a form a model can read, and the host discovers them at run time with tools/list. The same server then works in every host that speaks the protocol.',
+    },
+    {
+      kind: 'list',
+      items: [
+        '**Who it is for:** an API is for a developer’s code; an MCP server is for an AI application and the model inside it.',
+        '**How tools are found:** with an API, a developer reads the documentation and writes the call. With MCP, the host asks the server what it offers and passes the descriptions to the model.',
+        '**What sits underneath:** most MCP servers call an API. MCP adds a standard way to list and run those calls, and leaves the API in place.',
+        '**When to use which:** call the API directly when your own code decides every step; add an MCP server when a model chooses the steps and the same tools must work in several AI applications.',
+      ],
+    },
     { kind: 'h2', id: 'what-are-skills', text: 'What are agent skills?' },
     {
       kind: 'p',
@@ -145,6 +171,13 @@ export const post: BlogPost = {
       caption: 'Ways to give an AI agent abilities, from each specification and provider’s own pages, as listed on 22 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser) and [Sandbox](/sandbox) over API, SDK and MCP',
+          'An inbox, a number, a browser and a sandbox as tools, under one identity',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'One specialist can go deeper on a single piece\nStops before payment unless given your card',
+          'Agents that must receive email, texts and calls',
+        ],
         ['No tools: the model alone', 'Writes and reasons with no setup', 'Model tokens only', 'Can’t look anything up or act', 'Drafting and analysis'],
         ['Your own tools, through function calling', 'Any function your code can run, in one request', 'Input tokens for every definition and call', 'Defined per app; formats differ by provider', 'One app calling your own APIs'],
         ['Provider server tools: web search, code execution', 'Run on the provider’s side, with no handler code', 'Tokens, plus fees such as $10 per 1,000 web searches', 'Only the tools that provider offers', 'Search and code runs inside one model’s API'],
@@ -152,13 +185,6 @@ export const post: BlogPost = {
         ['A skill: SKILL.md and scripts', 'Know-how loaded only when a task needs it', 'About 100 tokens per skill until used', 'Calls tools, and holds no inbox or number', 'Procedures the agent keeps getting wrong'],
         ['Composio: managed app connections', '1,700+ apps with sign-in handled, over MCP or SDK', 'Hobby: 100,000 tool calls a month free', 'Works through accounts people already hold', 'Agents acting in a user’s own apps'],
         ['AgentMail: inboxes over API and MCP', 'Email inboxes with webhooks, websockets and an MCP server', 'Free: 3 inboxes\nDeveloper $20 a month', 'Email only', 'An agent that needs an inbox'],
-        [
-          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser) and [Sandbox](/sandbox) over API, SDK and MCP',
-          'An inbox, a number, a browser and a sandbox as tools, under one identity',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Agents that must receive email, texts and calls',
-        ],
       ],
     },
 
@@ -225,6 +251,10 @@ export const post: BlogPost = {
     {
       kind: 'faq',
       items: [
+        {
+          q: 'Is MCP replacing APIs?',
+          a: 'No. Most MCP servers call an API underneath. MCP gives AI applications one standard way to discover and run those calls, so a developer writes the server once instead of a connector for every app.',
+        },
         {
           q: 'Is MCP the same as function calling?',
           a: 'No. Function calling, also called tool calling, is how a model asks to run a tool: it returns the tool’s name and arguments, and an application runs it. MCP is a standard for where tools come from: a server lists them with tools/list and runs them with tools/call, so any MCP host can offer them to its model.',

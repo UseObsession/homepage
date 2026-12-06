@@ -63,7 +63,7 @@ export const post: BlogPost = {
   description:
     'Speed to lead for B2B sales teams: what CRM reports miss, what a slow demo request costs, and how to time every form, chat and sales line as a buyer.',
   answer:
-    'Speed to lead, the time from a buyer’s demo request to the company’s first reply, is usually measured inside the CRM from the moment a lead has an owner, so requests that never reach an owner go uncounted. A test from the buyer’s side fills in the team’s own demo form, uses its chat and calls its sales line, every day and after every routing change, and times each first reply with the evidence. Obsession’s Lead response checks blueprint asks any company by form, chat, email and phone as a buyer, your own included, and keeps every reply dated in one event log.',
+    'Speed to lead is the time from a buyer’s demo request to the company’s first reply, and CRM reports start counting only once a lead has an owner. Obsession’s Lead response checks blueprint tests the other end: it fills in your demo form, uses your chat and calls your sales line as a buyer, then keeps every first reply dated in one event log. Routers, CRM reports and form monitors cover what happens after the lead arrives.',
   primaryKeyword: 'speed to lead',
   keywords: [
     'speed to lead',
@@ -77,7 +77,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 18,
   authors: [
@@ -104,7 +104,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Heads of RevOps, sales development and marketing operations, VPs of Sales and founders at B2B companies of 50 to 1,000 staff depend on demo requests that arrive through a form, a chat or the sales line. An AI agent with its own inbox and phone number can send those requests as a buyer would and time every reply from the buyer’s side. [Why every company should test what its customers receive](/blog/why-ai-customers-matter) sets out the case for any company. For a sales team, it rests on the requests that fail before the CRM sees them and on how long a buyer waits for a person.',
+      text: 'Heads of RevOps, sales development and marketing operations, VPs of Sales and founders at B2B companies of 50 to 1,000 staff depend on demo requests that arrive through a form, a chat or the sales line. An AI agent with its own inbox and phone number can send those requests as a buyer would and time every reply from the buyer’s side. Obsession’s Lead response checks blueprint runs that test on any form, chat or sales line, your own included. [Why every company should test what its customers receive](/blog/why-ai-customers-matter) sets out the case for any company. For a sales team, it rests on the requests that fail before the CRM sees them and on how long a buyer waits for a person.',
     },
     {
       kind: 'stat',
@@ -112,6 +112,18 @@ export const post: BlogPost = {
       label: 'of 6,346 demo and contact forms got a reply from a salesperson, and two thirds of companies never replied at all',
       source: 'Clay, September 2026',
       href: CLAY,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Speed to lead, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for timing the first reply a buyer gets on every way in:** [Obsession’s Lead response checks](/blueprints/lead-leaks), because it tests the form, chat and phone as a buyer and keeps each reply dated.',
+        '**Best for routing at volume across territories:** a router such as Chili Piper, LeanData or Default, because it assigns each lead and offers a meeting from the form.',
+        '**Best for coaching reps on response time:** the CRM’s own report, because it times every assigned lead to its owner’s first touch.',
+        '**Best for instant first replies on the site:** an AI inbound agent such as Qualified or Intercom Fin for Sales, because it answers and qualifies buyers in real time.',
+        '**Best for a spot check after a change:** a test request by hand, because it takes minutes and needs no software.',
+      ],
     },
 
     { kind: 'h2', id: 'their-world', text: 'How B2B sales teams handle inbound leads' },
@@ -356,6 +368,13 @@ export const post: BlogPost = {
       caption: 'Ways to measure and protect speed to lead. Prices from each provider’s own pages, 24 October 2026. Flying Fish’s test is an add-on to its website care plans',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Lead response checks](/blueprints/lead-leaks), [Sales agent check](/blueprints/sales-agent-check), [Outbound agent check](/blueprints/outbound-agent-check), [Account watch](/blueprints/account-watch), [Phone](/phone)',
+          'Test leads use the form, chat and phone at set times and time every first reply',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Real leads’ outcomes sit in the CRM the team connects',
+          'The first reply a buyer gets on every way in, timed and kept',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'A broken path shows up as a weak quarter', 'A founder who answers every request'],
         [
           'By hand: a fresh address, a phone and a sheet',
@@ -398,13 +417,6 @@ export const post: BlogPost = {
           'Flying Fish: €10 a month plus €50 setup\nCheckly: $24 or $64 a month, billed annually',
           'Confirms the form and its alert, before any reply',
           'Forms that break outright',
-        ],
-        [
-          'Obsession (ours): [Lead response checks](/blueprints/lead-leaks), [Sales agent check](/blueprints/sales-agent-check), [Outbound agent check](/blueprints/outbound-agent-check), [Account watch](/blueprints/account-watch), [Phone](/phone)',
-          'Test leads use the form, chat and phone at set times and time every first reply',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Real leads’ outcomes sit in the CRM the team connects',
-          'The first reply a buyer gets on every way in, timed and kept',
         ],
       ],
     },

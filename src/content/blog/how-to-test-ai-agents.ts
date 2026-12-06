@@ -30,7 +30,7 @@ export const post: BlogPost = {
   description:
     'How to test AI agents: unit tests, scripted chats, simulated customers and live calls, with a scorecard for accuracy, tone and the promises agents make.',
   answer:
-    'To test AI agents, run the same scored conversations at six levels, from unit tests on each tool call to the live agent called, messaged and emailed as a real customer. Score each one on accuracy, action, tone and every promise made, including whether the promised email, text or callback arrives. On Obsession, a persona with its own phone number and inbox runs the live checks every morning and keeps every answer word for word in one event log.',
+    'To test AI agents, run the same scored conversations at six levels, from unit tests on each tool call to the live agent called, messaged and emailed as a real customer, and score accuracy, action, tone and every promise made. For the live level, Obsession’s Voice agent check and Support bot check use a persona with its own phone number and inbox to run the checks every morning and keep every answer word for word in one event log.',
   primaryKeyword: 'how to test ai agents',
   keywords: [
     'how to test ai agent accuracy',
@@ -41,7 +41,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -67,7 +67,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'To test AI agents, run the same scored conversations at six levels, from unit tests on each tool call to live calls, chats and emails as a real customer. The six are unit tests, scripted conversations, simulated customers, adversarial prompts, regression runs and live tests. Support, QA and AI operations teams use them on any agent customers talk to, such as a support bot, a voice agent or a sales agent that books demos. Each level catches failures the one before it misses. Only the live test shows what a customer receives, including the email or callback the agent promised.',
+      text: 'To test AI agents, run the same scored conversations at six levels, from unit tests on each tool call to live calls, chats and emails as a real customer. The six are unit tests, scripted conversations, simulated customers, adversarial prompts, regression runs and live tests. Support, QA and AI operations teams use them on any agent customers talk to, such as a support bot, a voice agent or a sales agent that books demos. Each level catches failures the one before it misses. Only the live test shows what a customer receives, including the email or callback the agent promised. On Obsession, a persona with its own phone number and inbox runs that live test.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'How to test AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for the live agent on every channel:** Obsession’s [Support bot check](/blueprints/support-bot-check) and [Voice agent check](/blueprints/voice-agent-check), because a persona calls, chats and emails your agent as a customer, then waits days for each follow-up.',
+        '**Best for prompts, tools and attacks on every commit:** Promptfoo, because it runs open source evals and red teaming from your own code.',
+        '**Best for comparing versions before each release:** Braintrust or LangSmith, because both run datasets, experiments and scores.',
+        '**Best for simulated callers inside the voice platform:** Retell’s built-in tests, because they run simulated scenarios and test calls where your voice agent already runs.',
+        '**Best for a weekly look at 1 or 2 channels:** a test phone, a fresh inbox and a sheet, because they use real channels and real follow-ups at the cost of staff hours.',
+      ],
     },
 
     { kind: 'h2', id: 'what-to-test', text: 'What to test in an AI agent' },
@@ -252,6 +264,13 @@ export const post: BlogPost = {
       caption: 'Ways to test an AI agent, from each provider’s own pages, as listed on 22 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Support bot check](/blueprints/support-bot-check), [Voice agent check](/blueprints/voice-agent-check), [Drift watch](/blueprints/drift-watch), [Personas](/personas)',
+          'Calls, chats and emails your live agent as a customer, then waits days for each follow-up',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Keeps each answer beside your policy page',
+          'The live agent on every channel, every morning',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Customers find the wrong answers first', 'An agent no customer uses yet'],
         ['By hand: a test phone, a fresh inbox and a sheet', 'Real channels and real follow-ups', 'Free, plus staff hours', 'Hours grow with every channel and question', 'A weekly check on 1 or 2 channels'],
         [
@@ -281,13 +300,6 @@ export const post: BlogPost = {
           'Per message or minute, from your balance\n$10 credit at sign-up',
           'Phone tests need a number and a card on file',
           'Teams whose voice agent runs on Retell',
-        ],
-        [
-          'Obsession (ours): [Support bot check](/blueprints/support-bot-check), [Voice agent check](/blueprints/voice-agent-check), [Drift watch](/blueprints/drift-watch), [Personas](/personas)',
-          'Calls, chats and emails your live agent as a customer, then waits days for each follow-up',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Keeps each answer beside your policy page',
-          'The live agent on every channel, every morning',
         ],
       ],
     },

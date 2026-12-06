@@ -49,7 +49,7 @@ export const post: BlogPost = {
   description:
     'Competitor price monitoring apps on Shopify read the page price. Record what a first order pays: welcome code, stacking, shipping, texts and emails.',
   answer:
-    'To monitor a competitor’s real price on Shopify, record what a first order pays: the sale and compare at price, the welcome code and its terms, whether the code stacks with the sale, the free shipping threshold, bundles, member prices, texts and the emails after sign up. Price monitoring apps read the public page, and the code and the emails appear only after a customer signs up, so record them by hand before the competitor’s Black Friday offer goes live. Obsession’s price watch blueprint does it every morning, keeping each competitor’s welcome code, first order price and emailed offers, dated.',
+    'To monitor a competitor’s real price on Shopify, record what a first order pays: the sale and compare at price, the welcome code and its terms, whether the code stacks with the sale, the free shipping threshold, bundles, member prices, texts and the emails after sign up. Obsession’s price watch blueprint does it every morning, keeping each competitor’s welcome code, first order price and emailed offers, dated. Price monitoring apps read the public page, so record the code and the emails by hand before the competitor’s Black Friday offer goes live.',
   primaryKeyword: 'competitor price monitoring shopify',
   keywords: [
     'competitor price monitoring shopify',
@@ -60,7 +60,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 11,
   order: 5,
   authors: [
@@ -83,7 +83,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Shopify and DTC store owners, growth teams and the agencies that set a client’s offer can record each competitor’s first order price by hand before Black Friday. The first order price is what a new customer pays once the welcome code, the sale, any bundle and the shipping charge are applied. The page price is one part of it.',
+      text: 'Shopify and DTC store owners, growth teams and the agencies that set a client’s offer can record each competitor’s first order price by hand before Black Friday. The first order price is what a new customer pays once the welcome code, the sale, any bundle and the shipping charge are applied. The page price is one part of it. Obsession’s price watch blueprint records the same parts each morning.',
     },
     {
       kind: 'p',

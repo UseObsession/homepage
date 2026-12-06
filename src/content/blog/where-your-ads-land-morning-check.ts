@@ -40,7 +40,7 @@ export const post: BlogPost = {
   description:
     'For stores and agencies: Final URL expansion and sold out products send paid clicks to pages that can’t sell. Check where every ad lands each morning.',
   answer:
-    'To check where your ads land after Final URL expansion, open every live Google and Meta ad’s link on your phone each morning and confirm the page loads, the product is in stock, the offer, price and code match the ad, and the tracking doesn’t break the page. If you run AI Max or Performance Max, also read the Landing pages report or the Expanded Final URL assets tab, and add URL exclusions for pages that shouldn’t take paid traffic. On Obsession the ad landing check blueprint opens every live ad’s page from its link each morning and keeps what it shows, from the offer and price to the stock, dated with the screenshot.',
+    'To check where your ads land after Final URL expansion, open every live Google and Meta ad’s link on your phone each morning and confirm the page loads, the product is in stock and the offer, price and code match the ad. Obsession’s ad landing check blueprint opens every live ad’s page each morning and keeps what it shows, dated with the screenshot. With AI Max or Performance Max, also read Google’s Landing pages report and exclude pages that shouldn’t take paid traffic.',
   primaryKeyword: 'final url expansion',
   keywords: [
     'final url expansion',
@@ -55,7 +55,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 7,
   authors: [
@@ -82,7 +82,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Store owners who run their own Google and Meta ads, and the agencies and media buyers who run them for clients, can check where every live ad lands in about 10 minutes each morning. The check uses a phone and a sheet, needs no tool and costs no ad clicks.',
+      text: 'Store owners who run their own Google and Meta ads, and the agencies and media buyers who run them for clients, can check where every live ad lands in about 10 minutes each morning. The check uses a phone and a sheet, needs no tool and costs no ad clicks. Obsession’s [ad landing check blueprint](/blueprints/ad-landing-check) does the same each morning.',
     },
     {
       kind: 'p',

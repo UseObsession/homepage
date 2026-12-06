@@ -38,13 +38,13 @@ export const post: BlogPost = {
   description:
     'The best MCP servers by job: files, GitHub, databases, web search, browser, email, phone and memory, with how to add one to Claude Code and Cursor.',
   answer:
-    'The best MCP servers depend on the job: GitHub’s own server for code and issues, Playwright MCP for a browser, DBHub or Supabase’s server for databases, Brave Search for the web, and the memory server for notes between chats. Add one with claude mcp add in Claude Code or an mcp.json file in Cursor, and check its scopes, its maintainer and its secrets first. Obsession’s one MCP server gives an agent an inbox, a number, messaging and a browser under one identity.',
+    'The best MCP servers depend on the job: GitHub’s own server for code and issues, Playwright MCP for a browser, DBHub or Supabase’s server for databases, Brave Search for the web, and the memory server for notes between chats. For an agent that acts outside the chat, Obsession’s one MCP server gives it an inbox, a number, messaging and a browser under one identity; check any server’s scopes, maintainer and secrets before you add it.',
   primaryKeyword: 'best mcp servers',
   keywords: ['best mcp servers for claude code', 'best mcp servers for developers'],
   category: 'Build agent products',
   order: 1,
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -89,7 +89,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An MCP server is a small program that gives an AI agent a set of tools, such as reading a repository or running a database query. MCP, the Model Context Protocol, is the open standard that lets Claude Code, Cursor and other AI applications call those tools in the same way. [The definition](/glossary/model-context-protocol) is on its own page, and [AI agent tools vs MCP](/blog/ai-agent-tools-vs-mcp) explains how it differs from a plain tool call.',
+      text: 'An MCP server is a small program that gives an AI agent a set of tools, such as reading a repository or running a database query. MCP, the Model Context Protocol, is the open standard that lets Claude Code, Cursor and other AI applications call those tools in the same way. [The definition](/glossary/model-context-protocol) is on its own page, and [AI agent tools vs MCP](/blog/ai-agent-tools-vs-mcp) explains how it differs from a plain tool call. Obsession’s MCP server covers the outside world: an inbox, a number, messaging and a browser under one identity.',
     },
     {
       kind: 'p',
@@ -100,6 +100,18 @@ export const post: BlogPost = {
       text: 'The [official MCP Registry](' +
         REGISTRY +
         ') is the place to discover more. It is where the servers others publish are listed.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best MCP servers, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that acts with the outside world:** [Obsession](/developers), because one server gives it an inbox, a number, messaging and a browser under one identity.',
+        '**Best for code and issues:** GitHub’s own server, read-only first.',
+        '**Best for a database:** DBHub for many engines, or Supabase’s server scoped to one project, both with a read-only user.',
+        '**Best for public web research:** Brave Search’s server.',
+        '**Best for memory between chats:** the reference memory server, with a file path you control.',
+      ],
     },
 
     { kind: 'h2', id: 'add', text: 'How to add an MCP server' },
@@ -273,12 +285,6 @@ export const post: BlogPost = {
       caption: 'MCP servers by job. Prices from each project’s own pages, as read on 24 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
-        ['Reference servers: Filesystem, Fetch, Git, Memory', 'Simple, local, MIT or Apache-2.0', 'Free', 'Examples, not production-ready by their own README', 'Files, Git and a first try'],
-        ['GitHub MCP server', 'Hosted, toolsets, read-only mode', 'Free; GitHub plans apply', 'GitHub only', 'Issues, pull requests and code'],
-        ['DBHub and Supabase MCP', 'Many databases; one scoped project', 'Free; your database plan applies', 'DBHub writes by default without a config file', 'Querying a read-only copy'],
-        ['Brave Search MCP', 'Web, news, image and LLM context search', 'Server free; Brave plans apply', 'Public pages only', 'Research agents'],
-        ['Playwright MCP', 'Text-based browser control', 'Free', 'Not a security boundary; no codes on its own', 'Testing and scraping'],
-        ['Twilio Labs MCP and AgentPhone MCP', 'Texts, calls and numbers as tools', 'Twilio API pricing; AgentPhone numbers from $3 a month', 'No inbox or browser under the same identity', 'Agents that text and call'],
         [
           'Obsession (ours): [Email](/email), [Phone](/phone), [Messaging](/messaging), [Browser](/browser)',
           'One server for an inbox, a number, messaging and a browser under one identity, every event in one log',
@@ -286,6 +292,12 @@ export const post: BlogPost = {
           'Does not read your repositories or databases; says it is an AI to a person',
           'Agents that act with the outside world',
         ],
+        ['Reference servers: Filesystem, Fetch, Git, Memory', 'Simple, local, MIT or Apache-2.0', 'Free', 'Examples, not production-ready by their own README', 'Files, Git and a first try'],
+        ['GitHub MCP server', 'Hosted, toolsets, read-only mode', 'Free; GitHub plans apply', 'GitHub only', 'Issues, pull requests and code'],
+        ['DBHub and Supabase MCP', 'Many databases; one scoped project', 'Free; your database plan applies', 'DBHub writes by default without a config file', 'Querying a read-only copy'],
+        ['Brave Search MCP', 'Web, news, image and LLM context search', 'Server free; Brave plans apply', 'Public pages only', 'Research agents'],
+        ['Playwright MCP', 'Text-based browser control', 'Free', 'Not a security boundary; no codes on its own', 'Testing and scraping'],
+        ['Twilio Labs MCP and AgentPhone MCP', 'Texts, calls and numbers as tools', 'Twilio API pricing; AgentPhone numbers from $3 a month', 'No inbox or browser under the same identity', 'Agents that text and call'],
       ],
     },
 

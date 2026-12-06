@@ -925,6 +925,11 @@
   background-color: var(--s-accent, var(--ob-line-strong));
 }
 .s-art-main > .s-art-lead + * { margin-top: var(--ob-space-40); }
+/* The disclosure under the answer (7 Dec 2026): who wrote the guide, said once, quietly, where Obsession is first named. */
+.s-art-main > .s-art-lead + .s-art-disclose { margin-top: var(--ob-space-12, 12px); }
+.s-art-disclose { margin: 0; max-width: var(--s-art-measure); font: var(--ob-type-caption); color: var(--ob-text-3); }
+.s-art-main > .s-art-disclose + * { margin-top: var(--ob-space-40); }
+.s-art-text .s-art-main > .s-art-disclose + .s-art-h2 { margin-top: var(--ob-space-48); }
 @media (min-width: 1000px) { .s-toc-m { display: none !important; } }
 .s-toc-m { border-radius: 0; box-shadow: none; border-bottom: var(--ob-border-hair) solid var(--ob-line); }
 .s-toc-m .s-toc-m__sum { padding-inline: 0; }

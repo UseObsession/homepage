@@ -37,7 +37,7 @@ export const post: BlogPost = {
   description:
     'An AI customer service agent answers a company’s customers. An AI agent as a customer signs up and buys like anyone, for the team that sent it.',
   answer:
-    'An AI customer service agent works for a company and answers that company’s customers. An AI agent as a customer works for the team that sent it, and signs up, books or buys at any company that team names. On Obsession that agent is a persona with its own inbox, phone number and browser, and the two meet when a persona asks a company’s service agent what its customers ask.',
+    'An AI customer service agent works for a company and answers that company’s customers, while an AI agent as a customer works for the team that sent it, signing up, booking or buying at any company that team names. Obsession gives that second kind of agent a persona with its own inbox, phone number and browser. The two meet when a persona asks a company’s service agent what its customers ask.',
   primaryKeyword: 'ai customer service agent vs ai customer',
   keywords: [
     'ai customer vs ai customer service agent',
@@ -50,7 +50,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 7,
   order: 2,
   authors: [

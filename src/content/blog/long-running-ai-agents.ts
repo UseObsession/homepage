@@ -76,7 +76,7 @@ export const post: BlogPost = {
   description:
     'Long running AI agents need an identity that lasts, free waiting, wake ups and evidence: the 6 hard parts, what waiting costs and the options compared.',
   answer:
-    'Long running AI agents that deal with other companies have to stay their customers for weeks or months, so developers need an inbox, phone number and browser that keep working, waiting that costs close to nothing, wake ups on outside events and evidence that holds. Durable execution engines such as Temporal, Inngest, Restate and DBOS make the waiting reliable. On Obsession, a persona gives each agent an inbox, a number and a browser, free while it waits, with every event in one log.',
+    'Long running AI agents that deal with other companies must stay their customers for weeks or months, which takes an inbox, phone number and browser that keep working, near-free waiting and evidence that holds. On Obsession, a persona gives each agent all three, free while it waits, with every event in one log; durable execution engines such as Temporal, Inngest, Restate and DBOS make the waiting inside your own process reliable.',
   primaryKeyword: 'long running ai agents',
   keywords: [
     'long running ai agents',
@@ -90,7 +90,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   order: 19,
   authors: [
@@ -118,7 +118,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Engineers and technical founders build agents that deal with other companies: they sign up, wait, receive mail and texts, and act weeks later. Each needs an identity that lasts as long as the job, such as a persona: an AI agent with its own inbox, phone number and browser under one name. [AI agents as customers](/blog/ai-customers) explains the idea, and [why AI agents as customers matter](/blog/why-ai-customers-matter) makes the case for every company. Companies running them across many teams start from [AI agents for enterprise](/use-cases/ai-agents-for-enterprise).',
+      text: 'Engineers and technical founders build agents that deal with other companies: they sign up, wait, receive mail and texts, and act weeks later. Each needs an identity that lasts as long as the job, such as an Obsession persona: an AI agent with its own inbox, phone number and browser under one name. [AI agents as customers](/blog/ai-customers) explains the idea, and [why AI agents as customers matter](/blog/why-ai-customers-matter) makes the case for every company. Companies running them across many teams start from [AI agents for enterprise](/use-cases/ai-agents-for-enterprise).',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Long running AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for agents that stay customers of many companies:** Obsession’s [Personas](/personas), because each agent gets an inbox, a number and a browser, free while it waits, with every event kept.',
+        '**Best for one engine for every long process:** Temporal, because its Persisted Timers last years, with Signals and replay.',
+        '**Best for event driven apps on serverless:** Inngest, because functions sleep and wait for events.',
+        '**Best for many mostly idle agents:** Cloudflare Agents and Durable Objects, because hibernating time is not billed.',
+        '**Best for a few agents with short waits:** a scheduler, a database and a queue, because you keep full control on any stack.',
+      ],
     },
 
     { kind: 'h2', id: 'in-production', text: 'Long running AI agents in production' },
@@ -419,6 +431,13 @@ export const post: BlogPost = {
       caption: 'Ways to build long running AI agents. Prices from each provider’s own pages, 24 October 2026, in US dollars. Monthly plans as each page bills them. Step Functions at its US East rate',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Personas](/personas), [Email](/email), [Phone](/phone), [Browser](/browser), [Sandbox](/sandbox)',
+          'An inbox, a number and a browser per agent, under one identity\nFree while it waits, awake in about 50 ms\nEvery event in one log, with replay',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'One specialist can go deeper on a single piece\nStops before payment unless given your card',
+          'Agents that stay a customer of many companies, every event kept',
+        ],
         ['Doing nothing: a session that ends', 'Nothing new to run', 'Free', 'Forgets the company when the session ends', 'Single lookups'],
         [
           'By hand: a scheduler, a database and a queue',
@@ -468,13 +487,6 @@ export const post: BlogPost = {
           'Step Functions: $0.025 per 1,000 state transitions\nVercel: $0.02 per 1,000 events, plus compute, data and Queues',
           'Step Functions callbacks: up to 1 year',
           'Teams already on AWS or Vercel',
-        ],
-        [
-          'Obsession (ours): [Personas](/personas), [Email](/email), [Phone](/phone), [Browser](/browser), [Sandbox](/sandbox)',
-          'An inbox, a number and a browser per agent, under one identity\nFree while it waits, awake in about 50 ms\nEvery event in one log, with replay',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Agents that stay a customer of many companies, every event kept',
         ],
       ],
     },

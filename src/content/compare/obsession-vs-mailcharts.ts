@@ -76,20 +76,20 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it holds', 'How it’s read', 'Freshness and history', 'Price as listed', 'Best for'],
       rows: [
         [
-          'MailCharts: email search, compare, reports',
-          'Ecommerce email and SMS campaigns on its index',
-          'Web app, exports and reports',
-          'Not described on its pages',
-          'Not listed\nContact us to get started',
-          'Campaign ideas and client benchmarks',
-        ],
-        [
           'Obsession (ours): Email and SMS tracking and Competitor tracking blueprints',
           'Every email and text your competitors send a persona',
           'Slack, a sheet, your CRM, or the API and MCP',
           'Each email as it lands\nEach event dated in your event log',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'The competitors on your own list',
+        ],
+        [
+          'MailCharts: email search, compare, reports',
+          'Ecommerce email and SMS campaigns on its index',
+          'Web app, exports and reports',
+          'Not described on its pages',
+          'Not listed\nContact us to get started',
+          'Campaign ideas and client benchmarks',
         ],
       ],
     },

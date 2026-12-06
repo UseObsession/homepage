@@ -77,18 +77,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'Tavily: Search, Extract, Research, Crawl, Map',
-          'Real-time public web results and clean page text for a model, in one call',
-          'Free: 1,000 credits a month\n$0.008 a credit as you go\nProject $30 a month',
-          'No sign-in, inbox or phone number on its pages',
-          'Grounding answers in fresh public pages',
-        ],
-        [
           'Obsession (ours): Browser, Email, Phone, Messaging, Sandbox, Personas',
           'An inbox, a number and a browser that stays signed in, for each agent',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'No web search index of its own',
           'Agents that email, text and sign in',
+        ],
+        [
+          'Tavily: Search, Extract, Research, Crawl, Map',
+          'Real-time public web results and clean page text for a model, in one call',
+          'Free: 1,000 credits a month\n$0.008 a credit as you go\nProject $30 a month',
+          'No sign-in, inbox or phone number on its pages',
+          'Grounding answers in fresh public pages',
         ],
       ],
     },

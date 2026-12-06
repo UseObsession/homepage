@@ -49,7 +49,7 @@ export const post: BlogPost = {
   description:
     'Buying signals examples for SDR managers by source: intent, site visits, hiring, funding, and what each account sends its own customers, with an opener.',
   answer:
-    'Buying signals examples fall into six groups by source: research intent, website visits, job changes and hiring, funding and news, technology installs, and what an account sends its own customers. The first five suggest an account may be ready to buy; the sixth, such as a welcome email that stopped, shows the exact step a vendor’s product would fix, with a date, and only the account’s customers see it. On Obsession the prospect intelligence blueprint signs an AI agent up as a customer at each account you name and keeps what it sends, dated with the email or screenshot.',
+    'Buying signals examples fall into six groups by source: research intent, website visits, job changes and hiring, funding and news, technology installs, and what an account sends its own customers. Obsession’s prospect intelligence blueprint covers the sixth, signing an AI agent up as a customer at each account you name and keeping what it sends, dated with the email or screenshot. The first five suggest an account may be ready to buy; the sixth shows the exact step a vendor’s product would fix.',
   primaryKeyword: 'buying signals examples',
   keywords: [
     'buying signals in sales',
@@ -62,7 +62,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 17,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -88,11 +88,23 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Buying signals examples fall into six groups by source: research intent, website visits, job changes and hiring, funding and news, technology installs, and what an account sends its own customers. The first five suggest that an account may be ready to buy. The sixth shows the exact step a vendor’s product would fix, with a date and a screenshot, and only someone signed up to the account sees it.',
+      text: 'Buying signals examples fall into six groups by source: research intent, website visits, job changes and hiring, funding and news, technology installs, and what an account sends its own customers. The first five suggest that an account may be ready to buy. The sixth shows the exact step a vendor’s product would fix, with a date and a screenshot, and only someone signed up to the account sees it. Obsession’s prospect intelligence blueprint reads the sixth group, what an account sends its own customers, at each account you name.',
     },
     {
       kind: 'p',
       text: 'An SDR manager’s week turns on which accounts get a first line today and what that line says. Every group has its place in that decision. The sixth usually ranks first for a vendor whose product touches what its prospects’ customers see, such as an email and SMS platform, a help desk, a checkout or an identity provider. It names the problem in the account’s own emails, texts and support replies.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Buying signals examples, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what an account sends its own customers:** [Obsession’s prospect intelligence](/blueprints/prospect-intelligence), because an AI agent signs up at each account you name and keeps every email, text and code, dated.',
+        '**Best for ranking accounts by interest:** Bombora or G2 Buyer Intent, which show accounts researching your category.',
+        '**Best for following up warm accounts:** Dealfront, which lists the companies on your site, with a free plan for the last 100 a month.',
+        '**Best for job changes and multi-signal scoring:** UserGems.',
+        '**Best for lists by platform and spend:** BuiltWith, from $295 a month.',
+      ],
     },
 
     { kind: 'h2', id: 'meaning', text: 'Buying signals meaning, and signal based selling' },
@@ -434,6 +446,13 @@ export const post: BlogPost = {
       caption: 'Buying signal sources for SDR teams, by where the signal comes from. From each provider’s own pages, 11 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Account watch](/blueprints/account-watch)',
+          'What each account you name sends its customers: welcome, cart and trial emails, texts, codes, support replies, sending platform',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'Openers and account order for vendors whose product touches their prospects’ customers',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Reps open on the same public facts as everyone', 'Teams living on inbound leads'],
         [
           'By hand: an SDR signs up to each account',
@@ -476,13 +495,6 @@ export const post: BlogPost = {
           '[$10 free credit](' + EXA_PRICING + ')\nSearch from $4 per 1,000',
           'Its pages don’t describe keeping what a company sends its customers',
           'Research and list building for agents',
-        ],
-        [
-          'Obsession (ours): [Prospect intelligence](/blueprints/prospect-intelligence), [Account watch](/blueprints/account-watch)',
-          'What each account you name sends its customers: welcome, cart and trial emails, texts, codes, support replies, sending platform',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'History starts the day a persona signs up\nStops before payment unless given your card',
-          'Openers and account order for vendors whose product touches their prospects’ customers',
         ],
       ],
     },

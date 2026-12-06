@@ -45,17 +45,16 @@ export const post: BlogPost = {
   description:
     'Give an AI agent an inbox, a number and a browser that sign up and wait for months: the parts developers build, each price, and one call on Obsession.',
   answer:
-    'An AI agent inbox lets an agent sign up to a company, receive its emails and act on them, and an email API such as AgentMail creates one in a single call. Staying a customer for months takes more: a phone number for login codes, a browser, a sign up program per form platform and a store that keeps each raw email with its DKIM result, the signature check that shows which domain sent it. On Obsession, one call, obsession.personas.create(), gives the agent an inbox, a number and a browser under one identity, and every email reaches your webhook, the address where your code listens, as an email.received event.',
+    'An AI agent inbox lets an agent sign up to a company, receive its emails and act on them, and an email API such as AgentMail creates one in a single call. For an agent that stays a customer for months, Obsession’s persona gives it an inbox, a phone number and a browser under one identity from one call, obsession.personas.create(). Every email reaches your webhook, the address where your code listens, as an email.received event.',
   primaryKeyword: 'ai agent inbox',
   keywords: [
     'mcp server ecommerce',
-    'ai agent email address',
     'durable objects hibernation',
     'dkim verification',
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 10,
   order: 9,
   authors: [
@@ -82,7 +81,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Engineers who build agents to track competitors, research prospects or test their own sign up flow need the agent to be a customer: to receive the welcome email, the login code by text and the price change 3 weeks later, and to show what arrived in a form anyone can check.',
+      text: 'Engineers who build agents to track competitors, research prospects or test their own sign up flow need the agent to be a customer: to receive the welcome email, the login code by text and the price change 3 weeks later, and to show what arrived in a form anyone can check. Obsession gives an agent an inbox, a number and a browser under one identity, through one API, an SDK and MCP.',
     },
     {
       kind: 'p',
@@ -102,6 +101,18 @@ export const post: BlogPost = {
       href: TWILIO,
     },
 
+    { kind: 'h2', id: 'picks', text: 'An AI agent inbox, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that must be a real customer at many companies:** [Obsession’s persona](/personas), because it holds an inbox, a number and a browser under one identity, free while it waits.',
+        '**Best for inboxes alone:** AgentMail, because it creates inboxes by API that send, receive and act on email.',
+        '**Best for phone numbers by market:** Twilio, because it leases numbers that receive texts and calls, with webhooks.',
+        '**Best for sign ups and checkout in a browser:** Browserbase, because it runs cloud browsers that agents drive.',
+        '**Best for a handful of companies:** a spare inbox, a phone and a script, because it needs nothing new to buy.',
+      ],
+    },
+
     { kind: 'h2', id: 'what-you-build', text: 'What you are building' },
     {
       kind: 'p',
@@ -118,7 +129,7 @@ export const post: BlogPost = {
         '**Identities:** an inbox per company, a phone number per market and a browser.',
         '**Sign up programs:** 1 per platform, learned once and replayed as code.',
         '**Durable waiting:** state that sleeps until an email, a text or a timer wakes it.',
-        '**An evidence store:** each email and page as it arrived, with its time, DKIM result and hash.',
+        '**An evidence store:** each email and page as it arrived, with its time, DKIM result (the signature check that shows which domain sent it) and hash.',
         '**Typed facts:** 1 sentence each, with a link to its evidence, sent where they are used.',
       ],
     },
@@ -240,6 +251,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser) and [Personas](/personas) on one API, an SDK and MCP',
+          'An inbox, a number and a browser under one identity\nFree while it waits\nEvery email, text and page as an event',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless given your own card',
+          'Agents that need to be a real customer at many companies',
+        ],
+        [
           'By hand: a spare inbox, a phone and a script',
           'Any company, today, with nothing new to buy',
           'Free, plus your hours',
@@ -280,13 +298,6 @@ export const post: BlogPost = {
           '$0.10 in and $0.50 out per million tokens',
           'Needs the evidence to read',
           'Facts from stored evidence',
-        ],
-        [
-          'Obsession (ours): [Email](/email), [Phone](/phone), [Browser](/browser) and [Personas](/personas) on one API, an SDK and MCP',
-          'An inbox, a number and a browser under one identity\nFree while it waits\nEvery email, text and page as an event',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your own card',
-          'Agents that need to be a real customer at many companies',
         ],
       ],
     },

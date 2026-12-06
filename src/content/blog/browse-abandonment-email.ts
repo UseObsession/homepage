@@ -37,7 +37,7 @@ export const post: BlogPost = {
   description:
     'Browse abandonment email for online stores: who it can reach, how many stores send one after a product view, what a good one says and how to test yours.',
   answer:
-    'A browse abandonment email is the automated email an online store sends after a shopper views a product and leaves without adding it to the basket. It shows that product, its price and a link back, and it reaches only an identified visitor, a shopper the store can already match to an email address. Obsession’s mystery shopping blueprint sends a persona, an AI agent with its own inbox under one name, to view a product at your store and keeps every email that follows, dated.',
+    'A browse abandonment email is the automated email an online store sends after a shopper views a product and leaves without adding it to the basket. Obsession’s mystery shopping blueprint sends a persona, an AI agent with its own inbox under one name, to view a product at your store and keeps every email that follows, dated. The email shows the product, its price and a link back, and reaches only an identified visitor.',
   primaryKeyword: 'browse abandonment email',
   keywords: [
     'browse abandonment email',
@@ -50,7 +50,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-11-14',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -73,7 +73,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A browse abandonment email is the automated email an online store sends after a shopper looks at a product and leaves without adding it to the basket. It shows that product, its price and a link straight back to it, at least an hour after the view. Ecommerce brands that run their own email flows set it up as a [triggered flow](/glossary/triggered-flow), a series of emails that starts when a customer does something. So do the agencies that do email, retention or conversion work for them.',
+      text: 'A browse abandonment email is the automated email an online store sends after a shopper looks at a product and leaves without adding it to the basket. It shows that product, its price and a link straight back to it, at least an hour after the view. Ecommerce brands that run their own email flows set it up as a [triggered flow](/glossary/triggered-flow), a series of emails that starts when a customer does something. So do the agencies that do email, retention or conversion work for them. Obsession’s mystery shopping blueprint tests it for your store, by viewing a product as a new persona and keeping every email that follows.',
     },
     {
       kind: 'p',

@@ -36,7 +36,7 @@ export const post: BlogPost = {
   description:
     'How to hire an AI agent as a customer: the jobs it does, how it compares with mystery shoppers, audits and monitoring, the brief and the payback sum.',
   answer:
-    'Hire an AI agent as a customer for a job only a customer can do, such as checking that a welcome code works at checkout, and brief it with the companies, a pass mark per check, a cadence and where results go. A human mystery shopper suits service in person, and a monthly check by hand suits a business that rarely changes. For jobs that need any company, weeks of waiting and the original email or page, use Obsession, the toolkit for AI agents, where a persona with its own inbox, number and browser signs up, waits and keeps every event, dated.',
+    'Hire an AI agent as a customer for a job only a customer can do, such as checking that a welcome code works at checkout, and brief it with the companies, a pass mark per check, a cadence and where results go. On Obsession, the toolkit for AI agents, a persona with its own inbox, number and browser signs up at any company, waits and keeps every event, dated. A human mystery shopper suits service in person, and a monthly check by hand suits a business that rarely changes.',
   primaryKeyword: 'hire ai agent',
   keywords: [
     'hire ai customers',
@@ -49,7 +49,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 9,
   order: 6,
   authors: [
@@ -91,6 +91,29 @@ export const post: BlogPost = {
         KLAVIYO_BENCH +
         ') show that automated flows such as welcome and basket emails were 5.3% of email sends and nearly 41% of email revenue, and each arrives minutes, hours or days after the action that starts it.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'Hire an AI agent for a customer’s job, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for what a real customer gets at any company, for months:** Obsession’s [mystery shopping](/blueprints/mystery-shopper), [competitor tracking](/blueprints/competitor-tracking) and [prospect intelligence](/blueprints/prospect-intelligence) blueprints, because a persona per company keeps every email, offer and price, dated.',
+
+        '**Best for shop floors and phone calls:** human mystery shoppers such as T-ROC.',
+
+        '**Best for uptime of your own key pages:** synthetic monitoring such as Checkly or Datadog.',
+
+        '**Best for competitor research across channels:** Panoramata, for competitors’ emails, texts, ads and pages with history.',
+
+        '**Best for 1 to 3 companies, checked monthly:** a new address, a phone and a sheet by hand.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'hire-ai-agent', text: 'What it means to hire an AI agent' },
     {
@@ -171,6 +194,13 @@ export const post: BlogPost = {
       caption: 'Ways to hire for a customer’s job. Prices from each provider’s own page, 24 October 2026. Secret View’s price excludes shop credit',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Competitor tracking](/blueprints/competitor-tracking), [Prospect intelligence](/blueprints/prospect-intelligence), [Email](/email), [Browser](/browser)',
+          'A persona per company with its own inbox, number and browser, keeping every email, offer and price for months, dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'What a real customer gets at any company, for months',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'A fault runs until a customer or a report shows it', 'A business that rarely changes'],
         [
           'By hand: a new address, a phone and a sheet',
@@ -220,13 +250,6 @@ export const post: BlogPost = {
           'Not listed',
           'Its page doesn’t say how long identities last',
           'Scored journeys at services with branches',
-        ],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Competitor tracking](/blueprints/competitor-tracking), [Prospect intelligence](/blueprints/prospect-intelligence), [Email](/email), [Browser](/browser)',
-          'A persona per company with its own inbox, number and browser, keeping every email, offer and price for months, dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'What a real customer gets at any company, for months',
         ],
       ],
     },

@@ -73,7 +73,7 @@ export const post: BlogPost = {
   description:
     'Landing page monitoring for CRO and performance agencies: the page, pop up, code and emails behind every live ad, each morning, at clients and prospects.',
   answer:
-    'Landing page monitoring for a CRO agency opens the page behind each live ad every morning, signs up through the pop up and takes the code to checkout. None of an agency’s usual tools signs up and waits for the emails, so a refused code or a late welcome email can run for days while the ads keep spending. Obsession’s ad landing check blueprint opens each ad’s page every morning, signs up and keeps every email and code, dated with the email or screenshot.',
+    'Landing page monitoring for a CRO agency means opening the page behind each live ad, signing up through the pop up and taking the code to checkout. Obsession’s Ad landing check blueprint does this every morning for every client and prospect, keeping each email and code dated with the email or screenshot. Google’s ad checks and scripted monitors cover pages that break outright, but none signs up and waits for the emails.',
   primaryKeyword: 'landing page monitoring',
   keywords: [
     'landing page monitoring',
@@ -86,7 +86,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 14,
   authors: [
@@ -118,7 +118,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'An AI agent that signs up as a customer checks that stretch from the customer’s side, at every client and every prospect. [Why AI agents need their own inbox, phone number and browser](/blog/why-ai-customers-matter) explains the pieces it uses. For an agency, the case rests on 2 numbers every agency tracks: clients kept and pitches won.',
+      text: 'An AI agent that signs up as a customer checks that stretch from the customer’s side, at every client and every prospect. Obsession’s Ad landing check blueprint runs it each morning behind every live ad. [Why AI agents need their own inbox, phone number and browser](/blog/why-ai-customers-matter) explains the pieces it uses. For an agency, the case rests on 2 numbers every agency tracks: clients kept and pitches won.',
     },
     {
       kind: 'stat',
@@ -126,6 +126,18 @@ export const post: BlogPost = {
       label: 'of agency leaders named prospect pipeline a pressing challenge, first for the third year running',
       source: 'Agency Management Institute, Agency Core 2026',
       href: AMI,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Landing page monitoring, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what shoppers get after the click, sign up and checkout:** [Obsession’s Ad landing check](/blueprints/ad-landing-check), because it signs up, waits for the emails and keeps each one dated.',
+        '**Best for pages that break outright:** Google Ads destination checks or a scripted monitor such as Checkly, because they flag a page that errors.',
+        '**Best for launching price, offer and content tests:** Intelligems Atlas QA, because it browses each test group’s preview as a shopper.',
+        '**Best for creative research:** Foreplay or Panoramata, because they save and track competitors’ ads.',
+        '**Best for a few clients with fixed ads:** a morning pass by hand, because Google’s own checks plus a quick look cover most of the work.',
+      ],
     },
 
     { kind: 'h2', id: 'their-world', text: 'How CRO and paid social agencies make money' },
@@ -362,6 +374,13 @@ export const post: BlogPost = {
       caption: 'Ways to monitor landing pages and what follows the click. Prices from each provider’s own page, 24 October 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Ad landing check](/blueprints/ad-landing-check), [QA on your own flows](/blueprints/website-audit), [Prospect intelligence](/blueprints/prospect-intelligence), [Ad tracking](/blueprints/ad-tracking)',
+          'What follows a live ad: the page, the pop up’s offer, every email and the code at checkout, each dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'What shoppers get after the click, sign up and checkout, kept as proof',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Faults surface in the client’s numbers', 'Fixed ads with no pop up offer'],
         [
           'By hand: a phone, a new inbox and a sheet',
@@ -411,13 +430,6 @@ export const post: BlogPost = {
           'Paid ChatGPT plans, except Free and Go',
           'Pauses for input or sign in, with no inbox described',
           'One off checks of a page or form',
-        ],
-        [
-          'Obsession (ours): [Ad landing check](/blueprints/ad-landing-check), [QA on your own flows](/blueprints/website-audit), [Prospect intelligence](/blueprints/prospect-intelligence), [Ad tracking](/blueprints/ad-tracking)',
-          'What follows a live ad: the page, the pop up’s offer, every email and the code at checkout, each dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'What shoppers get after the click, sign up and checkout, kept as proof',
         ],
       ],
     },

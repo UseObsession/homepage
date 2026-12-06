@@ -45,7 +45,7 @@ export const post: BlogPost = {
   description:
     'How to test a chatbot before the holiday peak: ask your store chat what customers ask, check each answer against your policy pages and score it.',
   answer:
-    'To test a store’s chatbot, ask it the questions customers ask this season, logged out, on your live site and on every channel it answers: the last order date for Christmas, the returns window on sale items, whether codes stack, an order that hasn’t arrived and a request for a person. Check each answer against your own policy page and score it pass, wrong, made up or no handoff, then ask again after every policy or chatbot change. Obsession asks your chatbot these questions every morning and after each update, and keeps every answer dated beside your policy page as it read that minute.',
+    'To test a store’s chatbot, ask it this season’s customer questions, logged out and on every channel it answers, and score each answer against your own policy page as pass, wrong, made up or no handoff. Obsession’s support bot check blueprint asks those questions every morning and after each update, keeping every answer dated beside your policy page as it read that minute. Repeat the test after every policy or chatbot change.',
   primaryKeyword: 'how to test a chatbot',
   keywords: [
     'how to test a chatbot',
@@ -60,7 +60,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   order: 4,
   authors: [
@@ -84,7 +84,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Store owners, CX leads and agencies who run an AI chatbot on a store, such as Gorgias AI Agent, Tidio Lyro, Shopify Inbox or Fin, can test it by asking the questions customers ask this season and checking each answer against the store’s own policy pages. The test takes a phone, a sheet and about 40 minutes. If your store’s chat is a form that emails your team and no AI writes a reply, you can skip the test.',
+      text: 'Store owners, CX leads and agencies who run an AI chatbot on a store, such as Gorgias AI Agent, Tidio Lyro, Shopify Inbox or Fin, can test it by asking the questions customers ask this season and checking each answer against the store’s own policy pages. The test takes a phone, a sheet and about 40 minutes. Obsession’s [support bot check](/blueprints/support-bot-check) blueprint runs the same questions every morning and after each update. If your store’s chat is a form that emails your team and no AI writes a reply, you can skip the test.',
     },
     {
       kind: 'p',

@@ -76,20 +76,20 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it holds', 'How it’s read', 'Freshness and history', 'Price as listed', 'Best for'],
       rows: [
         [
-          'Panoramata: emails, flows, ads, landing pages, SMS, socials',
-          'Competitors’ campaigns across channels',
-          'Web app, alerts, reports and MCP',
-          '6 months on Startup\nUnlimited from Professional',
-          'Startup $99 a month\nProfessional $179 a month\nAdvanced $399 a month',
-          'Marketing teams watching campaigns',
-        ],
-        [
           'Obsession (ours): Competitor tracking, Email and SMS tracking and Ad tracking blueprints',
           'Emails, texts, offers and member prices a persona is sent',
           'Slack, a sheet, your CRM, or the API and MCP',
           'Each event as it lands\nDated in your event log',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'The whole customer side, in your tools',
+        ],
+        [
+          'Panoramata: emails, flows, ads, landing pages, SMS, socials',
+          'Competitors’ campaigns across channels',
+          'Web app, alerts, reports and MCP',
+          '6 months on Startup\nUnlimited from Professional',
+          'Startup $99 a month\nProfessional $179 a month\nAdvanced $399 a month',
+          'Marketing teams watching campaigns',
         ],
       ],
     },

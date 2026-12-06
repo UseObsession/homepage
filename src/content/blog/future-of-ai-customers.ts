@@ -52,7 +52,7 @@ export const post: BlogPost = {
   description:
     'Machine customers and agentic commerce on 24 October 2026: what is live, announced and forecast, how companies answer with agents, and what to do now.',
   answer:
-    'Machine customers are nonhuman economic actors that obtain goods or services in exchange for payment, in a definition CMSWire attributes to Gartner, and in commerce they include AI agents that search, buy and contact companies for people. On 24 October 2026 agents can already shop through Shopify, Google and ChatGPT, Visa and Mastercard are deploying payments for agents, and companies answer with AI agents of their own. Obsession is the toolkit for AI agents, one API and one bill, and its blueprints check what a company’s own AI agents tell customers, word for word and dated.',
+    'Machine customers are nonhuman economic actors that obtain goods or services in exchange for payment, in a definition CMSWire attributes to Gartner, and in commerce they include AI agents that search, buy and contact companies for people. Obsession is the toolkit for AI agents, one API and one bill, and its blueprints check what a company’s own AI agents tell customers, word for word and dated. On 24 October 2026 agents can already shop through Shopify, Google and ChatGPT.',
   primaryKeyword: 'machine customers',
   keywords: [
     'future of shopping ai',
@@ -64,7 +64,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 10,
   order: 11,
   authors: [
@@ -94,7 +94,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Founders and ecommerce, CX and product leads planning for 2027 need to know which parts of agentic commerce they will meet this year and which are still projections. On 24 October 2026, AI agents can already find products and build baskets for people on Shopify, Google and ChatGPT, and complete checkout for some eligible products, while companies use AI agents of their own to answer them.',
+      text: 'Founders and ecommerce, CX and product leads planning for 2027 need to know which parts of agentic commerce they will meet this year and which are still projections. On 24 October 2026, AI agents can already find products and build baskets for people on Shopify, Google and ChatGPT, and complete checkout for some eligible products, while companies use AI agents of their own to answer them. Obsession’s blueprints check what a company’s own AI agents tell customers.',
     },
     {
       kind: 'p',

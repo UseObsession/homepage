@@ -98,6 +98,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Trial teardown and Competitor tracking blueprints',
+          'A persona in each trial: limits, emails, prompts, offers',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless given your card',
+          'Evidence of what competitors show new users',
+        ],
+        [
           'Crayon: monitoring, battlecards, AI summaries',
           'Monitors competitors and alerts your team',
           'Not listed\nRequest an estimate',
@@ -131,13 +138,6 @@ export const ref: ReferencePage = {
           'Free: 150 checks a month\n$14 to $350 a month',
           'Pages you can open',
           'Watching public pricing pages',
-        ],
-        [
-          'Obsession (ours): Trial teardown and Competitor tracking blueprints',
-          'A persona in each trial: limits, emails, prompts, offers',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Evidence of what competitors show new users',
         ],
       ],
     },

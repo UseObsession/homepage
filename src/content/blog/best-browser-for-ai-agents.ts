@@ -50,7 +50,7 @@ export const post: BlogPost = {
   category: 'Work behind logins',
   order: 1,
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -95,7 +95,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A browser for AI agents is a real browser that runs in the cloud and takes its orders from code. The agent opens pages, clicks, types and fills in forms. It works on websites that have no API, such as a supplier portal, a carrier’s tracking page or a software trial. Developers choosing one compare the price per browser hour and per GB of residential traffic. They also check how long a login lasts between sessions and how long one session can run.',
+      text: 'A browser for AI agents is a real browser that runs in the cloud and takes its orders from code. The agent opens pages, clicks, types and fills in forms. It works on websites that have no API, such as a supplier portal, a carrier’s tracking page or a software trial. Developers choosing one compare the price per browser hour and per GB of residential traffic. They also check how long a login lasts between sessions and how long one session can run. Obsession’s Browser keeps an agent’s logins for weeks and gives the same agent an inbox and a number for its login codes.',
     },
     { kind: 'p', text: 'These 7 services fall into 3 kinds:' },
     {
@@ -104,6 +104,18 @@ export const post: BlogPost = {
         '**Cloud browser APIs:** Browserbase, Steel, Hyperbrowser and Kernel, which start browsers your code drives with Playwright, Puppeteer or its own tools.',
         '**Browser agents with cloud browsers:** Browser Use and Notte, which run a model that works through a task in plain words, on their own browsers or yours.',
         '**A browser on an edge network:** Cloudflare Browser Run, formerly Browser Rendering, which runs headless Chrome, a browser with no window on screen, next to your Cloudflare Workers code.',
+      ],
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best browser for AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for agents that sign in and stay signed in:** [Obsession](/browser), because the browser keeps its logins for weeks at $0.10 an hour, with its own inbox and number for login codes.',
+        '**Best for the lowest price per headless hour:** Kernel, at about $0.06 with no charge for proxy traffic, or Browser Use at $0.06 an hour.',
+        '**Best for the largest scale and saved contexts:** Browserbase.',
+        '**Best for open source you can host:** Steel, under Apache 2.0.',
+        '**Best for screenshots and PDFs from Workers code:** Cloudflare Browser Run.',
       ],
     },
 
@@ -286,6 +298,13 @@ export const post: BlogPost = {
       caption: 'Browsers for AI agents. Prices in US dollars from each provider’s own pages, as listed on 23 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Work behind logins](/blueprints/work-behind-logins)',
+          'A browser that keeps its logins for weeks, home connection included, with its own inbox and number for codes',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Says it’s an AI to a person; stops before payment unless given your card',
+          'Agents that sign in to portals and stay signed in',
+        ],
         ['Your own Playwright on a server', 'Full control, no per-hour fee', 'Your servers and your team’s hours', 'Proxies, saved logins and scale are yours to run', 'A few scripts on sites that allow data centres'],
         [
           'Cloud browser APIs: Browserbase, Steel, Hyperbrowser, Kernel',
@@ -307,13 +326,6 @@ export const post: BlogPost = {
           '10 hours on Workers Paid, then $0.09 an hour',
           'Closes after 60 seconds idle, 20 at most; no residential traffic listed',
           'Screenshots, PDFs and page reads',
-        ],
-        [
-          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Work behind logins](/blueprints/work-behind-logins)',
-          'A browser that keeps its logins for weeks, home connection included, with its own inbox and number for codes',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Says it’s an AI to a person; stops before payment unless given your card',
-          'Agents that sign in to portals and stay signed in',
         ],
       ],
     },

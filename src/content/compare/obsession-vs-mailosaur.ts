@@ -107,18 +107,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'Mailosaur: Email Testing, SMS Testing, Email Previews, Authenticator',
-          'Test inboxes and numbers for CI, staging capture, email previews, accessibility and authenticator codes',
-          'Personal from $20 a month\nCore from $50 a month\nSMS and authenticator from $37.50 more\nEnterprise on request',
-          'Messages kept 3 or 14 days\nNo browser or phone calls on its pages',
-          'Email and SMS assertions inside automated test suites',
-        ],
-        [
           'Obsession (ours): Personas, Email, Phone, Browser, Messaging, Sandbox',
           'Test users with an inbox, number and browser that live a journey for days',
           planLine,
           'Stops before payment unless given the customer’s own payment card',
           'Sign-up codes and the emails of the days after, on your live product',
+        ],
+        [
+          'Mailosaur: Email Testing, SMS Testing, Email Previews, Authenticator',
+          'Test inboxes and numbers for CI, staging capture, email previews, accessibility and authenticator codes',
+          'Personal from $20 a month\nCore from $50 a month\nSMS and authenticator from $37.50 more\nEnterprise on request',
+          'Messages kept 3 or 14 days\nNo browser or phone calls on its pages',
+          'Email and SMS assertions inside automated test suites',
         ],
       ],
     },

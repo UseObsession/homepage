@@ -34,12 +34,12 @@ export const post: BlogPost = {
   description:
     'B2B mystery shopping tests a sales funnel the way a buyer meets it: the first reply, the questions, the follow ups and the quote. How sales teams run it.',
   answer:
-    'B2B mystery shopping tests a sales funnel as a buyer meets it: a test buyer asks for a demo and records who replies, how fast, the questions and the price quoted. Run it on your company’s own form, chat and sales line, because a test lead sent to a competitor’s sales team spends their staff’s time on a lead that isn’t real. Obsession’s lead response checks blueprint sends that test buyer and keeps every reply your demo form, chat and sales line give, dated, after every routing change.',
+    'B2B mystery shopping tests a sales funnel as a buyer meets it: a test buyer asks for a demo and records who replies, how fast, the questions and the price quoted. Obsession’s Lead response checks blueprint sends that test buyer through your demo form, chat and sales line after every routing change and keeps every reply, dated. Run it on your own funnel, because a test lead sent to a competitor’s sales team spends their staff’s time.',
   primaryKeyword: 'b2b mystery shopping',
   keywords: ['b2b mystery shopper', 'saas mystery shopping'],
   category: 'Test sign-up and agents',
   published: '2026-11-01',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -69,7 +69,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'A B2B mystery shopper is that test buyer. It can be a person on the team, a research agency’s assessor or an AI agent. It sends a real enquiry through a company’s own demo form, site chat or sales line. Sales leaders, RevOps teams, which run lead routing and the CRM, and founders of SaaS and service companies use the results to see each step from the buyer’s side.',
+      text: 'A B2B mystery shopper is that test buyer. It can be a person on the team, a research agency’s assessor or an AI agent. It sends a real enquiry through a company’s own demo form, site chat or sales line. Sales leaders, RevOps teams, which run lead routing and the CRM, and founders of SaaS and service companies use the results to see each step from the buyer’s side. Obsession’s [Lead response checks](/blueprints/lead-leaks) blueprint runs that test buyer on a company’s own funnel.',
     },
     {
       kind: 'p',
@@ -93,6 +93,18 @@ export const post: BlogPost = {
       text: 'What a broken path costs at 3, 6 and 12 months, worked from a team’s own numbers, is set out in [speed to lead for B2B sales teams](' +
         B2B +
         ').',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'B2B mystery shopping, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what a buyer meets on every way in, every day:** [Obsession’s Lead response checks](/blueprints/lead-leaks), because it tests the form, chat and sales line as a buyer and keeps every reply dated.',
+        '**Best for coaching phone reps at a listed monthly price:** PressTwo SpotCheck, because it places AI test calls.',
+        '**Best for recorded sales calls a manager can coach from:** a human programme such as Service Monitor’s, because it gives managers calls to review.',
+        '**Best for a first response time number:** Qualified’s free response test, because it gives a single first response time.',
+        '**Best for a spot check after a change:** a request sent by hand, because it takes minutes and needs no tool.',
+      ],
     },
 
     { kind: 'h2', id: 'what-a-buyer-meets', text: 'What a buyer meets after the demo form' },
@@ -252,6 +264,13 @@ export const post: BlogPost = {
       caption: 'Ways to mystery shop a B2B sales funnel, from each provider’s own pages on 1 November 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Lead response checks](/blueprints/lead-leaks), [Mystery shopping](/blueprints/mystery-shopper), [Sales agent check](/blueprints/sales-agent-check), [Outbound agent check](/blueprints/outbound-agent-check)',
+          'Every reply a buyer gets from a demo form, chat and sales line, kept with its time and its email, screenshot or call',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Real leads and their deals stay in the team’s CRM',
+          'What a buyer meets on every way in, every day',
+        ],
         ['Doing nothing: CRM reports', 'Times each assigned lead to its owner’s first touch', 'In the CRM plan', 'Starts once a lead has an owner', 'Coaching reps on response time'],
         [
           'By hand: a colleague, a new address and a sheet',
@@ -287,13 +306,6 @@ export const post: BlogPost = {
           'Free to read',
           'Averages across other companies, on one date',
           'Setting a target',
-        ],
-        [
-          'Obsession (ours): [Lead response checks](/blueprints/lead-leaks), [Mystery shopping](/blueprints/mystery-shopper), [Sales agent check](/blueprints/sales-agent-check), [Outbound agent check](/blueprints/outbound-agent-check)',
-          'Every reply a buyer gets from a demo form, chat and sales line, kept with its time and its email, screenshot or call',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Real leads and their deals stay in the team’s CRM',
-          'What a buyer meets on every way in, every day',
         ],
       ],
     },

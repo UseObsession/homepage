@@ -51,7 +51,7 @@ export const post: BlogPost = {
   description:
     'ChatGPT can track competitor emails that reach a Gmail inbox you connect. A method for brands and agencies with 1 to 3 competitors, and its limits.',
   answer:
-    'Yes, ChatGPT can track competitor emails for 1 to 3 competitors, as can Claude, Gemini and Perplexity, by reading and comparing what reaches a Gmail inbox you connect. Each works as one person in one inbox, caps scheduled work and can’t read mail from before you signed up, and none of their help pages describes keeping each email as evidence. Obsession’s Email and SMS tracking blueprint keeps a persona on every competitor’s list, so each email and text lands dated in one event log.',
+    'Yes, ChatGPT can track competitor emails for 1 to 3 competitors, as can Claude, Gemini and Perplexity, by reading and comparing what reaches a Gmail inbox you connect. For 20 or more competitors, Obsession’s Email and SMS tracking blueprint keeps a persona on every competitor’s list, so each email and text lands dated in one event log. Each assistant works as one person in one inbox, caps scheduled work and can’t read mail from before you signed up.',
   primaryKeyword: 'can chatgpt track competitor emails',
   keywords: [
     'can chatgpt track competitor emails',
@@ -65,7 +65,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 11,
   order: 3,
   authors: [
@@ -89,7 +89,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'If you run CRM or retention for a brand, or for an agency’s clients, you can track 1 to 3 competitors’ emails with free tools. Give each competitor a spare Gmail inbox, log the mail in a sheet and connect ChatGPT, Claude, Gemini or Perplexity to that inbox. The assistant can then tell you what each competitor has sent since the day you signed up.',
+      text: 'If you run CRM or retention for a brand, or for an agency’s clients, you can track 1 to 3 competitors’ emails with free tools. Give each competitor a spare Gmail inbox, log the mail in a sheet and connect ChatGPT, Claude, Gemini or Perplexity to that inbox. The assistant can then tell you what each competitor has sent since the day you signed up. Past a handful of competitors, Obsession’s Email and SMS tracking blueprint keeps a persona on each list, with every email and text dated.',
     },
     {
       kind: 'p',

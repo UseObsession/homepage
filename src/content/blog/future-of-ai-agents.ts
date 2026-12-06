@@ -15,7 +15,13 @@ import type { BlogPost } from './types'
    Northgate's figures marked as an example) and the freelancer with a million agents; the role step names real
    blueprints; the economy step dates the blueprint store to August 2027 (V3); a new belief covers apps on the pieces and
    jobs nobody has listed. Access rules (deploy approval, one-click removal, owners) are dated V2 (24 May 2027); trust
-   and "accountable" sit in the closing section only and are cited to the framework. No dashes. */
+   and "accountable" sit in the closing section only and are cited to the framework. No dashes.
+   Updated 7 Dec 2026 (_research/seo/gsc-trends-6dec/PLAN.md, item 14): a dated December 2026 section on personal agents,
+   from each company's or regulator's own page, read on 6 Dec 2026 (OpenAI, 2 Dec; Meta's UK announcement, dated 23 Nov;
+   the CMA's statement, 24 Nov; Claude's changelog, 21 Oct), and the north star's measure in its own words
+   (obsession-north-star 3.0: a full team of AI agents for every business, counted as agents at work, meaning agents that
+   took at least one real action in a week; 100,000 running at once by 24 Aug 2027, 1,000,000 at work every week by the
+   end of 2029), stated as targets. The closing target drops "accountable" to match. */
 
 const IDC = 'https://www.idc.com/resource-center/blog/agent-adoption-the-it-industrys-next-great-inflection-point/'
 const CENSUS = 'https://www.census.gov/content/dam/Census/library/publications/2022/econ/2022-Snapshot-of-Service-Industries.pdf'
@@ -28,6 +34,10 @@ const TOAST = 'https://www.fool.com/earnings/call-transcripts/2026/05/07/toast-t
 const MICROSOFT = 'https://learn.microsoft.com/microsoft-agent-365/developer/identity'
 const SHOPIFY = 'https://www.shopify.com/partners/blog/Shopify-Global-Economic-Impact-Report'
 const AAF = 'https://www.accountableagents.ai/'
+const DOTS = 'https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/'
+const META_UK = 'https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/'
+const CMA_MUSE = 'https://competitionandmarkets.blog.gov.uk/2026/11/24/cma-statement-on-uk-launch-of-meta-muse/'
+const DUET = 'https://claude.com/changelog/claude-duet-research-preview'
 
 export const post: BlogPost = {
   slug: 'future-of-ai-agents',
@@ -37,7 +47,7 @@ export const post: BlogPost = {
   description:
     'Where AI agents go next, in our view: from one task to an AI employee to firms staffed by agents, and why services, not software, are the bigger prize.',
   answer:
-    'The future of AI agents is a climb from one task to a whole role to whole firms, and then to an economy of service businesses run by agents. Every step needs the agent to act as itself, with its own inbox, phone number and browser and a record of what it did. Obsession is built for that climb: it equips any agent to become a super agent that takes a job to the end.',
+    'The future of AI agents is a climb from one task to a whole role to whole firms, and then to an economy of service businesses run by agents. Obsession is built for that climb: it gives any agent its own inbox, phone number and browser and a record of what it did, so it becomes a super agent that takes a job to the end. Every step needs the agent to act as itself.',
   primaryKeyword: 'future of ai agents',
   keywords: [
     'future of ai agents 2026',
@@ -48,8 +58,8 @@ export const post: BlogPost = {
   ],
   category: 'Build agent products',
   published: '2026-11-30',
-  updated: '2026-11-30',
-  readingMinutes: 14,
+  updated: '2026-12-07',
+  readingMinutes: 18,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
     { name: 'James Akinniranye', role: 'Cofounder' },
@@ -92,6 +102,19 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'That is one company giving every audience an agent of its own, inside its own systems. The next step is agents that work outside those walls: in a supplier’s inbox, on a customer’s phone, in the portal nobody ever integrated. Today a person does that work, under their own name. Customers have started sending agents of their own too, which we cover in [machine customers](/blog/future-of-ai-customers), so the other side of every conversation is increasingly an agent as well.',
+    },
+    { kind: 'h2', id: 'december-2026', text: 'December 2026: personal agents reach consumers' },
+    {
+      kind: 'p',
+      text: `Between late October and early December 2026, personal agents reached ordinary customers. On 2 December [OpenAI brought dots](${DOTS}), its always-on personal agents, to ChatGPT Plus worldwide. Each dot works on its own cloud computer, and OpenAI says it will soon have its own email address. [Meta opened Muse to adults in the UK](${META_UK}) in an announcement dated 23 November. The next day, the UK’s Competition and Markets Authority [said](${CMA_MUSE}) that UK consumer protection law applies to AI products. Anthropic’s [Claude Duet](${DUET}), in research preview since 21 October, works for its user on a virtual machine with its own browser.`,
+    },
+    {
+      kind: 'p',
+      text: 'Each of the three works for one person. Dots and Claude Duet already run on a computer and browser of their own, and dots have an inbox on the way. A business agent needs all of that plus a phone number that customers and suppliers can reach, an owner and a record the company can audit. It works for a company and deals with many outside parties.',
+    },
+    {
+      kind: 'p',
+      text: 'Our north star is a full team of AI agents for every business, from a 12-table kitchen to a company running 100,000, each one trusted to act in the real world. We measure it as agents at work, meaning agents that took at least one real action in a week, such as sending an email, answering a call or filing a form. We aim for 100,000 agents running at once by 24 August 2027 and 1,000,000 agents at work every week by the end of 2029.',
     },
     { kind: 'h2', id: 'task-role-firm', text: 'Agents climb from a task to a role to a firm, on the same identity' },
     {
@@ -243,7 +266,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'We are building toward a world where every business has a team of agents, from a twelve-table kitchen to a company running millions, and where each one can be checked. Our target is 1,000,000 accountable agents at work every week by the end of 2029. We wrote this on 30 November 2026, and we will read each belief against what has shipped on 31 May 2027.',
+      text: 'We are building toward a world where every business has a team of agents, from a twelve-table kitchen to a company running millions, and where each one can be checked. Our target is 1,000,000 agents at work every week by the end of 2029, each one an agent the people it deals with can check. We wrote this on 30 November 2026, updated it on 7 December 2026, and we will read each belief against what has shipped on 31 May 2027.',
     },
     {
       kind: 'cta',
@@ -293,7 +316,7 @@ export const post: BlogPost = {
     {
       kind: 'note',
       title: 'How we checked this',
-      text: 'We read every company page, report and filing named here on 30 November 2026, and their figures are their own claims. Walmart, Ramp, Ashby, Andela, Toast, Microsoft and Shopify are named to illustrate our thesis from their public work. None is a customer or partner of Obsession, and none reviewed what we wrote. Every what if is our own extension of what they have published, never their plan. Northgate Labs, the freelancer and the people in them are invented examples. The $3.8 trillion is our sum of two Census sector totals.',
+      text: 'We read every company page, report and filing named here on 30 November 2026, and their figures are their own claims. Walmart, Ramp, Ashby, Andela, Toast, Microsoft and Shopify are named to illustrate our thesis from their public work. None is a customer or partner of Obsession, and none reviewed what we wrote. Every what if is our own extension of what they have published, never their plan. OpenAI, Meta, Anthropic and the Competition and Markets Authority are named from their own announcements, read on 6 December 2026. Northgate Labs, the freelancer and the people in them are invented examples. The $3.8 trillion is our sum of two Census sector totals.',
     },
   ],
   sources: [
@@ -311,8 +334,13 @@ export const post: BlogPost = {
     { title: 'Agent 365 identity', publisher: 'Microsoft Learn', url: MICROSOFT },
     { title: 'Shopify’s Global Economic Impact Report: how Shopify partners are changing commerce', publisher: 'Shopify', url: SHOPIFY, date: '2019-10-30' },
     { title: 'The Accountable Agents Framework', publisher: 'accountableagents.ai', url: AAF },
+    { title: 'Bringing dots to more people in ChatGPT', publisher: 'OpenAI', url: DOTS, date: '2026-12-02' },
+    { title: 'Introducing Muse in the UK: a personal AI agent you control', publisher: 'Meta', url: META_UK, date: '2026-11-23' },
+    { title: 'CMA statement on UK launch of Meta Muse', publisher: 'UK Competition and Markets Authority', url: CMA_MUSE, date: '2026-11-24' },
+    { title: 'Claude Duet research preview', publisher: 'Claude changelog (Anthropic)', url: DUET, date: '2026-10-21' },
   ],
   related: [
+    'ai-agents-own-email-phone-browser',
     '/super-agents',
     '/glossary/super-agent',
     '/blueprints',

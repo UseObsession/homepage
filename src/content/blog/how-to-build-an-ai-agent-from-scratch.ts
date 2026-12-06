@@ -32,12 +32,12 @@ export const post: BlogPost = {
   description:
     'How to build an AI agent from scratch: the model, the agent loop, tools, memory and guardrails, then an inbox, a phone number and a browser of its own.',
   answer:
-    'To build an AI agent from scratch, give a model tools and run it in a loop that sends each tool’s result back until the task is done. Add memory so it carries what it learned between sessions, and guardrails so it asks a person before anything it can’t undo. To act outside your code, it then needs an inbox, a phone number, a browser and a sandbox of its own.',
+    'To build an AI agent from scratch, give a model tools and run it in a loop that sends each tool’s result back until the task is done. For the part outside your code, Obsession gives an agent an inbox, a phone number, a browser and a sandbox of its own under one identity. Add memory so it carries what it learned between sessions, and guardrails so it asks a person before anything it can’t undo.',
   primaryKeyword: 'how to build an ai agent from scratch',
   keywords: ['how to build an ai agent', 'how to build an ai agent with python', 'how to build an ai agent with claude', 'ai agent loop'],
   category: 'Build agent products',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -63,7 +63,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Developers building their first AI agent need six parts: a model, a loop, tools, memory, guardrails and real-world access. Build them in that order, and move on when each step passes its test. The sixth decides whether the agent can work outside your code, such as receiving a login code, replying from its own address or staying signed in to a supplier’s portal.',
+      text: 'Developers building their first AI agent need six parts: a model, a loop, tools, memory, guardrails and real-world access. Build them in that order, and move on when each step passes its test. The sixth decides whether the agent can work outside your code, such as receiving a login code, replying from its own address or staying signed in to a supplier’s portal. Obsession gives every agent you ship that sixth part: an inbox, a number, a browser and a sandbox.',
     },
 
     { kind: 'h2', id: 'what-it-is', text: 'What is an AI agent, in code?' },

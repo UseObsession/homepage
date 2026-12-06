@@ -58,12 +58,12 @@ export const post: BlogPost = {
   description:
     'MAP monitoring software for brands, by job and price: enforcement tools, price trackers with MAP, and prices resellers hide in carts, logins and emails.',
   answer:
-    'MAP monitoring software checks the prices resellers advertise for a brand’s products against its minimum advertised price (MAP), and records each listing below it with the seller, the time and a screenshot. Brand Alignment, GrowByData and TrackStreet also send the notices, and Pricefy, Prisync and Price2Spy add MAP to a price tracker. On Obsession, the toolkit for AI agents, a persona signs up at each reseller and keeps the price a signed-up customer is shown, from the basket to the member price and the emailed code, each dated.',
+    'MAP monitoring software checks the prices resellers advertise for a brand’s products against its minimum advertised price (MAP), and records each listing below it with the seller, the time and a screenshot. Brand Alignment, GrowByData and TrackStreet also send the notices, and Pricefy, Prisync and Price2Spy add MAP to a price tracker. Obsession’s Price watch blueprint covers the prices a signed-up customer is shown at resellers’ own web stores, from the basket to the member price and the emailed code, each dated.',
   primaryKeyword: 'map monitoring software',
   keywords: ['minimum advertised price monitoring software', 'map tracking software', 'map price monitoring software', 'map monitoring tool'],
   category: 'Watch the market',
   published: '2026-11-14',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 20,
   order: 8,
   authors: [
@@ -92,7 +92,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Brands that sell through resellers use MAP monitoring software to find every retailer and marketplace seller advertising their products below the minimum advertised price (MAP) they set. Pricing, channel and marketplace teams at brands run it on their own reseller network. Agencies that manage Amazon and marketplace accounts for brands run it on their clients’ products. The 12 tools here sit in groups by job, each with what it reads, the proof it keeps, its price as listed on 14 November 2026 and where it stops.',
+      text: 'Brands that sell through resellers use MAP monitoring software to find every retailer and marketplace seller advertising their products below the minimum advertised price (MAP) they set. Pricing, channel and marketplace teams at brands run it on their own reseller network. Agencies that manage Amazon and marketplace accounts for brands run it on their clients’ products. The 12 tools here sit in groups by job, each with what it reads, the proof it keeps, its price as listed on 14 November 2026 and where it stops. Obsession’s Price watch blueprint covers the prices shown after sign-in.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'MAP monitoring software, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for codes and member prices at resellers’ own web stores:** Obsession’s [Price watch](/blueprints/price-watch), because a persona signs up at each store and keeps the price a signed-up customer is shown, dated.',
+        '**Best for large reseller networks:** TrackStreet, because it covers 185K+ sites with seller identities and in-cart pricing.',
+        '**Best for notices after your yes:** Brand Alignment, because a person checks every violation.',
+        '**Best for MAP at a published price:** Pricefy, because it lists $189 a month and checks twice a day.',
+        '**Best for US brands that want counsel:** Vorys eControl, because lawyers write and enforce the policy.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-is', text: 'What is MAP monitoring software?' },
@@ -490,6 +502,13 @@ export const post: BlogPost = {
       caption: 'MAP monitoring software by job, from each provider’s own pages, as listed on 14 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Price watch](/blueprints/price-watch), [Member prices](/use-cases/member-prices-for-price-intelligence)',
+          'The price a signed-up customer is shown after the basket, the login and the email, dated with the screenshot or the email',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment, with notices left to your MAP tool',
+          'Codes and member prices at every reseller, every morning',
+        ],
         ['Doing nothing', 'Costs no staff time', 'Free', 'Below-MAP listings go unseen until someone looks', 'Brands with no MAP policy'],
         ['By hand: a new account and inbox', 'What 1 signed-up customer was shown, with the date', 'Free, plus staff hours', 'A few resellers, one moment', 'A handful of resellers, checked once'],
         ['Brand Alignment', 'Exact matches, every violation checked by a person', 'Not listed\n7 day trial, 50 products', 'Cart and login prices not described', 'Notices only after your yes'],
@@ -504,13 +523,6 @@ export const post: BlogPost = {
         ['Priceva', 'Cart and login monitoring on paid plans', 'Free: 20 products\n$99 or $199 a month', 'Plan for each feature unclear', 'A free start'],
         ['MAPP Trap', 'Daily scans, sellers traced to real names', 'Not listed\nFree 3 product scan', 'Marketplaces and Google Shopping', 'Anonymous marketplace sellers'],
         ['Vorys eControl', 'Lawyers write and enforce the policy', 'Not listed', 'MAP work in the US', 'US brands that want counsel'],
-        [
-          'Obsession (ours): [Price watch](/blueprints/price-watch), [Member prices](/use-cases/member-prices-for-price-intelligence)',
-          'The price a signed-up customer is shown after the basket, the login and the email, dated with the screenshot or the email',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment, with notices left to your MAP tool',
-          'Codes and member prices at every reseller, every morning',
-        ],
       ],
     },
 

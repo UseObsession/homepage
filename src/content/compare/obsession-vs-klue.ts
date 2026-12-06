@@ -75,20 +75,20 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it holds', 'How it’s read', 'Freshness and history', 'Price as listed', 'Best for'],
       rows: [
         [
-          'Klue: Compete Agent, battlecards, win-loss, Ask Klue',
-          'Intel your team gathers, win-loss interviews',
-          'Battlecards in Salesforce, Slack, Highspot',
-          'A weekly Intel Digest',
-          'Not listed\nDemo only',
-          'Running a CI and win-loss programme',
-        ],
-        [
           'Obsession (ours): Trial teardown and Competitor tracking blueprints',
           'Trial limits, onboarding emails, member prices, cancel offers',
           'Slack, a sheet, your CRM, or the API and MCP',
           'Each event as it lands\nDated in your event log',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'Evidence of what competitors show new users',
+        ],
+        [
+          'Klue: Compete Agent, battlecards, win-loss, Ask Klue',
+          'Intel your team gathers, win-loss interviews',
+          'Battlecards in Salesforce, Slack, Highspot',
+          'A weekly Intel Digest',
+          'Not listed\nDemo only',
+          'Running a CI and win-loss programme',
         ],
       ],
     },

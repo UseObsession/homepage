@@ -33,13 +33,13 @@ export const post: BlogPost = {
   description:
     'The best AI tools for marketing and digital marketing agencies, by job: ChatGPT, Claude, Semrush, Clay, AgencyAnalytics, Zapier, n8n and client checks.',
   answer:
-    'The best AI tools for a marketing agency depend on the work. ChatGPT, Claude and Jasper write, Semrush, Ahrefs and Perplexity research, Clay and Apollo prospect, AgencyAnalytics and Looker Studio report, and Zapier, Make and n8n connect the rest. None of them checks what a client’s store sends a new customer, which Obsession’s blueprints do for every client.',
+    'The best AI tools for a marketing agency depend on the work. For checking what a client’s store sends a new customer, which no other tool here does, Obsession’s blueprints run it for every client. ChatGPT, Claude and Jasper write, Semrush, Ahrefs and Perplexity research, Clay and Apollo prospect, AgencyAnalytics and Looker Studio report, and Zapier, Make and n8n connect the rest.',
   primaryKeyword: 'best ai tools for marketing agencies',
   keywords: ['best ai tools for marketing agencies', 'best ai tools for digital marketing agencies', 'ai tools for agencies'],
   category: 'Run an agency',
   order: 3,
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -84,7 +84,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An agency’s work splits into 6 kinds of task: making content and creative, researching a market, finding new clients, reporting to current ones, connecting tools so the work runs without hand-offs, and checking what a client’s customer actually gets. Most guides to AI tools cover the first 5. This one adds the sixth, because a client who sees a reminder email that never arrived trusts the agency that caught it.',
+      text: 'An agency’s work splits into 6 kinds of task: making content and creative, researching a market, finding new clients, reporting to current ones, connecting tools so the work runs without hand-offs, and checking what a client’s customer actually gets. Most guides to AI tools cover the first 5. This one adds the sixth, because a client who sees a reminder email that never arrived trusts the agency that caught it. Obsession’s [blueprints](/blueprints) cover that sixth task for every client store.',
     },
     {
       kind: 'p',

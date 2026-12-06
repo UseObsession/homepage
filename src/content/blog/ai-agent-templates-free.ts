@@ -29,12 +29,12 @@ export const post: BlogPost = {
   description:
     'Free AI agent templates from n8n, Zapier, Make, GitHub, ChatGPT and Copilot Studio, compared by what each runs and costs, plus the jobs they leave out.',
   answer:
-    'Free AI agent templates are ready-made setups you copy into an automation tool or your own code and change for your job. On 22 November 2026, n8n’s library listed 14,409 workflow templates, Zapier and Make kept libraries with agent and AI sections, and GitHub held open source examples such as OpenAI’s Agents SDK. The template costs nothing to copy, and the tool bills for running it, in executions, tasks, activities, credits or model calls.',
+    'Free AI agent templates are ready-made setups you copy into an automation tool or your own code and change for your job. Obsession’s blueprints are ready-made jobs it runs for you, on an agent’s own inbox, number and browser, such as competitor tracking and mystery shopping. On 22 November 2026 n8n’s library listed 14,409 workflow templates, and Zapier and Make kept libraries with agent sections, billing for each run.',
   primaryKeyword: 'ai agent templates free',
   keywords: ['free ai agent templates', 'ai agent templates github', 'ai agent templates n8n', 'ai agent template marketplace'],
   category: 'Test sign-up and agents',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 10,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -56,6 +56,23 @@ export const post: BlogPost = {
     },
   },
   blocks: [
+    {
+      kind: 'p',
+      text: 'A free AI agent template is a ready-made setup for one job that you copy and change. Obsession’s [blueprints](/blueprints) are ready-made jobs that run on an agent’s own inbox, phone number and browser, so there is no setup to build.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Free AI agent templates, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for jobs that sign up, wait days, call or stay signed in:** Obsession’s [blueprints](/blueprints), because they run on each agent’s own inbox, number and browser, with results in Slack, a sheet or your CRM.',
+        '**Best for jobs inside your own apps, with no code:** a Zapier agent template on its Free plan or a Make template, because both work across the apps your team already uses.',
+        '**Best for many workflows run by someone technical:** n8n, because its library lists 14,409 templates and it can be self-hosted.',
+        '**Best for an agent your engineers build and own:** the OpenAI Agents SDK examples on GitHub, because the code is MIT-licensed and free.',
+        '**Best for companies on Microsoft 365:** Microsoft Copilot Studio, because its pre-built agents and templates are made for Microsoft 365.',
+      ],
+    },
+
     { kind: 'h2', id: 'what-is-a-template', text: 'What is an AI agent template?' },
     {
       kind: 'p',
@@ -217,6 +234,13 @@ export const post: BlogPost = {
       caption: 'Free AI agent templates by source, from each provider’s own pages, as listed on 22 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Lead response checks](/blueprints/lead-leaks), [Competitor tracking](/blueprints/competitor-tracking), [Mystery shopping](/blueprints/mystery-shopper)',
+          'Jobs it runs with each agent’s own inbox, number and browser, results in Slack, a sheet or your CRM',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'One specialist can go deeper on a single piece\nStops before payment unless given your card',
+          'Jobs that sign up, wait days, call or stay signed in',
+        ],
         ['Starting from a blank page', 'Full control over every step', 'Staff hours', 'Every step designed and tested by your team', 'One-off jobs your team knows well'],
         [
           'n8n workflow templates',
@@ -253,13 +277,6 @@ export const post: BlogPost = {
           '$200 a month per 25,000 Copilot Credits\nFree trial',
           'An Azure subscription to use agents',
           'Companies on Microsoft 365',
-        ],
-        [
-          'Obsession (ours): [Lead response checks](/blueprints/lead-leaks), [Competitor tracking](/blueprints/competitor-tracking), [Mystery shopping](/blueprints/mystery-shopper)',
-          'Jobs it runs with each agent’s own inbox, number and browser, results in Slack, a sheet or your CRM',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Jobs that sign up, wait days, call or stay signed in',
         ],
       ],
     },

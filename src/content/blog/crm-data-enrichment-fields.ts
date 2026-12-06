@@ -43,7 +43,7 @@ export const post: BlogPost = {
   description:
     'CRM data enrichment for RevOps: a copyable field spec for what each account sends its own customers, with update rules for routing and account scoring.',
   answer:
-    'CRM data enrichment adds outside data to the accounts and contacts in a CRM, usually firmographics, contacts, technographics and intent, so routing and scoring run on facts nobody typed in. For B2B software vendors whose product touches their accounts’ customers, the next fields record what each account sends them: its welcome email, its texts and the platform that sends its email. Obsession’s account watch blueprint signs up to each account as a customer and lands each value as a CRM field, dated with the email or screenshot.',
+    'CRM data enrichment adds outside data to the accounts and contacts in a CRM, usually firmographics, contacts, technographics and intent, so routing and scoring run on facts nobody typed in. For B2B software vendors whose product touches their accounts’ customers, Obsession’s account watch blueprint adds the next fields, what each account sends its own customers, as CRM values dated with the email or screenshot.',
   primaryKeyword: 'crm data enrichment',
   keywords: [
     'crm data enrichment',
@@ -56,7 +56,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 15,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -90,8 +90,31 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Some B2B software vendors sell a product that touches what their accounts’ customers see. That covers email and SMS, loyalty and reviews, checkout and payments, help desk and AI support, messaging, identity and onboarding. For their RevOps teams, a fifth set of fields belongs on every account: what the account sends its own customers. The welcome email a new customer gets, the texts after an opt-in and the email platform behind the account’s mail each describe the need the product meets, at that account, this week.',
+      text: 'Some B2B software vendors sell a product that touches what their accounts’ customers see. That covers email and SMS, loyalty and reviews, checkout and payments, help desk and AI support, messaging, identity and onboarding. For their RevOps teams, a fifth set of fields belongs on every account: what the account sends its own customers. The welcome email a new customer gets, the texts after an opt-in and the email platform behind the account’s mail each describe the need the product meets, at that account, this week. Obsession’s account watch blueprint lands those values as CRM fields.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'CRM data enrichment, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for what an account sends its own customers:** Obsession’s [account watch](/blueprints/account-watch) blueprint, because it lands each account’s welcome email, texts and email platform as dated CRM fields.',
+
+        '**Best for contacts and fit on every account:** ZoomInfo, Apollo or HubSpot.',
+
+        '**Best for building your own enrichment logic:** Clay, because it runs several providers in turn, 150+ in all.',
+
+        '**Best for lists by installed tool:** BuiltWith, because it tracks the technologies a site runs.',
+
+        '**Best for a short list of top accounts:** an inbox, a number and a sheet per account, by hand.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'today', text: 'What CRM data enrichment adds today' },
     {
@@ -367,6 +390,13 @@ export const post: BlogPost = {
       caption: 'CRM data enrichment tools by the fields each fills, with prices in US dollars as listed on each provider’s own pages. Facts checked 11 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Account watch](/blueprints/account-watch), [Prospect intelligence](/blueprints/prospect-intelligence), [Email](/email)',
+          'What each account sends its own customers, dated, as CRM fields',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'Behaviour fields that route and score',
+        ],
         ['Doing nothing: the fields already in the CRM', 'No new setup', 'No new spend', 'Routes on size and industry alone', 'Products that never touch accounts’ customers'],
         ['By hand: an inbox, a number and a sheet per account', 'Exact, with an analyst’s judgement', 'Your team’s hours', 'About 5 minutes per account a week', 'A short list of top accounts'],
         [
@@ -391,13 +421,6 @@ export const post: BlogPost = {
           'Lite search: $4 per 1,000\n$10 free credit a month',
           'Pages don’t describe signed-up accounts',
           'Company research and monitors at agent speed',
-        ],
-        [
-          'Obsession (ours): [Account watch](/blueprints/account-watch), [Prospect intelligence](/blueprints/prospect-intelligence), [Email](/email)',
-          'What each account sends its own customers, dated, as CRM fields',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Behaviour fields that route and score',
         ],
       ],
     },

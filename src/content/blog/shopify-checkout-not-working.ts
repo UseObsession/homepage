@@ -69,7 +69,7 @@ export const post: BlogPost = {
   description:
     'Shopify checkout not working? Check Shopify’s status page, then run 6 checks on a phone as a new customer, find what changed last and who fixes it.',
   answer:
-    'When Shopify checkout is not working, check Shopify’s status page first, and if Checkout shows as operational, look at the store itself. Shop it on a phone as a new customer in a fresh private window, check that checkout stays on the store’s own web address, then look at what changed last. Obsession’s QA on your own flows blueprint sends a persona through your checkout after every change, stopping before payment, and keeps every page, code and email with its screenshot.',
+    'When Shopify checkout is not working, check Shopify’s status page first, and if Checkout shows as operational, shop the store on a phone as a new customer in a fresh private window, check that checkout stays on the store’s own web address, then look at what changed last. For a check after every change, Obsession’s QA on your own flows blueprint sends a persona through your checkout, stopping before payment, and keeps every page, code and email with its screenshot.',
   primaryKeyword: 'shopify checkout not working',
   keywords: [
     'shopify checkout not working today',
@@ -82,7 +82,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-11-01',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 15,
   order: 0,
   authors: [
@@ -106,11 +106,23 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Store owners and heads of ecommerce can run these checks the moment orders drop or a shopper reports a problem, and so can the Shopify developers and agencies they call. The first 5 checks are steps a shopper takes on a phone, and the 6th is a test email sent from the Shopify admin. Each comes with what a pass looks like, and none goes past the payment page.',
+      text: 'Store owners and heads of ecommerce can run these checks the moment orders drop or a shopper reports a problem, and so can the Shopify developers and agencies they call. The first 5 checks are steps a shopper takes on a phone, and the 6th is a test email sent from the Shopify admin. Each comes with what a pass looks like, and none goes past the payment page. Obsession’s QA on your own flows blueprint runs the same path after every change.',
     },
     {
       kind: 'p',
       text: 'A Shopify checkout breaks in one of two ways. It can fail where shoppers see it: a button that does nothing, a refused code, no shipping rate or a missing payment method. Or it can look normal while it sends shoppers somewhere else, which is what code delivered through 3 Shopify apps did in October 2026.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'When Shopify checkout is not working, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for a new customer through checkout after every change:** Obsession’s [QA on your own flows](/blueprints/website-audit), because each step is screenshotted, stopping before payment.',
+        '**Best for ruling out an outage:** Shopify’s status page, because it shows whether Checkout is operational.',
+        '**Best for a payment settings change:** a Shopify test order, because it tests the payment step with no charge in test mode.',
+        '**Best for an alert within hours on a set path:** Shoptest or Checkly, because they run set shopper paths on a schedule.',
+        '**Best for one store after each change:** the 6 checks by hand on a phone, because they show checkout as a shopper sees it, address bar included.',
+      ],
     },
 
     { kind: 'h2', id: 'october', text: 'What happened to Shopify checkouts in October 2026' },
@@ -368,6 +380,13 @@ export const post: BlogPost = {
       caption: 'Ways to catch a broken Shopify checkout, from each provider’s own pages on 1 November 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [QA on your own flows](/blueprints/website-audit), [Mystery shopping](/blueprints/mystery-shopper), [Competitor tracking](/blueprints/competitor-tracking)',
+          'Each page, code and email a new customer meets from sign-up to checkout, at the store and its competitors, kept with its screenshot',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment',
+          'A new customer through checkout after every change, each step screenshotted',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Customers meet the break first', 'A store with no change ahead'],
         [
           'By hand: the 6 checks on a phone',
@@ -389,13 +408,6 @@ export const post: BlogPost = {
           'Shoptest: $99, $249 or $499 a month, 30 days free\nCheckly: Hobby free, Starter $24 a month billed yearly',
           'Runs only the paths set up for it\nShoptest: stops before payment',
           'An alert within hours on a set path',
-        ],
-        [
-          'Obsession (ours): [QA on your own flows](/blueprints/website-audit), [Mystery shopping](/blueprints/mystery-shopper), [Competitor tracking](/blueprints/competitor-tracking)',
-          'Each page, code and email a new customer meets from sign-up to checkout, at the store and its competitors, kept with its screenshot',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment',
-          'A new customer through checkout after every change, each step screenshotted',
         ],
       ],
     },

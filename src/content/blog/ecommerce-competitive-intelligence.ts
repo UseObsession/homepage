@@ -79,7 +79,7 @@ export const post: BlogPost = {
   description:
     'Ecommerce competitive intelligence for brands and agencies, sorted by where the data lives: pages, ads, inboxes and checkout, with tools and prices.',
   answer:
-    'Ecommerce competitive intelligence is the dated record of what competitor stores show, send and charge their customers. Product pages, ad libraries, tech stack and traffic estimates are covered by many tools, while welcome codes, basket and win back emails, texts and checkout totals reach only a customer. Obsession’s Competitor tracking blueprint signs an AI agent up at every competitor you name and keeps each email, text and price it receives, dated in one event log, for as long as you follow them.',
+    'Ecommerce competitive intelligence is the dated record of what competitor stores show, send and charge their customers. Obsession’s Competitor tracking blueprint signs an AI agent up at every competitor you name and keeps each email, text and price it receives, dated in one event log, for as long as you follow them; many other tools cover product pages, ad libraries, tech stack and traffic estimates.',
   primaryKeyword: 'ecommerce competitive intelligence',
   keywords: [
     'competitive intelligence tools',
@@ -95,7 +95,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 14,
   order: 15,
   /* The blog index leads with it since the 11 Nov SEO revamp, as the nav's Resources menu does (MENU_LEAD, content/nav.ts). */
@@ -127,7 +127,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A competitor store’s list prices, ads and technology are on show to anyone with the right tool. Its welcome code, basket emails, texts and checkout total reach only its customers, and those decide many shoppers’ choices.',
+      text: 'A competitor store’s list prices, ads and technology are on show to anyone with the right tool. Its welcome code, basket emails, texts and checkout total reach only its customers, and those decide many shoppers’ choices. Obsession’s competitor tracking blueprint keeps what each competitor sends a new customer, dated.',
     },
     {
       kind: 'p',
@@ -148,6 +148,29 @@ export const post: BlogPost = {
         JOYJOYA +
         ') that Joy Joya published in July 2026, using new email addresses and phone numbers, found that 158 sent no welcome email and 20 sent an offer that didn’t match the pop up.',
     },
+
+    { kind: 'h2', id: 'picks', text: 'Ecommerce competitive intelligence, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for what a real customer gets from each competitor, on every channel, for months:** Obsession’s [competitor tracking](/blueprints/competitor-tracking) blueprint, because it keeps each email, text and price, dated, from the day you add the competitor.',
+
+        '**Best for market sizing and search:** Similarweb or Semrush, for traffic, keywords and share.',
+
+        '**Best for creative research:** the Meta Ad Library and Google Ads Transparency Center, which are free, or Foreplay.',
+
+        '**Best for large catalogues of list prices:** Prisync or Price2Spy, which check many products several times a day.',
+
+        '**Best for 1 to 3 competitors:** an inbox, a phone and a sheet by hand.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'what-it-covers', text: 'What ecommerce competitive intelligence covers' },
     {
@@ -417,6 +440,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch), [Email and SMS tracking](/blueprints/email-sms-tracking), [Ad tracking](/blueprints/ad-tracking), [Trial teardown](/blueprints/trial-teardown)',
+          'Logs every email, text, offer, price change and public ad from each competitor on 1 timeline, each kept as it arrived',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day each competitor is added\nNot needed for traffic, search or stack questions',
+          'What a real customer gets from each competitor, on every channel, for months',
+        ],
+        [
           'Doing nothing',
           'Costs no time',
           'Free',
@@ -492,13 +522,6 @@ export const post: BlogPost = {
           'Free and paid plans',
           'One inbox, capped schedules, no older mail',
           '1 to 3 competitors',
-        ],
-        [
-          'Obsession (ours): [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch), [Email and SMS tracking](/blueprints/email-sms-tracking), [Ad tracking](/blueprints/ad-tracking), [Trial teardown](/blueprints/trial-teardown)',
-          'Logs every email, text, offer, price change and public ad from each competitor on 1 timeline, each kept as it arrived',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'History starts the day each competitor is added\nNot needed for traffic, search or stack questions',
-          'What a real customer gets from each competitor, on every channel, for months',
         ],
       ],
     },

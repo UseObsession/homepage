@@ -119,6 +119,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): email, phone, messaging, browser, sandbox, personas',
+          'Every piece under one identity, with one event log',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless given your card',
+          'Agents that need more than one piece',
+        ],
+        [
           'AgentMail: email inboxes for AI agents',
           'Inboxes, threads, webhooks, MCP and SDKs',
           'Free: 3 inboxes, 3,000 emails\nDeveloper $20 a month\nStartup $200 a month',
@@ -145,13 +152,6 @@ export const ref: ReferencePage = {
           'Hobby: free, $100 one-time credit\nPro $150 a month plus usage',
           'Sessions up to 1 hour on Hobby, 24 on Pro\nNo inbox or phone number described',
           'Code that runs for long, busy sessions',
-        ],
-        [
-          'Obsession (ours): email, phone, messaging, browser, sandbox, personas',
-          'Every piece under one identity, with one event log',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Agents that need more than one piece',
         ],
       ],
     },

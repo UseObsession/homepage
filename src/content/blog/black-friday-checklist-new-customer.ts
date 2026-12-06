@@ -37,7 +37,7 @@ export const post: BlogPost = {
   description:
     'Test your store the way a new customer meets it before Black Friday: the pop up, welcome code, texts, basket and checkout reminders, ads, chat and orders.',
   answer:
-    'To check a store before Black Friday, test it as a new customer: from an email address and phone number your store has never seen, sign up through the pop up, check that the welcome email and its code arrive and that the code works at checkout, opt in to texts, leave a basket and a checkout, and wait for each reminder. Run the 12 tests before your code freeze, again after any theme, app or flow change, and on the morning the sale goes live. Obsession’s Mystery shopping blueprint sends a persona through your store and your competitors’ every week and after every change, and dates every email, code and page.',
+    'To check a store before Black Friday, test it as a new customer: sign up, check the welcome email and its code work at checkout, opt in to texts, leave a basket and a checkout, and wait for each reminder. Obsession’s Mystery shopping blueprint sends a persona through your store and your competitors’ every week and after every change, and dates every email, code and page. Run the 12 tests before your code freeze, after any change and on the morning the sale goes live.',
   primaryKeyword: 'black friday checklist',
   keywords: [
     'shopify black friday checklist',
@@ -52,7 +52,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   order: 0,
   authors: [
@@ -75,7 +75,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Store owners, growth leads and the retention and CRO agencies that check client stores can use these 12 tests to see what a new customer receives before Black Friday, on Friday 27 November 2026, and Cyber Monday, on Monday 30 November.',
+      text: 'Store owners, growth leads and the retention and CRO agencies that check client stores can use these 12 tests to see what a new customer receives before Black Friday, on Friday 27 November 2026, and Cyber Monday, on Monday 30 November. Obsession’s Mystery shopping blueprint sends a persona through a store the same way, with every email, code and page dated.',
     },
     {
       kind: 'p',

@@ -36,7 +36,7 @@ export const post: BlogPost = {
   ],
   category: 'Build agent products',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -63,7 +63,18 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A one person company with AI is a business where one founder sets the rules and AI agents do the repeat work. Founders, freelancers and consultants use it to answer every enquiry within a minute, follow up on every lead, chase documents and unpaid invoices, and book appointments, jobs that used to need an assistant or a small team.',
+      text: 'A one person company with AI is a business where one founder sets the rules and AI agents do the repeat work. Founders, freelancers and consultants use it to answer every enquiry within a minute, follow up on every lead, chase documents and unpaid invoices, and book appointments, jobs that used to need an assistant or a small team. Obsession’s AI agents each have their own phone number, inbox and browser to do that work.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'A one person company with AI, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for client-facing jobs done every day:** Obsession’s [blueprints](/blueprints), because the agents answer, text, call and sign in from a blueprint you pick.',
+        '**Best for writing, thinking and one-off tasks:** ChatGPT or Claude, because they draft, research and analyse in a chat.',
+        '**Best for teams already running Zaps:** Zapier, because it connects your apps and builds agents that act through them.',
+        '**Best for judgement and unusual cases:** a virtual assistant or employee, because they bring judgement and relationships.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-looks-like', text: 'What is a one person company run with AI agents?' },
@@ -198,6 +209,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): the agents’ inbox, number and browser, run as blueprints',
+          'Agents with their own inbox, number and browser that answer, text, call and sign in, run from a blueprint or a job you describe.',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'It follows the rules you set and hands the rest to you.',
+          'Founders who want client-facing jobs done every day with no code.',
+        ],
+        [
           'ChatGPT and Claude: assistants',
           'Drafting, research and analysis in a chat. Claude lists connectors on every plan and Claude in Chrome on Pro; ChatGPT lists scheduled tasks on paid plans.',
           'ChatGPT: Free, then paid plans per user a month.\nClaude: Free; Pro $17 a month billed yearly or $20 monthly; Max $100.',
@@ -217,13 +235,6 @@ export const post: BlogPost = {
           'Median US pay for an administrative assistant: $48,310 a year, before tax and benefits.',
           'Works set hours; each added client adds hours.',
           'Work that needs a person’s judgement.',
-        ],
-        [
-          'Obsession (ours): the agents’ inbox, number and browser, run as blueprints',
-          'Agents with their own inbox, number and browser that answer, text, call and sign in, run from a blueprint or a job you describe.',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'It follows the rules you set and hands the rest to you.',
-          'Founders who want client-facing jobs done every day with no code.',
         ],
       ],
     },

@@ -80,18 +80,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'Lupin: Email, Phone, Browsers, Sandboxes, Proxies, Connections',
-          'One API and one identity for an agent’s inbox, phone, browser, containers, proxies and app connections',
-          'Free $0\nDeveloper $20 a month\nGrowth $79\nStartup $200\nPhone and proxy rates not listed',
-          'Its page doesn’t describe messaging apps, blueprints or a single event log',
-          'Developers who want proxies and app connections on the same API',
-        ],
-        [
           'Obsession (ours): Email, Phone, Messaging, Browser, Sandbox, Personas',
           'The same pieces under one persona, with one event log, webhooks and blueprints',
           'Free to start, then by plan; usage per piece',
           'Stops before payment unless given your own payment card; no proxies',
           'Developers and teams who don’t code',
+        ],
+        [
+          'Lupin: Email, Phone, Browsers, Sandboxes, Proxies, Connections',
+          'One API and one identity for an agent’s inbox, phone, browser, containers, proxies and app connections',
+          'Free $0\nDeveloper $20 a month\nGrowth $79\nStartup $200\nPhone and proxy rates not listed',
+          'Its page doesn’t describe messaging apps, blueprints or a single event log',
+          'Developers who want proxies and app connections on the same API',
         ],
       ],
     },

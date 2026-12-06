@@ -54,7 +54,7 @@ export const post: BlogPost = {
   description:
     'Mystery shopping competitors is usually legal through public paths, as yourself. How deception, terms and trade secrets change that, for AI agents too.',
   answer:
-    'In the US, the UK and the EU, mystery shopping a competitor is usually legal through the paths any customer uses, as yourself. The risk comes from deceiving staff, breaking terms your company accepted, taking trade secrets or getting into systems nobody let you into, and the same questions apply to AI agents. Obsession is the toolkit for AI agents, and its agents sign up through public forms, say they’re AI and keep every competitor email and page, dated.',
+    'In the US, the UK and the EU, mystery shopping a competitor is usually legal through the paths any customer uses, as yourself. Obsession is the toolkit for AI agents, and its agents sign up through public forms, say they’re AI and keep every competitor email and page, dated; the risk comes from deceiving staff, breaking terms your company accepted, taking trade secrets or getting into systems nobody let you into.',
   primaryKeyword: 'is it legal to mystery shop competitors',
   keywords: [
     'is mystery shopping legal',
@@ -66,7 +66,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-11-01',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 15,
   order: 2,
   authors: [
@@ -94,7 +94,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Mystery shopping a competitor means using its website, newsletter, free trial or help chat the way a new customer would. The point is to see its prices and offers, and how it treats the people who sign up. As yourself means under your real name or your company’s.',
+      text: 'Mystery shopping a competitor means using its website, newsletter, free trial or help chat the way a new customer would. The point is to see its prices and offers, and how it treats the people who sign up. As yourself means under your real name or your company’s. Obsession’s competitor tracking blueprint does this through AI agents that say they’re AI.',
     },
     {
       kind: 'p',

@@ -39,7 +39,7 @@ export const post: BlogPost = {
   description:
     'Browser automation tools for AI agents compared: Playwright, Puppeteer, Browser Use, Stagehand and cloud browsers, by login, session length and price.',
   answer:
-    'Browser automation tools for AI agents come in three layers: libraries that drive the browser, agent frameworks that turn an instruction into clicks, and cloud browsers that host the sessions. Playwright, Puppeteer and Selenium drive the browser, Browser Use and Stagehand decide what to click, and Browserbase, Steel and Cloudflare host the sessions. Obsession gives an agent a cloud browser that keeps its logins for weeks, plus its own inbox and number for login codes, at $0.10 a browser hour.',
+    'Browser automation tools for AI agents come in three layers: libraries that drive the browser, agent frameworks that turn an instruction into clicks, and cloud browsers that host the sessions. Obsession gives an agent a cloud browser that keeps its logins for weeks, plus its own inbox and number for login codes, at $0.10 a browser hour. Playwright, Puppeteer and Selenium drive the browser, Browser Use and Stagehand decide what to click, and Browserbase, Steel and Cloudflare host the sessions.',
   primaryKeyword: 'browser automation tools for ai agents',
   keywords: [
     'browser automation ai agent',
@@ -50,7 +50,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 16,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -75,7 +75,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Browser automation tools for AI agents let an agent open pages, sign in, click and type on sites that offer no API, the interface a company builds for other software. Developers use them for agents that work in supplier, carrier and payer portals, in SaaS dashboards and in their own product’s sign-up. The choice comes in three layers: the library that drives the browser, the framework that decides what to click, and the place the browser runs. Each tool is described from its own pages as listed on 22 November 2026, with its price, where it stops and who it suits.',
+      text: 'Browser automation tools for AI agents let an agent open pages, sign in, click and type on sites that offer no API, the interface a company builds for other software. Developers use them for agents that work in supplier, carrier and payer portals, in SaaS dashboards and in their own product’s sign-up. The choice comes in three layers: the library that drives the browser, the framework that decides what to click, and the place the browser runs. Each tool is described from its own pages as listed on 22 November 2026, with its price, where it stops and who it suits. Obsession’s Browser keeps an agent’s logins for weeks, with its own inbox and number for login codes.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Browser automation tools for AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for agents that work in portals for weeks:** [Obsession](/browser), because the browser keeps its logins, with the agent’s own inbox and number for every code.',
+        '**Best for your own agent or test suite, with control of every step:** Playwright, because it is free and gives isolated contexts with saved sign-in state.',
+        '**Best for many short browser tasks at a low hourly rate:** Browser Use, at $0.06 a browser hour.',
+        '**Best for plain-language steps beside code you control:** Stagehand.',
+        '**Best for desktop apps and canvas pages:** Claude’s computer use, because it reads the screen by screenshot.',
+      ],
     },
 
     { kind: 'h2', id: 'layers', text: 'What does a browser automation tool do for an AI agent?' },
@@ -331,6 +343,13 @@ export const post: BlogPost = {
       caption: 'Browser automation tools for AI agents, from each provider’s own pages, as listed on 22 November 2026. Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Personas](/personas)',
+          'A browser that keeps its logins for weeks, with the agent’s own inbox and number for every code',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Pays only with the customer’s own card',
+          'Agents that work in portals for weeks',
+        ],
         ['By hand: a person in the portal', 'Reads any screen and makes any decision', 'Staff hours', 'Hours grow with every portal and login', '1 or 2 portals, checked weekly'],
         ['Playwright', 'Isolated contexts, saved sign-in state', 'Free', 'Hosting, codes and renewals are yours', 'Your own agent or test suite'],
         ['Puppeteer', 'Chrome or Firefox over the DevTools Protocol', 'Free', 'No planning layer', 'Node.js teams on Chrome'],
@@ -342,13 +361,6 @@ export const post: BlogPost = {
         ['Browserbase', 'Hosted sessions, basic stealth from Developer', 'Free, 1 hour\n$20 or $99 a month\nCustom', '15 minute sessions on Free', 'Many parallel sessions'],
         ['Steel', 'Hosted sessions up to 24 hours on Enterprise', '$0 or $250 a month plus usage\n$0.08 to $0.10 an hour', '15 minutes on Launch, 1 hour on Scale', 'Long sessions at volume'],
         ['Cloudflare Browser Rendering', 'Browsers on Cloudflare’s network', 'Free, 10 minutes a day\n$0.09 an hour past 10', 'Saved logins not on its pricing page', 'Teams on Cloudflare Workers'],
-        [
-          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Personas](/personas)',
-          'A browser that keeps its logins for weeks, with the agent’s own inbox and number for every code',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Pays only with the customer’s own card',
-          'Agents that work in portals for weeks',
-        ],
       ],
     },
 

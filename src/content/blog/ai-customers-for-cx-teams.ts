@@ -61,7 +61,7 @@ export const post: BlogPost = {
   description:
     'AI customer service quality assurance for CX teams: what QA inside the help desk misses, what a wrong answer costs, and how to check every answer each day.',
   answer:
-    'AI customer service quality assurance matters because a company answers for its AI agent as it would for an employee, and the agent’s answers can change after any prompt edit, help article update or vendor release. QA inside the help desk scores conversations customers have already had, while a check from the customer side asks the agent what customers ask, on chat, email and phone, every day and within the hour of each update. Obsession’s support bot check and voice agent check blueprints ask your agents what customers ask every day and keep each answer as a dated transcript beside the page it should match.',
+    'AI customer service quality assurance covers what a company’s AI agents tell customers, and the answers can change after any prompt edit, help article update or vendor release. Obsession’s Support bot check and Voice agent check blueprints ask your agents what customers ask on chat, email and phone every day, keeping each answer as a dated transcript. QA inside the help desk scores conversations customers have already had.',
   primaryKeyword: 'ai customer service quality assurance',
   keywords: [
     'ai customer service quality assurance',
@@ -74,7 +74,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 15,
   authors: [
@@ -101,7 +101,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Heads of support and CX, CX operations leads and QA leads run AI agents that answer customers on chat, email and the phone. An AI agent that acts as a customer lets their team hear what those agents tell people, from the customer’s side. [Why AI agents need their own inbox, phone number and browser](/blog/why-ai-customers-matter) explains the pieces such an agent uses.',
+      text: 'Heads of support and CX, CX operations leads and QA leads run AI agents that answer customers on chat, email and the phone. An AI agent that acts as a customer lets their team hear what those agents tell people, from the customer’s side. Obsession’s Support bot check and Voice agent check blueprints run those questions on chat, email and phone every day. [Why AI agents need their own inbox, phone number and browser](/blog/why-ai-customers-matter) explains the pieces such an agent uses.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI customer service quality assurance, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what customers are told on every channel after every update:** [Obsession’s Support bot check](/blueprints/support-bot-check), because it asks on live channels daily and keeps each answer as a dated transcript.',
+        '**Best for scoring every real conversation and coaching:** Zendesk QA or evaluagent, because they score every conversation, AI agents included.',
+        '**Best for checking an edit before publishing:** the AI vendor’s own tests, such as Intercom Fin’s, because they test a change before it goes live.',
+        '**Best for teams building their own agent:** Cyara Botium or Hamming, because they run simulated customers at volume before and after launch.',
+        '**Best for phone and in person service:** human mystery shoppers such as T-ROC, because a trained person judges tone.',
+      ],
     },
 
     { kind: 'h2', id: 'their-world', text: 'How CX teams run AI agents' },
@@ -365,6 +377,13 @@ export const post: BlogPost = {
       caption: 'Ways to check what an AI agent tells customers. Prices from each provider’s own pages, 24 October 2026. Zendesk’s QA is an add-on to a Zendesk plan. T-ROC’s range is for institutional quality shops',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Support bot check](/blueprints/support-bot-check), [Voice agent check](/blueprints/voice-agent-check), [Drift watch](/blueprints/drift-watch), [AI disclosure check](/blueprints/ai-disclosure-check), [Resolution check](/blueprints/resolution-check), [Vendor agent check](/blueprints/vendor-agent-check)',
+          'Asks on live channels daily and after updates, and keeps each answer as a dated transcript',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'The reason behind an answer sits in the agent’s own logs',
+          'What customers are told on every channel, after every update, kept as proof',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Customers meet each wrong answer first', 'An agent that rarely changes'],
         [
           'By hand: a phone, a test account and a sheet',
@@ -400,13 +419,6 @@ export const post: BlogPost = {
           '$50 to $200 a shop',
           '1 visit per fee',
           'Phone and in person service',
-        ],
-        [
-          'Obsession (ours): [Support bot check](/blueprints/support-bot-check), [Voice agent check](/blueprints/voice-agent-check), [Drift watch](/blueprints/drift-watch), [AI disclosure check](/blueprints/ai-disclosure-check), [Resolution check](/blueprints/resolution-check), [Vendor agent check](/blueprints/vendor-agent-check)',
-          'Asks on live channels daily and after updates, and keeps each answer as a dated transcript',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'The reason behind an answer sits in the agent’s own logs',
-          'What customers are told on every channel, after every update, kept as proof',
         ],
       ],
     },

@@ -58,7 +58,7 @@ export const post: BlogPost = {
   description:
     'Scrape data behind a login with your own account: Python sessions, Playwright storage state, CSRF, MFA, rate limits, the law, and codes sent by text.',
   answer:
-    'To scrape data behind a login, sign in once with your own account, save the session the site sets, and send it with every request until it expires. Use a Python requests session for a plain form login or Playwright’s saved storage state for a JavaScript site, and plan for CSRF tokens, one-time codes and rate limits. For a login that keeps sending codes, Obsession gives the agent a cloud browser that keeps its session, with its own inbox and number to receive each code.',
+    'To scrape data behind a login, sign in once with your own account, save the session the site sets, and send it with every request until it expires. Use a Python requests session for a plain form login or Playwright’s saved storage state for a JavaScript site; for a login that keeps sending codes, Obsession gives the agent a cloud browser that keeps its session, with its own inbox and number to receive each code.',
   primaryKeyword: 'scrape data behind login',
   keywords: [
     'web scraping behind login',
@@ -71,7 +71,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 16,
   order: 10,
   authors: [
@@ -99,7 +99,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Developers and data teams scrape behind a login to pull reports, orders, prices or messages from accounts they hold, when the site offers no export that fits. Every tool follows the same method. Sign in once, keep the cookie or token the site hands back, send it with each request, and stop when the site stops accepting it.',
+      text: 'Developers and data teams scrape behind a login to pull reports, orders, prices or messages from accounts they hold, when the site offers no export that fits. Every tool follows the same method. Sign in once, keep the cookie or token the site hands back, send it with each request, and stop when the site stops accepting it. For logins that send codes, Obsession’s browser keeps its session and receives each code in its own inbox or number.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Scraping data behind a login, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for many sign-ins kept alive for months:** Obsession’s [Browser](/browser) with its own [inbox](/email) and [number](/phone), because every code reaches the agent whose session is waiting.',
+        '**Best for your own data, every week:** the site’s export or API, because it stays inside the terms and survives redesigns.',
+        '**Best for server-rendered pages with a form login:** Python’s requests Session, because it is fast and keeps cookies across requests.',
+        '**Best for JavaScript sites:** Playwright, because it saves and reloads signed-in state in a real browser.',
+        '**Best for many cloud browsers on saved logins:** Browserbase Contexts, because they keep logins across sessions, encrypted at rest.',
+      ],
     },
 
     { kind: 'h2', id: 'how-logins-work', text: 'How a login keeps you signed in' },
@@ -375,6 +387,13 @@ export const post: BlogPost = {
       caption: 'Ways to collect data behind a login, from each provider’s own pages on 11 November 2026. Prices as listed',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Trial teardown](/blueprints/trial-teardown)',
+          'A browser that keeps its logins, with its own inbox and number for every code, each event dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'One specialist can go deeper on a single piece\nStops before payment unless given your card',
+          'Many sign-ins kept alive for months, by API or MCP',
+        ],
         ['By hand: sign in and copy', 'Sees exactly what the account shows', 'Free, plus staff time', 'One account, one moment', 'A one-off pull of your own data'],
         ['The site’s export or API', 'Inside the terms; survives redesigns', 'Set by each site', 'Only the fields it offers', 'Your own data, every week'],
         [
@@ -418,13 +437,6 @@ export const post: BlogPost = {
           'Starter: €20 a month, billed annually',
           'No browser of its own',
           'A scheduled job around a form login',
-        ],
-        [
-          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Trial teardown](/blueprints/trial-teardown)',
-          'A browser that keeps its logins, with its own inbox and number for every code, each event dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Many sign-ins kept alive for months, by API or MCP',
         ],
       ],
     },

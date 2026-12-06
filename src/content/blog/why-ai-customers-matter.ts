@@ -19,7 +19,7 @@ export const post: BlogPost = {
   description:
     'Why AI agents need their own inbox, phone number and browser: login codes, replies and sessions reach the agent itself, under one identity, on one bill.',
   answer:
-    'AI agents need their own inbox, phone number and browser because their work sends codes, replies and logins back to an address. If those land in a person’s inbox or phone, a person stays in the loop and the job waits. With its own pieces under one identity, the agent gets every code, reply and session itself, and each one lands in an event log.',
+    'AI agents need their own inbox, phone number and browser because their work sends codes, replies and logins back to an address. Obsession gives an agent all three under one identity, so each code, reply and session reaches the agent itself and lands in an event log. If those land in a person’s inbox or phone instead, a person stays in the loop and the job waits.',
   primaryKeyword: 'why ai agents need their own inbox',
   keywords: [
     'do ai agents need email',
@@ -30,7 +30,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 7,
   order: 4,
   authors: [
@@ -61,7 +61,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Each of those arrives at an address. Give the agent its own inbox, phone number and browser, and they arrive at the agent. It reads the code, answers the reply and returns to the portal with nobody forwarding anything.',
+      text: 'Each of those arrives at an address. Give the agent its own inbox, phone number and browser, and they arrive at the agent. Obsession gives an agent all three under one identity. It reads the code, answers the reply and returns to the portal with nobody forwarding anything.',
     },
     {
       kind: 'p',

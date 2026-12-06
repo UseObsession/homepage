@@ -51,7 +51,7 @@ export const post: BlogPost = {
   description:
     'How retailers, clubs and hotels price members, what the CMA found on loyalty pricing, and how to track competitors’ member prices beside public ones.',
   answer:
-    'Member-only pricing is a lower price a company shows only to customers who join, sign in or pay a fee: a supermarket’s loyalty price, a club’s member savings, a hotel’s member rate. Price trackers read the page any visitor sees, so they miss member prices shown after sign-in, in an app or by email, which can differ for every customer. Obsession’s price watch blueprint signs in to each competitor as a member and reads the member price beside the public one every morning, dated with its screenshot.',
+    'Member-only pricing is a lower price a company shows only to customers who join, sign in or pay a fee: a supermarket’s loyalty price, a club’s member savings, a hotel’s member rate. Price trackers read the page any visitor sees and miss these prices, so Obsession’s price watch blueprint signs in to each competitor as a member and reads the member price beside the public one every morning, dated with its screenshot.',
   primaryKeyword: 'member only pricing',
   keywords: [
     'loyalty pricing',
@@ -65,7 +65,7 @@ export const post: BlogPost = {
   category: 'Watch the market',
   order: 7,
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 15,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -95,7 +95,18 @@ export const post: BlogPost = {
       kind: 'p',
       text: 'Member-only pricing is a lower price a company gives customers who join, sign in or pay a fee: a supermarket’s loyalty price, a warehouse club’s member savings, a hotel’s member rate. The UK’s Competition and Markets Authority (CMA) [opened a review on 30 January 2024](' +
         CMA_CASE +
-        ') because some supermarkets were making cheaper prices available to loyalty card members alone. For pricing and revenue teams at retailers, grocers, travel and subscription companies, a competitor’s price is now often 2 prices. One is public; the other may sit behind a sign-in, in an app or in an email.',
+        ') because some supermarkets were making cheaper prices available to loyalty card members alone. For pricing and revenue teams at retailers, grocers, travel and subscription companies, a competitor’s price is now often 2 prices. One is public; the other may sit behind a sign-in, in an app or in an email. Obsession’s Price watch blueprint reads both, side by side, every morning.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Member-only pricing, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for competitors’ member prices kept as proof:** Obsession’s [Price watch](/blueprints/price-watch), because it reads member and public prices side by side and keeps every later offer.',
+        '**Best for public prices on 100 to 5,000 products:** Prisync, because it updates up to 3 times a day.',
+        '**Best for retailer prices behind a login:** Price2Spy, because it says it monitors prices behind logins.',
+        '**Best for 1 to 3 competitors before a promotion:** an account per competitor and a weekly sheet, by hand, because it costs only staff hours.',
+      ],
     },
 
     { kind: 'h2', id: 'four-forms', text: 'The 4 forms of member pricing' },
@@ -357,11 +368,6 @@ export const post: BlogPost = {
       caption: 'Ways to track competitors’ member prices, from each provider’s own pages on 11 November 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
-        ['Doing nothing', 'Costs no time', 'Free', 'A member offer shows up as lost baskets', 'Weeks with no promotion in your category'],
-        ['By hand: an account per competitor and a weekly sheet', 'Any competitor, profile and app', 'Free, plus staff hours', 'About 80 hours a week at 120 retailers', '1 to 3 competitors before a promotion'],
-        ['Prisync', 'Public prices, up to 3 updates a day', '$99 to $799 a month\n14 days free', 'No mention of member or login prices', 'Public prices on 100 to 5,000 products'],
-        ['Price2Spy', 'Says it monitors prices behind logins', 'Not listed\nPremium on request', 'No published prices', 'Retailer prices behind a login'],
-        ['Lighthouse Rate Insight', 'Live rate shops of travel agents, brand sites and metasearch', 'Not listed\nFree trial', 'Rates after sign-in not described', 'Hotels’ public rates'],
         [
           'Obsession (ours): [Price watch](/blueprints/price-watch), [Browser](/browser), [Personas](/personas)',
           'Member and public prices side by side, per store and profile, with every later offer',
@@ -369,6 +375,11 @@ export const post: BlogPost = {
           'Product matching stays with your team; stops before payment',
           'Competitors’ member prices, kept as proof over time',
         ],
+        ['Doing nothing', 'Costs no time', 'Free', 'A member offer shows up as lost baskets', 'Weeks with no promotion in your category'],
+        ['By hand: an account per competitor and a weekly sheet', 'Any competitor, profile and app', 'Free, plus staff hours', 'About 80 hours a week at 120 retailers', '1 to 3 competitors before a promotion'],
+        ['Prisync', 'Public prices, up to 3 updates a day', '$99 to $799 a month\n14 days free', 'No mention of member or login prices', 'Public prices on 100 to 5,000 products'],
+        ['Price2Spy', 'Says it monitors prices behind logins', 'Not listed\nPremium on request', 'No published prices', 'Retailer prices behind a login'],
+        ['Lighthouse Rate Insight', 'Live rate shops of travel agents, brand sites and metasearch', 'Not listed\nFree trial', 'Rates after sign-in not described', 'Hotels’ public rates'],
       ],
     },
 

@@ -31,7 +31,7 @@ export const post: BlogPost = {
   description:
     '10DLC registration for businesses and AI agents that text: brand and campaign steps, every use case, review times, fees and why filings are rejected.',
   answer:
-    '10DLC registration is how a US business tells carriers who it is and what it texts before it sends texts from an ordinary 10-digit phone number. Your messaging provider files your brand and one campaign per use, such as reminders or marketing, with The Campaign Registry, and review takes 1 to 4 weeks. The registry’s fee list of 13 August 2026 sets $4.50 to register a brand and $10 a month for most campaigns.',
+    '10DLC registration is how a US business tells carriers who it is and what it texts before it sends texts from an ordinary 10-digit phone number. Your messaging provider files your brand and one campaign per use with The Campaign Registry, whose fee list of 13 August 2026 sets $4.50 to register a brand and $10 a month for most campaigns, and review takes 1 to 4 weeks. Obsession files both for an AI agent’s US number, at $25 once per campaign and then $17 a month while it is active.',
   primaryKeyword: '10dlc registration',
   keywords: [
     '10dlc registration cost',
@@ -42,7 +42,7 @@ export const post: BlogPost = {
   ],
   category: 'Talk to customers',
   published: '2026-11-22',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 9,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -68,7 +68,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: '[10DLC](/glossary/10dlc) registration is the step every US business completes before it texts customers from an ordinary 10-digit phone number, whether a person, a booking system or an AI agent sends the texts. It covers a dental practice’s appointment reminder as much as a retailer’s sale text. Registered texts travel the carriers’ approved route, and a filing done right the first time avoids a second wait in review.',
+      text: '[10DLC](/glossary/10dlc) registration is the step every US business completes before it texts customers from an ordinary 10-digit phone number, whether a person, a booking system or an AI agent sends the texts. It covers a dental practice’s appointment reminder as much as a retailer’s sale text. Registered texts travel the carriers’ approved route, and a filing done right the first time avoids a second wait in review. Obsession files the brand and campaign for any US [number](/phone) an AI agent texts from.',
     },
 
     { kind: 'h2', id: 'what-is-10dlc', text: 'What is 10DLC?' },

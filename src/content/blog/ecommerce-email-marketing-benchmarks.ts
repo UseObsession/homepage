@@ -37,12 +37,12 @@ export const post: BlogPost = {
   description:
     'Ecommerce email marketing benchmarks for online stores, 13 Nov 2026: who emails after a sign-up, a product view, a basket and a checkout, and how fast.',
   answer:
-    'Ecommerce email marketing benchmarks from the customer’s side, 13 November 2026: 89% of stores send a welcome email, but about half send no reminder after an abandoned basket or checkout. Half the welcome emails arrive within a minute, and half the basket and checkout reminders that come arrive within about an hour. The figures come from Obsession’s mystery shopping runs, where personas with their own inboxes took each step at every store and kept every email, dated.',
+    'Ecommerce email marketing benchmarks from the customer’s side, 13 November 2026: 89% of stores send a welcome email, but about half send no reminder after an abandoned basket or checkout. The figures come from Obsession’s mystery shopping runs, where personas with their own inboxes took each step at every store and kept every email, dated. Half the welcome emails arrive within a minute, and half the basket and checkout reminders that come arrive within about an hour.',
   primaryKeyword: 'ecommerce email marketing benchmarks',
   keywords: ['ecommerce email marketing benchmarks'],
   category: 'Test sign-up and agents',
   published: '2026-11-14',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },

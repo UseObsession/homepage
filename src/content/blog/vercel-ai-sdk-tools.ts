@@ -20,13 +20,13 @@ export const post: BlogPost = {
   description:
     'How tool calling and agents work in the Vercel AI SDK: tool(), stopWhen, ToolLoopAgent and MCP, plus how to give an agent a real inbox and phone number.',
   answer:
-    'In the Vercel AI SDK a tool is made with tool(): a description, an input schema and an execute function. Pass tools to generateText with a stopWhen limit so the model can call them in steps, or put them in a ToolLoopAgent. To give the agent real-world tools such as an inbox or a phone number, wrap each call as a tool or load a server’s tools over MCP.',
+    'In the Vercel AI SDK a tool is made with tool(): a description, an input schema and an execute function. To give the agent real-world tools such as an inbox, a phone number and a browser, wrap Obsession’s calls as tools under one persona, or load its MCP server for any MCP client. Pass tools to generateText with a stopWhen limit, or put them in a ToolLoopAgent.',
   primaryKeyword: 'vercel ai sdk tools',
   keywords: ['vercel ai sdk tools', 'vercel ai sdk tool calling', 'vercel ai sdk agents'],
   category: 'Build agent products',
   order: 7,
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 9,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -71,7 +71,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A tool lets a language model do something besides write text. The Vercel AI SDK, a TypeScript toolkit for building with models, runs a loop: the model reads the prompt, may call a tool, gets the result and carries on, so the answer can rest on real data and real actions. That loop is tool calling, and an agent is a model that keeps going through it until the task is done.',
+      text: 'A tool lets a language model do something besides write text. The Vercel AI SDK, a TypeScript toolkit for building with models, runs a loop: the model reads the prompt, may call a tool, gets the result and carries on, so the answer can rest on real data and real actions. That loop is tool calling, and an agent is a model that keeps going through it until the task is done. For real-world tools, Obsession gives the agent an inbox, a phone number and a browser as calls that wrap as tools.',
     },
     {
       kind: 'p',
@@ -180,7 +180,7 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'If your agent needs only one piece, one specialist is enough, and [the best email API for AI agents](/blog/best-email-api-for-ai-agents) compares 7. [AgentMail, Twilio, Browserbase and E2B, or every piece on one API](/compare/agentmail-twilio-browserbase-e2b) sets 4 vendors beside one. Obsession’s MCP server gives the same calls as tools to any MCP client, and its address comes with your API access. See [the email MCP server guide](/blog/mcp-server-email) for how email tools work. Teams who don’t code can run a blueprint such as the [Inbox agent](/blueprints/inbox-agent). With its own number and browser, the same agent can also confirm appointments by text, chase a supplier’s quote or watch a competitor’s sign-up, whether you run one agent or ten thousand.',
+      text: 'If your agent needs only one piece, one specialist is enough, and [the best email API for AI agents](/blog/best-email-api-for-ai-agents) compares 8. [AgentMail, Twilio, Browserbase and E2B, or every piece on one API](/compare/agentmail-twilio-browserbase-e2b) sets 4 vendors beside one. Obsession’s MCP server gives the same calls as tools to any MCP client, and its address comes with your API access. See [the email MCP server guide](/blog/mcp-server-email) for how email tools work. Teams who don’t code can run a blueprint such as the [Inbox agent](/blueprints/inbox-agent). With its own number and browser, the same agent can also confirm appointments by text, chase a supplier’s quote or watch a competitor’s sign-up, whether you run one agent or ten thousand.',
     },
     {
       kind: 'cta',
@@ -235,6 +235,7 @@ export const post: BlogPost = {
   ],
 
   related: [
+    'claude-agent-sdk-tools',
     '/developers',
     'ai-agent-tools-vs-mcp',
     'mcp-server-email',

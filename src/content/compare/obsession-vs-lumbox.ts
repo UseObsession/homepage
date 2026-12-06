@@ -86,18 +86,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'Lumbox: inboxes, sign-in handling, vault, MCP',
-          'An inbox that returns codes and links as JSON, a credentials vault and webhooks, beside the browser tool you already use',
-          'Free: 3 inboxes\nStarter $9 a month\nPro $29\nScale $99',
-          'Its pages list phone numbers as early access, and don’t describe a browser or sandbox of its own',
-          'Agents that sign in through a browser tool you already run',
-        ],
-        [
           'Obsession (ours): Email, Phone, Messaging, Browser, Sandbox, Personas',
           'Inboxes, plus a number, messaging, a browser and a sandbox under one identity',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'Stops before payment unless given your own payment card',
           'Agents that email, text, browse and run code',
+        ],
+        [
+          'Lumbox: inboxes, sign-in handling, vault, MCP',
+          'An inbox that returns codes and links as JSON, a credentials vault and webhooks, beside the browser tool you already use',
+          'Free: 3 inboxes\nStarter $9 a month\nPro $29\nScale $99',
+          'Its pages list phone numbers as early access, and don’t describe a browser or sandbox of its own',
+          'Agents that sign in through a browser tool you already run',
         ],
       ],
     },

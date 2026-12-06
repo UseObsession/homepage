@@ -56,7 +56,7 @@ export const post: BlogPost = {
   description:
     '20 AI mystery shopping tools for store founders, CX leads and agencies, compared by what they test, from phone staff to inboxes, priced as on 28 Oct 2026.',
   answer:
-    'AI mystery shopping tools send software to act as a customer of a business and report what it got. By job, the picks are PressTwo SpotCheck or AdStack for phone staff, Cresta or UndercoverAgent for your own AI agents, AI Store Shopper or Shoptest for a store’s path to checkout, and T-ROC for the shop floor. Obsession’s Mystery shopping blueprint gives each journey an AI agent with its own inbox and keeps every email that follows, from the welcome to the basket reminder, dated in one event log.',
+    'AI mystery shopping tools send software to act as a customer of a business and report what it got. Obsession’s Mystery shopping blueprint gives each journey an AI agent with its own inbox and keeps every email that follows, from the welcome to the basket reminder, dated in one event log. PressTwo SpotCheck or AdStack suit phone staff, Cresta or UndercoverAgent your own AI agents, AI Store Shopper or Shoptest a store’s path to checkout, and T-ROC the shop floor.',
   primaryKeyword: 'ai mystery shopping tools',
   keywords: [
     'ai mystery shopping',
@@ -66,7 +66,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-28',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 19,
   order: 1,
   authors: [
@@ -95,7 +95,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Store founders, CX leads and agencies use AI mystery shopping tools to see what a customer gets from a business, without hiring a person for every visit. The tools differ most in what they test, so the 20 here are grouped that way, with human shopper panels for comparison.',
+      text: 'Store founders, CX leads and agencies use AI mystery shopping tools to see what a customer gets from a business, without hiring a person for every visit. The tools differ most in what they test, so the 20 here are grouped that way, with human shopper panels for comparison. Obsession’s [Mystery shopping](/blueprints/mystery-shopper) blueprint covers the email side: every message a customer receives after a visit.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI mystery shopping tools, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what a real customer receives after signing up, leaving a basket or reaching checkout:** [Obsession’s Mystery shopping](/blueprints/mystery-shopper), because it keeps every email, offer, price and page with its time and screenshot.',
+        '**Best for phone staff:** PressTwo SpotCheck, because it scores test calls with a coaching note per rep at a listed monthly price.',
+        '**Best for your own AI agent before launch:** TokenSurf or UndercoverAgent for a public chatbot, because each reviews it against hard customer scenarios.',
+        '**Best for an alert when a Shopify checkout breaks:** Shoptest, because it runs scheduled cart and checkout journeys with alerts.',
+        '**Best for a shop floor or a real order:** a human panel such as T-ROC, because a person can visit in store.',
+      ],
     },
 
     { kind: 'h2', id: 'what-they-test', text: 'What AI mystery shopping tools test' },
@@ -500,6 +512,13 @@ export const post: BlogPost = {
       caption: 'AI mystery shopping tools by what they test, from each provider’s own pages on 28 October 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Support bot check](/blueprints/support-bot-check), [Email](/email), [Personas](/personas)',
+          'What any company you name sends after a sign-up, a basket and a checkout, kept as it arrives',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Online journeys and inboxes, with a person for the shop floor',
+          'What a real customer gets, across email, offers, prices and pages, kept as proof',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Customers meet a broken step first', 'Months with no launch or sale'],
         [
           'By hand: a new inbox per journey and a sheet',
@@ -528,13 +547,6 @@ export const post: BlogPost = {
         ['CustomerOptix (IntelliShop)', 'Human shoppers visit, call or check a website', 'From $45', 'North America', 'A low-priced human shop'],
         ['Intouch Insight', 'Human shoppers across websites and apps', 'Quoted for each programme', 'No published prices for online shops', 'Real purchases and members’ prices'],
         ['T-ROC', 'In-person visits, compliance checks and fast dashboards', '$40 to $150 a store visit', '4 to 6 visits per store per quarter suggested', 'Multi-location retail'],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [Support bot check](/blueprints/support-bot-check), [Email](/email), [Personas](/personas)',
-          'What any company you name sends after a sign-up, a basket and a checkout, kept as it arrives',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Online journeys and inboxes, with a person for the shop floor',
-          'What a real customer gets, across email, offers, prices and pages, kept as proof',
-        ],
       ],
     },
 

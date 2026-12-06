@@ -37,13 +37,13 @@ export const post: BlogPost = {
   description:
     'The best AI browser agents compared: Browser Use, Skyvern, Stagehand, ChatGPT, Claude in Chrome, Comet and Notte on price, logins, codes and limits.',
   answer:
-    'The best AI browser agent depends on who runs it: Browser Use and Skyvern for developers who automate at volume, Stagehand for a coded browser with plain-word steps, and ChatGPT, Claude in Chrome and Comet for one person working in their own account. Prices run from $0.006 a task to $149 a month. Any agent still needs a browser that stays signed in, an inbox and a number for login codes, and a record of what it did, which is what Obsession gives it.',
+    'The best AI browser agent depends on who runs it: Browser Use and Skyvern for developers who automate at volume, Stagehand for a coded browser with plain-word steps, and ChatGPT, Claude in Chrome and Comet for one person working in their own account. Whichever you pick, it needs a browser that stays signed in plus an inbox and a number for login codes, and Obsession gives it all three under one persona, with the browser at $0.10 an hour.',
   primaryKeyword: 'best ai browser agents',
   keywords: ['top ai agent browser', 'best ai agents for browser automation'],
   category: 'Work behind logins',
   order: 2,
   published: '2026-11-24',
-  updated: '2026-11-24',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -88,7 +88,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A browser agent is an AI that uses a website the way a person does. It reads the page, clicks, types and fills in forms, to finish a task you describe in plain words. It works on sites that have no API, such as a supplier portal, a carrier’s tracking page or a government form.',
+      text: 'A browser agent is an AI that uses a website the way a person does. It reads the page, clicks, types and fills in forms, to finish a task you describe in plain words. It works on sites that have no API, such as a supplier portal, a carrier’s tracking page or a government form. Obsession gives whichever agent a browser that stays signed in, plus the inbox and number for login codes.',
     },
     { kind: 'p', text: 'These 8 options fall into 3 kinds:' },
     {
@@ -102,6 +102,18 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'Every product is described from its own pages as read on 24 November 2026, with prices in US dollars where its page gives them. [Best browser for AI agents](/blog/best-browser-for-ai-agents) compares the cloud browsers they run on, and [browser automation tools for AI agents](/blog/browser-automation-tools-for-ai-agents) compares the libraries.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best AI browser agent, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for any agent that has to stay signed in, with an inbox and number for codes:** Obsession’s [browser](/browser), because it keeps its logins and sits with email and phone under one persona.',
+        '**Best for automation at volume with a cloud agent:** Browser Use, because it has a low price per task.',
+        '**Best for portals with stored credentials and two-factor codes:** Skyvern, because it handles logins, codes and a vault.',
+        '**Best for a script you control with plain-word steps:** Stagehand, because the steps sit inside your own code.',
+        '**Best for your own errands and research:** ChatGPT’s cloud browser, Claude in Chrome or Comet, because they work in or beside your own accounts.',
+      ],
     },
 
     { kind: 'h2', id: 'checks', text: 'What to check before you choose' },
@@ -260,13 +272,6 @@ export const post: BlogPost = {
       caption: 'AI browser agents. Prices from each product’s own pages, as listed on 24 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
-        ['Browser Use', 'Low price per task, open source harness', '$0.06 a browser hour; $5 a GB; $0.006 a fast task', '10 browsers at once to start', 'Agents at volume'],
-        ['Skyvern', 'Logins, two-factor codes, a vault', '$29 or $149 a month', 'No inbox mentioned; licence not named', 'Portals with stored credentials'],
-        ['Notte', 'Personas, cheap sessions', '$0.01 a session hour; plans from $0 to $100', 'Sessions up to 300 minutes', 'Scheduled automations'],
-        ['Stagehand', 'Plain-word steps inside your code', 'No price listed; browser hours bill separately', 'You build and run the task', 'Developers who want control'],
-        ['ChatGPT cloud browser', 'Plain-word tasks, one sign-in', 'Included in paid plans', 'Takeover when stuck; asks before payments', 'One person’s errands'],
-        ['Claude in Chrome', 'Works in your own Chrome', 'Included in paid plans', 'Chrome only; machine stays on', 'An individual’s daily work'],
-        ['Perplexity Comet', 'An AI browser on every device', 'Not stated', 'Works for one person', 'Personal research'],
         [
           'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Work behind logins](/blueprints/work-behind-logins)',
           'A browser that keeps its logins, an inbox and a number for codes, a record of every page',
@@ -274,6 +279,13 @@ export const post: BlogPost = {
           'Says it’s an AI to a person; stops before payment unless given your card',
           'Agents that sign in to portals and stay signed in',
         ],
+        ['Browser Use', 'Low price per task, open source harness', '$0.06 a browser hour; $5 a GB; $0.006 a fast task', '10 browsers at once to start', 'Agents at volume'],
+        ['Skyvern', 'Logins, two-factor codes, a vault', '$29 or $149 a month', 'No inbox mentioned; licence not named', 'Portals with stored credentials'],
+        ['Notte', 'Personas, cheap sessions', '$0.01 a session hour; plans from $0 to $100', 'Sessions up to 300 minutes', 'Scheduled automations'],
+        ['Stagehand', 'Plain-word steps inside your code', 'No price listed; browser hours bill separately', 'You build and run the task', 'Developers who want control'],
+        ['ChatGPT cloud browser', 'Plain-word tasks, one sign-in', 'Included in paid plans', 'Takeover when stuck; asks before payments', 'One person’s errands'],
+        ['Claude in Chrome', 'Works in your own Chrome', 'Included in paid plans', 'Chrome only; machine stays on', 'An individual’s daily work'],
+        ['Perplexity Comet', 'An AI browser on every device', 'Not stated', 'Works for one person', 'Personal research'],
       ],
     },
 

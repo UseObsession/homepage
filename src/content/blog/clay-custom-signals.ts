@@ -36,7 +36,7 @@ export const post: BlogPost = {
   description:
     'Clay custom signals from Clay’s own docs, with a field table and routing rules to copy, plus a buying signal from what each account sends its customers.',
   answer:
-    'Clay custom signals watch a data source for every row of a Clay table, daily to quarterly, and add a row when the result changes, turning any enrichment into a trigger. Most run on public sources, such as job posts, funding news and website changes, that any team with the same tools can watch. Obsession’s account watch blueprint adds what each account sends its own customers, such as whether its welcome email arrives, as dated columns on the same Clay rows.',
+    'Clay custom signals watch a data source for every row of a Clay table, daily to quarterly, and add a row when the result changes, turning any enrichment into a trigger. Obsession’s account watch blueprint adds what each account sends its own customers, such as whether its welcome email arrives, as dated columns on the same Clay rows. Most Clay signals run on public sources, such as job posts, funding news and website changes, that any team with the same tools can watch.',
   primaryKeyword: 'clay custom signals',
   keywords: [
     'clay custom signals',
@@ -49,7 +49,7 @@ export const post: BlogPost = {
   category: 'Work behind logins',
   order: 16,
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 15,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -87,7 +87,19 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'One kind of buying signal sits in no public source: what each account sends its own customers. That covers whether its welcome email arrives, whether its basket reminder still fires after a site change, which platform sends its emails and when its last offer went out. Those facts reach a customer’s inbox and phone, never a page a crawler can read. They matter most to vendors whose product touches those messages. That means email and SMS platforms, loyalty apps, checkout and payments, help desk and AI support, messaging, and identity and onboarding tools.',
+      text: 'One kind of buying signal sits in no public source: what each account sends its own customers. That covers whether its welcome email arrives, whether its basket reminder still fires after a site change, which platform sends its emails and when its last offer went out. Those facts reach a customer’s inbox and phone, never a page a crawler can read. They matter most to vendors whose product touches those messages. That means email and SMS platforms, loyalty apps, checkout and payments, help desk and AI support, messaging, and identity and onboarding tools. Obsession’s Account watch blueprint adds what each account sends its own customers as dated columns on the same rows.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Clay custom signals, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for signals about the problem your product fixes:** [Obsession’s Account watch](/blueprints/account-watch), because it adds what each account sends its own customers as dated columns on the same Clay rows.',
+        '**Best for people and company moves:** Clay’s pre-built signals, from job changes and new hires to news and intent.',
+        '**Best for changes to pages, posts and filings:** Clay custom signals, because any source Clay can read becomes a trigger.',
+        '**Best for finding accounts and what they publish:** Exa, with search from $4 per 1,000.',
+        '**Best for a few key accounts:** an inbox and phone per account, checked by hand.',
+      ],
     },
 
     { kind: 'h2', id: 'how-clay-custom-signals-work', text: 'How Clay custom signals work' },
@@ -386,6 +398,13 @@ export const post: BlogPost = {
       caption: 'Ways to feed account signals into a Clay table. Facts checked 11 November 2026 on each provider’s own pages',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Account watch](/blueprints/account-watch), [Prospect intelligence](/blueprints/prospect-intelligence), [Email and SMS tracking](/blueprints/email-sms-tracking)',
+          'What each account sends its own customers, dated with the email or screenshot',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'Signals about the problem your product fixes',
+        ],
         ['Doing nothing: firmographics alone', 'No set-up', 'Nothing extra', 'No timing and no reason to write', 'Lists that rarely change'],
         ['By hand: an inbox and phone per account', 'Exact on the accounts that matter most', 'Your team’s hours', 'Hours grow with every account', 'A few key accounts'],
         [
@@ -408,13 +427,6 @@ export const post: BlogPost = {
           'Search from $4 per 1,000\n$10 free credit a month',
           'Public web and partner data, as its pages describe',
           'Finding accounts and what they publish',
-        ],
-        [
-          'Obsession (ours): [Account watch](/blueprints/account-watch), [Prospect intelligence](/blueprints/prospect-intelligence), [Email and SMS tracking](/blueprints/email-sms-tracking)',
-          'What each account sends its own customers, dated with the email or screenshot',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Signals about the problem your product fixes',
         ],
       ],
     },

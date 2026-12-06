@@ -34,7 +34,7 @@ export const post: BlogPost = {
   description:
     'A Black Friday email report a client reads in 2 minutes: each competitor’s first send, emails a day, deepest offer and landing page. Template and example.',
   answer:
-    'A Black Friday email report for a client is one page: for each of 3 competitors, the first Black Friday email you received and when, the emails and texts a day, the deepest offer and how it works, and the page the email sent people to, then what the client did differently and 3 decisions for January. Collect it by signing up to each competitor with its own new address and logging every message as it arrives. Obsession’s email and SMS tracking blueprint keeps every email and offer each competitor sends its customers, dated as it arrived, for every client’s competitors.',
+    'A Black Friday email report for a client is one page: for each of 3 competitors, the first Black Friday email you received and when, the emails and texts a day, the deepest offer and the page the email sent people to, then what the client did differently and 3 decisions for January. Obsession’s email and SMS tracking blueprint keeps every email and offer each competitor sends its customers, dated as it arrived, for every client’s competitors. By hand, you sign up to each competitor with a new address and log every message.',
   primaryKeyword: 'black friday email report',
   keywords: [
     'black friday email report',
@@ -48,7 +48,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-23',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 9,
   order: 1,
   authors: [
@@ -69,7 +69,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A Black Friday email report shows a client what 3 competitor brands sent a new subscriber over Black Friday and Cyber Monday, set beside what the client sent. It is written for retention, email and CRO agency strategists preparing the December client review, and for a brand’s retention lead briefing leadership. The report fits on one side of A4 and goes to the client on Tuesday 1 December, the day after Cyber Monday.',
+      text: 'A Black Friday email report shows a client what 3 competitor brands sent a new subscriber over Black Friday and Cyber Monday, set beside what the client sent. It is written for retention, email and CRO agency strategists preparing the December client review, and for a brand’s retention lead briefing leadership. The report fits on one side of A4 and goes to the client on Tuesday 1 December, the day after Cyber Monday. Obsession’s email and SMS tracking blueprint collects the same view for every client’s competitors.',
     },
     {
       kind: 'p',

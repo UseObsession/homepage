@@ -51,7 +51,7 @@ export const post: BlogPost = {
   description:
     'Agentic commerce explained: how AI agents buy, book and order for shoppers and companies, what is live in November 2026, and what each buying agent needs.',
   answer:
-    'Agentic commerce is buying in which an AI agent acts for a person or a company: it finds the product, checks out and tracks the order, while the person approves each purchase or sets a budget. It has two sides: agents that buy for shoppers and for procurement, travel and finance teams, and the stores and suppliers that sell to them. Obsession gives each buying agent an identity with its own inbox, phone number and browser, and keeps every order confirmation and receipt in one event log.',
+    'Agentic commerce is buying in which an AI agent acts for a person or a company: it finds the product, checks out and tracks the order, while the person approves each purchase or sets a budget. Obsession gives each buying agent an identity with its own inbox, phone number and browser, and keeps every order confirmation and receipt in one event log. Agentic commerce has two sides: the agents that buy, and the stores and suppliers that sell to them.',
   primaryKeyword: 'agentic commerce',
   keywords: [
     'agentic commerce meaning',
@@ -62,7 +62,7 @@ export const post: BlogPost = {
   ],
   category: 'Buy, book and order',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 12,
   order: 1,
   authors: [
@@ -90,7 +90,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Agentic commerce is buying in which an AI agent does the shopping: it finds what to buy, checks out, tracks the order and handles the return. A person approves each purchase or sets a budget. It matters to teams building agents that buy for shoppers, procurement, travel and finance, and to the stores and suppliers those agents buy from.',
+      text: 'Agentic commerce is buying in which an AI agent does the shopping: it finds what to buy, checks out, tracks the order and handles the return. A person approves each purchase or sets a budget. It matters to teams building agents that buy for shoppers, procurement, travel and finance, and to the stores and suppliers those agents buy from. Obsession gives each buying agent its own inbox, phone number and browser, so every confirmation and receipt reaches it.',
     },
     {
       kind: 'p',

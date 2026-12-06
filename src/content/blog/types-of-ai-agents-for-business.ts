@@ -31,12 +31,12 @@ export const post: BlogPost = {
   description:
     'The types of AI agents a business runs, sorted by job: win leads, chase invoices, answer customers, your own job and more, and how they combine into roles.',
   answer:
-    'The AI agents a business runs fall into 10 types, sorted by the job they do. Nine are ready-made types of blueprints, and the tenth is a job a team describes in its own words. Each moves a number a team already tracks, using an inbox, a phone number and a browser of its own, which Obsession gives any agent as one persona.',
+    'The AI agents a business runs fall into 10 types, sorted by the job they do. Nine are ready-made types of Obsession blueprints, and the tenth is a job a team describes in its own words. Each moves a number a team already tracks, using an inbox, a phone number and a browser of its own, which Obsession gives any agent as one persona.',
   primaryKeyword: 'types of ai agents for business',
-  keywords: ['types of ai agents for business', 'types of ai agents with examples', 'business ai agents examples', 'ai agents by job'],
+  keywords: ['types of ai agents for business', 'types of ai agents', 'types of ai agents with examples', 'business ai agents examples', 'ai agents by job'],
   category: 'Build agent products',
   published: '2026-11-30',
-  updated: '2026-11-30',
+  updated: '2026-12-07',
   readingMinutes: 13,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -59,7 +59,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'The AI agents a business runs are best sorted by the job they do, because a job is what a team pays for and measures. There are nine ready-made jobs, and a tenth that a team writes in its own words.',
+      text: 'The AI agents a business runs are best sorted by the job they do, because a job is what a team pays for and measures. There are nine ready-made jobs, and a tenth that a team writes in its own words. Obsession runs the nine as [blueprints](/blueprints).',
     },
     {
       kind: 'p',
@@ -380,5 +380,6 @@ export const post: BlogPost = {
     },
   ],
 
-  related: ['/super-agents', '/glossary/super-agent', '/blueprints', 'recipe:lead-follow-up', 'recipe:payment-chaser', 'ai-employees', 'service-as-software', 'best-ai-agent-builders'],
+  related: [
+    'team-of-ai-agents','/super-agents', '/glossary/super-agent', '/blueprints', 'recipe:lead-follow-up', 'recipe:payment-chaser', 'ai-employees', 'service-as-software', 'best-ai-agent-builders'],
 }

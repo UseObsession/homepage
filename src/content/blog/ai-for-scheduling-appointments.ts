@@ -28,12 +28,12 @@ export const post: BlogPost = {
   description:
     'AI for scheduling appointments answers the request, books the slot in your calendar, then reminds and rebooks no-shows. Costs, tools and consent rules.',
   answer:
-    'AI for scheduling appointments does three jobs: it answers the request by call, text or email, books a slot in your booking tool, and reminds the person and rebooks them if they miss it. A Cochrane review found text reminders lifted attendance from 67.8% to 78.6%. At list rates, an agent doing all three costs about $134 a month in usage for 300 bookings.',
+    'AI for scheduling appointments does three jobs: it answers the request by call, text or email, books a slot in your booking tool, and reminds the person and rebooks them if they miss it. Obsession’s Appointment reminders and Missed call text back blueprints run it from one agent identity, about $134 a month in usage at list rates for 300 bookings. A Cochrane review found text reminders lifted attendance from 67.8% to 78.6%.',
   primaryKeyword: 'ai for scheduling appointments',
   keywords: ['ai agent to book appointments', 'ai agent for scheduling appointments', 'ai tools for scheduling appointments'],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -59,7 +59,18 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'AI for scheduling appointments means an AI agent does the three jobs that keep a diary full: it answers the request, books the slot and gets the person to turn up. It can answer by call, text or email, write the booking into the calendar you already use, and send the reminder, then offer a new time to anyone who misses. Dental and physio practices, salons, garages, clinics and home-service firms use it. It runs from one owner to a group with dozens of locations.',
+      text: 'AI for scheduling appointments means an AI agent does the three jobs that keep a diary full: it answers the request, books the slot and gets the person to turn up. It can answer by call, text or email, write the booking into the calendar you already use, and send the reminder, then offer a new time to anyone who misses. Obsession’s [Appointment reminders](/blueprints/appointment-reminders) blueprint covers the reminder side from the agent’s own number. Dental and physio practices, salons, garages, clinics and home-service firms use it. It runs from one owner to a group with dozens of locations.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'AI for scheduling appointments, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for answering, booking and reminding from one agent:** [Obsession’s Appointment reminders](/blueprints/appointment-reminders) and [Missed call text back](/blueprints/missed-call-text-back), because one agent identity handles every call, text and email in one event log.',
+        '**Best for a booking page with reminders:** your booking tool, such as Acuity Scheduling or Square Appointments, because it covers self-booking, payments and reminders.',
+        '**Best for answering calls at any hour:** Goodcall, because it answers calls with a local number included.',
+        '**Best for consultants and sales meetings:** Calendly, because it schedules meetings with automated reminders on paid plans.',
+      ],
     },
 
     { kind: 'h2', id: 'three-jobs', text: 'The three jobs an agent can take' },
@@ -222,10 +233,6 @@ export const post: BlogPost = {
       caption: 'Ways to take bookings and cut no-shows, from each provider’s own pages as read on 23 November 2026 (Goodcall on 22 November). Prices in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
-        ['Acuity Scheduling', 'Self-booking page, payments and text reminders on Standard and the higher plan', '$16, $27 or $55 a month billed annually', 'Reminders and booking rules; it does not answer calls or texts', 'Solo practitioners and small teams who want a booking page'],
-        ['Calendly', 'Simple meeting scheduling with automated reminders on paid plans', '$10 or $16 a seat a month, or 17% and 20% less billed yearly', 'Made for meetings, so treatments and services need workarounds', 'Consultants and sales teams'],
-        ['Square Appointments', 'Booking, reminders and card payments in one; a no-show fee from Plus', 'Free, $49 or $149 a location a month; card fees extra', 'Does not answer calls or chase a quiet booking', 'Salons, studios and shops that take card payments'],
-        ['Goodcall', 'An AI agent that answers calls, with a local number included, or your number forwarded', '$79, $129 or $299 a month, about 150 to 3,000 calls', 'Priced per caller; call answering is its focus', 'Owner-run shops and multi-site groups'],
         [
           'Obsession (ours): [Appointment reminders](/blueprints/appointment-reminders) and [Missed call text back](/blueprints/missed-call-text-back)',
           'An agent with its own number, inbox and browser that answers, books into your tool and reminds, with every call, text and email in one event log',
@@ -233,6 +240,10 @@ export const post: BlogPost = {
           'Sends and calls on a paid plan; US texting registration is extra; the Free number receives only',
           'Practices and groups that want answering, booking and reminding from one agent',
         ],
+        ['Acuity Scheduling', 'Self-booking page, payments and text reminders on Standard and the higher plan', '$16, $27 or $55 a month billed annually', 'Reminders and booking rules; it does not answer calls or texts', 'Solo practitioners and small teams who want a booking page'],
+        ['Calendly', 'Simple meeting scheduling with automated reminders on paid plans', '$10 or $16 a seat a month, or 17% and 20% less billed yearly', 'Made for meetings, so treatments and services need workarounds', 'Consultants and sales teams'],
+        ['Square Appointments', 'Booking, reminders and card payments in one; a no-show fee from Plus', 'Free, $49 or $149 a location a month; card fees extra', 'Does not answer calls or chase a quiet booking', 'Salons, studios and shops that take card payments'],
+        ['Goodcall', 'An AI agent that answers calls, with a local number included, or your number forwarded', '$79, $129 or $299 a month, about 150 to 3,000 calls', 'Priced per caller; call answering is its focus', 'Owner-run shops and multi-site groups'],
       ],
     },
     {

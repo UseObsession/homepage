@@ -44,7 +44,7 @@ export const post: BlogPost = {
   description:
     'Shopify SimGym review: how its AI shoppers compare themes, SimGym pricing, how accurate Shopify’s research found it, and what it misses after the click.',
   answer:
-    'Shopify SimGym is an app by Shopify that sends AI shoppers through a store’s live theme, a draft theme or both, and in a comparison predicts which theme earns more add-to-carts. Shopify’s pages describe its shoppers browsing, adding to cart and giving feedback, and say nothing of signing up, receiving emails or trying a discount code. For what a customer receives after the click, Obsession, the toolkit for AI agents, sends a persona with its own inbox that keeps every email, code and page your store or any competitor shows a new customer, dated.',
+    'Shopify SimGym is an app by Shopify that sends AI shoppers through a store’s live theme, a draft theme or both, and in a comparison predicts which theme earns more add-to-carts. Its pages describe shoppers browsing, adding to cart and giving feedback, so for what a customer receives after the click, Obsession’s Mystery shopping blueprint sends a persona with its own inbox that keeps every email, code and page your store or any competitor shows a new customer, dated.',
   primaryKeyword: 'shopify simgym',
   keywords: [
     'simgym review',
@@ -56,7 +56,7 @@ export const post: BlogPost = {
   ],
   category: 'Test sign-up and agents',
   published: '2026-10-29',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 14,
   order: 0,
   authors: [
@@ -88,7 +88,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Shopify merchants and the agencies that build and optimise their themes need 3 answers before relying on SimGym: what it tests, how far to trust it, and what it leaves unchecked. Every price, rating and feature here is as Shopify listed it on 29 October 2026.',
+      text: 'Shopify merchants and the agencies that build and optimise their themes need 3 answers before relying on SimGym: what it tests, how far to trust it, and what it leaves unchecked. Every price, rating and feature here is as Shopify listed it on 29 October 2026. Obsession’s Mystery shopping blueprint covers the emails and codes a customer receives after sign-up.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Shopify SimGym and its alternatives, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what customers receive after the click:** Obsession’s [Mystery shopping](/blueprints/mystery-shopper), because a persona with its own inbox keeps every email, code and page, dated.',
+        '**Best for a theme or navigation decision before launch:** Shopify SimGym, because AI shoppers compare 2 themes in minutes with feedback and replays.',
+        '**Best for a free second view of a theme:** Avada Shop Sim, because it is free and replays each session.',
+        '**Best for confirming a big redesign on a busy store:** a live A/B test, because it measures what real buyers do.',
+        '**Best for one change checked once:** a private window, a new email address and a phone, by hand, because they cost only staff time.',
+      ],
     },
 
     { kind: 'h2', id: 'what-is-simgym', text: 'What Shopify SimGym is and how it works' },
@@ -296,6 +308,13 @@ export const post: BlogPost = {
       caption: 'Ways to test a Shopify store with AI shoppers or real customers, from each provider’s own pages on 29 October 2026. Prices as listed, in US dollars',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [QA on your own flows](/blueprints/website-audit), [Competitor tracking](/blueprints/competitor-tracking)',
+          'A persona with its own inbox keeps every email, code and page any store you name shows a new customer, from sign-up to checkout, with its time',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Stops before payment unless given your own card, and leaves the theme A/B decision to SimGym or a live A/B test',
+          'What customers receive after the click, at your store and competitors’, every week',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Real shoppers meet a weaker theme or a refused code first', 'A small change in a quiet month'],
         [
           'By hand: a private window, a new email address and a phone',
@@ -324,13 +343,6 @@ export const post: BlogPost = {
           'Free',
           'Its page says its shoppers never order, and every visit carries a bot tag',
           'A free second view of a theme, with replays',
-        ],
-        [
-          'Obsession (ours): [Mystery shopping](/blueprints/mystery-shopper), [QA on your own flows](/blueprints/website-audit), [Competitor tracking](/blueprints/competitor-tracking)',
-          'A persona with its own inbox keeps every email, code and page any store you name shows a new customer, from sign-up to checkout, with its time',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your own card, and leaves the theme A/B decision to SimGym or a live A/B test',
-          'What customers receive after the click, at your store and competitors’, every week',
         ],
       ],
     },

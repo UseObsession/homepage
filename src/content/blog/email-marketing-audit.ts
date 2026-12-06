@@ -86,7 +86,7 @@ export const post: BlogPost = {
   description:
     'An email marketing audit checklist and template: 19 checks across the account, deliverability and what a new subscriber receives, each with a pass mark.',
   answer:
-    'To do an email marketing audit, work through a checklist in 3 layers: inside the account (forms, flows, Smart Sending, segments, campaigns and attribution), deliverability (SPF, DKIM, DMARC, the Gmail, Yahoo and Microsoft sender rules, spam and bounce rates), and the customer’s view (what a new subscriber receives over 14 days, when, in which Gmail tab, beside 2 or 3 competitors). Give every failed check a priority and estimate its cost from the client’s own flow report. For the customer’s view, Obsession’s blueprints keep every email the brand and its competitors send a new subscriber, dated as it arrived.',
+    'To do an email marketing audit, work through a checklist in 3 layers: inside the account (flows, segments and attribution), deliverability (SPF, DKIM, DMARC and the Gmail, Yahoo and Microsoft sender rules), and the customer’s view of what a new subscriber receives over 14 days. Obsession’s delivery monitoring and email and SMS tracking blueprints cover the customer’s view, keeping every email the brand and its competitors send a new subscriber, dated as it arrived. Give every failed check a priority and a cost from the client’s own flow report.',
   primaryKeyword: 'email marketing audit',
   keywords: [
     'email marketing audit checklist',
@@ -106,7 +106,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-23',
-  updated: '2026-11-26',
+  updated: '2026-12-07',
   readingMinutes: 14,
   order: 14,
   authors: [
@@ -140,7 +140,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An email marketing audit for a Shopify or DTC brand checks 3 layers: inside the account, deliverability, and what a new subscriber receives. Retention agencies run it when they onboard a client, and brand CRM leads before each season.',
+      text: 'An email marketing audit for a Shopify or DTC brand checks 3 layers: inside the account, deliverability, and what a new subscriber receives. Retention agencies run it when they onboard a client, and brand CRM leads before each season. Obsession’s delivery monitoring blueprint covers the third layer.',
     },
     {
       kind: 'p',
@@ -159,6 +159,29 @@ export const post: BlogPost = {
       source: 'Klaviyo 2026 benchmarks',
       href: KL_BENCH,
     },
+
+    { kind: 'h2', id: 'picks', text: 'Email marketing audit, by job' },
+
+    {
+
+      kind: 'list',
+
+      items: [
+
+        '**Best for what a new subscriber receives from each client and competitor:** Obsession’s [delivery monitoring](/blueprints/delivery-monitoring) and [email and SMS tracking](/blueprints/email-sms-tracking) blueprints, because every email is kept as it arrived, dated, every week.',
+
+        '**Best for how the programme is built and what it earns:** Klaviyo’s own reports, which belong in layer 1 of every audit.',
+
+        '**Best for Gmail’s spam rate and reputation:** Google Postmaster Tools, which is free.',
+
+        '**Best for finding the provider behind a drop:** seed list tests such as GlockApps, which has 2 free tests.',
+
+        '**Best for 1 to 5 clients at onboarding:** new Gmail addresses, a phone and a sheet by hand.',
+
+      ],
+
+    },
+
 
     { kind: 'h2', id: 'three-layers', text: 'What an email marketing audit covers' },
     {
@@ -502,6 +525,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Delivery monitoring](/blueprints/delivery-monitoring), [Email and SMS tracking](/blueprints/email-sms-tracking), [Competitor tracking](/blueprints/competitor-tracking)',
+          'The first 14 days at each client, with anything that never comes flagged\nEvery competitor email, offer and code on 1 timeline, dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Sees what a new customer receives\nThe account’s own reports stay in layers 1 and 2',
+          'What a real subscriber gets from each client and competitor, every week, each email kept as it arrived',
+        ],
+        [
           'Doing nothing',
           'Costs no time',
           'Free',
@@ -556,13 +586,6 @@ export const post: BlogPost = {
           'Flowium: free, with Klaviyo Manager access\nNetalico: $1,000 one time',
           'Flowium needs Manager access before any finding, and each audit is 1 snapshot',
           'Brands without an agency',
-        ],
-        [
-          'Obsession (ours): [Delivery monitoring](/blueprints/delivery-monitoring), [Email and SMS tracking](/blueprints/email-sms-tracking), [Competitor tracking](/blueprints/competitor-tracking)',
-          'The first 14 days at each client, with anything that never comes flagged\nEvery competitor email, offer and code on 1 timeline, dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Sees what a new customer receives\nThe account’s own reports stay in layers 1 and 2',
-          'What a real subscriber gets from each client and competitor, every week, each email kept as it arrived',
         ],
       ],
     },

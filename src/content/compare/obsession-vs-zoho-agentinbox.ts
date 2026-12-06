@@ -83,18 +83,18 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
-          'Zoho AgentInbox: email API, SDKs, MCP, CLI',
-          'Email inboxes for agents with persistent storage, an audit trail and notifications on new mail',
-          'Free: 5 inboxes, 4,000 emails a month\nPro price not listed',
-          'Its page doesn’t describe a phone number, browser or sandbox',
-          'Agents that work only by email',
-        ],
-        [
           'Obsession (ours): Email, Phone, Messaging, Browser, Sandbox, Personas',
           'Inboxes, plus a number, messaging, a browser and a sandbox under one identity',
           'Free, then $20, $99 or $499 a month; usage per piece',
           'Stops before payment unless given your own payment card',
           'Agents that email, text, browse and run code',
+        ],
+        [
+          'Zoho AgentInbox: email API, SDKs, MCP, CLI',
+          'Email inboxes for agents with persistent storage, an audit trail and notifications on new mail',
+          'Free: 5 inboxes, 4,000 emails a month\nPro price not listed',
+          'Its page doesn’t describe a phone number, browser or sandbox',
+          'Agents that work only by email',
         ],
       ],
     },

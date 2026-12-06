@@ -41,7 +41,7 @@ export const post: BlogPost = {
   description:
     'Win loss analysis for sales leaders: the template, process and cadence, plus what each competitor sent the buyer during its trial, every offer dated.',
   answer:
-    'Win loss analysis finds out why a sales team wins and loses deals by comparing the loss reasons reps log in the CRM with what buyers say in interviews after they decide. Both record what people remember and believe, while the emails, discounts and save offers a competitor sent the buyer during its trial sit in that trial’s inbox, dated. Obsession’s Trial teardown blueprint starts each competitor’s trial with an AI agent of its own and keeps every email, discount and save offer, dated in one event log.',
+    'Win loss analysis finds out why a sales team wins and loses deals by comparing the loss reasons reps log in the CRM with what buyers say in interviews after they decide. Obsession’s Trial teardown blueprint starts each competitor’s trial with an AI agent of its own and keeps every email, discount and save offer, dated in one event log. CRM fields and interviews record what people remember, while a competitor’s trial emails and offers sit in that trial’s inbox.',
   primaryKeyword: 'win loss analysis',
   keywords: [
     'win loss analysis template',
@@ -53,7 +53,7 @@ export const post: BlogPost = {
   ],
   category: 'Watch the market',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 15,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -83,11 +83,23 @@ export const post: BlogPost = {
     },
     {
       kind: 'p',
-      text: 'Interviews and CRM fields record what people remember and believe. A third source records what the competitor showed the buyer during the evaluation. That means its trial emails, the discount it sent when the buyer went quiet and the offer it made as the trial ended, each with its date. That evidence sits in the buyer’s trial inbox, and a team can collect it for itself.',
+      text: 'Interviews and CRM fields record what people remember and believe. A third source records what the competitor showed the buyer during the evaluation. That means its trial emails, the discount it sent when the buyer went quiet and the offer it made as the trial ended, each with its date. That evidence sits in the buyer’s trial inbox, and a team can collect it for itself. Obsession’s [Trial teardown blueprint](/blueprints/trial-teardown) collects it by starting each competitor’s trial.',
     },
     {
       kind: 'p',
       text: 'The number it moves is win rate against each competitor. On $500m of competitive pipeline decided in a year, each point of win rate is worth $5m in bookings. On $50m it is worth $500,000, and on $5m it is worth $50,000 (example pipeline values).',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Win loss analysis, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for the competitor’s side of every decided deal:** [Obsession’s Trial teardown](/blueprints/trial-teardown), because it keeps each competitor’s trial emails, limits, discounts and save offers, dated, for as long as you follow it.',
+        '**Best for buyer interviews at scale:** Clozd, because it runs outreach, scheduling, incentives and interviews, with themes and quotes tagged.',
+        '**Best for running competitive intelligence and win loss together:** Klue, because it combines both in one product with cited answers for sellers.',
+        '**Best for sales-led alerts on competitor news:** Crayon, because it shows which competitors trouble sales most.',
+        '**Best for 3 to 5 competitors:** by hand, because CRM fields, your own interviews and your own trials give first hand evidence.',
+      ],
     },
 
     { kind: 'h2', id: 'today', text: 'How win loss analysis works today' },
@@ -352,6 +364,13 @@ export const post: BlogPost = {
       caption: 'Win loss analysis software and methods, by the side of the deal each covers. From each provider’s own pages, 11 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Trial teardown](/blueprints/trial-teardown), [Competitor tracking](/blueprints/competitor-tracking)',
+          'Keeps what each competitor shows trial users: onboarding emails, limits, upgrade prompts, discounts and save offers, dated',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Why the buyer chose stays with interviews\nHistory starts the day each competitor is added',
+          'The competitor’s side of every decided deal, for as long as you follow it',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'Loss reasons stay as reps logged them', 'Teams with few competitive deals'],
         [
           'By hand: CRM fields, your own interviews and trials',
@@ -380,13 +399,6 @@ export const post: BlogPost = {
           'Not listed\n[Request an estimate](' + CRAYON_PRICING + ')',
           'Trials and onboarding not described',
           'Sales-led CI with automated alerts',
-        ],
-        [
-          'Obsession (ours): [Trial teardown](/blueprints/trial-teardown), [Competitor tracking](/blueprints/competitor-tracking)',
-          'Keeps what each competitor shows trial users: onboarding emails, limits, upgrade prompts, discounts and save offers, dated',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Why the buyer chose stays with interviews\nHistory starts the day each competitor is added',
-          'The competitor’s side of every decided deal, for as long as you follow it',
         ],
       ],
     },

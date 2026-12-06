@@ -23,7 +23,7 @@ export const post: BlogPost = {
   description:
     'How to sell AI automations to businesses in 3 ways: one-off builds, a monthly managed service and templates, with what each pays and costs to run.',
   answer:
-    'You can sell AI automations three ways: a one-off build, a monthly managed service (agents as a service), or templates other builders copy. Builds pay on delivery, managed services every month, and template libraries listed no sale terms on 23 November 2026. An automation whose agent has its own phone number, inbox and browser can do the work itself, so it is worth more to a buyer than a workflow that only moves data.',
+    'You can sell AI automations three ways: a one-off build, a monthly managed service (agents as a service), or templates other builders copy. Obsession lets a builder run blueprints for clients under their own brand, with each agent holding its own phone number, inbox and browser, so the automation can do the work itself. Builds pay on delivery and managed services every month, while template libraries listed no sale terms on 23 November 2026.',
   primaryKeyword: 'sell ai automations',
   keywords: [
     'build and sell ai automations',
@@ -35,7 +35,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 10,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -60,7 +60,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'You can sell AI automations to businesses in three ways: build one and hand it over, run it for the client every month, or sell the template to other builders. Each is paid differently and breaks in its own way, and an automation that can act earns the most.',
+      text: 'You can sell AI automations to businesses in three ways: build one and hand it over, run it for the client every month, or sell the template to other builders. Each is paid differently and breaks in its own way, and an automation that can act earns the most. Obsession’s blueprints let a builder run agents for clients under their own brand.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Selling AI automations, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for jobs that call, text, email and sign in, for many clients:** [Obsession](/blueprints), because each agent has its own number, inbox and browser, and you run blueprints for clients under your brand.',
+        '**Best for builders with a few steady clients:** selling direct on your own stack, because you keep full control of scope, price and the client relationship.',
+        '**Best for reach and a profile:** n8n’s Creators Directory, with a Verified Creator Badge for builders.',
+        '**Best for jobs between apps a client already uses:** Zapier, which runs inside the client’s own apps.',
+        '**Best for a certified partner listing:** Make’s partner track, for consultancies.',
+      ],
     },
 
     { kind: 'h2', id: 'what-you-sell', text: 'What is an AI automation, and what do buyers pay for?' },
@@ -166,6 +178,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [blueprints](/blueprints), [your own brand](/agencies), [describe your job](/no-code)',
+          'Agents with their own number, inbox and browser, every step in an event log; run blueprints for clients under your brand',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'One specialist can go deeper on a single piece\nStops before payment unless given your card',
+          'Jobs that call, text, email and sign in, for many clients',
+        ],
+        [
           'Selling direct to clients, built on your own stack',
           'Full control of scope, price and the client relationship',
           'Your hours, your hosting and your model costs',
@@ -192,13 +211,6 @@ export const post: BlogPost = {
           'Professional from $19.99 a month for 750 tasks, billed annually; see its [pricing page](' + ZAPIER_PRICING + ')',
           'Runs inside the client’s own apps, with no number or inbox of its own',
           'Jobs between apps a client already uses',
-        ],
-        [
-          'Obsession (ours): [blueprints](/blueprints), [your own brand](/agencies), [describe your job](/no-code)',
-          'Agents with their own number, inbox and browser, every step in an event log; run blueprints for clients under your brand',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'Jobs that call, text, email and sign in, for many clients',
         ],
       ],
     },

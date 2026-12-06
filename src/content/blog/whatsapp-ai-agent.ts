@@ -36,12 +36,12 @@ export const post: BlogPost = {
   description:
     'A WhatsApp AI agent for business: Meta’s rules on templates and the 24-hour window, what a month costs, what is free, and how to build one, compared.',
   answer:
-    'A WhatsApp AI agent is software that answers and starts WhatsApp conversations for a business. Meta lets it reply freely for 24 hours after a customer’s last message and requires an approved template after that, and charges per delivered message by category and country: from 1 October 2026, $0.0034 for a US utility message and $0.025 for a US marketing one. You can connect Meta’s Cloud API yourself, use a provider such as Twilio, 360dialog or Wati, or connect WhatsApp through Obsession.',
+    'A WhatsApp AI agent is software that answers and starts WhatsApp conversations for a business: free to reply for 24 hours after a customer’s last message, approved templates only after that. Obsession’s Messaging piece connects WhatsApp for support, sales, bookings and notifications on the same identity as an agent’s inbox and number, at Meta’s fee plus $0.004 a message. Meta’s Cloud API, Twilio, 360dialog and Wati cover the same channel.',
   primaryKeyword: 'whatsapp ai agent',
   keywords: ['whatsapp ai agent for business', 'whatsapp ai agent price', 'whatsapp ai agent free'],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-11-23',
+  updated: '2026-12-07',
   readingMinutes: 11,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -64,7 +64,19 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A WhatsApp AI agent is an AI that holds conversations for a business on WhatsApp. It reads what a customer writes, answers from the business’s own information, and takes the next step: it books, confirms, follows up or hands the conversation to a person. Businesses use one for 4 jobs: support, sales, bookings and notifications. Three questions decide how to build it: what Meta’s rules allow, what each message costs, and which route gets you running.',
+      text: 'A WhatsApp AI agent is an AI that holds conversations for a business on WhatsApp. It reads what a customer writes, answers from the business’s own information, and takes the next step: it books, confirms, follows up or hands the conversation to a person. Businesses use one for 4 jobs: support, sales, bookings and notifications. Obsession’s Messaging piece gives an agent WhatsApp on the same identity as its inbox and phone number. Three questions decide how to build it: what Meta’s rules allow, what each message costs, and which route gets you running.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best WhatsApp AI agent setup, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that works across WhatsApp, email and phone:** [Obsession](/messaging), because one identity and one webhook cover all three.',
+        '**Best for engineering teams that want the lowest cost:** Meta’s Cloud API directly, because you pay Meta’s rates only.',
+        '**Best for developers who also run SMS and calls:** Twilio, because it puts SMS and voice beside WhatsApp.',
+        '**Best for a WhatsApp-only setup with support plans:** 360dialog, because it states no markup on Meta’s fees.',
+        '**Best for teams without engineers:** Wati, because it offers chatbots and AI agents a team can start this week.',
+      ],
     },
 
     { kind: 'h2', id: 'what-it-does', text: 'What a WhatsApp AI agent does for a business' },
@@ -240,11 +252,11 @@ export const post: BlogPost = {
       caption: 'WhatsApp AI agent options. Prices from each provider’s own pages as listed on 23 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        ['Obsession (ours): [Messaging](/messaging), [Phone](/phone), [Email](/email)', 'WhatsApp, iMessage, Slack and Telegram through one webhook, on the same identity as the agent’s inbox and number', `Meta’s fee plus $0.004 a message; plans from Free`, 'Meta’s rules still apply: opt-in, the window and templates', 'Agents that work across WhatsApp, email and phone'],
         ['Meta’s Cloud API directly', 'Lowest message cost, full control', 'Meta’s rates only', 'You build and run everything', 'Engineering teams'],
         ['Twilio', 'A developer API with SMS and voice beside WhatsApp', '$0.005 a message plus Meta’s fee', 'Its WhatsApp page doesn’t describe an inbox or a browser', 'Developers who also need SMS and calls'],
         ['360dialog', 'A WhatsApp-only provider with support plans and no stated markup on Meta’s fees', 'From €49 a month a number plus Meta’s fees', 'Prices shown in euros only; its pricing page describes WhatsApp, not other channels', 'Teams that want WhatsApp support and an MCP'],
         ['Wati', 'Chatbots and AI agents for teams without engineers', 'From $59 a month, billed annually, plus Meta’s charges', 'Its pricing page doesn’t state a markup on Meta’s fees', 'Support and sales teams without engineers'],
-        ['Obsession (ours): [Messaging](/messaging), [Phone](/phone), [Email](/email)', 'WhatsApp, iMessage, Slack and Telegram through one webhook, on the same identity as the agent’s inbox and number', `Meta’s fee plus $0.004 a message; plans from Free`, 'Meta’s rules still apply: opt-in, the window and templates', 'Agents that work across WhatsApp, email and phone'],
       ],
     },
     {

@@ -76,7 +76,7 @@ export const post: BlogPost = {
   description:
     'A Shopify launch checklist from the customer’s side for Plus agencies: what breaks after go live, what it costs in retainers and how to check each release.',
   answer:
-    'A Shopify launch checklist for a Plus agency keeps its customer-side checks running after go live, from the welcome email to order emails and old links. A launch or migration is judged in the weeks after it, so each step is checked through the first 30 days and after every release. Obsession’s QA on your own flows blueprint runs a persona through each client store after launch and every release, and every email, text and page lands dated in one event log.',
+    'A Shopify launch checklist for a Plus agency keeps its customer-side checks running after go live, from the welcome email to order emails and old links. Obsession’s QA on your own flows blueprint runs a persona through each client store after launch and every release, and every email, text and page lands dated in one event log. A launch is judged in the weeks after it, so each step is checked through the first 30 days.',
   primaryKeyword: 'shopify launch checklist',
   keywords: [
     'shopify launch checklist',
@@ -90,7 +90,7 @@ export const post: BlogPost = {
   ],
   category: 'For agencies',
   published: '2026-10-24',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 13,
   order: 16,
   authors: [
@@ -118,13 +118,25 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Shopify Plus agencies design, build and migrate stores on Shopify Plus, Shopify’s plan for larger brands, then support them on monthly retainers. AI agents as customers give the agency’s delivery and support teams a standing view of each client store as a new customer receives it, from launch day onward. [AI agents as customers](/blog/ai-customers) sets out what one sees, and [why every company needs one](/blog/why-ai-customers-matter) makes the wider case.',
+      text: 'Shopify Plus agencies design, build and migrate stores on Shopify Plus, Shopify’s plan for larger brands, then support them on monthly retainers. AI agents as customers give the agency’s delivery and support teams a standing view of each client store as a new customer receives it, from launch day onward. Obsession’s QA on your own flows blueprint runs that view after launch and every release. [AI agents as customers](/blog/ai-customers) sets out what one sees, and [why every company needs one](/blog/why-ai-customers-matter) makes the wider case.',
     },
     {
       kind: 'p',
       text: 'At [Flux](' +
         FLUX +
         '), a Plus agency, most clients move to a monthly retainer after launch, so the first weeks after launch are also the first weeks of the retainer.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'Shopify QA testing, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for what a client’s customers get after launch and every release:** [Obsession’s QA on your own flows](/blueprints/website-audit), because it runs a persona through every client store and dates each email, text and page.',
+        '**Best for code regressions before a release:** Playwright, because it runs your own test suite.',
+        '**Best for checkout paths across many stores:** Ghost Inspector, because it runs scripted browser tests.',
+        '**Best for checkout between releases:** Checkout Doctor, because it checks checkout on a schedule, several stores on Pro.',
+        '**Best for launch day at 1 or 2 stores:** the checklist by hand, because it needs no tool.',
+      ],
     },
 
     { kind: 'h2', id: 'their-world', text: 'How a Shopify Plus agency makes money' },
@@ -383,6 +395,13 @@ export const post: BlogPost = {
       caption: 'Ways a Plus agency can check a client store after launch. Prices from each provider’s own pages, 24 October 2026. Checkout Doctor bills every 30 days',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [QA on your own flows](/blueprints/website-audit), [Mystery shopping](/blueprints/mystery-shopper), [Delivery monitoring](/blueprints/delivery-monitoring), [Partner checks](/blueprints/partner-checks)',
+          'What each client store sends a new customer from launch day, every email, text and code kept as it arrived',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'What a client’s customers get after launch and every release, dated',
+        ],
         ['Doing nothing', 'Costs no time', 'Free', 'The client or a customer finds each break', 'Stores that rarely change after launch'],
         [
           'By hand: the checklist, a new address, a phone and a sheet',
@@ -425,13 +444,6 @@ export const post: BlogPost = {
           'Free to 500 URLs\n£199 a year per licence',
           'Reads pages, with no sign up, order or email',
           'Redirect checks at launch',
-        ],
-        [
-          'Obsession (ours): [QA on your own flows](/blueprints/website-audit), [Mystery shopping](/blueprints/mystery-shopper), [Delivery monitoring](/blueprints/delivery-monitoring), [Partner checks](/blueprints/partner-checks)',
-          'What each client store sends a new customer from launch day, every email, text and code kept as it arrived',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'What a client’s customers get after launch and every release, dated',
         ],
       ],
     },

@@ -45,7 +45,7 @@ export const post: BlogPost = {
   description:
     'The web behind the login: what companies show only to customers, from emails to member prices and cancel offers, and why search engines can’t reach it.',
   answer:
-    'The web behind the login is what companies show only to people who sign up, log in, fill a form, check out or try to cancel: the emails and texts that follow, member prices, trial limits, quotes and the offer made to stay. Search engines can’t index it because their crawlers never sign in, so AI agents that rely on search can’t see it either. Obsession gives an AI agent a browser that keeps its logins for weeks, with its own inbox and phone number to catch every code and email that follows.',
+    'The web behind the login is what companies show only to people who sign up, log in, fill a form, check out or try to cancel: the emails and texts that follow, member prices, trial limits, quotes and the offer made to stay. Obsession gives an AI agent a browser that keeps its logins for weeks, with its own inbox and phone number to catch every code, email and text that follows. Search engines can’t index it because their crawlers never sign in, so agents that rely on search can’t see it either.',
   primaryKeyword: 'web behind the login',
   keywords: [
     'what search engines can’t index',
@@ -58,7 +58,7 @@ export const post: BlogPost = {
   ],
   category: 'Work behind logins',
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 14,
   order: 1,
   authors: [
@@ -89,7 +89,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'Most of what a company does to its customers never appears on a page a search engine can open. The welcome email and its code, the member price and the limits of a free trial all sit behind a step that asks the visitor who they are. So do the quote a form returns, the delivery fee shown at the last step and the offer made to someone who tries to cancel.',
+      text: 'Most of what a company does to its customers never appears on a page a search engine can open. The welcome email and its code, the member price and the limits of a free trial all sit behind a step that asks the visitor who they are. So do the quote a form returns, the delivery fee shown at the last step and the offer made to someone who tries to cancel. Obsession gives an AI agent what it needs to see it: a browser that stays signed in, with its own inbox and phone number.',
     },
     {
       kind: 'p',
@@ -103,6 +103,18 @@ export const post: BlogPost = {
       label: 'of email revenue comes from automated flows that only subscribers and shoppers receive, from 5.3% of sends',
       source: 'Klaviyo benchmarks, 2026',
       href: KLAVIYO_BENCH,
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The web behind the login, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that has to sign up, stay signed in and keep what arrives:** [Obsession’s Browser](/browser), because it keeps its logins for weeks with an inbox and number that catch every code, email and text.',
+        '**Best for grounding an agent in the public web:** Exa, Tavily or Parallel, because they offer search, page contents and research over public pages, built for agents.',
+        '**Best for reading pages, including your own account:** Firecrawl, because it turns any page into clean markdown or JSON, with browser sessions that stay signed in across calls.',
+        '**Best for email and SMS campaign planning:** Panoramata or MailCharts, because they collect competitors’ emails, flows and SMS from sign-ups of their own.',
+        '**Best for a one-off look at a few companies:** a spare inbox and a spreadsheet, because a person knows what to look for at any company.',
+      ],
     },
 
     { kind: 'h2', id: 'definition', text: 'What the web behind the login is' },
@@ -320,6 +332,13 @@ export const post: BlogPost = {
       caption: 'Sources of information about other companies, and how far past the public page each reaches. Prices from each provider’s own pages, 11 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch), [Trial teardown](/blueprints/trial-teardown)',
+          'A browser that stays signed in for weeks, with an inbox and number that catch every code, email and text, under one persona',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'History starts the day a persona signs up\nStops before payment unless given your card',
+          'An agent that has to sign up, stay signed in and keep what arrives',
+        ],
         ['Search engines: Google', 'Hundreds of billions of public pages, ranked for any question', 'Free to search', 'Googlebot never provides credentials', 'What a company publishes'],
         [
           'Web search APIs: Exa\nTavily\nParallel',
@@ -362,13 +381,6 @@ export const post: BlogPost = {
           'Free, plus staff hours',
           'A handful of companies, until someone stops checking',
           'A one-off look at a few companies',
-        ],
-        [
-          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch), [Trial teardown](/blueprints/trial-teardown)',
-          'A browser that stays signed in for weeks, with an inbox and number that catch every code, email and text, under one persona',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Stops before payment unless given your card',
-          'An agent that has to sign up, stay signed in and keep what arrives',
         ],
       ],
     },

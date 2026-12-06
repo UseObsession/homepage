@@ -56,7 +56,7 @@ export const post: BlogPost = {
   description:
     'The best web search API for AI agents, compared: Exa, Tavily, Brave, Perplexity, Parallel, SerpApi, Serper and Google grounding on price and freshness.',
   answer:
-    'The best web search API for AI agents depends on the job: Serper for Google’s results from $0.30 per 1,000 searches, Exa and Parallel for page text sized for a model, Tavily and Linkup for a cited answer in one call, and Brave or You.com for an independent index. Each reads the public web. For pages an agent must sign in to, and the codes and emails that follow, Obsession gives it a browser that stays signed in, with its own inbox and phone number.',
+    'The best web search API for AI agents depends on the job: Serper for Google’s results from $0.30 per 1,000 searches, Exa and Parallel for page text sized for a model, Tavily and Linkup for a cited answer in one call, and Brave or You.com for an independent index. For pages an agent must sign in to, and the codes and emails that follow, Obsession gives it a browser that stays signed in, with its own inbox and phone number.',
   primaryKeyword: 'best web search api for ai agents',
   keywords: [
     'best web search api for ai agents',
@@ -69,7 +69,7 @@ export const post: BlogPost = {
   category: 'Work behind logins',
   order: 6,
   published: '2026-11-11',
-  updated: '2026-11-22',
+  updated: '2026-12-07',
   readingMinutes: 21,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -120,7 +120,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'A web search API is a service that an AI agent, or an app built on a large language model (LLM), calls with a query. It returns current web results as data: links, snippets, page text or a written answer with its sources. The best web search API for AI agents depends on 4 checks a team can run before it signs. They are the price per 1,000 searches, how fresh each copy of a page is, what comes back and whose index it reads.',
+      text: 'A web search API is a service that an AI agent, or an app built on a large language model (LLM), calls with a query. It returns current web results as data: links, snippets, page text or a written answer with its sources. The best web search API for AI agents depends on 4 checks a team can run before it signs. They are the price per 1,000 searches, how fresh each copy of a page is, what comes back and whose index it reads. Obsession pairs with a search API, because its browser stays signed in for pages search can’t reach and has its own inbox and number for codes.',
     },
     {
       kind: 'p',
@@ -139,6 +139,18 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'Their pages describe search over the open web and, for Exa, data from partners such as Crunchbase and ZoomInfo. None of them describes what a company shows only to signed-up customers, such as its welcome email, its member price or the offer in its cancel flow.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best web search API for AI agents, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for pages behind a login:** [Obsession](/browser), because the browser stays signed in for weeks, with its own inbox and number for codes and replies.',
+        '**Best for the cheapest Google results at volume:** Serper, from $0.30 per 1,000 on its largest pack.',
+        '**Best for page text or excerpts for a model:** Exa for a large index with highlights, or Parallel for dense excerpts from $1 per 1,000.',
+        '**Best for one endpoint for search, page text and an answer:** Tavily, or Linkup at a flat $5 per 1,000 with cited answers.',
+        '**Best for an independent index with storage terms:** Brave.',
+      ],
     },
 
     { kind: 'h2', id: 'returns', text: 'What a web search API returns' },
@@ -458,6 +470,13 @@ export const post: BlogPost = {
       caption: 'Web search APIs for AI agents and LLMs. Prices in US dollars per 1,000 searches from each provider’s own pages, 11 November 2026',
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
+        [
+          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch)',
+          'A browser that stays signed in for weeks, with its own inbox and number for codes and replies',
+          'Free, then $20, $99 or $499 a month; usage per piece',
+          'Pairs with a search API for the public web',
+          'Agents that sign up, stay signed in and read what arrives',
+        ],
         ['No search: the model alone', 'No call to pay for', 'Tokens only', 'Knows nothing after its training data ends', 'Questions whose answers don’t change'],
         ['By hand: a person searches and pastes sources', 'Judgement on every source', 'Your team’s hours', 'Falls behind an agent’s volume', 'A few questions a week'],
         [
@@ -494,13 +513,6 @@ export const post: BlogPost = {
           'Google: $14 after 5,000 free a month, up to 1,500 a day\nMicrosoft: $14',
           'Google: inside Gemini\nMicrosoft: no raw results',
           'Teams on Gemini or Microsoft Foundry',
-        ],
-        [
-          'Obsession (ours): [Browser](/browser), [Email](/email), [Phone](/phone), [Competitor tracking](/blueprints/competitor-tracking), [Price watch](/blueprints/price-watch)',
-          'A browser that stays signed in for weeks, with its own inbox and number for codes and replies',
-          'Free, then $20, $99 or $499 a month; usage per piece',
-          'Pairs with a search API for the public web',
-          'Agents that sign up, stay signed in and read what arrives',
         ],
       ],
     },

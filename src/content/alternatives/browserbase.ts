@@ -39,7 +39,7 @@ export const ref: ReferencePage = {
     title: 'Browserbase alternatives (2026): 9 browser options compared',
     description:
       'Browserbase alternatives by job: hosted cloud browsers, free and open-source browsers you run yourself, and a browser with its own inbox and number.',
-    answer: `The main Browserbase alternatives are Browser Use, Steel, Hyperbrowser and Kernel for hosted cloud browsers, and Cloudflare Browser Run for browsers on Workers. Playwright, Steel’s open-source browser API and Lightpanda run on your own servers at no charge. Obsession’s browser keeps its logins and sits beside the agent’s own inbox and phone number, so every login code reaches it. A browser hour is ${prices.browser.amount}, with no charge per GB.`,
+    answer: `The main Browserbase alternatives are Browser Use, Steel, Hyperbrowser and Kernel for hosted cloud browsers, and Cloudflare Browser Run for browsers on Workers. Obsession’s browser keeps its logins and sits beside the agent’s own inbox and phone number, so every login code reaches it, at ${prices.browser.amount} a browser hour with no charge per GB. Playwright, Steel’s open-source browser API and Lightpanda run on your own servers at no charge.`,
     ogImage: '/og/alternatives-browserbase.png',
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -112,6 +112,13 @@ export const ref: ReferencePage = {
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): Browser, Email, Phone, Personas',
+          'A browser that keeps its logins, with the agent’s own inbox and number for every code',
+          `Free: ${freeHours} browser hours\n${prices.browser.amount} a browser hour, no charge per GB\nPlans ${PAID}`,
+          'Stops before payment unless given your card',
+          'Agents that sign in once and stay signed in for weeks',
+        ],
+        [
           'Browser Use: cloud browsers and the open-source library',
           'Browsers and an agent API, pay as you go; the library behind it is MIT',
           '$0.06 a browser hour, by the minute\nHome-IP proxy $5 a GB\n$1 sign-up credit',
@@ -159,13 +166,6 @@ export const ref: ReferencePage = {
           'Free to run',
           'You host, scale and keep sessions yourself',
           'Teams with their own infrastructure',
-        ],
-        [
-          'Obsession (ours): Browser, Email, Phone, Personas',
-          'A browser that keeps its logins, with the agent’s own inbox and number for every code',
-          `Free: ${freeHours} browser hours\n${prices.browser.amount} a browser hour, no charge per GB\nPlans ${PAID}`,
-          'Stops before payment unless given your card',
-          'Agents that sign in once and stay signed in for weeks',
         ],
       ],
     },

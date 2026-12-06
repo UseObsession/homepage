@@ -18,7 +18,14 @@ import type { BlogPost } from './types'
    are typed from src/content/prices.ts as of 24 Nov 2026 (number $2 a month, texts $0.015 with carrier fees included,
    registration $25 once then $17 a month, plans Free, $20, $99, $499) and the words of src/content/pieces/phone.ts.
    The worked months use example inputs (one US number, 1,000 and 20,000 sent texts). General information, not legal
-   advice. supplier.example and Harrowgate are invented. British English, no dashes. */
+   advice. supplier.example and Harrowgate are invented. British English, no dashes.
+   3 Dec 2026 (Search Console, _research/seo/gsc-3dec/NEAR_PAGE_ONE.md): "cheapest sms api" ranked 24.5 and "cheap sms api"
+   33.8 on this page, so it gains a section ranking the cheapest at 10,000 texts a month, the frame page one uses, and two
+   questions from Google's People also ask ("Is there a free SMS API?"). Bird, Bandwidth, Telnyx, Plivo and Twilio were
+   read again on 3 Dec 2026 and had not changed; new details from that read: Telnyx and Plivo inbound carrier fees
+   (AT&T $0.0035, T-Mobile $0.0025, Verizon none), Plivo's free credits at sign-up with no credit card. Obsession's figures
+   checked against src/content/prices.ts the same day ($0.015 a text, $2 a number, the Free plan's number receives 50
+   texts and 30 call minutes a month). */
 
 const TWILIO_SMS = 'https://www.twilio.com/en-us/sms/pricing/us'
 const TWILIO_TF = 'https://www.twilio.com/docs/messaging/compliance/toll-free/console-onboarding'
@@ -32,19 +39,19 @@ const AGENTPHONE = 'https://agentphone.ai/'
 export const post: BlogPost = {
   slug: 'best-sms-api',
   title: 'The best SMS API for developers: 8 providers priced, with 10DLC explained',
-  dek: 'Twilio, Telnyx, Plivo, Vonage, Sinch, Bandwidth, Bird and AgentPhone compared on the US price per text, the number, carrier fees and registration, as listed on 24 November 2026, with a month costed at 2 sizes.',
-  metaTitle: 'Best SMS API for developers: 8 providers priced per text',
+  dek: 'Twilio, Telnyx, Plivo, Vonage, Sinch, Bandwidth, Bird and AgentPhone compared on the US price per text, the number, carrier fees and registration, the cheapest ranked, and a month costed at 2 sizes.',
+  metaTitle: 'Best SMS API for developers and the cheapest: 8 compared',
   description:
-    'The best SMS API compared: Twilio, Telnyx, Plivo, Vonage, Sinch, Bandwidth, Bird and AgentPhone on US price per text, carrier fees and 10DLC registration.',
+    'The best and cheapest SMS APIs: Twilio, Telnyx, Plivo, Vonage, Sinch, Bandwidth, Bird and AgentPhone on US price per text, carrier fees and 10DLC.',
   answer:
-    'The best SMS API depends on what you send: Telnyx and Bird list the lowest US prices per text, Twilio has the widest set of developer tools, and Plivo has a flat rate card. As listed on 24 November 2026, US texts cost $0.0035 to $0.0083 each before carrier fees. Obsession charges $0.015 a text with carrier fees included, on a number an agent owns beside an inbox and a browser, and files your US registration for you.',
+    'The best SMS API depends on what you send: Telnyx and Bird list the lowest US prices per text, Twilio has the widest developer tools and Plivo has a flat rate card, at $0.0035 to $0.0083 a text before carrier fees as listed on 24 November 2026. When an agent needs a number beside an inbox and a browser, Obsession charges $0.015 a text with carrier fees included and files your US registration for you, at $25 once per campaign and $17 a month.',
   primaryKeyword: 'best sms api',
-  keywords: ['best sms api for developers', 'best sms api provider'],
+  keywords: ['best sms api for developers', 'best sms api provider', 'cheapest sms api', 'cheap sms api', 'sms api pricing'],
   category: 'Talk to customers',
   order: 2,
   published: '2026-11-24',
-  updated: '2026-11-24',
-  readingMinutes: 11,
+  updated: '2026-12-07',
+  readingMinutes: 12,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
     { name: 'James Akinniranye', role: 'Cofounder' },
@@ -68,7 +75,7 @@ export const post: BlogPost = {
   blocks: [
     {
       kind: 'p',
-      text: 'An SMS API lets your software send text messages and receive replies. One call sends a text from a number you rent. A webhook, an address in your app, receives each incoming text. Developers choosing one compare the price per text, the monthly price of a number and the carrier fees. They also check how the provider handles registration, because US carriers require a business to register before it texts.',
+      text: 'An SMS API lets your software send text messages and receive replies. One call sends a text from a number you rent. A webhook, an address in your app, receives each incoming text. Developers choosing one compare the price per text, the monthly price of a number and the carrier fees. They also check how the provider handles registration, because US carriers require a business to register before it texts. Obsession gives an AI agent a number for texts beside its inbox and browser.',
     },
     {
       kind: 'p',
@@ -85,6 +92,18 @@ export const post: BlogPost = {
     {
       kind: 'p',
       text: 'Every provider is described from its own US pricing page as read on 24 November 2026, in US dollars. For what an AI agent needs from texting, such as reading a sign-in code, see [SMS for AI agents](/blog/sms-for-ai-agents), which owns that topic.',
+    },
+
+    { kind: 'h2', id: 'picks', text: 'The best SMS API, by job' },
+    {
+      kind: 'list',
+      items: [
+        '**Best for an agent that texts, emails and signs in under one identity:** [Obsession](/phone), because the number sits beside its inbox and browser, with carrier fees included at $0.015 a text.',
+        '**Best for the lowest price per text:** Bird or Telnyx, on their listed rates, with carrier fees on top.',
+        '**Best for texts beside calls and WhatsApp:** Twilio.',
+        '**Best for a flat rate card and a cheap number:** Plivo.',
+        '**Best for large volume through a sales team:** Bandwidth or Sinch, with a quote.',
+      ],
     },
 
     { kind: 'h2', id: 'checks', text: 'What to check before you choose' },
@@ -264,6 +283,13 @@ export const post: BlogPost = {
       cols: ['Option', 'What it does well', 'Price', 'Where it stops', 'Best for'],
       rows: [
         [
+          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser)',
+          'A number an agent owns beside its inbox and browser, carrier fees included',
+          'Number $2 a month; texts $0.015 with carrier fees included; US registration $25 once then $17 a month; plans from Free',
+          'Dearer per text than a plain SMS API; registration is a separate fee',
+          'Agents that text, email and sign in as one identity',
+        ],
+        [
           'Twilio: [its US SMS page](' + TWILIO_SMS + ')',
           'The widest developer toolkit, every fee on one page',
           '$0.0083 a segment plus carrier fees of $0.0035 to $0.005; number $1.15 a month',
@@ -319,13 +345,43 @@ export const post: BlogPost = {
           'No inbox or browser listed',
           'An agent that needs a number only',
         ],
-        [
-          'Obsession (ours): [Phone](/phone), [Email](/email), [Browser](/browser)',
-          'A number an agent owns beside its inbox and browser, carrier fees included',
-          'Number $2 a month; texts $0.015 with carrier fees included; US registration $25 once then $17 a month; plans from Free',
-          'Dearer per text than a plain SMS API; registration is a separate fee',
-          'Agents that text, email and sign in as one identity',
-        ],
+      ],
+    },
+
+    { kind: 'h2', id: 'cheapest', text: 'The cheapest SMS APIs in the US' },
+    {
+      kind: 'p',
+      text: 'Ranked by the listed price of one sent text on a local number, as read again on each provider’s own US page on 3 December 2026. Carrier fees, the number and registration can more than double a low headline price, so the table shows each one and costs 10,000 sent texts a month on one number.',
+    },
+    {
+      kind: 'table',
+      caption: 'The cheapest US SMS APIs by sent price, from each provider’s own page on 3 December 2026. 10,000 texts include the number where its price is listed',
+      cols: ['Provider', 'Sent text', 'With carrier fees', 'Received text', 'Number a month', '10,000 sent texts'],
+      rows: [
+        ['Bird', '$0.0035', 'Plus carrier fees, on a separate page', '$0.001', 'Not listed', '$35, plus carrier fees and the number'],
+        ['Bandwidth', '$0.004', 'Other fees on request', 'Not listed', 'Not listed', '$40, plus fees on request'],
+        ['Telnyx', '$0.004', '$0.0075 to $0.0085 on AT&T, T-Mobile and Verizon', '$0.004, plus $0.0025 to $0.0035 on AT&T and T-Mobile', '$1.00', '$41 to $86'],
+        ['Plivo', '$0.0077', '$0.0112 to $0.0127', '$0.0077, plus $0.0025 to $0.0035 on AT&T and T-Mobile', '$0.50', '$112.50 to $127.50'],
+        ['Twilio', '$0.0083', '$0.0118 to $0.0133', '$0.0083', '$1.15', '$119.15 to $134.15'],
+        ['Obsession', '$0.015', 'Carrier fees included', '$0.015', '$2', '$152, carrier fees included'],
+      ],
+    },
+    {
+      kind: 'p',
+      text: 'On listed prices, [Bird](' +
+        BIRD +
+        ') has the lowest sent price and by far the lowest price to receive. [Telnyx](' +
+        TELNYX +
+        ') is the cheapest whose page lists its carrier fees: 10,000 sent texts cost $41 to $86 with the number. [Plivo](' +
+        PLIVO +
+        ') rents the cheapest number, at $0.50 a month. Sinch lists $0.0078 a text without itemising its carrier fees, and Vonage’s price could not be read. Obsession’s $0.015 includes the carrier fees and buys a number that sits beside the agent’s inbox and browser. For a job that only sends texts, one of the APIs above it costs less.',
+    },
+    {
+      kind: 'list',
+      items: [
+        '**Registration sits outside the price per text.** A local number needs 10DLC registration before it texts the US. Bird lists $4.50 for the brand, $15 to vet the campaign and $1.50 to $30 a month. Obsession files it for you at $25 once and then $17 a month.',
+        '**Received texts are priced too.** Bird charges $0.001 to receive. Telnyx, Plivo and Twilio charge the same for a received text as a sent one, and Telnyx and Plivo add a carrier fee on texts from AT&T and T-Mobile.',
+        '**Volume decides how much the gap matters.** On the same carrier, Telnyx and Twilio differ by about $4 to $9 at 1,000 texts a month. At 1,000,000 texts the gap is about $4,300 to $8,500.',
       ],
     },
 
@@ -430,6 +486,15 @@ export const post: BlogPost = {
           link: { label: 'Every rate', to: '/pricing/rates' },
         },
         {
+          q: 'Which SMS API is cheapest?',
+          a: 'On the prices each provider listed on 3 December 2026, Bird has the lowest US price to send, at $0.0035 a text before carrier fees, and to receive, at $0.001. Telnyx is the cheapest that lists its carrier fees, at $0.004 a text plus up to $0.0045. Plivo rents the cheapest number, at $0.50 a month.',
+        },
+        {
+          q: 'Is there a free SMS API?',
+          a: 'Not for sending texts at volume: every provider here charges per text. Plivo’s page offers free credits at sign-up with no credit card, read on 3 December 2026. Obsession’s Free plan gives an agent a number that receives 50 texts and 30 call minutes a month, such as verification codes, with no credit card.',
+          link: { label: 'Every rate', to: '/pricing/rates' },
+        },
+        {
           q: 'What is 10DLC?',
           a: 'It is the US system for registering a business that texts from an ordinary 10-digit number. A business registers itself and then each campaign, and carriers can block messages from numbers that are not registered.',
           link: { label: '10DLC registration', to: '/blog/10dlc-registration' },
@@ -449,7 +514,7 @@ export const post: BlogPost = {
     {
       kind: 'note',
       title: 'How we checked this',
-      text: 'Every line about another provider comes from its own pricing and documentation pages as read on 24 November 2026, in US dollars. Vonage’s pages would not load, so we state no price for it. We did not run the services. The monthly costs apply listed prices to example inputs. This is general information, not legal advice, and prices and rules change.',
+      text: 'Every line about another provider comes from its own pricing and documentation pages as read on 24 November 2026, in US dollars. Bird, Bandwidth, Telnyx, Plivo and Twilio were read again on 3 December 2026 and their prices had not changed. Vonage’s pages would not load, so we state no price for it. We did not run the services. The monthly costs apply listed prices to example inputs. This is general information, not legal advice, and prices and rules change.',
     },
   ],
 
