@@ -209,7 +209,7 @@ export const post: BlogPost = {
         '**What it does well:** a free plan with no card, and phone numbers for SMS tests on paid plans.',
         '**Price as listed:** Free is $0 for 250 emails received a month, with temporary inboxes only. Starter is $19.99 for 2,500, Pro is $69 for 5,000 and Growth is $199 for 5,000 with 5,000 inboxes created a month, each with a 7-day trial. Enterprise is custom.',
         '**Where it stops:** phone numbers and messages are paid separately, and the page shows no rates for them. Its Starter card and phone section disagree on whether Starter can rent a number.',
-        '**Best for:** a developer who wants to try inbox testing before paying.',
+        '**Best for:** a developer who wants to try inbox testing before paying. [MailSlurp alternatives](/alternatives/mailslurp) sorts the other options by job.',
       ],
     },
 

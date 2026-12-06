@@ -23,6 +23,8 @@ const COMPETITOR_HOSTS = new Set([
   // SEO wave 2 alternatives and comparisons (23 Nov 2026): inbox, browser and email testing tools
   'stalw.art', 'browserless.io', 'mailosaur.com', 'mailtrap.io', 'testmail.app', 'mailinator.com', 'mailpit.axllent.org',
   'ethereal.email',
+  // 3 Dec 2026: email and SMS testing, added to the MailSlurp and Mailosaur alternatives pages
+  'mailisk.com',
   // AI mystery shopping and store checks
   'adstack.com', 'aistoreshopper.com', 'competitive-compass.com', 'convertica.org', 'cresta.com', 'customeroptix.com',
   'dealerdrivendata.com', 'gen.qa', 'implementai.io', 'intouchinsight.com', 'liveperson.com', 'localspyai.com',

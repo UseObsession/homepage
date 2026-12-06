@@ -8,10 +8,15 @@ import { ENTITY } from '../site'
    login-code testing stay with /use-cases/otp-testing and /blueprints/sign-in-code-check, linked here, never targeted.
    Obsession's side: personas that sign up through the real product and wait days for the day-7 email, with codes by
    text, email and call, through the Delivery monitoring and Sign-in code check blueprints. Prices are read from
-   prices.ts, never retyped. */
+   prices.ts, never retyped.
+   3 Dec 2026 (Search Console: "mailosaur alternatives" at 31.6, "mailosaur alternative" at 42.9; Mailisk ranks first on
+   page one and Google asks "How much does Mailosaur cost?"): adds Mailisk (its plans from its home page's pricing section,
+   read 3 Dec) and the cost question. Mailosaur's pricing page read again on 3 Dec: unchanged, plus an SMS and
+   authentication add-on listed from $37.50 a month on Personal and Core. */
 
 const MAILOSAUR = 'https://mailosaur.com/pricing'
 const MAILSLURP = 'https://app.mailslurp.com/pricing/'
+const MAILISK = 'https://mailisk.com/'
 const TESTMAIL = 'https://testmail.app/pricing'
 const MAILINATOR = 'https://www.mailinator.com/pricing/'
 const MAILTRAP = 'https://mailtrap.io/pricing/'
@@ -32,10 +37,10 @@ export const ref: ReferencePage = {
   line: 'Email and SMS testing tools by job, free and open-source options, and test users that wait days for every code and email.',
   meta: {
     path: '/alternatives/mailosaur',
-    title: 'Mailosaur alternatives (2026): 7 email and SMS testing tools',
+    title: 'Mailosaur alternatives (2026): 8 email and SMS testing tools',
     description:
       'Mailosaur alternatives for QA teams: email and SMS testing tools, free and open-source options, and test users that wait days for every code and email.',
-    answer: `The main Mailosaur alternatives are MailSlurp for test inboxes and phone numbers by API, and Mailtrap, testmail.app and Mailinator for catching test emails, each with a free plan. For sign-up tests that take days, such as a code by text or the day-7 email, Obsession gives each test user its own inbox and phone number, and the test user waits as long as the test runs. Mailpit and Ethereal catch email at no charge without delivering it.`,
+    answer: `The main Mailosaur alternatives are MailSlurp and Mailisk for test inboxes and phone numbers by API, and Mailtrap, testmail.app and Mailinator for catching test emails, each with a free plan. For sign-up tests that take days, such as a code by text or the day-7 email, Obsession gives each test user its own inbox and phone number, and the test user waits as long as the test runs. Mailpit and Ethereal catch email at no charge without delivering it.`,
     ogImage: '/og/alternatives-mailosaur.png',
     breadcrumb: [
       { name: 'Home', path: '/' },
@@ -49,7 +54,7 @@ export const ref: ReferencePage = {
   primaryKeyword: 'mailosaur alternatives',
   keywords: ['mailosaur alternative', 'mailosaur free alternative', 'mailosaur open source alternative'],
   checked: '2026-11-23',
-  readingMinutes: 7,
+  readingMinutes: 8,
   reader: 'developers',
   art: {
     kind: 'sides',
@@ -57,7 +62,7 @@ export const ref: ReferencePage = {
     rows: [
       {
         name: 'Test inboxes by API',
-        who: 'Mailosaur, MailSlurp, testmail.app, Mailinator',
+        who: 'Mailosaur, MailSlurp, Mailisk, testmail.app, Mailinator',
         nodes: ['Your app', 'A test address', 'Your test reads it'],
         links: ['sends to', 'by API'],
       },
@@ -82,19 +87,19 @@ export const ref: ReferencePage = {
         ours: true,
       },
     ],
-    foot: 'Each row follows the tools’ own pages, checked 23 November 2026.',
+    foot: 'Each row follows the tools’ own pages, read between 23 November and 3 December 2026.',
   },
   blocks: [
     { kind: 'h2', id: 'why', text: 'Why QA teams look for a Mailosaur alternative' },
     {
       kind: 'p',
-      text: `Mailosaur tests email and SMS, with inboxes that accept unlimited addresses, SMS numbers and email previews. [Its pricing page](${MAILOSAUR}), checked on 23 November 2026, shows where teams look elsewhere:`,
+      text: `Mailosaur tests email and SMS, with inboxes that accept unlimited addresses, SMS numbers and email previews. [Its pricing page](${MAILOSAUR}), read again on 3 December 2026, shows where teams look elsewhere:`,
     },
     {
       kind: 'list',
       items: [
         '**No free plan listed.** Personal starts from $20 a month, billed annually, after a 14-day trial.',
-        '**SMS on a higher plan.** Personal has no SMS. Core with SMS testing starts from $87.50 a month, billed annually, with up to 15 numbers and from 250 texts a month.',
+        '**SMS costs extra.** Personal has no SMS. The page lists an SMS and authentication add-on from $37.50 a month on Personal and Core, and an SMS plan from $87.50 a month with up to 15 numbers and 250 texts, billed annually.',
         '**Short retention.** Messages are kept 3 days on Personal and 14 days on Core.',
         '**Your tests do the waiting.** It receives what your app sends to its addresses. A check on a day-7 email or a nightly login code is a test your team writes, schedules and keeps running.',
       ],
@@ -104,7 +109,7 @@ export const ref: ReferencePage = {
     {
       kind: 'table',
       compare: true,
-      caption: 'From each tool’s own pages, checked 23 November 2026, with the price each lists. Not described means its pages don’t say.',
+      caption: 'From each tool’s own pages, read between 23 November and 3 December 2026, with the price each lists. Not described means its pages don’t say.',
       cols: ['Option', 'What it does well', 'Price as listed', 'Where it stops', 'Best for'],
       rows: [
         [
@@ -120,6 +125,13 @@ export const ref: ReferencePage = {
           'Free: 100 inboxes created, 250 emails a month\nStarter $19.99 a month\nPro $69 a month',
           'Free inboxes are temporary; phone numbers paid separately',
           'Suites that create an inbox for every run',
+        ],
+        [
+          'Mailisk: email and SMS testing',
+          'Email and SMS testing with unlimited addresses on a namespace, focused on simplicity and privacy',
+          'Free: 500 emails received\n$9 a month: 20,000 emails\nWith SMS from $29 a month: 1 number, 200 texts',
+          'Free keeps mail 1 day; SMS from the $29 plan',
+          'Email and text code tests at a low monthly price',
         ],
         [
           'testmail.app: addresses on a namespace',
@@ -161,7 +173,7 @@ export const ref: ReferencePage = {
     { kind: 'h3', id: 'by-api', text: 'For test inboxes your suite reads by API' },
     {
       kind: 'p',
-      text: `[MailSlurp](${MAILSLURP}) creates inboxes by API inside a test, with SDKs and webhooks. Free creates 100 inboxes and receives 250 emails a month, each inbox temporary. Starter is $19.99 a month for personal use. Pro is $69 a month for commercial use, with phone numbers paid separately. [testmail.app](${TESTMAIL}) gives unlimited addresses, mailboxes and users on every paid plan, from Essential at $12 a month for 10,000 emails, or $9 billed yearly. [Mailinator](${MAILINATOR}) keeps public inboxes free with no sign-up, adds a private domain on Verified Pro at $0 once verified, and procures SMS numbers “by request” at an extra charge.`,
+      text: `[MailSlurp](${MAILSLURP}) creates inboxes by API inside a test, with SDKs and webhooks. Free creates 100 inboxes and receives 250 emails a month, each inbox temporary. Starter is $19.99 a month for personal use. Pro is $69 a month for commercial use, with phone numbers paid separately. [Mailisk](${MAILISK}) is the nearest on price for email and SMS together: Free receives 500 emails and keeps them 1 day, plans start at $9 a month for 20,000 emails, and SMS comes from the $29 plan with 1 number and 200 texts a month, read on 3 December 2026. [testmail.app](${TESTMAIL}) gives unlimited addresses, mailboxes and users on every paid plan, from Essential at $12 a month for 10,000 emails, or $9 billed yearly. [Mailinator](${MAILINATOR}) keeps public inboxes free with no sign-up, adds a private domain on Verified Pro at $0 once verified, and procures SMS numbers “by request” at an extra charge.`,
     },
     { kind: 'h3', id: 'staging', text: 'For catching every email from staging' },
     {
@@ -200,6 +212,7 @@ export const ref: ReferencePage = {
       kind: 'list',
       items: [
         '**Your suite creates an inbox for every run:** MailSlurp.',
+        '**You want email and SMS testing at a lower monthly price:** Mailisk.',
         '**You send a lot of test email and want a low price:** testmail.app.',
         '**You check staging email by hand as a team:** Mailtrap, or Mailinator’s public inboxes.',
         '**You want it free on your own machine:** Mailpit, or Ethereal for Node.js.',
@@ -211,11 +224,16 @@ export const ref: ReferencePage = {
       items: [
         {
           q: 'What is the best Mailosaur alternative?',
-          a: 'It depends on the job. MailSlurp suits test inboxes and numbers by API, testmail.app low-cost email volume, Mailtrap staging email, and Mailpit your own machine. Obsession fits test users that sign up and wait days for every code and email.',
+          a: 'It depends on the job. MailSlurp suits test inboxes and numbers by API, Mailisk email and SMS at a low monthly price, testmail.app low-cost email volume, Mailtrap staging email, and Mailpit your own machine. Obsession fits test users that sign up and wait days for every code and email.',
+        },
+        {
+          q: 'How much does Mailosaur cost?',
+          a: 'Mailosaur lists no free plan and a 14-day trial on Personal. Personal is from $20 a month for 15,000 inbound emails and Core from $50 for 75,000, billed annually. SMS is extra: an add-on from $37.50 a month, or an SMS plan from $87.50 with up to 15 numbers. Read on 3 December 2026.',
+          link: { label: 'Obsession vs Mailosaur', to: '/compare/obsession-vs-mailosaur' },
         },
         {
           q: 'Is there a free Mailosaur alternative?',
-          a: `Yes. Mailinator’s public inboxes and Ethereal are free, and Mailpit is free to run. Mailtrap, testmail.app and MailSlurp have free plans of 50, 100 and 250 emails a month, checked on 23 November 2026. Obsession’s Free plan includes ${freeInboxes} inboxes and a number that receives up to ${freeNumber.texts} texts a month.`,
+          a: `Yes. Mailinator’s public inboxes and Ethereal are free, and Mailpit is free to run. Mailtrap, testmail.app, MailSlurp and Mailisk have free plans of 50, 100, 250 and 500 emails a month, read between 23 November and 3 December 2026. Obsession’s Free plan includes ${freeInboxes} inboxes and a number that receives up to ${freeNumber.texts} texts a month.`,
         },
         {
           q: 'Is there an open-source Mailosaur alternative?',
@@ -223,7 +241,7 @@ export const ref: ReferencePage = {
         },
         {
           q: 'Which alternatives test SMS as well as email?',
-          a: `As listed on 23 November 2026, Mailosaur adds SMS on Core from $87.50 a month, billed annually. MailSlurp charges separately for numbers from Pro, and Mailinator procures numbers by request at an extra charge. On Obsession a US or UK number is ${prices.number.amount} a month, and every text it receives reaches your webhook as sms.received.`,
+          a: `As listed on 3 December 2026, Mailosaur adds SMS as an add-on from $37.50 a month or an SMS plan from $87.50, billed annually. Mailisk includes 1 number from its $29 plan, MailSlurp charges separately for numbers from Pro, and Mailinator procures numbers by request at an extra charge. On Obsession a US or UK number is ${prices.number.amount} a month, and every text it receives reaches your webhook as sms.received.`,
           link: { label: 'See the phone piece', to: '/phone' },
         },
         {
@@ -237,6 +255,7 @@ export const ref: ReferencePage = {
   sources: [
     { title: 'Pricing', publisher: 'Mailosaur', url: MAILOSAUR },
     { title: 'Pricing', publisher: 'MailSlurp', url: MAILSLURP },
+    { title: 'Mailisk: email and SMS testing, plans and pricing', publisher: 'Mailisk', url: MAILISK },
     { title: 'Pricing', publisher: 'testmail.app', url: TESTMAIL },
     { title: 'Pricing', publisher: 'Mailinator', url: MAILINATOR },
     { title: 'Pricing', publisher: 'Mailtrap', url: MAILTRAP },
