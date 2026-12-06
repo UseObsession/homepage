@@ -91,6 +91,8 @@ export const ref: ReferencePage = {
   ],
   related: [
     '/browser',
+    '/glossary/cloud-browser',
+    '/glossary/agentic-browser',
     '/glossary/web-scraping',
     '/glossary/web-bot-auth',
     '/glossary/login-wall',

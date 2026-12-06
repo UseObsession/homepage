@@ -430,6 +430,7 @@ export const post: BlogPost = {
   ],
 
   related: [
+    'agentic-browsers',
     'best-browser-for-ai-agents',
     'browser-automation-tools-for-ai-agents',
     'can-ai-agents-log-in-to-websites',

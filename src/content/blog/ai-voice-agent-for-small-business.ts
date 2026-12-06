@@ -359,5 +359,5 @@ export const post: BlogPost = {
   ],
 
   related: [
-    'ai-receptionist-cost','/use-cases/ai-receptionist', '/blueprints/answer-every-customer', 'recipe:voice-agent-check', 'ai-voice-agent-testing', 'can-ai-make-phone-calls', '10dlc-registration', 'recipe:missed-call-text-back', 'recipe:appointment-reminders'],
+    'ai-receptionist-cost', 'ai-phone-agent', '/use-cases/ai-receptionist', '/blueprints/answer-every-customer', 'recipe:voice-agent-check', 'ai-voice-agent-testing', 'can-ai-make-phone-calls', '10dlc-registration', 'recipe:missed-call-text-back', 'recipe:appointment-reminders'],
 }

@@ -499,6 +499,7 @@ export const post: BlogPost = {
 
   related: [
     '/use-cases/ai-receptionist',
+    'ai-phone-agent',
     '/blueprints/answer-every-customer',
     'recipe:missed-call-text-back',
     'recipe:appointment-reminders',
