@@ -79,6 +79,7 @@ export const ref: ReferencePage = {
     '/personas',
     '/agents',
     '/glossary/web-bot-auth',
+    '/glossary/know-your-agent',
     '/glossary/login-wall',
     '/glossary/headless-browser',
     '/compare/obsession-vs-browserbase',

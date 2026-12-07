@@ -52,6 +52,7 @@ export const blogTopics: BlogTopic[] = [
       'best-mcp-servers',
       'how-to-build-an-ai-agent-from-scratch',
       'ai-agent-tools-vs-mcp',
+      'computer-use-agents',
       'openai-agents-sdk-tools',
       'vercel-ai-sdk-tools',
       'claude-agent-sdk-tools',
@@ -96,6 +97,7 @@ export const blogTopics: BlogTopic[] = [
     slugs: [
       'best-browser-for-ai-agents',
       'best-ai-browser-agents',
+      'agentic-browsers',
       'can-ai-agents-log-in-to-websites',
       'best-web-search-api-for-ai-agents',
       'browser-automation-tools-for-ai-agents',
@@ -153,6 +155,7 @@ export const blogTopics: BlogTopic[] = [
       'ai-agent-fill-out-forms',
       'ai-voice-agent-for-small-business',
       'ai-receptionist-cost',
+      'ai-phone-agent',
       'ai-agent-for-healthcare',
       'ai-agent-for-law-firms',
       'ai-agent-for-accountants',

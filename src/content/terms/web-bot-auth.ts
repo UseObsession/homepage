@@ -127,6 +127,7 @@ export const ref: ReferencePage = {
   related: [
     '/personas',
     '/glossary/declared-agent',
+    '/glossary/know-your-agent',
     '/glossary/headless-browser',
     '/glossary/web-scraping',
     '/glossary/login-wall',

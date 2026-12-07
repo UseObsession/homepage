@@ -484,6 +484,8 @@ export const post: BlogPost = {
   ],
 
   related: [
+    '/glossary/x402',
+    '/glossary/know-your-agent',
     'recipe:agent-checkout-test',
     'recipe:order-receipt-ledger',
     'recipe:supplier-reorder-agent',

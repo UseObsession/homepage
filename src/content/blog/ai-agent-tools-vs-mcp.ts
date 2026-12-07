@@ -310,5 +310,6 @@ export const post: BlogPost = {
     'ai-customers-for-developers',
     'best-web-search-api-for-ai-agents',
     '/glossary/model-context-protocol',
+    'computer-use-agents',
   ],
 }

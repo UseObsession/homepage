@@ -447,6 +447,7 @@ export const post: BlogPost = {
   ],
   related: [
     '/blueprints/work-behind-logins',
+    'computer-use-agents',
     'recipe:website-audit',
     'recipe:delivery-monitoring',
     'can-ai-agents-log-in-to-websites',

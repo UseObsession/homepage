@@ -37,6 +37,10 @@ const COMPETITOR_HOSTS = new Set([
   'promptfoo.dev', 'roark.ai',
   // AI agent observability and voice agent platforms
   'arize.com', 'datadoghq.com', 'helicone.ai', 'retellai.com', 'vapi.ai',
+  // Wave 2 (7 Dec 2026): the AI phone agent guide's voice platforms
+  'bland.ai', 'synthflow.ai',
+  // Wave 2 (7 Dec 2026): the agentic browsers guide's browsers
+  'anchorbrowser.io', 'browseros.com', 'fellou.ai', 'operaneon.com', 'diabrowser.com',
   // Competitor email tracking
   'badrep.email', 'bird.com', 'competiscan.com', 'competitorinbox.com', 'emaillove.com', 'inboxarchive.org',
   'mailcharts.com', 'milled.com', 'owletter.com', 'panoramata.co', 'reallygoodemails.com', 'sendsitive.com',
