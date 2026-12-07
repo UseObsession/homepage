@@ -19,6 +19,7 @@ const TCR = 'https://www.campaignregistry.com/wp-content/uploads/TCR-Intro-2026-
 const BLS = 'https://www.bls.gov/ooh/office-and-administrative-support/secretaries-and-administrative-assistants.htm'
 const HUBSPOT = 'https://www.hubspot.com/pricing/crm'
 const ZAPIER = 'https://zapier.com/pricing'
+const ZEROCREW = 'https://zerocrew.ai/agents/admin/guides/ai-virtual-assistant'
 const SALESFORCE = 'https://www.salesforce.com/small-business/pricing/'
 const RUBY = 'https://www.ruby.com/pricing/'
 const CHATGPT = 'https://chatgpt.com/pricing/'
@@ -41,7 +42,7 @@ export const post: BlogPost = {
   ],
   category: 'Talk to customers',
   published: '2026-11-23',
-  updated: '2026-12-07',
+  updated: '2026-12-08',
   readingMinutes: 14,
   authors: [
     { name: 'Seun Akinniranye', role: 'Cofounder' },
@@ -264,6 +265,10 @@ export const post: BlogPost = {
       kind: 'p',
       text: 'An AI virtual assistant for small business and a human one do different work well. Give the agent the jobs that repeat on a schedule: reminders, reorders, chasing, filing and first replies. Keep the person for anything that needs judgement, a relationship or a sensitive conversation. At the US median of $23.23 an hour, a person spending 10 hours a month on chasing and filing costs about $232. The same jobs on an agent run on a few dollars of usage, and the person’s hours move to the work only a person does.',
     },
+    {
+      kind: 'p',
+      text: `ZeroCrew’s [walkthrough of a founder’s week with an AI virtual assistant](${ZEROCREW}) names a tool for each day’s job, from email and calendar to meetings and calls. The owner approves each message before it goes.`,
+    },
 
     { kind: 'h2', id: 'start', text: 'Which job to start with' },
     {
@@ -386,6 +391,7 @@ export const post: BlogPost = {
   sources: [
     { title: 'Smart CRM pricing', publisher: 'HubSpot', url: HUBSPOT, date: '2026-11-23' },
     { title: 'Pricing, including Zapier Agents', publisher: 'Zapier', url: ZAPIER, date: '2026-11-23' },
+    { title: 'AI virtual assistant for founders: what one does in a real week', publisher: 'ZeroCrew', url: ZEROCREW, date: '2026-11-20' },
     { title: 'Small business pricing', publisher: 'Salesforce', url: SALESFORCE, date: '2026-11-23' },
     { title: 'Pricing', publisher: 'Ruby', url: RUBY, date: '2026-11-23' },
     { title: 'Plans and pricing', publisher: 'ChatGPT', url: CHATGPT, date: '2026-11-23' },
