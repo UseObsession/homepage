@@ -19,14 +19,15 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | sandbox for ai agents, code sandbox for ai agents | `/sandbox` | Title, H1, a question |
 | api for ai agents, api for ai agents mcp, sdk for ai agents | `/developers` | Title, the hero's first line ("One API for AI agents gives every agent…"), the MCP H2 (mcp), a question |
 | ai agent toolkit, toolkit for ai agents | `/developers` | The H1 (James's line, moved from Home 29 Nov 2026), description, answer |
-| ai super agent, ai super agents, super ai agent | `/` | Title, H1 ("We turn AI agents into super agents, equipped for any job.", 29 Nov 2026), description, the #act section that shows one, whose line links the definition (Google suggestions, US and UK, 29 Nov: Genspark, ClickUp, Walmart, Perplexity and OpenAI use the term). The definition phrases moved to `/glossary/super-agent` on 29 Nov |
+| ai agents for business, ai agents for business owners, business ai agents | `/` | Title ("AI agents for business: own inbox, phone and browser") and description, under the H1 "Run AI agents you can trust on real business jobs." (#127, 10 Dec 2026). About 3,600 US searches a month (DataForSEO, 6 Dec 2026, `_research/seo/gsc-trends-6dec/`); no other page owned it. Added 10 Dec 2026 |
+| ai super agent, ai super agents, super ai agent | `/super-agents` | Title ("How to build an AI super agent"), H1, description, FAQ. Moved from `/` on 10 Dec 2026, when Home's hero became the trust line and its title moved to "ai agents for business"; Home's #act section still links the definition |
 | what is a super agent in ai, what is a super agent, super agent, super agents ai, super agent ai, super agent meaning, what are super agents in ai, ai agent vs super agent | `/glossary/super-agent` | Title, H1, answer (`SUPER_AGENT` in `content/glossary.ts`, word for word in llms.txt's Super agents section). Page one on 29 Nov was vendors defining a planner of agents; the term adds what a super agent needs to act (_research/seo/super-agents-29nov/PLAN.md) |
 | `/glossary/agentic-browser` | what is an agentic browser, agentic browser meaning, ai browser. Added 7 Dec 2026 (Wave 2; agentic browser and agentic browsers list stay with `/blog/agentic-browsers`) |
 | `/glossary/cloud-browser` | cloud browser, what is a cloud browser, cloud browser meaning. Added 7 Dec 2026 (Wave 2; browser for ai agents stays with `/browser`) |
 | `/glossary/computer-use-agent` | what is a computer use agent, computer use agent meaning, computer using agent, cua. Added 7 Dec 2026 (Wave 2; computer use agent stays with `/blog/computer-use-agents`) |
 | `/glossary/x402` | what is x402, x402 meaning, what is x402 used for. Added 7 Dec 2026 (Wave 2; x402 protocol stays with `/blog/agentic-commerce-protocols`) |
 | `/glossary/know-your-agent` | what is know your agent, know your agent, kya, know your agent kya. Added 7 Dec 2026 (Wave 2) |
-| how to build an ai super agent, build a super agent, ai super agent builder, create a super agent, super agent thesis | `/super-agents` | Title, H1 ("An AI agent becomes a super agent when it can act as itself."), description, FAQ. The thesis, 30 Nov 2026 (_research/seo/super-agents-29nov/PLAN.md, page 2); "ai super agent(s)" stays with `/` |
+| how to build an ai super agent, build a super agent, ai super agent builder, create a super agent, super agent thesis | `/super-agents` | Title, H1 ("An AI agent becomes a super agent when it can act as itself."), description, FAQ. The thesis, 30 Nov 2026 (_research/seo/super-agents-29nov/PLAN.md, page 2); also owns "ai super agent(s)" since 10 Dec 2026 |
 | types of ai agents for business, types of ai agents (6 Dec 2026), types of ai agents with examples, business ai agents examples, ai agents by job | `/blog/types-of-ai-agents-for-business` | Title, H1, answer. Added 30 Nov 2026 |
 | best ai super agents, ai super agents free | `/blog/best-ai-super-agents` | Title, H1, answer. Added 30 Nov 2026 |
 | future of ai agents, future of ai agents 2026, the future of ai agents in professional services, future of work ai agents, ai agents 2030, company run by ai agents | `/blog/future-of-ai-agents` | Title, H1, answer. Added 30 Nov 2026 |
@@ -275,7 +276,7 @@ Two of our pages never target the same query. The non-owner links to the owner w
 
 | Page | Owns |
 |---|---|
-| `/` | Obsession (brand) |
+| `/` | Obsession (brand), ai agents for business (10 Dec 2026) |
 | `/blog/the-web-behind-the-login` | the web behind the login (the category term, 11 Nov 2026), what search engines can’t index, deep web vs surface web |
 | `/blog/exa-vs-tavily-vs-firecrawl` | exa vs tavily, exa vs firecrawl, tavily vs firecrawl, exa vs parallel, parallel vs tavily (6 Dec 2026) |
 | `/blog/exa-alternatives` | exa alternatives, exa alternative, exa ai alternatives |
@@ -454,7 +455,7 @@ Two of our pages never target the same query. The non-owner links to the owner w
 | `/glossary/a2p-messaging` | a2p messaging, a2p messaging meaning, a2p sms. Added 24 Nov 2026 |
 | `/glossary/toll-free-verification` | toll free verification, toll-free verification required. Added 24 Nov 2026 |
 | `/glossary/ai-agent-persona` | ai agent persona, ai agent personas. Added 24 Nov 2026 |
-| `/glossary/super-agent` | what is a super agent in ai, super agent meaning, ai agent vs super agent ("ai super agent(s)" stays with `/`). Added 29 Nov 2026 (_research/seo/super-agents-29nov/PLAN.md) |
+| `/glossary/super-agent` | what is a super agent in ai, super agent meaning, ai agent vs super agent ("ai super agent(s)" belongs to `/super-agents` since 10 Dec 2026). Added 29 Nov 2026 (_research/seo/super-agents-29nov/PLAN.md) |
 | `/glossary` | ai agent glossary, ai agent terminology, ai agent definitions. Retitled 24 Nov 2026 |
 | Post 1 | is it legal to mystery shop competitors |
 | Post 2 | free audit lead generation for agencies, outside-in audit |
