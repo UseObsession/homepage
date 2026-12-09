@@ -107,7 +107,7 @@ export const page: Page = {
     /* 23 Nov 2026 (Seun, version 1 of the hero copy): the whole toolkit in one sentence (every piece, under one identity),
        then both ways in, so a developer and a team that doesn't code each see their door on the first screen. */
     /* 9 Dec 2026 (James): what each agent gets and what it runs on, then why it can be trusted. */
-    sub: 'Give each agent its own email inbox, phone number and browser, on a runtime built for multi-day business work. Fixed rules and approvals sit outside the prompt, crashes never send an action twice, and every step logs the email or screenshot.',
+    sub: 'Each agent gets its own email inbox, phone number and browser, on a runtime built for business work that takes days. Your rules and approvals sit outside the prompt, a crash never sends an action twice, and every step is logged with its email or screenshot.',
     /* The hero's main action (23 Nov 2026): the email form, then the sign-up card asks which way in. */
     capture: { ...access, source: 'home-hero' },
     /* The scale and the proof, under the form. */
@@ -159,7 +159,7 @@ export const page: Page = {
        (nine since 29 Nov: Talk to customers split into Win, Chase and Answer). */
     /* 30 Nov 2026 (Seun: "simplify the blueprint section, the title is abstract and why it's there"): what the section
        holds, said plainly, and why the reader cares. */
-    heading: 'Ready-made jobs for your AI agents.',
+    heading: 'Multi-day business jobs on a durable engine.',
     line: 'Pick a job and Obsession runs it every day, or describe your own. Results land in the tools you already use.',
     unit: { one: 'blueprint', many: 'blueprints' },
     more: 'more',
@@ -688,7 +688,7 @@ export const page: Page = {
        by Obsession it has its own inbox, number and browser; given blueprints it runs whole jobs, a super agent. */
     /* Seun, 29 Nov 2026, on the three-line version: "this too long". Two short sentences, one line each at 1280; the hero
        above already says "equipped for any job", so this one doesn't repeat it. */
-    heading: 'An AI agent can think. Obsession equips it to act.',
+    heading: 'AI agents can think. Obsession makes them reliable on every run.',
     /* Seun, 29 Nov 2026: "Its meant to shorting the subheaders": one short line, and the four frames say the rest. */
     /* "a super agent" links to the definition (29 Nov 2026, the super agents plan, PR 1): Home owns "ai super agent(s)" in
        search, /glossary/super-agent owns "what is a super agent in ai". [text](/path) is parsed by HomeProblem. */
