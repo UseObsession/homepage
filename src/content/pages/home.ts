@@ -103,7 +103,7 @@ export const page: Page = {
     /* 29 Nov 2026 (Seun: "we are going with We turn AI agents into super agents, equipped for any job" for the hero). James's
        21 Nov line, "The toolkit for AI agents. One API, one bill.", moved to the /developers hero the same day, at Seun's word. */
     /* 9 Dec 2026 (James): trust and real business jobs lead; Seun's 29 Nov line stays in the description and on /super-agent. */
-    headline: 'Run AI agents you can trust on real business jobs.',
+    headline: 'Run AI agents you can trust\non real business jobs.',
     /* 23 Nov 2026 (Seun, version 1 of the hero copy): the whole toolkit in one sentence (every piece, under one identity),
        then both ways in, so a developer and a team that doesn't code each see their door on the first screen. */
     /* 9 Dec 2026 (James): what each agent gets and what it runs on, then why it can be trusted. */

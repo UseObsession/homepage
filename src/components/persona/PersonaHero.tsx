@@ -74,8 +74,8 @@ function CodeChip({ chip }: { chip: PersonaStart['chip'] }) {
 export function PersonaHero({ hero, start }: { hero: Hero; start: PersonaStart }) {
   const id = useId()
   /* Each sentence on its own line; a comma also breaks it (29 Nov 2026: "We turn AI agents into super agents, / equipped for
-     any job."). */
-  const lines = hero.headline.split(/(?<=[.,])\s+/)
+     any job."). A newline in the headline breaks it too, for a line with neither (9 Dec 2026). */
+  const lines = hero.headline.split(/(?<=[.,])\s+|\s*\n\s*/)
   return (
     <section className="s-ph" aria-labelledby={`${id}-h`}>
       <div className="s-wrap s-ph-wrap">
