@@ -92,7 +92,7 @@ export const page: Page = {
     /* Its first sentence must be on the page (scripts/prerender.mjs): since Home's questions went (23 Nov 2026), it opens
        with the headline's first line. */
     answer:
-      'We turn AI agents into super agents, equipped for any job. Obsession is the toolkit for AI agents: every agent gets its own inbox, phone number and browser, plus messaging and a sandbox, through one API and one bill. Developers build on the pieces; every other team picks a blueprint, and Obsession runs the job. Every email, text, call and page lands in your event log.',
+      'Run AI agents you can trust on real business jobs. Obsession is the toolkit for AI agents: every agent gets its own inbox, phone number and browser, plus messaging and a sandbox, through one API and one bill. Developers build on the pieces; every other team picks a blueprint, and Obsession runs the job. Every email, text, call and page lands in your event log.',
     /* The share card's second line, under the headline, so the two never repeat. */
     ogLine: 'An inbox, a phone number and a browser for every agent.',
     ogImage: '/og/home.png',
@@ -102,10 +102,12 @@ export const page: Page = {
     /* No pill: the form's own line under the box says "Free plan, no credit card", so the hero says it once. */
     /* 29 Nov 2026 (Seun: "we are going with We turn AI agents into super agents, equipped for any job" for the hero). James's
        21 Nov line, "The toolkit for AI agents. One API, one bill.", moved to the /developers hero the same day, at Seun's word. */
-    headline: 'We turn AI agents into super agents, equipped for any job.',
+    /* 9 Dec 2026 (James): trust and real business jobs lead; Seun's 29 Nov line stays in the description and on /super-agent. */
+    headline: 'Run AI agents you can trust on real business jobs.',
     /* 23 Nov 2026 (Seun, version 1 of the hero copy): the whole toolkit in one sentence (every piece, under one identity),
        then both ways in, so a developer and a team that doesn't code each see their door on the first screen. */
-    sub: 'We give every AI agent its own inbox, phone number and browser, plus messaging and a computer to run code, all under one identity. Developers build on them in code. Every other team picks a blueprint, and Obsession runs the job.',
+    /* 9 Dec 2026 (James): what each agent gets and what it runs on, then why it can be trusted. */
+    sub: 'Give each agent its own email inbox, phone number and browser, on a runtime built for multi-day business work. Fixed rules and approvals sit outside the prompt, crashes never send an action twice, and every step logs the email or screenshot.',
     /* The hero's main action (23 Nov 2026): the email form, then the sign-up card asks which way in. */
     capture: { ...access, source: 'home-hero' },
     /* The scale and the proof, under the form. */
