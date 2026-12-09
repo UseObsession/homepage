@@ -1,4 +1,4 @@
-/* Google Analytics (GA4) and idpixel, only with the visitor's yes. Nothing from Google loads and no cookie is set until they choose
+/* Google Analytics (GA4), only with the visitor's yes; idpixel runs unless they decline. Nothing from Google loads and no cookie is set until they choose
    Allow on the consent card (components/ConsentBanner). The loader lives in the page shell (index.html, window.obsGa),
    so a visitor who said yes before is counted from the first paint, before the app loads; this module runs it when the
    yes comes later. Decline, or a browser that sends Global Privacy Control, keeps it off; Cookie settings in the footer
@@ -40,7 +40,7 @@ export function choose(c: Consent) {
   } catch {
     /* Storage blocked: the choice holds for this page only. */
   }
-  /* idpixel follows the same yes (index.html, window.obsIdp); a no removes what it stored, and it isn't loaded again. */
+  /* idpixel runs unless they decline (index.html, window.obsIdp): a no removes what it stored, and it isn't loaded again. */
   if (c === 'granted') window.obsIdp?.load()
   else clearIdp()
   const ga = window.obsGa

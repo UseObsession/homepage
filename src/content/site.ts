@@ -250,9 +250,9 @@ export const privacyPage: PrivacyPage = {
     },
     {
       id: 'analytics',
-      heading: 'Google Analytics and idpixel count visits, only if you allow them.',
+      heading: 'Google Analytics counts visits, only if you allow it.',
       lines: [
-        'The first time you visit, a card asks whether we can use Google Analytics and idpixel. Until you choose Allow, nothing from either loads and nothing is stored. If your browser sends Global Privacy Control, the card doesn’t ask.',
+        'The first time you visit, a card asks whether we can use Google Analytics. Until you choose Allow, nothing from Google loads and no cookie is set. If your browser sends Global Privacy Control, the card doesn’t ask.',
         'If you allow it, Google Analytics sets 2 cookies, _ga and one starting _ga_, each kept for up to 2 years. It tells us:',
       ],
       list: [
@@ -266,8 +266,8 @@ export const privacyPage: PrivacyPage = {
       id: 'idpixel',
       heading: 'idpixel helps us see which companies and people visit.',
       lines: [
-        'If you allow it, idpixel keeps a visitor ID, the page that first sent you and your current visit in your browser’s storage, each under a name starting idp_. It sends the pages you read to idpixel, which may match your visit to the company or person behind it.',
-        'We use it to see who is interested in Obsession, so we can follow up with the right companies. It never reads what you type into our forms.',
+        'idpixel runs when you visit, unless you choose Decline on the cookie card or your browser sends Global Privacy Control. It keeps a visitor ID, the page that first sent you and your current visit in your browser’s storage, each under a name starting idp_. It sends the pages you read to idpixel, which may match your visit to the company or person behind it.',
+        'We use it to see who is interested in Obsession, so we can follow up with the right companies. It never reads what you type into our forms. Choose Decline, or Cookie settings at the foot of any page, and it stops and its IDs are removed.',
       ],
     },
     {
@@ -300,7 +300,8 @@ export const privacyPage: PrivacyPage = {
         'Your name, company, website, role, brands, blueprints and use case: our legitimate interest in setting up what you asked for, replying to you and deciding what to build. The sizes, brands and your use case are optional.',
         'To set up your account we may read your company’s website and public profile. We look up your company, not you.',
         'Keeping the forms safe: our legitimate interest in stopping spam and abuse.',
-        'Google Analytics and idpixel: your consent, given on the cookie card. Withdraw it with Cookie settings at the foot of any page.',
+        'Google Analytics: your consent, given on the cookie card. Withdraw it with Cookie settings at the foot of any page.',
+        'idpixel: our legitimate interest in knowing which companies are interested in Obsession. Object at any time with Decline or Cookie settings, and it stops.',
         'We make no automated decisions about you.',
       ],
     },
@@ -317,7 +318,7 @@ export const privacyPage: PrivacyPage = {
         'The spreadsheet and email service that holds sign-ups',
         'Our website host',
         'Google, for Google Analytics, only if you allow it',
-        'idpixel, for visitor identification, only if you allow it',
+        'idpixel, for visitor identification, unless you decline',
       ],
     },
     {

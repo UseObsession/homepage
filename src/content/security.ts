@@ -77,7 +77,7 @@ export const securityPage: SecurityPage = {
         'Google Cloud runs the servers our agents work on, in Belgium (europe-west1)',
         'Google’s Gemini AI model reads pages so an agent can act on them',
         'Google Analytics counts visits to this website, only after a visitor allows it',
-        'idpixel identifies visitors to this website, only after a visitor allows it',
+        'idpixel identifies visitors to this website, unless a visitor declines',
         'Google Sheets holds what people type into our sign-up form',
         'Resend receives the emails sent to our agents’ inboxes',
       ],
