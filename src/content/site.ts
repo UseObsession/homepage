@@ -210,8 +210,8 @@ export const privacyPage: PrivacyPage = {
   },
 
   headline: 'We keep what you type into our forms, and never sell it.',
-  sub: 'This notice covers the sign-up form, any site you name for your agents, and Google Analytics on useobsession.com, under UK data protection law.',
-  updated: '22 November 2026',
+  sub: 'This notice covers the sign-up form, any site you name for your agents, and Google Analytics and idpixel on useobsession.com, under UK data protection law.',
+  updated: '10 December 2026',
 
   sections: [
     {
@@ -243,16 +243,16 @@ export const privacyPage: PrivacyPage = {
       heading: 'We add nothing about your device to your sign-up.',
       lines: [
         'Our website host and form service see your device’s IP address, as they do on any website. We don’t keep it with your details.',
-        'We use no advertising cookies. Your light or dark choice, and your answer about Google Analytics, are saved in your own browser.',
+        'We use no advertising cookies. Your light or dark choice, and your answer on the cookie card, are saved in your own browser.',
         'While you finish signing up, your answers wait in your browser for up to 24 hours, so a reload or another page doesn’t lose them.',
         'You don’t have to give us anything. Without an email address, we can’t set up your account.',
       ],
     },
     {
       id: 'analytics',
-      heading: 'Google Analytics counts visits, only if you allow it.',
+      heading: 'Google Analytics and idpixel count visits, only if you allow them.',
       lines: [
-        'The first time you visit, a card asks whether we can use Google Analytics. Until you choose Allow, nothing from Google loads and no cookie is set. If your browser sends Global Privacy Control, the card doesn’t ask.',
+        'The first time you visit, a card asks whether we can use Google Analytics and idpixel. Until you choose Allow, nothing from either loads and nothing is stored. If your browser sends Global Privacy Control, the card doesn’t ask.',
         'If you allow it, Google Analytics sets 2 cookies, _ga and one starting _ga_, each kept for up to 2 years. It tells us:',
       ],
       list: [
@@ -263,11 +263,19 @@ export const privacyPage: PrivacyPage = {
       ],
     },
     {
+      id: 'idpixel',
+      heading: 'idpixel helps us see which companies and people visit.',
+      lines: [
+        'If you allow it, idpixel keeps a visitor ID, the page that first sent you and your current visit in your browser’s storage, each under a name starting idp_. It sends the pages you read to idpixel, which may match your visit to the company or person behind it.',
+        'We use it to see who is interested in Obsession, so we can follow up with the right companies. It never reads what you type into our forms.',
+      ],
+    },
+    {
       id: 'analytics-off',
       heading: 'Advertising features are off, and you can change your mind.',
       lines: [
         'We turned off Google’s advertising features: nothing is shared for ads, and Google signals is off.',
-        'Choose Cookie settings at the foot of any page to allow or decline again. Declining removes Google’s cookies from your browser.',
+        'Choose Cookie settings at the foot of any page to allow or decline again. Declining removes Google’s cookies and idpixel’s IDs from your browser.',
       ],
     },
     {
@@ -292,7 +300,7 @@ export const privacyPage: PrivacyPage = {
         'Your name, company, website, role, brands, blueprints and use case: our legitimate interest in setting up what you asked for, replying to you and deciding what to build. The sizes, brands and your use case are optional.',
         'To set up your account we may read your company’s website and public profile. We look up your company, not you.',
         'Keeping the forms safe: our legitimate interest in stopping spam and abuse.',
-        'Google Analytics: your consent, given on the cookie card. Withdraw it with Cookie settings at the foot of any page.',
+        'Google Analytics and idpixel: your consent, given on the cookie card. Withdraw it with Cookie settings at the foot of any page.',
         'We make no automated decisions about you.',
       ],
     },
@@ -309,6 +317,7 @@ export const privacyPage: PrivacyPage = {
         'The spreadsheet and email service that holds sign-ups',
         'Our website host',
         'Google, for Google Analytics, only if you allow it',
+        'idpixel, for visitor identification, only if you allow it',
       ],
     },
     {

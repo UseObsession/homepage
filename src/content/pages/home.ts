@@ -82,12 +82,12 @@ const access = {
 export const page: Page = {
   meta: {
     path: '/',
-    /* 29 Nov 2026 (Seun: "the seo for We turn AI agents into super agents"): "ai super agent", "ai super agents" and "super ai
-       agent" are searched (Google suggestions, US and UK, _research/seo/super-agents-29nov/), so the title carries them with the
-       pieces people type. The H1 is the brand line. */
-    title: 'AI super agents: inbox, phone number and browser · Obsession',
+    /* 10 Dec 2026 (Seun, after the trust hero shipped in #127): the title carries "ai agents for business" (about 3,600 US
+       searches a month, no owner on the site) with the pieces people type; "ai super agent(s)" moves to /super-agents, whose
+       title already carries it. The H1 is the brand line. */
+    title: 'AI agents for business: own inbox, phone and browser · Obsession',
     description:
-      'We turn AI agents into super agents: each gets its own inbox, phone number and browser on one API and one bill. Build with the API or pick a blueprint.',
+      'AI agents you can trust on real business jobs: each gets its own inbox, phone number and browser on one API and one bill. Build in code or pick a blueprint.',
     /* The sentence AI assistants quote. Its first sentence opens the first answer below (scripts/prerender.mjs). */
     /* Its first sentence must be on the page (scripts/prerender.mjs): since Home's questions went (23 Nov 2026), it opens
        with the headline's first line. */
@@ -690,7 +690,7 @@ export const page: Page = {
        above already says "equipped for any job", so this one doesn't repeat it. */
     heading: 'AI agents can think. Obsession makes them reliable on every run.',
     /* Seun, 29 Nov 2026: "Its meant to shorting the subheaders": one short line, and the four frames say the rest. */
-    /* "a super agent" links to the definition (29 Nov 2026, the super agents plan, PR 1): Home owns "ai super agent(s)" in
+    /* "a super agent" links to the definition (29 Nov 2026, the super agents plan, PR 1): /super-agents owns "ai super agent(s)" in (Home did until 10 Dec 2026)
        search, /glossary/super-agent owns "what is a super agent in ai". [text](/path) is parsed by HomeProblem. */
     line: 'Its own inbox, number and browser, then blueprints that make it [a super agent](/glossary/super-agent).',
     agent: {
