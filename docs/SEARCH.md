@@ -76,6 +76,7 @@ The founders' search plan (22 Nov, Google suggestions read 21 and 22 Nov, US) gi
 | ai agent for hotels, ai voice agent for hotels, hotel ai agent | `/use-cases/ai-agent-for-hotels` | Title, H1, first sentence, a question (23 Nov, the range pages) |
 | ai agent for higher education, ai agents for universities, ai admissions agent | `/use-cases/ai-agent-for-higher-education` | Title, H1, first sentence, a question (23 Nov, the range pages) |
 | ai agent for contact centers, ai agents for call centers, contact center ai agent testing | `/use-cases/ai-agent-for-contact-centers` | Title, H1, first sentence, a question (23 Nov, the range pages) |
+| contact obsession, obsession founders, book a call with obsession | `/contact` | Title, H1, first sentence (11 Dec, the contact page: a message or a 20-minute call, the work email first) |
 | multi tenant ai agents, multi-tenant ai agents, inbox and phone number per user agent | `/use-cases/ai-agent-platforms` | Title, description, first sentence, a question (26 Nov: “ai agent platform” released, Google reads it as agent builders) |
 | ai agents for enterprise, enterprise ai agents | `/use-cases/ai-agents-for-enterprise` | Title, H1, first sentence, a question (23 Nov, the range pages) |
 | ai agent for support tickets, back office automation ai, back office automation agents | `/for/support-operations` | Title, first sentence, description (29 Nov 2026, the $20,000 campaign's desk pages, _research/seo/landing-20k-29nov/PLAN.md; ai agent for customer support stays with its use case) |

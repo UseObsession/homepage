@@ -3,7 +3,6 @@
    the second button and "Start free" as the call to action. Structure: _research/nav/NAV.md. The nav is on every page, so it reads the slim index of the recipes and
    worked examples (content/catalog.ts), never their words. */
 import { catalog, type CatalogRecipe } from './catalog'
-import { CONTACT_EMAIL } from './site'
 import type { Cta, ReaderId, RecipeGroup, RecipeId } from './types'
 import { kitLinks, kitsPath, type KitId } from './kitPaths'
 import { ways } from './ways'
@@ -222,7 +221,7 @@ const menus = {
         /* 26 Nov 2026: the company buyer's security answer, one click from every page. */
         { label: 'Security', to: '/security' },
         { label: 'Saw an Obsession agent?', to: '/agents' },
-        { label: 'Contact', to: `mailto:${catalog.contact}` },
+        { label: 'Contact', to: '/contact' },
         { label: 'Privacy', to: '/privacy' },
       ] satisfies NavPage[],
     },
@@ -334,7 +333,7 @@ export const pageCtas: Record<string, Cta> = {
   /* The resellers page (21 Nov): the bar's button matches its forms' (early access), to its own form. */
   '/agencies': { label: 'Start free', to: '#join', bar: 'Start free' },
   /* The company door (26 Nov 2026): Talk to us reaches a person, by email, not the Free-plan form. */
-  '/use-cases/ai-agents-for-enterprise': { label: 'Talk to us', to: `mailto:${CONTACT_EMAIL}?subject=Enterprise`, bar: 'Talk to us' },
+  '/use-cases/ai-agents-for-enterprise': { label: 'Talk to us', to: '/contact', bar: 'Talk to us' },
 }
 
 export function ctaFor(path: string): Cta {

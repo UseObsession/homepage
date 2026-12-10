@@ -255,7 +255,7 @@ export function jsonLd(e: Entry): Node {
 
   const page: Node = {
     /* /blog lists the posts, so it is a collection; a page that shows questions is also an FAQ page. */
-    '@type': [COLLECTIONS.has(e.kind) ? 'CollectionPage' : 'WebPage', ...(questions.length ? ['FAQPage'] : [])],
+    '@type': [e.kind === 'contact' ? 'ContactPage' : COLLECTIONS.has(e.kind) ? 'CollectionPage' : 'WebPage', ...(questions.length ? ['FAQPage'] : [])],
     '@id': `${url}#webpage`,
     url,
     name: e.meta.title,

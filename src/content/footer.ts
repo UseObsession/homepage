@@ -1,7 +1,6 @@
 /* The footer's words (components/Footer). Since 9 Nov it follows the bar's menus (content/nav menus), so the two always
    match: Products, Integrations, the 2 Solutions columns, Resources, then the company. Names only,
    no lines; then the logo and 1 short line. */
-import { catalog } from './catalog'
 import { nav, type NavPage } from './nav'
 
 const { products, solutions, resources } = nav.menus
@@ -30,7 +29,7 @@ export const footer = {
         { label: 'YouTube', to: 'https://www.youtube.com/@useobsession' },
         { label: 'Privacy', to: '/privacy' },
         { label: 'Security', to: '/security' },
-        { label: 'Contact', to: `mailto:${catalog.contact}` },
+        { label: 'Contact', to: '/contact' },
       ],
     },
   ] satisfies { label: string; links: NavPage[] }[],

@@ -13,7 +13,6 @@ import {
   type PlanId,
   type PriceKey,
 } from './prices'
-import { CONTACT_EMAIL } from './site'
 import type { Cta, Faq, Meta, PersonaIcon } from './types'
 
 /* The words of /pricing (pages/Pricing.tsx) and /pricing/rates (pages/PricingRates.tsx), outside the Page glob
@@ -108,7 +107,7 @@ const enterpriseYearly = enterprise.yearlyFree ? `Pay yearly and get ${enterpris
 
 const JOIN = '/#join'
 /* Talk to us reaches a person (26 Nov 2026): an email to the founders, the pattern /security uses, not the Free-plan form. */
-const TALK = `mailto:${CONTACT_EMAIL}?subject=Enterprise`
+const TALK = '/contact'
 const RATES = '/pricing/rates'
 
 /* ---- /pricing: the plans ---- */

@@ -1,5 +1,4 @@
 import { plans } from '../prices'
-import { CONTACT_EMAIL } from '../site'
 import type { TeamPage } from './types'
 
 /* Agencies and resellers (/agencies): agencies, voice AI builders and mystery shopping firms run Obsession's blueprints
@@ -40,7 +39,7 @@ export const team: TeamPage = {
     headline: 'White label AI agents for agencies: open every pitch with what a brand never sent.',
     sub,
     /* 26 Nov 2026: the Resell door reaches a person, by email, then Start free. */
-    primary: { label: 'Talk to us', to: `mailto:${CONTACT_EMAIL}?subject=White%20label` },
+    primary: { label: 'Talk to us', to: '/contact' },
     second: { label: 'Start free', to: '#join' },
   },
 

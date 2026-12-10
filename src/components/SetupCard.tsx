@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom'
 import { catalog } from '../content/catalog'
 import { kitLinks } from '../content/kitPaths'
 import { OTHER_DEST, OTHER_TOOL, destinations, doors, pieces, setup as copy, sizes, tools, type DoorId } from '../content/setup'
-import { STEPS, blueprintNames, destNames, go, patch, picksOf, pieceNames, setupStore, useSave, useSetup, type SetupState, type SetupStep } from '../lib/setup'
+import { STEPS, blueprintNames, book, destNames, go, patch, picksOf, pieceNames, setupStore, useSave, useSetup, type SetupState, type SetupStep } from '../lib/setup'
 import { hostOf, isAddress } from '../lib/waitlist'
+import { Booking } from './Booking'
 import { StatusMark } from './Logo'
 import { PersonaGlyph } from './persona/icons'
 
@@ -420,6 +421,13 @@ export function SetupCard({ owner }: { owner: boolean }) {
           </div>
         )}
       </dl>
+      <section className="s-join__book" aria-labelledby={id('book')}>
+        <h4 className="s-join__book-h" id={id('book')}>
+          {copy.done.book.title}
+        </h4>
+        <p className="s-join__book-line">{copy.done.book.line}</p>
+        <Booking email={s.email} name={s.name} source={`signup-${s.source || 'site'}`} onBooked={book} />
+      </section>
       <div className="s-join__done-acts">
         <Link className="ob-btn ob-btn--secondary" to={nextLink.to}>
           <span className="ob-btn-label">{nextLink.label}</span>

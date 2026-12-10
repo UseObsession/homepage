@@ -392,7 +392,7 @@ const llmsSections = [
     `Guides: ${hub}`,
     entries.filter((e) => e.kind === 'post' && e.article?.section === hub).map(link),
   ]),
-  ['Trust', ofKind('agents', 'privacy', 'security')],
+  ['Trust', ofKind('agents', 'privacy', 'security', 'contact')],
   ['Optional', [
     `- [Every page as plain text](${SITE}/llms-full.txt): the words on every page above, in 1 file.`,
     ...llmsParts().map(([slug, title, n]) => `- [${title}, as plain text](${SITE}/llms/${slug}.txt): the words on its ${n} pages, in a file an assistant can read whole.`),
