@@ -11,11 +11,27 @@
   font: var(--ob-type-caption);
   letter-spacing: var(--ob-type-caption-tracking);
 }
-.s-crumbs .ob-crumbs__link { color: var(--ob-text-3); }
+.s-crumbs .ob-crumbs__link { gap: var(--ob-space-6); color: var(--ob-text-3); transition: color var(--ob-dur-fast) var(--ob-ease-out), background-color var(--ob-dur-fast) var(--ob-ease-out); }
+.s-crumbs .ob-crumbs__link .s-mark { flex: none; opacity: 0.85; }
 @media (hover: hover) and (pointer: fine) {
-  .s-crumbs .ob-crumbs__link:hover { color: var(--ob-text); }
+  .s-crumbs .ob-crumbs__link:hover { color: var(--ob-text); background-color: var(--ob-state-hover); }
 }
-.s-crumbs .ob-crumbs__current { color: var(--ob-text-2); }
+.s-crumbs .ob-crumbs__current { padding-inline: var(--ob-space-6); color: var(--ob-text); font-weight: var(--ob-weight-medium); }
+/* Chevrons part the trail (W2a, 11 Dec 2026), drawn as a mask so they take the ink of the theme. */
+.s-crumbs .ob-crumbs__item + .ob-crumbs__item::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  margin-inline: var(--ob-space-2);
+  background-color: var(--ob-text-3);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M6.25 4.25 10 8l-3.75 3.75' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M6.25 4.25 10 8l-3.75 3.75' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / contain no-repeat;
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-crumbs .ob-crumbs__link { transition: none; }
+}
 /* A trail is wider than a crumb's 16ch cap allows when the names are long ("Member prices for price intelligence"):
    parents keep their names whole, and only the page itself gives way. */
 .s-crumbs .ob-crumbs__item:not(:last-child) { max-width: none; flex-shrink: 0; }

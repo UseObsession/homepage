@@ -19,7 +19,8 @@
 .s-contact__email { display: grid; gap: var(--ob-space-12); }
 .s-contact__label { font: var(--ob-type-small); font-weight: var(--ob-weight-medium, 500); color: var(--ob-text); }
 .s-contact__row { display: flex; gap: var(--ob-space-12); }
-.s-contact__input { flex: 1 1 auto; min-width: 0; }
+/* The field takes the button's height, so the row reads as one control (W2a audit: 40 beside 50 before). */
+.s-contact__input { flex: 1 1 auto; min-width: 0; --ob-field-h: var(--ob-btn-height-lg); }
 .s-contact__go { flex: none; }
 .s-contact__err { margin: 0; font: var(--ob-type-small); color: var(--ob-danger); }
 .s-contact__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
