@@ -1,5 +1,4 @@
 import { plans, prices, registration } from '../../prices'
-import { CONTACT_EMAIL } from '../../site'
 import type { TeamPage } from '../types'
 
 /* AI agent platforms (/use-cases/ai-agent-platforms, 23 Nov 2026, _research/seo/use-cases-23nov): for the developer or
@@ -40,7 +39,7 @@ export const useCase: TeamPage = {
     headline: 'Multi-tenant AI agents: an inbox, number and browser for every user’s agent.',
     sub,
     /* 26 Nov 2026: platforms reach a person, by email, then Start free. */
-    primary: { label: 'Talk to us', to: `mailto:${CONTACT_EMAIL}?subject=Platform` },
+    primary: { label: 'Talk to us', to: '/contact' },
     second: { label: 'Start free', to: '#join' },
   },
 

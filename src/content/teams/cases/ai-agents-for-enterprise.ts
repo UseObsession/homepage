@@ -40,7 +40,7 @@ export const useCase: TeamPage = {
     pill: 'Enterprise',
     headline: 'AI agents for enterprise: every agent an identity, every call, text and email on the record.',
     sub,
-    primary: { label: 'Talk to us', to: `mailto:${CONTACT_EMAIL}?subject=Enterprise` },
+    primary: { label: 'Talk to us', to: '/contact' },
     second: { label: 'Start free', to: '#join' },
   },
 

@@ -43,6 +43,8 @@ export type SetupState = {
   company: string
   site: string
   size: string
+  /* A call booked in the calendar at the end of the card (components/Booking), as the sheet's Next step says it. */
+  booked?: string
 }
 
 export type SetupStart = Pick<SetupState, 'sid' | 'email' | 't' | 'preview' | 'script' | 'page' | 'source' | 'interest' | 'arrivedFrom'>
@@ -162,6 +164,16 @@ export function patch(p: SetupPatch) {
   set({ ...state, ...p })
 }
 
+/* A call booked in the calendar on the thank you (components/Booking, 11 Dec 2026): it goes to the sheet's Next step
+   column, which emails the founders when it fills (waitlist/Code.js), so the script needs no change. */
+export function book(eventId: string) {
+  if (!state || state.booked) return
+  const id = eventId.replace(/[^A-Za-z0-9-]/g, '').slice(0, 64)
+  set({ ...state, booked: id ? `Booked a 20-minute call (Calendly ${id})` : 'Booked a 20-minute call' })
+  if (!state.preview) queueSnapshot(snapshotOf(state))
+  track('book_call', { from: 'setup', offer: state.door || 'none' })
+}
+
 /* A step finished (or Back): the whole sign up so far goes out. */
 export function go(step: SetupStep) {
   if (!state) return
@@ -212,6 +224,7 @@ export function snapshotOf(s: SetupState): Record<string, string> {
     name: s.name.trim(),
     company: s.company.trim(),
   }
+  if (s.booked) base.next_step = s.booked
   if (s.interest) base.interest = s.interest
   if (s.arrivedFrom) base.arrived_from = s.arrivedFrom
   const size = s.size ? `Team size: ${s.size}` : ''

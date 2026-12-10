@@ -210,8 +210,8 @@ export const privacyPage: PrivacyPage = {
   },
 
   headline: 'We keep what you type into our forms, and never sell it.',
-  sub: 'This notice covers the sign-up form, any site you name for your agents, and Google Analytics and idpixel on useobsession.com, under UK data protection law.',
-  updated: '10 December 2026',
+  sub: 'This notice covers the sign-up form, the contact page, any call you book, any site you name for your agents, and Google Analytics and idpixel on useobsession.com, under UK data protection law.',
+  updated: '11 December 2026',
 
   sections: [
     {
@@ -233,6 +233,7 @@ export const privacyPage: PrivacyPage = {
         'The brands, companies or AI agents you name for your personas to start with (web addresses, or an AI agent’s phone number), if you name any',
         'The blueprints you pick',
         'What you tell us you’d like to test, if you do',
+        'A message you send from the contact page, and that you booked a call, if you book one',
         keepArrivedFrom
           ? 'The page and form you used, the site that sent you there, how far you got, and when'
           : 'The page and form you used, how far you got, and when',
@@ -299,6 +300,7 @@ export const privacyPage: PrivacyPage = {
         'Your account, and any site you name for your agents: you asked us for it, so we use your details to deliver it (the legal basis is contract).',
         'Your name, company, website, role, brands, blueprints and use case: our legitimate interest in setting up what you asked for, replying to you and deciding what to build. The sizes, brands and your use case are optional.',
         'To set up your account we may read your company’s website and public profile. We look up your company, not you.',
+        'A call you book: you asked for it, so Calendly takes your name, email and the time you pick to book it (the legal basis is contract). Calendly’s own notice covers the cookies its calendar uses.',
         'Keeping the forms safe: our legitimate interest in stopping spam and abuse.',
         'Google Analytics: your consent, given on the cookie card. Withdraw it with Cookie settings at the foot of any page.',
         'idpixel: our legitimate interest in knowing which companies are interested in Obsession. Object at any time with Decline or Cookie settings, and it stops.',
@@ -317,6 +319,7 @@ export const privacyPage: PrivacyPage = {
       list: [
         'The spreadsheet and email service that holds sign-ups',
         'Our website host',
+        'Calendly, for the calls you book with us',
         'Google, for Google Analytics, only if you allow it',
         'idpixel, for visitor identification, unless you decline',
       ],

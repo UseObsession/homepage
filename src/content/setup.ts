@@ -83,6 +83,11 @@ export const setup = {
       own: 'We’ll email {email} to set up your job as a blueprint{dest}.',
       connect: 'We’ll email {email} to connect Obsession to {list}.',
     } as Record<DoorId | 'own', string>,
+    /* The calendar that closes the card (components/Booking, 11 Dec 2026): after the questions, a time with a founder. */
+    book: {
+      title: 'Pick a time with a founder.',
+      line: '20 minutes with Seun. Your answers are already with us, so the call starts on your job.',
+    },
     /* Joined into the blueprint line when they named a destination. */
     dest: (d: string) => `, with results sent to ${d}`,
     next: {

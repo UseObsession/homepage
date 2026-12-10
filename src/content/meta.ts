@@ -14,6 +14,7 @@ import { cases, teams } from './teams'
 import { desks } from './desks'
 import { pricingPage, ratesPage } from './pricing'
 import { securityPage } from './security'
+import { contactPage } from './contact'
 import type { Faq, Meta, ShareFindings } from './types'
 import { citedSources } from '../lib/sources'
 import { topicOf } from './blogTopics'
@@ -38,6 +39,7 @@ export type PageKind =
   | 'post'
   | 'privacy'
   | 'security'
+  | 'contact'
   | 'agents'
   | 'comparison'
   | 'alternatives-hub'
@@ -426,6 +428,14 @@ export const entries: Entry[] = [
     /* The share card's line: the sub's first sentence is too long for it. */
     line: securityPage.contact.line,
     source: 'src/content/security.ts',
+  },
+  {
+    kind: 'contact',
+    meta: ogFor(contactPage.meta),
+    name: crumbName(contactPage.meta, 'Contact'),
+    headline: contactPage.headline,
+    line: contactPage.sub,
+    source: 'src/content/contact.ts',
   },
 ]
 

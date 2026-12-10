@@ -52,6 +52,7 @@ const BlogPost = page<{ slug: string }>('BlogPost', 'BlogPostAt')
 const SampleOutput = page('SampleOutput')
 const Privacy = page('Privacy')
 const Security = page('Security')
+const Contact = page('Contact')
 const Lookup = page('Lookup')
 const Pricing = page('Pricing')
 const PricingRates = page('PricingRates')
@@ -94,6 +95,7 @@ const PAGES: Record<string, LazyPage> = {
   '/sample-output': SampleOutput,
   '/privacy': Privacy,
   '/security': Security,
+  '/contact': Contact,
   '/lookup': Lookup,
   '/pricing': Pricing,
   '/pricing/rates': PricingRates,
@@ -429,6 +431,7 @@ export function AppRoutes() {
         <Route path="sample-output" element={<SampleOutput />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="security" element={<Security />} />
+        <Route path="contact" element={<Contact />} />
         <Route path="lookup" element={<Lookup />} />
         <Route path="pricing" element={<Pricing />} />
         <Route path="pricing/rates" element={<PricingRates />} />
