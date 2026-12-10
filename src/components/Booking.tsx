@@ -6,7 +6,8 @@ import './Booking.css'
 /* Seun's booking calendar (Calendly), inline: at the end of the sign-up card, after its questions, and on /contact, after
    the work email (content/contact.ts). The reader's email and name arrive filled in, and the page they booked from
    travels as the booking's utm_campaign. Calendly loads only when the calendar nears the screen. It tells the page its
-   height and when a call is booked (window messages from calendly.com, read only from this frame); `onBooked` writes
+   height, that its calendar is ready and when a call is booked (window messages from calendly.com, read only from this
+   frame); the frame stays hidden behind a quiet month until the calendar is ready. `onBooked` writes
    the booking to the sign-up's row (lib/setup book, pages/Contact). Its colours follow the page's theme at load. */
 
 const ORIGIN = 'https://calendly.com'
@@ -104,6 +105,9 @@ export function Booking({ email, name, source, onBooked }: { email: string; name
       if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow) return
       const d = e.data as { event?: unknown; payload?: { height?: unknown; event?: { uri?: unknown } } } | null
       if (!d || typeof d.event !== 'string') return
+      /* Calendly speaks once its calendar is drawn in the page's colours: only then does the frame show, so the
+         reader never sees its white loading screen. */
+      if (/^calendly\.(event_type_viewed|profile_page_viewed|date_and_time_selected|event_scheduled)$/.test(d.event)) setLoaded(true)
       if (d.event === 'calendly.page_height') {
         const h = parseInt(String(d.payload?.height ?? ''), 10)
         if (h > 300) setHeight(Math.min(h, 1400))
@@ -138,7 +142,7 @@ export function Booking({ email, name, source, onBooked }: { email: string; name
           </div>
         )}
         {!loaded && <p className="ob-sr">{copy.loading}</p>}
-        {src && <iframe ref={frame} title={copy.frame} src={src} onLoad={() => setLoaded(true)} />}
+        {src && <iframe ref={frame} title={copy.frame} src={src} onLoad={() => window.setTimeout(() => setLoaded(true), 6000)} />}
       </div>
       <a className="s-book__open" href={calendarUrl({ ...start.current, embed: false })} target="_blank" rel="noopener">
         {copy.open}
