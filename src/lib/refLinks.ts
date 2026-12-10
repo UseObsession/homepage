@@ -1,6 +1,6 @@
 import type { LinkGroupRows, LinkRow } from '../components/sections/LinkGroups'
 import { catalog } from '../content/catalog'
-import { nav, siteMenus } from '../content/nav'
+import { nav } from '../content/nav'
 import { refUi } from '../content/reference'
 import { blogUi, formatDate } from '../content/resources'
 
@@ -17,18 +17,17 @@ const refRow = (path: string): LinkRow | undefined => {
 /* The site's own pages, named as the nav names them. */
 type Named = { label: string; to: string; line?: string }
 const named: Named[] = [
-  ...siteMenus.flatMap((m) => m.groups.flatMap((g): Named[] => g.items)),
+  ...nav.menus.products.items,
+  ...nav.menus.solutions.columns.flatMap((c): Named[] => c.items),
+  ...nav.menus.resources.items,
   ...nav.readers,
   ...catalog.studies.map((s) => ({ label: s.name, to: s.path, line: s.line })),
   { label: 'Saw an Obsession agent?', to: '/agents', line: 'Who visits a site, and the lines every agent keeps.' },
   { label: 'Alternatives', to: '/alternatives', line: refUi.compareList.alternatives.all.line },
 ]
-/* The first name a page has wins: a page the menus reach twice (the card opens the agentic commerce use case) keeps the
-   name its own menu gives it. */
-const SITE_PAGES = new Map<string, LinkRow>()
-for (const p of named) {
-  if (p.to.startsWith('/') && !p.to.includes('#') && !SITE_PAGES.has(p.to)) SITE_PAGES.set(p.to, { label: p.label, to: p.to, line: p.line })
-}
+const SITE_PAGES = new Map<string, LinkRow>(
+  named.filter((p) => p.to.startsWith('/') && !p.to.includes('#')).map((p) => [p.to, { label: p.label, to: p.to, line: p.line }]),
+)
 
 const postRow = (slug: string): LinkRow | undefined => {
   const p = catalog.posts.find((x) => x.slug === slug)

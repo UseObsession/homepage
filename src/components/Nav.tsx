@@ -1,12 +1,10 @@
 import {
-  Fragment,
   useEffect,
   useId,
   useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
-  type CSSProperties,
   type FocusEvent,
   type KeyboardEvent,
   type MouseEvent,
@@ -15,7 +13,7 @@ import {
   type RefObject,
 } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { barLinks, nav, siteMenus, type MenuGroup, type MenuId, type NavIcon, type NavPage, type NavTool, type SiteMenu } from '../content/nav'
+import { nav, type NavIcon, type NavPage, type NavTool } from '../content/nav'
 import type { Cta } from '../content/types'
 import { Lockup } from './Logo'
 import { ThemeToggle } from './ThemeToggle'
@@ -33,10 +31,11 @@ import './Nav.css'
    open on click and keys, and on a fine pointer also on hover after a short pause; Escape closes and returns focus.
    The sheet holds focus inside the nav and locks the page behind it. */
 
+type MenuId = 'products' | 'solutions' | 'resources'
 type Focus = 'first' | 'last' | null
 
 /* The sheet and the folded menu belong to these widths of the bar (Nav.css). */
-const COMPACT_BELOW = 1200
+const COMPACT_BELOW = 860
 /* Hover opens a menu after this pause, and a menu opened by hover closes this long after the pointer leaves it. From a
    menu opened by hover, resting on another item switches to its menu after HOVER_SWITCH, so a pointer that only passes
    over an item on its way into the open menu never switches it. */
@@ -44,19 +43,16 @@ const HOVER_OPEN = 140
 const HOVER_CLOSE = 220
 const HOVER_SWITCH = 120
 
-/* Which menu the current page belongs to: its trigger takes the square under its name. A page a menu lists wins (the
-   first menu that lists it); then the families by their address. Pricing is its own link in the bar. */
-const BAR_PATHS = new Set(barLinks.map((l) => l.to))
-const MENU_OF = new Map<string, MenuId>()
-for (const m of siteMenus)
-  for (const it of [...m.groups.flatMap((g) => [...g.items, ...(g.all ? [g.all] : [])]), ...(m.foot ?? []), { label: '', to: m.feature.to }])
-    if (!it.to.includes('#') && !BAR_PATHS.has(it.to) && !MENU_OF.has(it.to)) MENU_OF.set(it.to, m.id)
+const { products, solutions, resources } = nav.menus
+/* Which menu the current page belongs to: its trigger takes the square under its name. A page any menu lists exactly
+   wins; then every recipe is a product, every worked example a solution, and the blog a resource. */
+const solutionPaths = new Set<string>(solutions.columns.flatMap((c) => c.items.map((i) => i.to)))
+const resourcePaths = new Set<string>([...resources.items, ...resources.more.items].map((i) => i.to))
 const sectionOf = (path: string): MenuId | null => {
-  const hit = MENU_OF.get(path)
-  if (hit) return hit
+  if (solutionPaths.has(path)) return 'solutions'
   /* The comparisons, alternatives and glossary terms sit under Compare and Glossary (content/reference.ts). */
-  if (['/blog/', '/compare/', '/alternatives', '/glossary/'].some((p) => path.startsWith(p))) return 'resources'
-  if (path === '/blueprints' || path.startsWith('/blueprints/')) return 'blueprints'
+  if (resourcePaths.has(path) || ['/blog/', '/compare/', '/alternatives', '/glossary/'].some((p) => path.startsWith(p))) return 'resources'
+  if (path === '/blueprints' || path.startsWith('/blueprints/')) return 'products'
   if (path.startsWith('/use-cases/')) return 'solutions'
   return null
 }
@@ -312,8 +308,8 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
   const navRef = useRef<HTMLElement>(null)
   const menuBtnRef = useRef<HTMLButtonElement>(null)
   const sheetRef = useRef<HTMLDivElement>(null)
-  const triggers = useRef<Partial<Record<MenuId, HTMLButtonElement | null>>>({})
-  const panels = useRef<Partial<Record<MenuId, HTMLDivElement | null>>>({})
+  const triggers = useRef<Record<MenuId, HTMLButtonElement | null>>({ products: null, solutions: null, resources: null })
+  const panels = useRef<Record<MenuId, HTMLDivElement | null>>({ products: null, solutions: null, resources: null })
 
   /* What is open belongs to the page it was opened on, so a new page (or a jump to #join) closes everything. */
   const here = pathname + hash
@@ -341,18 +337,13 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
   const ground = useGround(navRef, path)
   const scope = ground && !sheet ? (ground === 'dark' ? ' ob-theme-dark' : ' ob-theme-light') : ''
 
-  /* One presence per menu, in the fixed order of siteMenus. */
-  const presence: Record<MenuId, { present: boolean; leaving: boolean }> = {
-    blueprints: usePresence(menu === 'blueprints', 160),
-    solutions: usePresence(menu === 'solutions', 160),
-    developers: usePresence(menu === 'developers', 160),
-    resources: usePresence(menu === 'resources', 160),
-  }
+  const productsMenu = usePresence(menu === 'products', 160)
+  const solutionsMenu = usePresence(menu === 'solutions', 160)
+  const resourcesMenu = usePresence(menu === 'resources', 160)
+  const presence = { products: productsMenu, solutions: solutionsMenu, resources: resourcesMenu }
   const sheetPresence = usePresence(sheet, 260)
-  /* The phone sheet opens with the current page's menu unfolded; one menu unfolds at a time. */
-  const [fold, setFold] = useState<MenuId | null>(null)
 
-  const ids = { ...(Object.fromEntries(siteMenus.map((m) => [m.id, `${uid}-${m.id}`])) as Record<MenuId, string>), sheet: `${uid}-sheet` }
+  const ids = { products: `${uid}-products`, solutions: `${uid}-solutions`, resources: `${uid}-resources`, sheet: `${uid}-sheet` }
 
   /* Hover only on a mouse or trackpad: touch and pens open the menus by pressing. */
   useEffect(() => {
@@ -373,7 +364,7 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
     const want = focus.current
     focus.current = null
     if (!menu || !want) return
-    const list = links(panels.current[menu] ?? null)
+    const list = links(panels.current[menu])
     ;(want === 'first' ? list[0] : list[list.length - 1])?.focus()
   }, [menu])
 
@@ -523,7 +514,7 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
       e.preventDefault()
       focus.current = e.key === 'ArrowDown' ? 'first' : 'last'
       if (menu === id) {
-        const list = links(panels.current[id] ?? null)
+        const list = links(panels.current[id])
         ;(focus.current === 'first' ? list[0] : list[list.length - 1])?.focus()
         focus.current = null
       } else open(id, 'press')
@@ -661,93 +652,6 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
       </>,
     )
 
-  /* One panel design for every menu: its groups of rows on the left (a group can take 2 columns and twice the width),
-     the feature card on the right with the menu's last links under it. Each group and the side are a [data-col] for the
-     arrow keys. */
-  /* Groups into columns: a stacked group joins the column before it. */
-  const columnsOf = (groups: MenuGroup[]) =>
-    groups.reduce<{ g: MenuGroup; i: number }[][]>((cols, g, i) => {
-      if (g.stack && cols.length) cols[cols.length - 1].push({ g, i })
-      else cols.push([{ g, i }])
-      return cols
-    }, [])
-  const plain = (p: NavPage) => (
-    <li className="s-nav__plain" key={p.to}>
-      <NavLink className="ob-nav__link" to={p.to} end onClick={close}>
-        {p.label}
-      </NavLink>
-    </li>
-  )
-  const rows = (g: MenuGroup, sheetRow = false) =>
-    g.items.map((it) => (
-      <li key={it.to}>
-        {'icon' in it ? toolRow(it as NavTool, sheetRow ? ' s-tool--sheet' : ' s-tool--compact') : pageRow(it, it.line ? '' : ' s-xm__link')}
-      </li>
-    ))
-  const mega = (m: SiteMenu) => (
-    <div className="s-mega">
-      <div className="s-mega__groups">
-        {columnsOf(m.groups).map((col) => (
-          <div className="s-mega__col" style={{ '--span': col[0].g.span ?? 1 } as CSSProperties} key={col[0].g.label}>
-            {col.map(({ g, i }) => (
-              <div className={`s-mega__group s-mega__group--${g.kind}`} data-col key={g.label}>
-                <p className="s-menu__label s-menu__label--caps" id={`${ids[m.id]}-g${i}`}>
-                  {g.label}
-                </p>
-                <ul className={`s-mega__list${g.cols === 2 ? ' s-mega__list--2' : ''}`} aria-labelledby={`${ids[m.id]}-g${i}`}>
-                  {rows(g)}
-                </ul>
-                {g.all &&
-                  go(
-                    g.all.to,
-                    'ob-menu__item s-menu__all s-mega__all',
-                    <>
-                      {g.all.label}
-                      <Arrow />
-                    </>,
-                  )}
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-      <div className="s-mega__side" data-col>
-        {go(
-          m.feature.to,
-          'ob-menu__item s-mega__feature',
-          <>
-            <span className="s-mega__fic" aria-hidden="true">
-              <ToolIcon name={m.feature.icon} />
-            </span>
-            <span className="s-mega__kicker">{m.feature.kicker}</span>
-            <span className="s-mega__title">{m.feature.title}</span>
-            <span className="s-mega__line">{m.feature.line}</span>
-            <span className="s-mega__go">
-              {m.feature.action}
-              <Arrow />
-            </span>
-          </>,
-        )}
-        {m.foot?.length ? (
-          <div className="s-mega__foot">
-            {m.foot.map((p) => (
-              <span key={p.to}>
-                {go(
-                  p.to,
-                  'ob-menu__item s-menu__all',
-                  <>
-                    {p.label}
-                    <Arrow />
-                  </>,
-                )}
-              </span>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    </div>
-  )
-
   return (
     <nav
       ref={navRef}
@@ -760,23 +664,160 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
         </Link>
 
         <ul className="ob-nav__links s-nav__links">
-          {siteMenus.map((m) => (
-            <Fragment key={m.id}>
-              {item(
-                m.id,
-                <>
-                  {trigger(m.id, { label: m.label, name: m.button })}
-                  {panel(m.id, 's-menu--span s-menu--mega', mega(m))}
-                </>,
+          {item(
+            'products',
+            <>
+              {trigger('products', { label: products.label, name: products.button })}
+              {panel(
+                'products',
+                's-menu--products',
+                <div className="s-pd">
+                  <div className="s-pd__main" data-col>
+                    <p className="s-menu__label s-menu__label--caps" id={`${ids.products}-pieces`}>
+                      {products.piecesLabel}
+                    </p>
+                    <ul className="s-pd__grid" aria-labelledby={`${ids.products}-pieces`}>
+                      {products.items.map((t) => (
+                        <li key={t.to}>{toolRow(t, ' s-tool--compact')}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="s-pd__side" data-col>
+                    <p className="s-menu__label s-menu__label--caps" id={`${ids.products}-ways`}>
+                      {products.waysLabel}
+                    </p>
+                    <ul className="s-menu__list" aria-labelledby={`${ids.products}-ways`}>
+                      {products.ways.map((t) => (
+                        <li key={t.to}>{toolRow(t, ' s-tool--way')}</li>
+                      ))}
+                    </ul>
+                    <div className="s-pd__prices">
+                      {products.prices.map((p) =>
+                        go(
+                          p.to,
+                          'ob-menu__item s-menu__all',
+                          <>
+                            {p.label}
+                            <Arrow />
+                          </>,
+                        ),
+                      )}
+                    </div>
+                  </div>
+                </div>,
               )}
-              {barLinks.filter((p) => p.after === m.id).map(plain)}
-            </Fragment>
+            </>,
+          )}
+
+          {item(
+            'solutions',
+            <>
+              {trigger('solutions', { label: solutions.label, name: solutions.button })}
+              {panel(
+                'solutions',
+                's-menu--solutions s-menu--span',
+                /* 29 Nov 2026 (Seun: "rebuild this to fit the current header ... premium and clean"): the nine types of
+                   blueprints as a 3 by 3 grid, the money jobs on the top row as on Home; teams and use cases under it on
+                   a sunken band, 2 short columns each, so no name wraps. Each group is a [data-col] for the arrow keys. */
+                <div className="s-sm">
+                  {/* "Every blueprint" sits top right but comes after the nine in reading order, so the arrow keys and a
+                      screen reader meet the types first. */}
+                  <div className="s-sm__types" data-col>
+                    <p className="s-menu__label s-menu__label--caps s-sm__label" id={`${ids.solutions}-kits`}>
+                      {solutions.kitsLabel}
+                    </p>
+                    <ul className="s-sm__grid" aria-labelledby={`${ids.solutions}-kits`}>
+                      {solutions.kits.map((t) => (
+                        <li key={t.to}>{toolRow(t, ' s-tool--compact s-tool--tile')}</li>
+                      ))}
+                    </ul>
+                    {go(
+                      solutions.kitsAll.to,
+                      'ob-menu__item s-menu__all s-sm__all',
+                      <>
+                        {solutions.kitsAll.label}
+                        <Arrow />
+                      </>,
+                    )}
+                  </div>
+                  <div className="s-sm__band">
+                    <div className="s-sm__group" data-col>
+                      <p className="s-menu__label s-menu__label--caps" id={`${ids.solutions}-teams`}>
+                        {solutions.teamsLabel}
+                      </p>
+                      <ul className="s-sm__pair" aria-labelledby={`${ids.solutions}-teams`}>
+                        {solutions.teams.map((p) => (
+                          <li key={p.to}>{pageRow(p, ' s-xm__link')}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="s-sm__group" data-col>
+                      <p className="s-menu__label s-menu__label--caps" id={`${ids.solutions}-cases`}>
+                        {solutions.useCasesLabel}
+                      </p>
+                      <ul className="s-sm__pair" aria-labelledby={`${ids.solutions}-cases`}>
+                        {solutions.useCases.map((p) => (
+                          <li key={p.to}>{pageRow(p, ' s-xm__link')}</li>
+                        ))}
+                        <li>
+                          {go(
+                            solutions.useCasesAll.to,
+                            'ob-menu__item s-menu__all s-sm__more',
+                            <>
+                              {solutions.useCasesAll.label}
+                              <Arrow />
+                            </>,
+                          )}
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>,
+              )}
+            </>,
+          )}
+
+          {item(
+            'resources',
+            <>
+              {trigger('resources', { label: resources.label, name: resources.button })}
+              {panel(
+                'resources',
+                's-menu--resources',
+                <div className="s-xm">
+                  <div className="s-xm__main" data-col>
+                    <p className="s-menu__label s-menu__label--caps">{resources.label}</p>
+                    <ul className="s-menu__list">
+                      {resources.items.map((p) => (
+                        <li key={p.to}>{pageRow(p)}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="s-xm__more" data-col>
+                    <p className="s-menu__label s-menu__label--caps">{resources.more.label}</p>
+                    <ul className="s-menu__list">
+                      {resources.more.items.map((p) => (
+                        <li key={p.to}>{pageRow(p, ' s-xm__link')}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>,
+              )}
+            </>,
+          )}
+
+          {[nav.menus.developers, nav.menus.noCode, nav.menus.enterprise, nav.menus.pricing].map((p) => (
+            <li className={'s-nav__plain' + (p === nav.menus.enterprise ? ' s-nav__plain--ent' : '')} key={p.to}>
+              <NavLink className="ob-nav__link" to={p.to} end onClick={close}>
+                {p.label}
+              </NavLink>
+            </li>
           ))}
-          {barLinks.filter((p) => !p.after).map(plain)}
         </ul>
 
         <div className="ob-nav__end">
-          <CtaLink cta={nav.talk} className="ob-btn ob-btn--sm ob-btn--secondary s-nav__talk" onClick={close} />
+          <ThemeToggle className="s-nav__theme" />
+          <CtaLink cta={nav.github} className="ob-btn ob-btn--sm ob-btn--secondary s-nav__github" onClick={close} />
           <CtaLink
             cta={cta}
             label={cta.bar}
@@ -793,7 +834,6 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
             data-menu="sheet"
             onClick={() => {
               setMenu(null)
-              if (!sheet) setFold(sectionOf(path))
               setSheetAt((s) => (s === here ? null : here))
             }}
           >
@@ -813,45 +853,54 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
         aria-label={nav.menu.sheet}
         role="region"
       >
-        {siteMenus.map((m) => (
-          <section className={`s-mnav__sec${fold === m.id ? ' is-open' : ''}`} key={m.id}>
-            <button
-              type="button"
-              className="s-mnav__fold"
-              aria-expanded={fold === m.id}
-              aria-controls={`${ids.sheet}-${m.id}`}
-              onClick={() => setFold((f) => (f === m.id ? null : m.id))}
-            >
-              <span>{m.label}</span>
-              <Chevron />
-            </button>
-            <div className="s-mnav__body" id={`${ids.sheet}-${m.id}`} hidden={fold !== m.id}>
-              {m.groups.map((g) => (
-                <div className="s-mnav__grp" key={g.label}>
-                  {g.label !== m.label && <p className="s-mnav__head">{g.label}</p>}
-                  <ul className="ob-mnav__list s-mnav__tools">
-                    {g.items.map((it) => (
-                      <li key={it.to}>{'icon' in it ? toolRow(it as NavTool, ' s-tool--sheet') : pageRow(it, ' s-page--sheet')}</li>
-                    ))}
-                    {g.all && <li>{pageRow(g.all, ' s-page--sheet s-page--all')}</li>}
-                  </ul>
-                </div>
+        {[
+          { id: 'products', label: products.label, rows: [...products.items, ...products.ways] },
+          { id: 'kits', label: solutions.kitsLabel, rows: solutions.kits },
+        ].map((sec) => (
+          <section className="s-mnav__sec" aria-labelledby={`${ids.sheet}-${sec.id}`} key={sec.id}>
+            <p className="s-mnav__head" id={`${ids.sheet}-${sec.id}`}>
+              {sec.label}
+            </p>
+            <ul className="ob-mnav__list s-mnav__tools">
+              {sec.rows.map((t) => (
+                <li key={t.label}>{toolRow(t, ' s-tool--sheet')}</li>
               ))}
-              {m.foot?.length ? (
-                <ul className="ob-mnav__list s-mnav__tools s-mnav__more">
-                  {m.foot.map((p) => (
-                    <li key={p.to}>{pageRow(p, ' s-page--sheet s-page--all')}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
+            </ul>
           </section>
         ))}
-        <ul className="ob-mnav__list s-mnav__plain">
-          {barLinks.map((p) => (
-            <li key={p.to}>{pageRow(p, ' s-page--sheet s-mnav__link')}</li>
-          ))}
-        </ul>
+
+        <section className="s-mnav__sec" aria-labelledby={`${ids.sheet}-cases`}>
+          <p className="s-mnav__head" id={`${ids.sheet}-cases`}>
+            {solutions.useCasesLabel}
+          </p>
+          <ul className="ob-mnav__list s-mnav__tools">
+            {[...solutions.useCases, solutions.useCasesAll].map((p) => (
+              <li key={p.to}>{pageRow(p, ' s-page--sheet')}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="s-mnav__sec" aria-labelledby={`${ids.sheet}-teams`}>
+          <p className="s-mnav__head" id={`${ids.sheet}-teams`}>
+            {solutions.teamsLabel}
+          </p>
+          <ul className="ob-mnav__list s-mnav__tools">
+            {solutions.teams.map((p) => (
+              <li key={p.to}>{pageRow(p, ' s-page--sheet')}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="s-mnav__sec" aria-labelledby={`${ids.sheet}-resources`}>
+          <p className="s-mnav__head" id={`${ids.sheet}-resources`}>
+            {resources.label}
+          </p>
+          <ul className="ob-mnav__list s-mnav__tools">
+            {[...resources.items, nav.menus.developers, nav.menus.noCode, nav.menus.enterprise, nav.menus.pricing, ...resources.more.items].map((p) => (
+              <li key={p.to}>{pageRow(p, ' s-page--sheet')}</li>
+            ))}
+          </ul>
+        </section>
 
         <div className="ob-mnav__row s-mnav__theme">
           <span>{nav.theme.row}</span>
@@ -859,7 +908,7 @@ export function Nav({ cta = nav.cta, heroForm = false }: { cta?: Cta; heroForm?:
         </div>
 
         <div className="ob-mnav__foot s-mnav__foot">
-          <CtaLink cta={nav.talk} className="ob-btn ob-btn--lg ob-btn--block ob-btn--secondary" onClick={close} />
+          <CtaLink cta={nav.github} className="ob-btn ob-btn--lg ob-btn--block ob-btn--secondary" onClick={close} />
           <CtaLink cta={cta} className="ob-btn ob-btn--lg ob-btn--block" onClick={close} />
         </div>
       </div>
