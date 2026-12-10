@@ -5,21 +5,22 @@
    Resources, and a sheet with its call to action pinned (.s-mnav). Tokens only, no colour literals. */
 
 /* ---------------------------------------------------------------------------------------------
-   Bar
-   Widths are the bar's own (container ob-nav): the 3 menu buttons with their chevrons, Developers and Pricing come to
-   about 375px of words (the links 498px at 1280, padding included); the lockup 158. Measured 21 Nov: at 880 the
-   tight bar keeps 51px of air before the call to action.
-     1200 and up   roomy: 12px link padding, the theme switch
-     860 to 1199   tight: 8px link padding; the theme switch leaves under 980 (it stays in the footer and the sheet)
-     under 860     the design system's compact bar: the menu button opens the sheet
-   Every step keeps at least 12px of air between the last menu and the actions.
+   Bar (W2a, 11 Dec 2026)
+   Seun: "improve the nav bar premium done well done not lazy", then "I dont want nav bar and experience to feel
+   cluttered". Four menus (Blueprints, Solutions, Developers, Resources), the three ways in as plain links (Developers'
+   menu, No code, Enterprise) and Pricing. Two states, no squeezed middle:
+     1200 and up   the full bar: 9px link padding, Talk to us beside Start free; 133px of air at 1280, 109px at 1200
+     under 1200    the compact bar: lockup, Talk to us (from 600), Start free and the menu button; the sheet holds the
+                   menus as folds
+   The theme switch lives in the footer and the sheet, as on the best product sites, so the bar carries only places
+   and actions.
    --------------------------------------------------------------------------------------------- */
 
 /* Line the lockup up with the page's content edge (the 1160px container plus the gutter). */
 .s-nav .s-nav__in {
-  --s-link-px: var(--ob-space-12);
-  --s-link-gap: var(--ob-space-4);
-  --s-brand-gap: var(--ob-space-24);
+  --s-link-px: 9px;
+  --s-link-gap: var(--ob-space-2);
+  --s-brand-gap: var(--ob-space-16);
   max-width: calc(var(--ob-container) + 2 * var(--s-gutter, clamp(16px, 4vw, 32px)));
   padding-inline: var(--s-gutter, clamp(16px, 4vw, 32px));
 }
@@ -28,27 +29,32 @@
 .s-nav__brand { transition: scale var(--ob-dur-fast) var(--ob-ease-out); }
 .s-nav__brand:active { scale: var(--ob-press-scale); }
 
-/* Wide bar: the links start after the lockup, so they never move between pages whose calls to action differ. */
-@container ob-nav (min-width: 860px) {
+/* The full bar: the links start after the lockup, so they never move between pages whose calls to action differ. */
+@container ob-nav (min-width: 1200px) {
   .s-nav .s-nav__in { grid-template-columns: auto minmax(0, 1fr) auto; }
   .s-nav .s-nav__links { justify-self: start; gap: var(--s-link-gap); margin-inline-start: var(--s-brand-gap); }
 }
+/* The compact bar from 1199 down (the design system's own compact rules take over under 860). */
 @container ob-nav (max-width: 1199.98px) {
-  .s-nav .s-nav__in { --s-link-px: var(--ob-space-8); --s-link-gap: var(--ob-space-2); --s-brand-gap: var(--ob-space-8); }
-}
-/* The theme switch gives way under 980; Sample data first (below). */
-@container ob-nav (max-width: 979.98px) {
-  .ob-nav__end > .s-nav__theme { display: none; }
+  .s-nav .s-nav__in { grid-template-columns: minmax(0, 1fr) auto; height: var(--ob-nav-h-compact); gap: var(--ob-space-8); }
+  .s-nav .s-nav__links { display: none; }
+  .s-nav .ob-nav__end { gap: var(--ob-space-8); }
+  .s-nav .ob-nav__end > .ob-nav__menu { display: inline-flex; }
 }
 
-.s-nav__links .ob-nav__link { padding-inline: var(--s-link-px); }
+/* Links rest in the second ink and light on hover; the open menu's button holds its pill. */
+.s-nav__links .ob-nav__link { padding-inline: var(--s-link-px); color: var(--ob-text-2); }
+@media (hover: hover) and (pointer: fine) {
+  .s-nav__links .ob-nav__link:hover { color: var(--ob-text); }
+}
+.s-nav__links .ob-nav__link:is([aria-current="page"], .is-selected) { color: var(--ob-text); }
 
 /* Items that hold a menu. */
 .s-nav__item { position: relative; display: flex; align-items: center; }
 
 /* A menu's button: drawn as a nav link, with a chevron that turns while open. */
 .s-nav__trigger {
-  gap: var(--ob-space-4);
+  gap: var(--ob-space-2);
   margin: 0;
   padding-inline-end: var(--ob-space-8);
   border: 0;
@@ -58,21 +64,10 @@
 .s-nav__trigger[aria-expanded="true"] { color: var(--ob-text); background-color: var(--ob-state-pressed); }
 /* The current-page square sits under the word, not under the word and its chevron. */
 .s-nav__trigger.is-selected::after {
-  margin-left: calc(var(--ob-sq-sm) / -2 - (var(--ob-space-4) + var(--ob-icon-sm) + var(--ob-space-8) - var(--s-link-px)) / 2);
+  margin-left: calc(var(--ob-sq-sm) / -2 - (var(--ob-space-2) + var(--ob-icon-sm) + var(--ob-space-8) - var(--s-link-px)) / 2);
 }
 .s-nav__chev { color: var(--ob-text-3); }
 .s-nav__trigger:is(:hover, [aria-expanded="true"]) .s-nav__chev { color: currentColor; }
-
-/* Touch (an iPad on its side): the theme switch leaves the bar, and the links tighten a little earlier. */
-@media (pointer: coarse) {
-  .ob-nav__end > .s-nav__theme { display: none; }
-  @container ob-nav (max-width: 1239.98px) {
-    .s-nav .s-nav__in { --s-link-px: var(--ob-space-8); --s-link-gap: var(--ob-space-2); --s-brand-gap: var(--ob-space-8); }
-  }
-  @container ob-nav (max-width: 1039.98px) {
-    .s-nav .s-nav__in { --s-link-px: var(--ob-space-6); }
-  }
-}
 
 /* The bar's call to action steps down to secondary while the page's own primary button is in view (Nav.tsx quiet). Its
    label is the scope's own ink, set on the button itself, and it does not fade there from the primary's dark label: the
@@ -97,18 +92,13 @@
   .ob-nav__end > .ob-nav__cta { display: none; }
 }
 
-/* Sample data sits before the call to action where the bar has room for it (from 1080); narrower, it waits in the
-   sheet, above the call to action. */
-@container ob-nav (max-width: 1179.98px) {
-  .ob-nav__end > .s-nav__github { display: none; }
+/* Talk to us (W2a, 11 Dec 2026) sits before Start free on every bar from 600 up, so a meeting is 1 tap away; on phones
+   it waits in the sheet, pinned beside Start free. While the sheet is open its own pair takes over. */
+@container ob-nav (max-width: 599.98px) {
+  .ob-nav__end > .s-nav__talk { display: none; }
 }
-/* Enterprise in the bar (26 Nov 2026) from 960, where it has room; narrower, it waits in Solutions and the sheet. The
-   button above moved from 1080 to 1180 to make that room. */
-@container ob-nav (max-width: 959.98px) {
-  .s-nav__plain--ent { display: none; }
-}
+.s-nav:has(.ob-nav__menu[aria-expanded="true"]) .ob-nav__end > .s-nav__talk { visibility: hidden; }
 .s-mnav__foot { display: grid; gap: var(--ob-space-8); }
-
 
 /* ---------------------------------------------------------------------------------------------
    Menus: .ob-menu surfaces under their item, centred on it and kept 16px inside the window (Nav.tsx sets
@@ -128,10 +118,7 @@
 .s-menu[hidden] { display: none; }
 /* The pointer crosses the 20px between the item and its menu without leaving the item. */
 .s-menu::before { content: ""; position: absolute; inset: calc(var(--ob-space-20) * -1) 0 auto; height: var(--ob-space-20); }
-.s-menu--products { width: 724px; padding: var(--ob-space-8); }
 /* Solutions spans the bar's content box (Nav.tsx sets --s-menu-w and --s-menu-x for .s-menu--span). */
-.s-menu--solutions { width: var(--s-menu-w, 960px); padding: var(--ob-space-8); }
-.s-menu--resources { width: 548px; padding: var(--ob-space-8); }
 
 .s-menu__list { display: grid; gap: var(--ob-space-2); margin: 0; padding: 0; list-style: none; }
 
@@ -172,7 +159,7 @@
 }
 .s-menu .ob-menu__sep { margin: var(--ob-space-8) calc(var(--ob-space-8) * -1); }
 /* Section labels in small capitals, as a product's menu labels its groups. */
-.s-menu__label--caps { padding: var(--ob-space-12) var(--ob-space-8) var(--ob-space-6); font: var(--ob-weight-medium) 11px/1.2 var(--ob-font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.s-menu__label--caps { padding: var(--ob-space-12) var(--ob-space-8) var(--ob-space-6); font: var(--ob-weight-medium) 12px/1.2 var(--ob-font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
 .s-menu__label--caps:first-child { padding-top: var(--ob-space-4); }
 
 /* "All integrations": 1 quiet row with its arrow. */
@@ -198,50 +185,17 @@
 }
 .s-tool:focus-visible .s-tool__ic { color: var(--ob-text); }
 /* The integrations: 2 to a row, smaller tiles. */
-.s-tm__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ob-space-2); margin: 0; padding: 0; list-style: none; }
-.ob-menu__item.s-tool--compact { grid-template-columns: 28px minmax(0, 1fr); gap: var(--ob-space-8); padding-inline-end: var(--ob-space-8); }
-.s-tool--compact .s-tool__ic { width: 28px; height: 28px; }
-/* Solutions (29 Nov 2026): the nine types of blueprints as a 3 by 3 grid of icon tiles under a header row that carries
-   "Every blueprint"; under them a sunken band, as Products' side panel, with teams and use cases in 2 short columns each.
-   From 1024 every name and every type's line (40 characters at most, kitPaths.ts) takes 1 line; on the narrowest bars
-   that show menus (860 to 1023) they wrap, never cut. */
-.s-sm { display: grid; gap: var(--ob-space-8); }
-.s-sm__types { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: center; }
-.s-sm__label { grid-area: 1 / 1; padding-top: var(--ob-space-4); padding-bottom: var(--ob-space-6); white-space: nowrap; }
-.s-sm__types > .s-sm__all { grid-area: 1 / 2; width: auto; margin-inline-end: var(--ob-space-4); }
-.s-sm__grid { grid-column: 1 / -1; }
-.ob-menu__item.s-sm__all { min-height: var(--ob-control-sm); padding-block: 0; font: var(--ob-type-caption); font-weight: var(--ob-weight-medium); color: var(--ob-text-2); }
-@media (hover: hover) and (pointer: fine) { .ob-menu__item.s-sm__all:hover { color: var(--ob-text); } }
-.s-sm__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ob-space-2); margin: 0; padding: 0; list-style: none; }
-.ob-menu__item.s-tool--tile { align-items: center; min-height: 56px; }
-.s-sm__band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ob-space-8); padding: var(--ob-space-4) var(--ob-space-4) var(--ob-space-6); border: var(--ob-border-hair) solid var(--ob-line-subtle); border-radius: var(--ob-radius-md); background-color: var(--ob-bg-sunken); }
-.s-sm__group { display: grid; align-content: start; }
-.s-sm__group + .s-sm__group { padding-inline-start: var(--ob-space-8); border-inline-start: var(--ob-border-hair) solid var(--ob-line-subtle); }
-.s-sm__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--ob-space-2); margin: 0; padding: 0; list-style: none; }
-/* The current-page square needs 24px at the row's end, not the default 32, so a name like "Support and AI operations"
-   keeps 1 line in its half of the band from 1024. */
-.s-sm__pair .s-xm__link { padding-inline-end: var(--ob-space-24); }
-.ob-menu__item.s-sm__more { min-height: var(--ob-control-sm); padding-block: var(--ob-space-6); font: var(--ob-type-label); font-weight: var(--ob-weight-medium); }
+.s-xm__link { padding-inline-end: var(--ob-space-24); }
 
 /* Products (22 Nov): the 6 pieces in 2 columns on the left; the 2 ways in, and the prices, on a sunken side panel. */
-.s-pd { display: grid; grid-template-columns: minmax(0, 1fr) 224px; gap: var(--ob-space-8); }
-.s-pd__main { display: grid; align-content: start; }
-.s-pd__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ob-space-2); margin: 0; padding: 0; list-style: none; }
-.s-pd__side { display: grid; align-content: start; padding: var(--ob-space-4); border-radius: var(--ob-radius-md); background-color: var(--ob-bg-sunken); border: var(--ob-border-hair) solid var(--ob-line-subtle); }
-.s-pd__prices { display: grid; margin-top: var(--ob-space-4); padding-top: var(--ob-space-4); border-top: var(--ob-border-hair) solid var(--ob-line-subtle); }
-.ob-menu__item.s-tool--way { padding-inline-end: var(--ob-space-8); }
-.s-tool--way .s-tool__ic { background-color: var(--ob-surface); }
 /* Resources: the list, and the rest of the company in a quiet side column. */
-.s-xm { display: grid; grid-template-columns: minmax(0, 1fr) 204px; gap: var(--ob-space-8); }
-.s-xm__main, .s-xm__more { display: grid; align-content: start; }
-.s-xm__more { padding-inline-start: var(--ob-space-8); border-inline-start: var(--ob-border-hair) solid var(--ob-line-subtle); }
 .s-xm__link { min-height: var(--ob-control-sm); padding-block: var(--ob-space-6); }
 .s-xm__link .s-menu__name { font-weight: var(--ob-weight-regular); color: var(--ob-text-2); }
 @media (hover: hover) and (pointer: fine) {
   .s-xm__link:hover .s-menu__name { color: var(--ob-text); }
 }
 
-@container ob-nav (min-width: 860px) {
+@container ob-nav (min-width: 1200px) {
   .s-mnav { display: none; }
 }
 .s-mnav { gap: var(--ob-space-8); padding-bottom: 0; }
@@ -269,13 +223,12 @@
   background-color: var(--ob-bg);
 }
 
-/* An iPad upright (600 to 859): the sheet uses its width, rows 2 to a line, and the pinned button at a comfortable
+/* Tablets and narrow windows (600 to 1199): the sheet uses its width, rows 2 to a line, and the pinned button at a comfortable
    width from the start edge instead of a pill across the whole sheet. */
 @container ob-nav (min-width: 600px) {
   .s-mnav .s-mnav__tools { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ob-space-4); }
   .s-mnav .s-mnav__foot > .ob-btn { justify-self: start; width: min(100%, 400px); }
 }
-
 
 /* ---------------------------------------------------------------------------------------------
    Forced colours and more contrast: real edges for the panels the fills drew, and the key squares in the text colour.
@@ -291,4 +244,106 @@
 @media (prefers-reduced-motion: reduce) {
   .s-menu__arrow, .s-tool__ic { transition: none; }
   .s-menu__all:hover .s-menu__arrow { translate: none; }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   One panel for every menu (W2a, 11 Dec 2026): it spans the bar's content box, so all five open to the same width
+   and the same edges as the lockup and the actions. Groups of rows on the left, each 1 or 2 units wide; on the right
+   a sunken side with the menu's feature card and its last links. One row style, one label style, one arrow.
+   --------------------------------------------------------------------------------------------- */
+.s-menu--mega { width: var(--s-menu-w, 1160px); padding: var(--ob-space-8); }
+.s-mega { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: var(--ob-space-8); }
+.s-mega__groups { display: flex; gap: var(--ob-space-8); min-width: 0; }
+.s-mega__col { display: grid; align-content: start; gap: var(--ob-space-8); flex: var(--span, 1) 1 0; min-width: 0; }
+.s-mega__col + .s-mega__col { padding-inline-start: var(--ob-space-8); border-inline-start: var(--ob-border-hair) solid var(--ob-line-subtle); }
+.s-mega__group { display: grid; align-content: start; min-width: 0; }
+.s-mega__group + .s-mega__group { padding-top: var(--ob-space-4); border-top: var(--ob-border-hair) solid var(--ob-line-subtle); }
+.s-mega__list { display: grid; gap: var(--ob-space-2); margin: 0; padding: 0; list-style: none; }
+.s-mega__list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ob-space-4); }
+.s-mega__group--links .s-xm__link { padding-inline-end: var(--ob-space-24); }
+.ob-menu__item.s-mega__all { min-height: var(--ob-control-sm); margin-top: var(--ob-space-4); font: var(--ob-type-caption); font-weight: var(--ob-weight-medium); color: var(--ob-text-2); }
+@media (hover: hover) and (pointer: fine) { .ob-menu__item.s-mega__all:hover { color: var(--ob-text); } }
+
+.s-mega__side {
+  display: grid;
+  align-self: start;
+  align-content: start;
+  gap: var(--ob-space-4);
+  padding: var(--ob-space-4);
+  border: var(--ob-border-hair) solid var(--ob-line-subtle);
+  border-radius: var(--ob-radius-md);
+  background-color: var(--ob-bg-sunken);
+}
+.ob-menu__item.s-mega__feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ob-space-6);
+  min-height: 0;
+  padding: var(--ob-space-16);
+  border: var(--ob-border-hair) solid var(--ob-line-subtle);
+  border-radius: calc(var(--ob-radius-md) - 2px);
+  background:
+    radial-gradient(130% 90% at 0% 0%, rgb(var(--ob-tint-rgb) / 0.07), transparent 62%),
+    radial-gradient(rgb(var(--ob-tint-rgb) / 0.10) 1px, transparent 1.2px) 0 0 / 10px 10px,
+    var(--ob-surface);
+  transition: border-color var(--ob-dur-base) var(--ob-ease-out), translate var(--ob-dur-base) var(--ob-ease-out);
+}
+.s-mega__fic { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: var(--ob-space-6); border: var(--ob-border-hair) solid var(--ob-line); border-radius: var(--ob-radius-sm); background-color: var(--ob-bg-sunken); color: var(--ob-text); }
+.s-mega__fic .s-tool__svg { width: 18px; height: 18px; }
+.s-mega__kicker { font: var(--ob-weight-medium) 12px/1.2 var(--ob-font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ob-text-3); }
+.s-mega__title { font: var(--ob-weight-semibold, 600) 16px/1.3 var(--ob-font-sans); letter-spacing: -0.01em; color: var(--ob-text); text-wrap: balance; }
+.s-mega__line { font: var(--ob-type-caption); color: var(--ob-text-2); text-wrap: pretty; }
+.s-mega__go { display: inline-flex; align-items: center; gap: var(--ob-space-8); margin-top: var(--ob-space-6); font: var(--ob-type-caption); font-weight: var(--ob-weight-medium); color: var(--ob-text); }
+.s-mega__feature[aria-current="page"]::after { content: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ob-menu__item.s-mega__feature:hover { border-color: var(--ob-line-strong); translate: 0 -1px; }
+  .s-mega__feature:hover .s-menu__arrow { translate: var(--ob-space-2) 0; color: currentColor; }
+}
+.s-mega__foot { display: grid; padding-top: var(--ob-space-4); border-top: var(--ob-border-hair) solid var(--ob-line-subtle); }
+.s-mega__foot .s-menu__all { min-height: var(--ob-control-sm); }
+
+/* ---------------------------------------------------------------------------------------------
+   The phone sheet: the five menus as folds, the current page's open; Pricing as a row; Talk to us and Start free
+   pinned at the foot.
+   --------------------------------------------------------------------------------------------- */
+.s-mnav .s-mnav__sec + .s-mnav__sec { margin-top: 0; }
+.s-mnav__sec { border-bottom: var(--ob-border-hair) solid var(--ob-line-subtle); }
+.s-mnav__fold,
+.ob-menu__item.s-mnav__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 64px;
+  padding: 0 var(--ob-control-pad-sm);
+  border: 0;
+  background: none;
+  font: var(--ob-weight-semibold, 600) 17px/1.2 var(--ob-font-sans);
+  letter-spacing: -0.01em;
+  color: var(--ob-text);
+  text-align: start;
+  cursor: pointer;
+}
+.s-mnav__fold .s-nav__chev { transition: rotate var(--ob-dur-base) var(--ob-ease-out); }
+.s-mnav__fold[aria-expanded="true"] .s-nav__chev { rotate: 180deg; color: var(--ob-text); }
+.s-mnav__fold:focus-visible { outline: var(--ob-focus-width) solid var(--ob-focus); outline-offset: -2px; border-radius: var(--ob-radius-md); }
+.s-mnav__body { display: grid; gap: var(--ob-space-4); padding-bottom: var(--ob-space-12); }
+.s-mnav__body[hidden] { display: none; }
+.s-mnav__grp .s-mnav__head { padding-top: var(--ob-space-8); }
+.s-mnav__more { margin-top: var(--ob-space-4); padding-top: var(--ob-space-4); border-top: var(--ob-border-hair) solid var(--ob-line-subtle); }
+.s-page--all .s-menu__name { font-weight: var(--ob-weight-medium); }
+.s-mnav .s-mnav__plain { gap: 0; margin: 0; padding: 0; list-style: none; }
+.s-mnav__plain > li { border-bottom: var(--ob-border-hair) solid var(--ob-line-subtle); }
+.s-mnav__plain .ob-menu__item.s-mnav__link { min-height: 64px; border-radius: 0; }
+.s-mnav__plain .s-menu__name { font: inherit; }
+.s-mnav .s-mnav__foot { grid-template-columns: 1fr 1fr; }
+@container ob-nav (min-width: 600px) {
+  .s-mnav .s-mnav__foot { grid-template-columns: repeat(2, minmax(0, 220px)); }
+  .s-mnav .s-mnav__foot > .ob-btn { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-menu__item.s-mega__feature, .s-mnav__fold .s-nav__chev { transition: none; }
+  .ob-menu__item.s-mega__feature:hover { translate: none; }
 }

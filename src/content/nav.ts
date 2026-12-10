@@ -4,7 +4,7 @@
    worked examples (content/catalog.ts), never their words. */
 import { catalog, type CatalogRecipe } from './catalog'
 import type { Cta, ReaderId, RecipeGroup, RecipeId } from './types'
-import { kitLinks, kitsPath, type KitId } from './kitPaths'
+import { kitsPath } from './kitPaths'
 import { ways } from './ways'
 import { blogLeadSlug } from './blogTopics'
 
@@ -110,138 +110,246 @@ export type NavIcon =
   | 'check'
   | 'key'
   | 'flask'
+  | 'card'
 export type NavTool = NavPage & { line: string; icon: NavIcon }
 export type NavColumn = { label: string; items: NavTool[] }
 
-/* Each kit's icon in the menus (components/Nav ICONS). */
-const KIT_ICONS: Record<KitId, NavIcon> = { win: 'target', chase: 'clock', answer: 'chat', portals: 'key', watch: 'watch', buy: 'cart', build: 'api', test: 'check', train: 'flask' }
+/* ---- The site shell's menus (W2a, 11 Dec 2026) ----
+   Seun, 11 Dec: "premium well done put together tabs and bars at the top ... easy to navigate amazing breadcrumbs
+   website wired properly for optimum ux and connecting well together", and "feels like one website not scattered".
+   Five menus in the order a buyer thinks (what it does, who it's for, what it's made of, how to build, what to read),
+   each drawn by one panel design (components/Nav): groups of rows on the left, one feature card on the right. Every link
+   is a page that is live today; the flagships, businesses and /enterprise join their menu as each phase ships
+   (_research/site-rebuild-10dec/BUILD_PLAN.md). The bar, the phone sheet, the footer and the reference links all read
+   this one list, so they never disagree. */
+export type MenuId = 'blueprints' | 'solutions' | 'developers' | 'resources'
+export type MenuGroup = {
+  label: string
+  /* tools: rows with an icon tile and a line; links: rows with a name and, if given, a line. */
+  kind: 'tools' | 'links'
+  /* How many columns its rows take, and how wide the group is beside the others (2 = twice a 1). */
+  cols?: 1 | 2
+  span?: 1 | 2
+  /* Sits under the group before it, in the same column. */
+  stack?: boolean
+  items: (NavPage | NavTool)[]
+  all?: NavPage
+}
+export type MenuFeature = { kicker: string; title: string; line: string; to: string; icon: NavIcon; action: string }
+export type SiteMenu = { id: MenuId; label: string; button: string; groups: MenuGroup[]; feature: MenuFeature; foot?: NavPage[] }
 
-/* The bar's menus, rebuilt 22 Nov 2026 (Seun: "cleaner ... right now it feels like a dump"): Products holds the 6 pieces
-   with a short line each, then the 2 ways in beside them (Blueprints for teams who don't code, the API and MCP for
-   developers) and a slim row to the prices. Solutions holds the kits (each job agents do) and the teams who use them,
-   by name only. The integrations left the menu for /developers and the footer. */
-const kitTools: NavTool[] = kitLinks.map((k) => ({ label: k.name, line: k.line, to: k.path, icon: KIT_ICONS[k.id] }))
-/* 26 Nov 2026 (the copy plan): the teams that buy for a company first; founders and freelancers after. */
-const teams: NavPage[] = [
-  { label: 'Sales and RevOps', to: '/sales' },
-  { label: 'Support and AI operations', to: '/verify' },
-  { label: 'Marketing', to: '/marketing' },
-  { label: 'Agencies', to: '/agencies' },
-  { label: 'Founders', to: '/founders' },
-  { label: 'Freelancers', to: '/use-cases/ai-agents-for-freelancers' },
-  { label: 'Online stores', to: '/use-cases/leak-checks-for-ecommerce-stores' },
-  { label: 'Compliance', to: '/use-cases/opt-out-and-cancel-checks-for-compliance-teams' },
+/* The pieces, in one short line each (one line a row, so a panel reads as a list, never a wall). */
+const pieceTools: NavTool[] = [
+  { label: 'Email', line: 'Inboxes that send and receive', to: '/email', icon: 'mail' },
+  { label: 'Phone', line: 'Numbers for texts and calls', to: '/phone', icon: 'phone' },
+  { label: 'Messaging', line: 'iMessage, WhatsApp, Slack', to: '/messaging', icon: 'chat' },
+  { label: 'Browser', line: 'Stays signed in for weeks', to: '/browser', icon: 'browser' },
+  { label: 'Sandbox', line: 'Runs code for a task', to: '/sandbox', icon: 'sandbox' },
+  /* The card (Seun, 11 Dec 2026: "card should be among pieces"): until its own piece page ships with James's prices
+     (BUILD_PLAN W11), it opens the page that already says how an agent pays with the card you give it. */
+  { label: 'Card', line: 'Your card, inside a limit', to: '/use-cases/agentic-commerce', icon: 'card' },
+  { label: 'Personas', line: 'Every piece, one identity', to: '/personas', icon: 'users' },
 ]
 
-const menus = {
-  products: {
-    label: 'Products',
-    button: 'Products menu',
-    /* The pieces, in the founders' order (piecePaths.ts pieceOrder). */
-    piecesLabel: 'Pieces',
-    items: [
-      { label: 'Email', line: 'Inboxes that send and receive', to: '/email', icon: 'mail' },
-      { label: 'Personas', line: 'Every piece, one identity', to: '/personas', icon: 'users' },
-      { label: 'Browser', line: 'Stays signed in for weeks', to: '/browser', icon: 'browser' },
-      { label: 'Phone', line: 'Numbers for texts and calls', to: '/phone', icon: 'phone' },
-      { label: 'Sandbox', line: 'Runs code when a task needs it', to: '/sandbox', icon: 'sandbox' },
-      { label: 'Messaging', line: 'iMessage, WhatsApp, Slack, Telegram', to: '/messaging', icon: 'chat' },
-    ] satisfies NavTool[],
-    /* The 2 ways in, beside the pieces: build on the API, or pick a job Obsession runs. */
-    waysLabel: 'Build or pick',
-    ways: [
-      { label: 'API and MCP', line: 'One key for every piece', to: '/developers', icon: 'api' },
-      { label: 'Blueprints', line: 'Jobs Obsession runs for you', to: '/blueprints', icon: 'recipes' },
-    ] satisfies NavTool[],
-    prices: [
-      { label: 'Pricing', to: '/pricing' },
-      { label: 'Every rate', to: '/pricing/rates' },
-    ] satisfies NavPage[],
-    /* Kept for the footer's Integrations column (content/footer.ts) and /developers; no longer in the menu. */
-    integrations: {
-      label: 'Integrations',
-      items: [
-        { label: 'Clay', line: 'Each event on the rows you have', to: '/use-cases/prospect-intelligence-with-clay', icon: 'table' },
-        { label: 'Baserow', line: 'A new row creates an inbox and a number', to: '/developers#baserow', icon: 'table' },
-        { label: 'Supabase', line: 'Every event in your own table', to: '/developers#supabase', icon: 'database' },
-        { label: 'Webhooks and MCP', line: 'Every event from your event log, as it lands', to: '/developers#webhooks', icon: 'webhook' },
-      ] satisfies NavTool[],
-      all: { label: 'All integrations', to: '/developers#integrations' } satisfies NavPage,
+/* Four menus, one per question a visitor brings (Seun, 11 Dec 2026: "I dont want nav bar and experience to feel cluttered
+   ... intentional amazing navigation ... different personas can find their page"; POSITIONING_WHY_11dec.md, section 4):
+   Blueprints, what job do you need done; Solutions, who are you; Developers, what do I build on; Resources, what do I
+   read. No code and Enterprise sit as plain links beside Developers, the three ways in. Every row is a name and one
+   short line, every panel ends on one card. */
+export const siteMenus: SiteMenu[] = [
+  {
+    id: 'blueprints',
+    label: 'Blueprints',
+    button: 'Blueprints menu',
+    groups: [
+      /* Named like the hire (POSITIONING_WHY steps 8 and 9); each opens the live page that does that job today. The 40
+         task blueprints are the steps inside these jobs and stay on the hub. */
+      {
+        label: 'Hire for a role',
+        kind: 'tools',
+        cols: 2,
+        span: 2,
+        items: [
+          { label: 'AI receptionist', line: 'Every call answered', to: '/use-cases/ai-receptionist', icon: 'phone' },
+          { label: 'AI SDR', line: 'Outreach from its own inbox', to: '/use-cases/ai-sdr', icon: 'target' },
+          { label: 'AI appointment setter', line: 'Leads called within a minute', to: '/blueprints/speed-to-lead-callback', icon: 'clock' },
+          { label: 'AI support agent', line: 'Phone, WhatsApp and email', to: '/use-cases/ai-agent-for-customer-support', icon: 'mail' },
+          { label: 'AI recruiter', line: 'Every applicant screened', to: '/use-cases/ai-recruiter', icon: 'users' },
+          { label: 'AI competitor analyst', line: "Competitors' offers, kept", to: '/blueprints/competitor-tracking', icon: 'watch' },
+          { label: 'AI QA tester', line: 'Every release tested', to: '/blueprints/website-audit', icon: 'check' },
+          { label: 'AI collections agent', line: 'Overdue invoices chased', to: '/blueprints/payment-chaser', icon: 'card' },
+          { label: 'AI buyer', line: 'Stock reordered and paid', to: '/blueprints/supplier-reorder-agent', icon: 'cart' },
+          { label: 'iMessage assistant', line: 'A line of its own', to: '/use-cases/imessage-ai-assistant', icon: 'chat' },
+        ],
+        all: { label: 'Every blueprint', to: kitsPath },
+      },
+      /* Flagships run a whole department. More join as their pages ship (BUILD_PLAN W3: SEO and retention; W5; W8). */
+      {
+        label: 'Run a whole department',
+        kind: 'tools',
+        items: [
+          { label: 'AI mystery shopping team', line: 'Every store, every journey', to: '/blueprints/mystery-shopper', icon: 'search' },
+          { label: 'AI revenue team', line: 'An agent beside every rep', to: '/use-cases/ai-agents-for-sales-teams', icon: 'chart' },
+        ],
+      },
+    ],
+    /* Blueprints are jobs (the 10 Dec call): the card says it once and opens the hub. */
+    feature: {
+      kicker: 'Blueprints are jobs',
+      title: 'Pick a blueprint, and it runs as your job',
+      line: 'Each blueprint holds the agents, steps and rules a job needs. Switch it on as it is, or change it in a sentence.',
+      to: kitsPath,
+      icon: 'recipes',
+      action: 'Browse every blueprint',
     },
+    foot: [
+      { label: 'Run it without code', to: '/no-code' },
+      { label: 'Build one in code', to: '/developers' },
+    ],
   },
-  solutions: {
+  {
+    id: 'solutions',
     label: 'Solutions',
     button: 'Solutions menu',
-    /* The six types of blueprints, one per job AI agents do (22 Nov call: no "kits"). */
-    kitsLabel: 'Blueprints by job',
-    kits: kitTools,
-    kitsAll: { label: 'Every blueprint', to: kitsPath } satisfies NavPage,
-    teamsLabel: 'By team',
-    teams,
-    /* The range pages (23 Nov 2026, Seun: "better use case ... that capture the generalism ... individuals freelancers
-       founders departments industries", then "where is the saas and software use case financial use case healthcare use
-       case freelancer use case professional services use case"): industries first, then sizes from one freelancer to an
-       enterprise; the single-job pages are on /use-cases. */
-    useCasesLabel: 'Use cases',
-    useCases: [
-      /* 26 Nov 2026: the company door first (Enterprise moves from the last link to the first). */
-      { label: 'Enterprise', to: '/use-cases/ai-agents-for-enterprise' },
-      { label: 'Agent platforms', to: '/use-cases/ai-agent-platforms' },
-      { label: 'Financial services', to: '/use-cases/ai-agents-for-financial-services' },
-      { label: 'SaaS and software', to: '/use-cases/ai-agents-for-saas' },
-      { label: 'Healthcare', to: '/use-cases/healthcare-ai-agents' },
-      { label: 'Professional services', to: '/use-cases/ai-agents-for-professional-services' },
-      { label: 'Startups', to: '/use-cases/ai-agents-for-startups' },
-    ] satisfies NavPage[],
-    useCasesAll: { label: 'Every use case', to: '/use-cases' } satisfies NavPage,
-    /* The 2 columns as the footer and the phone sheet list them. */
-    columns: [
-      { label: 'Blueprints by job', items: kitTools },
-      { label: 'By team', items: teams },
-    ] as { label: string; items: NavPage[] }[],
-  },
-  resources: {
-    label: 'Resources',
-    button: 'Resources menu',
-    items: [
-      { label: 'Super agents', line: 'Our thesis: equip an agent, then give it the job', to: '/super-agents' },
-      { label: 'Sample data', line: 'One real store run, every event end to end', to: '/sample-output' },
-      { label: 'Use cases', line: 'Every job by industry and size, from one agent to ten million', to: '/use-cases' },
-      ...(catalog.blogLive ? [{ label: 'Blog', line: 'Guides and research', to: '/blog' }] : []),
-      { label: 'Compare', line: 'Obsession beside each single-piece tool', to: '/compare' },
-      { label: 'Glossary', line: 'Plain definitions of the words we use', to: '/glossary' },
-    ] satisfies (NavPage & { line: string })[],
-    more: {
-      label: 'More',
-      /* The lookup first (James, 13 Nov): a site's own entry in the index (content/pages/lookup.ts). The footer's
-         Resources column ends with these first 2. */
-      items: [
-        { label: 'Look up your site', to: '/lookup' },
-        { label: 'Every resource', to: '/resources' },
-        /* 26 Nov 2026: the company buyer's security answer, one click from every page. */
-        { label: 'Security', to: '/security' },
-        { label: 'Saw an Obsession agent?', to: '/agents' },
-        { label: 'Contact', to: '/contact' },
-        { label: 'Privacy', to: '/privacy' },
-      ] satisfies NavPage[],
+    groups: [
+      {
+        label: 'By industry',
+        kind: 'links',
+        cols: 2,
+        span: 2,
+        items: [
+          { label: 'Online stores', to: '/use-cases/leak-checks-for-ecommerce-stores' },
+          { label: 'SaaS and software', to: '/use-cases/ai-agents-for-saas' },
+          { label: 'Financial services', to: '/use-cases/ai-agents-for-financial-services' },
+          { label: 'Banks and fintechs', to: '/use-cases/journey-checks-for-banks-and-fintechs' },
+          { label: 'Insurance', to: '/use-cases/ai-agent-for-insurance' },
+          { label: 'Healthcare', to: '/use-cases/healthcare-ai-agents' },
+          { label: 'Property management', to: '/use-cases/ai-agent-for-property-management' },
+          { label: 'Freight brokers', to: '/use-cases/ai-agent-for-freight-brokers' },
+          { label: 'Home services', to: '/use-cases/ai-agent-for-home-services' },
+          { label: 'Hotels', to: '/use-cases/ai-agent-for-hotels' },
+          { label: 'Professional services', to: '/use-cases/ai-agents-for-professional-services' },
+          { label: 'Compliance teams', to: '/use-cases/opt-out-and-cancel-checks-for-compliance-teams' },
+        ],
+        all: { label: 'Every use case', to: '/use-cases' },
+      },
+      {
+        label: 'By team',
+        kind: 'links',
+        items: [
+          { label: 'Sales and RevOps', to: '/sales' },
+          { label: 'Marketing', to: '/marketing' },
+          { label: 'Support and AI operations', to: '/verify' },
+          { label: 'Founders', to: '/founders' },
+        ],
+      },
+      {
+        label: 'By business',
+        kind: 'links',
+        stack: true,
+        items: [
+          { label: 'Agencies', to: '/agencies' },
+          { label: 'Freelancers', to: '/use-cases/ai-agents-for-freelancers' },
+          { label: 'Startups', to: '/use-cases/ai-agents-for-startups' },
+          { label: 'Agent platforms', to: '/use-cases/ai-agent-platforms' },
+        ],
+      },
+    ],
+    /* Built for meetings (BUILD_PLAN section 3): the visitor who hasn't found their page talks to a founder. */
+    feature: {
+      kicker: 'Talk to a founder',
+      title: 'Not sure which blueprint fits?',
+      line: 'Tell us the job on a 20-minute call, and we will show you the blueprint that runs it.',
+      to: '/contact',
+      icon: 'chat',
+      action: 'Book a call',
     },
   },
-  developers: { label: 'Developers', to: '/developers' } satisfies NavPage,
-  /* Beside Developers since 23 Nov 2026: the front door for everyone who doesn't write code. Named "For teams" that
-     morning, then "No code" the same evening (Seun: "should we use team for the no code page and does it capture that
-     individual angle"): the page serves a freelancer or founder as much as a team, "No code" and "Developers" read as
-     the two ways in, and the label matches the address and the searched words. */
-  noCode: { label: 'No code', to: '/no-code' } satisfies NavPage,
-  /* 26 Nov 2026 (Seun: "Enterprise in the top bar"): the company door, from every page. */
-  enterprise: { label: 'Enterprise', to: '/use-cases/ai-agents-for-enterprise' } satisfies NavPage,
-  pricing: { label: 'Pricing', to: '/pricing' } satisfies NavPage,
-}
+  {
+    id: 'developers',
+    label: 'Developers',
+    button: 'Developers menu',
+    groups: [
+      { label: 'Pieces', kind: 'tools', cols: 2, span: 2, items: pieceTools },
+      {
+        label: 'Build',
+        kind: 'tools',
+        items: [
+          { label: 'API and MCP', line: 'One key for every piece', to: '/developers', icon: 'api' },
+          { label: 'Integrations', line: 'Clay, Supabase, webhooks', to: '/developers#integrations', icon: 'webhook' },
+          { label: 'Agent platforms', line: 'An inbox for every user', to: '/use-cases/ai-agent-platforms', icon: 'users' },
+          { label: 'Agent evaluation', line: 'Scored on real tasks', to: '/use-cases/ai-agent-evaluation', icon: 'flask' },
+        ],
+      },
+    ],
+    feature: {
+      kicker: 'One API, one bill',
+      title: 'Every piece on one key',
+      line: 'An inbox, a number, a browser and a sandbox for your agent in one call, with every event sent to your webhook.',
+      to: '/developers',
+      icon: 'api',
+      action: 'Read the docs',
+    },
+    foot: [{ label: 'Every rate', to: '/pricing/rates' }],
+  },
+  {
+    id: 'resources',
+    label: 'Resources',
+    button: 'Resources menu',
+    groups: [
+      {
+        label: 'Learn',
+        kind: 'links',
+        span: 2,
+        cols: 2,
+        items: [
+          ...(catalog.blogLive ? [{ label: 'Guides', line: 'Research on agents at work', to: '/blog' }] : []),
+          { label: 'Glossary', line: 'The words we use, defined', to: '/glossary' },
+          { label: 'Compare', line: 'Obsession beside each tool', to: '/compare' },
+          { label: 'Super agents', line: 'Our thesis', to: '/super-agents' },
+          { label: 'Sample data', line: 'One real store run, end to end', to: '/sample-output' },
+          { label: 'Store lookup', line: 'What a store sends new customers', to: '/lookup' },
+        ],
+      },
+      {
+        label: 'Company',
+        kind: 'links',
+        items: [
+          { label: 'Contact', to: '/contact' },
+          { label: 'Security', to: '/security' },
+          { label: 'How agents behave', to: '/agents' },
+          { label: 'Every resource', to: '/resources' },
+        ],
+      },
+    ],
+    feature: blogLead
+      ? {
+          kicker: `${blogLead.topic} · ${blogLead.readingMinutes} min read`,
+          title: blogLead.title,
+          line: blogLead.dek,
+          to: `/blog/${blogLead.slug}`,
+          icon: 'insights',
+          action: 'Read the guide',
+        }
+      : { kicker: 'Our thesis', title: 'Super agents', line: 'Equip an agent, then give it the job.', to: '/super-agents', icon: 'insights', action: 'Read it' },
+  },
+]
+/* After the menus: Pricing as a plain link; then the two actions. */
+/* Plain links in the bar. No code and Enterprise sit beside Developers (since 23 and 26 Nov 2026; kept at Seun's word,
+   11 Dec 2026: "wheres is the no code", "also enteprise aswell"), so the three ways in read side by side on every page. */
+export type BarLink = NavPage & { after?: MenuId }
+export const barLinks: BarLink[] = [
+  { label: 'No code', to: '/no-code', after: 'developers' },
+  /* Enterprise beside them (26 Nov 2026, Seun: "Enterprise in the top bar"; kept 11 Dec 2026: "also enteprise aswell"):
+     build, run without code, or roll out across a company. */
+  { label: 'Enterprise', to: '/use-cases/ai-agents-for-enterprise', after: 'developers' },
+  { label: 'Pricing', to: '/pricing' },
+]
 
 export const nav = {
   home: 'Obsession home',
   skip: 'Skip to content',
   label: 'Main',
-  menus,
   /* The readers, as plain links: who it is for comes first (COPY.md, "One taxonomy": 4 readers, by role). */
   readers: [
     { id: 'marketing', label: 'Marketing', to: '/marketing', line: 'A persona on every competitor’s list, keeping what they send.' },
@@ -318,6 +426,8 @@ export const nav = {
   /* The second button, before the call to action: in the bar where it fits (Nav.css), in the sheet otherwise. Since 9 Nov
      the sample data, not Star on GitHub (the key keeps its old name; components/Nav reads it). */
   github: { label: 'Blueprints', to: '/blueprints' } satisfies Cta,
+  /* The bar's second action since W2a (11 Dec 2026): a person, on /contact. */
+  talk: { label: 'Talk to us', to: '/contact' } satisfies Cta,
   menu: { open: 'Open menu', close: 'Close menu', sheet: 'Menu' },
   theme: { row: 'Theme', toLight: 'Switch to light theme', toDark: 'Switch to dark theme' },
 }
